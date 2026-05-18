@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <email>accounts-change@quest.com</email>
+    <name>EDQ Approval Queue</name>
+    <queueMembers>
+        <users>
+            <user>10148@quest.com</user>
+            <user>68037@quest.com</user>
+            <user>75190@quest.com</user>
+            <user>10125@quest.com</user>
+            <user>68036@quest.com</user>
+            <user>11625@quest.com</user>
+            <user>69805@quest.com</user>
+            <user>74157@quest.com</user>
+            <user>69860@quest.com</user>
+            <user>68961@quest.com</user>
+            <user>67791@quest.com</user>
+            <user>8528@quest.com</user>
+            <user>9026@quest.com</user>
+            <user>8796@quest.com</user>
+            <user>8831@quest.com</user>
+            <user>68222@quest.com</user>
+            <user>7827@quest.com</user>
+            <user>8041@quest.com</user>
+            <user>10232@quest.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Third_Party_Account__c</sobjectType>
+    </queueSobject>
+</Queue>

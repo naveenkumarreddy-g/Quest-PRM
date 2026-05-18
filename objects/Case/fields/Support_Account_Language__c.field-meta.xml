@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Support_Account_Language__c</fullName>
+    <label>Support Account Language</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Erwin French</fullName>
+                <default>false</default>
+                <label>Erwin French</label>
+            </value>
+            <value>
+                <fullName>SharePlex Korean</fullName>
+                <default>false</default>
+                <label>SharePlex Korean</label>
+            </value>
+            <value>
+                <fullName>SharePlex Chinese</fullName>
+                <default>false</default>
+                <label>SharePlex Chinese</label>
+            </value>
+            <value>
+                <fullName>KACE Portuguese</fullName>
+                <default>false</default>
+                <label>KACE Portuguese</label>
+            </value>
+            <value>
+                <fullName>Chinese</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Chinese</label>
+            </value>
+            <value>
+                <fullName>French</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>French</label>
+            </value>
+            <value>
+                <fullName>Korean</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Korean</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

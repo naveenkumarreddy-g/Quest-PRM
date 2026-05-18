@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Category__c</fullName>
+    <description>Adding, per Thiru</description>
+    <label>Product Category</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Perpetual License</fullName>
+                <default>false</default>
+                <label>Perpetual License</label>
+            </value>
+            <value>
+                <fullName>Term License</fullName>
+                <default>false</default>
+                <label>Term License</label>
+            </value>
+            <value>
+                <fullName>Forward Maint.</fullName>
+                <default>false</default>
+                <label>Forward Maint.</label>
+            </value>
+            <value>
+                <fullName>Renewal Maint.</fullName>
+                <default>false</default>
+                <label>Renewal Maint.</label>
+            </value>
+            <value>
+                <fullName>PSO</fullName>
+                <default>false</default>
+                <label>PSO</label>
+            </value>
+            <value>
+                <fullName>OnPremise Subscription</fullName>
+                <default>false</default>
+                <label>OnPremise Subscription</label>
+            </value>
+            <value>
+                <fullName>Hardware</fullName>
+                <default>false</default>
+                <label>Hardware</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>SAAS Software</fullName>
+                <default>false</default>
+                <label>SAAS Software</label>
+            </value>
+            <value>
+                <fullName>Subscription</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Subscription</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Eval Request</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Eval Requests</value>
+    </caseValues>
+    <layouts>
+        <layout>Eval Request Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Create Trial Subscription (existing Tenant) --></label>
+        <name>Create_Trial_Subscription_existing_Tenant</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Extend Eval Request --></label>
+        <name>Extend_Eval_Request</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Create_Eval_Request --></label>
+        <name>Create_Eval_Request</name>
+    </webLinks>
+</CustomObjectTranslation>

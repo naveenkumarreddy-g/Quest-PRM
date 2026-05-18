@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Master_Agreement_Search_Clone_to_Edit</fullName>
+    <columns>CONTRACT.CONTRACT_NUMBER</columns>
+    <columns>CONTRACT.NAME</columns>
+    <columns>SALES.ACCOUNT.NAME</columns>
+    <columns>Type__c</columns>
+    <columns>Quote_Reference__c</columns>
+    <columns>Okay_for_Add_On__c</columns>
+    <columns>Payment_Terms_Text_Area__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CONTRACT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contract.Agreement</value>
+    </filters>
+    <filters>
+        <field>SALES.ACCOUNT.NAME</field>
+        <operation>contains</operation>
+        <value>Apple</value>
+    </filters>
+    <label>Master Agreement Search - Clone to Edit</label>
+</ListView>

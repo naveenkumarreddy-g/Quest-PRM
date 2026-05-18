@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Channel Operations Process</fullName>
+    <description>Case process for Cases managed by the Channel Operations team</description>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Awaiting External Response</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Awaiting Sales Reply</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Closed</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Closed - Abandoned</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>In Progress</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>New</fullName>
+        <default>true</default>
+    </values>
+    <values>
+        <fullName>Pending Approval</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

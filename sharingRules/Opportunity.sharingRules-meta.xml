@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Roshon_Oppty_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Roshon Oppty Sharing</label>
+        <sharedTo>
+            <territory>ScriptLogic_SR_03</territory>
+        </sharedTo>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>equals</operation>
+            <value>00530000004CvMl</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Smith_Oppty_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Smith Oppty Sharing</label>
+        <sharedTo>
+            <territory>ScriptLogic_SR_21</territory>
+        </sharedTo>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>equals</operation>
+            <value>00530000006BMRK</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Branko_Kamecki_Rule</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Branko-Kamecki Rule</label>
+        <sharedTo>
+            <territory>D_Software_Poland_Team</territory>
+        </sharedTo>
+        <sharedFrom>
+            <territory>EMEA_EM_SQB_Field_Rep3</territory>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Czech_Slovak_Baltics_Rule</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Rule to give Countrywide visibility</description>
+        <label>Czech_Slovak_Baltics_Rule</label>
+        <sharedTo>
+            <territory>D_Software_CS_Team</territory>
+        </sharedTo>
+        <sharedFrom>
+            <territory>D_Software_CEE_P_DP_Field_Rep1</territory>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>DP_Territory_Sharing</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>ANZ DP territory sharing</description>
+        <label>DP Territory Sharing</label>
+        <sharedTo>
+            <territory>AUSNZ_North_FieldRep2</territory>
+        </sharedTo>
+        <sharedFrom>
+            <territoryAndSubordinates>APJ_SIM_ANZ_ISD</territoryAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Fishelev_Krainovs_Rule</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Fishelev-Krainovs Rule</label>
+        <sharedTo>
+            <territory>Russia_Channel_CAM</territory>
+        </sharedTo>
+        <sharedFrom>
+            <territory>Russia_SIM_Manager</territory>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Kamecki_Branko_Rules</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Kamecki-Branko Rules</label>
+        <sharedTo>
+            <territory>EMEA_EM_SQB_Field_Rep3</territory>
+        </sharedTo>
+        <sharedFrom>
+            <territory>D_Software_Poland_Team</territory>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Krainovs_Fishelev_Rule</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Krainovs-Fishelev Rule</label>
+        <sharedTo>
+            <territory>Russia_SIM_Manager</territory>
+        </sharedTo>
+        <sharedFrom>
+            <territory>Russia_Channel_CAM</territory>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>MPM_AMER_Oppty_Share</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share all MPM opptys in the US and Canada, with read/write access.</description>
+        <label>MPM AMER Oppty Share</label>
+        <sharedTo>
+            <group>Jason_Nordendale_Team_Sharing</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>QST_IS_NAM_VP</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Ouhsine_Wright_Rule</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Ouhsine-Wright Rule</label>
+        <sharedTo>
+            <territory>D_Software_AFRICA_TURKEY_Rep1</territory>
+        </sharedTo>
+        <sharedFrom>
+            <territory>EMEA_EM_SQB_Inside_Rep5</territory>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>QST_APJ_VP_Oppt_Share_MPMPRES</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>To give visibility to the BU GMs when the reps rollup to APJ</description>
+        <label>QST-APJ-VP Oppt Share MPM Pres</label>
+        <sharedTo>
+            <role>QST_MPM_President</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>QST_APJ_VP</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>QST_LATAM_DIR_Oppt_Share_MPM_Pres</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>To give visibility to the BU GMs when the reps rollup to LATAM</description>
+        <label>QST-LATAM-DIR Oppt Share MPM Pres</label>
+        <sharedTo>
+            <role>QST_MPM_President</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>QST_LATAM_DIR</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>QST_USFED_MGR_Oppt_Share_MPM_Pres</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>To give visibility to the BU GMs when the reps rollup to FED</description>
+        <label>QST-USFED-MGR Oppt Share MPM Pres</label>
+        <sharedTo>
+            <role>QST_MPM_President</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>QST_USFED_ISR_MGR</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Renewal_Opportunity_Access</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Add an opportunity sharing rule so that activities related to those renewal opptys are shared as read-only to all renewal reps.</description>
+        <label>Renewal Opportunity Access</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>QST_RENEWAL_VP</roleAndSubordinatesInternal>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>QST_RENEWAL_VP</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Wenzel_Micoogullari_Rules</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Wenzel-Micoogullari Rules</label>
+        <sharedTo>
+            <territory>D_Software_TURKEY_Team</territory>
+        </sharedTo>
+        <sharedFrom>
+            <territory>EMEA_EM_SQB_Field_Rep4</territory>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

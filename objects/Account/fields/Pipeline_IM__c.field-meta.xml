@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pipeline_IM__c</fullName>
+    <description>Rollup of &quot;Amount USD - IM&quot; from Opportunities where Stage is Prospect through Approval, used for territory planning</description>
+    <inlineHelpText>Rollup of &quot;Amount USD - IM&quot; from Opportunities where Stage is Prospect through Approval, used for territory planning</inlineHelpText>
+    <label>Pipeline - IM</label>
+    <summarizedField>Opportunity.Amount_USD_IM__c</summarizedField>
+    <summaryFilterItems>
+        <field>Opportunity.StageName</field>
+        <operation>equals</operation>
+        <value>01 - Prospecting, 02 - Qualification, 03 - Discovery, 04 - Evaluation, 06 - Negotiation, 06 - Approval</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Opportunity.AccountId</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

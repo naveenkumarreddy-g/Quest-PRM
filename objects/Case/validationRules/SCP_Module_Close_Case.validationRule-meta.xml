@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Module_Close_Case</fullName>
+    <active>true</active>
+    <description>Module must be filled out in order to move case to Resolution Proposed or Closed with Record Type of Technical Support or External Vulnerability</description>
+    <errorConditionFormula>AND(
+NOT(ISCHANGED(SCP_Entitlement_Last_Checked__c)),
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+ISBLANK(Support_Sub_Product_Module__c),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Duplicate Case&quot;)),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Testing&quot;)),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Spam&quot;)),
+
+OR(
+RecordType.DeveloperName = &quot;SCP_Technical_Support&quot;,
+RecordType.DeveloperName = &quot;SCP_External_Vulnerability&quot;
+),
+
+OR(
+ISPICKVAL(Status, &quot;Closed&quot;),
+ISPICKVAL(Status, &quot;Resolution Proposed&quot;)
+),
+
+ISPICKVAL(SCP_Hard_Fail_Type__c, &quot;&quot;),
+
+
+OR(NOT(ISPICKVAL(SCP_Root_Cause__c,&quot;Customer Closed&quot;)),
+
+NOT(ISPICKVAL(SCP_Root_Cause__c,&quot;Hard Fail&quot;)))
+
+
+)</errorConditionFormula>
+    <errorDisplayField>Support_Sub_Product_Module__c</errorDisplayField>
+    <errorMessage>Module must be filled out in order to move case to Resolution Proposed or Closed</errorMessage>
+</ValidationRule>

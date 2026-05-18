@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>ISM-AMER-ENT-WEST-Sharktank Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country_State__c</field>
+        <operation>equals</operation>
+        <value>USA_Alaska,USA_Arizona,USA_Arkansas,USA_California,USA_Colorado,USA_Hawaii,USA_Idaho,USA_Illinois,USA_Iowa,USA_Kansas,USA_Louisiana,USA_Minnesota,USA_Missouri,USA_Montana,USA_Nebraska,USA_Nevada,USA_New Mexico,USA_North Dakota,USA_Oklahoma,USA_Oregon,USA_South Dakota,USA_Texas,USA_Utah,USA_Washington,USA_West Virginia,USA_Wisconsin,USA_Wyoming</value>
+    </ruleItems>
+</Territory2Rule>

@@ -1,0 +1,44 @@
+<aura:component>
+    <aura:attribute name="title" type="String" required="true" />
+    <aura:attribute name="body" type="String" access="global" />
+    <aura:attribute name="warningType" type="String" access="global" />
+    <aura:attribute name="recordId" type="String" access="global" />
+    <aura:attribute name="actionType" type="String" access="global" />
+    <aura:attribute name="parent" type="object" access="global" />
+    <aura:attribute name="showQuoteSwitch" type="Boolean" default="false" />
+
+    <aura:if isTrue="{!v.showQuoteSwitch}">
+        <div class="demo-only" style="height: 100%;">
+            <section class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-modal__close" title="Close" onclick="{!c.goBack}">
+                            <lightning:icon class="white slds-icon_small" iconName="utility:close" />
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <div class="demo-only" style="padding:0.5rem;background:#EFB152">
+                            <div class="slds-text-heading_small slds-text-color_inverse">{!v.title}</div>
+                        </div>
+                        <!--
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                            {#v.title}</h2>
+                            -->
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <h5>
+                            <aura:unescapedHtml value="{!v.body}"/>
+                        </h5>
+                    </div>
+                    <footer class="slds-modal__footer"> 
+                        <button class="slds-button slds-button_brand" onclick="{!c.goBack}">Cancel</button>
+                        <aura:if isTrue="{!v.warningType == 'Warning'}">
+                            <button class="slds-button slds-button_brand" onclick="{!c.goNext}">Ok</button>
+                        </aura:if>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </aura:if>
+
+</aura:component>

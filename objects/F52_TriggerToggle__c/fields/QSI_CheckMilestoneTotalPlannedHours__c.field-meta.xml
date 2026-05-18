@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_CheckMilestoneTotalPlannedHours__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Check to see if the total planned hours on all assignments with the same Product Milestone exceeds the number of hours from the Order Product Quantity</description>
+    <inlineHelpText>Turn on/off the check to see if the total planned hours on all assignments with the same Product Milestone exceeds the number of hours from the Order Product Quantity</inlineHelpText>
+    <label>Check Milestone Total Planned Hours</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

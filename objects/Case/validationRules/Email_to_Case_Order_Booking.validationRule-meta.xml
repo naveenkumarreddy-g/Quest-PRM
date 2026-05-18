@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_to_Case_Order_Booking</fullName>
+    <active>true</active>
+    <description>This is created for E2CP of EMEA. not applicable for sales support, oe order, ss om apj (LDW)</description>
+    <errorConditionFormula>AND($RecordType.Name &lt;&gt; &apos;SS Renewal&apos;,
+RecordType.DeveloperName != &quot;OE_Order&quot;,
+RecordType.DeveloperName != &quot;Sales_Support&quot;,
+RecordType.DeveloperName != &quot;SS_OM_APJ&quot;,
+ISPICKVAL(Type,&quot;Order booking&quot;),
+ISBLANK(TEXT(Order_Value__c)))</errorConditionFormula>
+    <errorDisplayField>Order_Value__c</errorDisplayField>
+    <errorMessage>Order Value can not be blank when Case Type is Order Booking</errorMessage>
+</ValidationRule>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Consegna</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Le consegne</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Messaging System Delivery Layout</layout>
+        <sections>
+            <label>Link personalizzati</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Corpo del messaggio</label>
+            <section>Message Body</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>ID di consegna</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <webLinks>
+        <label><!-- RetryMultiple --></label>
+        <name>fferpcore__RetryMultiple</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RetrySingle --></label>
+        <name>fferpcore__RetrySingle</name>
+    </webLinks>
+</CustomObjectTranslation>

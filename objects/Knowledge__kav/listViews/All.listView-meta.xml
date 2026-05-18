@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>External_Article_Number__c</columns>
+    <columns>TITLE</columns>
+    <columns>PUBLISH_STATUS</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>LANGUAGE</columns>
+    <columns>IS_CHANNEL_PKB</columns>
+    <columns>LAST_PUBLISHED_DATE</columns>
+    <columns>Resolution__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATEDBY_USER</field>
+        <operation>equals</operation>
+        <value>Marjorie Torres,Claudia Sanges</value>
+    </filters>
+    <label>All (public list view)</label>
+</ListView>

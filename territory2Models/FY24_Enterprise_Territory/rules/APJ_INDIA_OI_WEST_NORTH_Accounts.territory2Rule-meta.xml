@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>APJ-INDIA-OI-WEST&amp;NORTH Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>India</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.state_province_desc__c</field>
+        <operation>equals</operation>
+        <value>,Andaman &amp; Nicobar Islands,Dadra &amp; Nagar Haveli,Daman &amp; Diu,Goa,Gujarat,Maharashtra,Chandigarh,Delhi,Haryana,Himachal Pradesh,Jammu &amp; Kashmir,Madhya Pradesh,Punjab,Rajasthan,Uttar Pradesh</value>
+    </ruleItems>
+</Territory2Rule>

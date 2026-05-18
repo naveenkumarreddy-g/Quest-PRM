@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NavigationMenu xmlns="http://soap.sforce.com/2006/04/metadata">
+    <container>Quest PSA Community</container>
+    <containerType>Network</containerType>
+    <label>Default Navigation</label>
+    <navigationMenuItem>
+        <defaultListViewId>Projects_List_Community</defaultListViewId>
+        <label>Projects</label>
+        <position>1</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>pse__Proj__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Time Entry</label>
+        <position>2</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/time-entry</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Expenses</label>
+        <position>3</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/expenses</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <defaultListViewId>All</defaultListViewId>
+        <label>Vendor Invoices</label>
+        <position>4</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>pse__Vendor_Invoice__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <defaultListViewId>All</defaultListViewId>
+        <label>Skills &amp; Certifications</label>
+        <position>5</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/skills-and-certifications</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+</NavigationMenu>

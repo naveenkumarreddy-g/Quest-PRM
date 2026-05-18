@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Latam_Team</fullName>
+    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+    <columns>Sales_Rep__c</columns>
+    <columns>Rep_Status__c</columns>
+    <columns>User_Role__c</columns>
+    <columns>Sales_Rep_Name__c</columns>
+    <columns>Sales_Rep_SFDCId__c</columns>
+    <columns>NAME</columns>
+    <columns>SF_18_Digit_Id__c</columns>
+    <columns>Rep_Location__c</columns>
+    <columns>Rep_Manager__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>User_Role__c</field>
+        <operation>contains</operation>
+        <value>Latam</value>
+    </filters>
+    <filters>
+        <field>Sales_Rep_Name__c</field>
+        <operation>equals</operation>
+        <value>Alejandro Arriaga,Oscar Vargas,Maria Gaitan,Marjori Grassiolli,Kenia Hernandez</value>
+    </filters>
+    <filters>
+        <field>Rep_Location__c</field>
+        <operation>equals</operation>
+        <value>Anguilla,Antigua and Barbuda,Argentina,Aruba,Bahamas,Barbados,Belize,Bermuda,Bol</value>
+    </filters>
+    <label>Latam Team</label>
+    <language>en_US</language>
+</ListView>

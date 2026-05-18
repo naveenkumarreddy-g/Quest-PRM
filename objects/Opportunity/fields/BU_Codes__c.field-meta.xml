@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BU_Codes__c</fullName>
+    <description>Q2C product business units is now a multi-select picklist so we cannot use &quot;contains&quot;, need to use &quot;includes&quot;.</description>
+    <externalId>false</externalId>
+    <formula>IF(INCLUDES(Product_Business_Units2__c, &apos;Information Management&apos;) || INCLUDES(Product_Business_Units2__c, &apos;SIM&apos;), &apos;IM;&apos;, &apos;&apos;) &amp; 
+IF(INCLUDES(Product_Business_Units2__c, &apos;Platform Management&apos;), &apos;PM;&apos;, &apos;&apos;) &amp;
+IF(INCLUDES(Product_Business_Units2__c, &apos;Data Protection&apos;), &apos;DPK;&apos;, &apos;&apos;) &amp;
+IF(INCLUDES(Product_Business_Units2__c, &apos;Identity and Security Management&apos;), &apos;OI;&apos;, &apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>BU Codes</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

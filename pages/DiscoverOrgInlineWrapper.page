@@ -1,0 +1,11 @@
+<apex:page standardController="Account" extensions="DiscoverOrgInlineWrapperController" action="{!go}">
+    <apex:pageblock mode="maindetail" rendered="{!showLink}">
+        <apex:pageblocksection >
+            <apex:pageblocksectionitem >
+                <apex:outputlabel value="DiscoverOrg Details" />
+                <apex:outputfield value="{!account.DiscoverOrg_Link__c}" />
+            </apex:pageblocksectionitem>
+        </apex:pageblocksection>
+    </apex:pageblock>
+    
+</apex:page>

@@ -1,0 +1,469 @@
+<apex:page renderAs="pdf" controller="SBInvoiceGenerator" showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0" title="{! 'Invoice__' + invoiceOrder.Id}">
+    <html>
+        <head>
+            <title>Quest Invoice</title>
+            <style>
+                @page {  
+                    size: A4;
+                    margin-top: 3.5in;
+                	margin-left: 5%;
+                	margin-right: 5%;
+                    margin-bottom: 2.75in;
+                    @top-center {
+                        content: element(header);
+                    }
+                    @bottom-left {
+                    	content: element(footer);
+                    }
+                } 
+                div.header 
+                {
+                	margin-left: -0.1in;
+                    position: running(header);
+                }
+    
+                div.footer 
+                {
+                    position: running(footer);
+                }
+
+                * {
+                margin: 0px;
+                padding: 0px;
+                }
+                
+                hr {
+                display: block;
+                height: 8px;
+                border: 0;
+                border-top: 30px solid #696969;
+                margin: 1em 0;
+                padding: 0;
+                }
+                #pageNumber:after {
+                counter-increment: page;
+                content: "" counter(page) " of " counter(pages);
+                }
+                
+                .contable{
+                border-right:1px solid black;
+                border-left:1px solid black;
+                border-top: 1px solid black;
+                border-bottom: 1px solid black;
+                }
+                
+                .footNote{
+                font-family: Arial Unicode MS, Helvetica, sans-serif, sans-serif;
+                font-size: 10px;
+                }     
+                
+                body {
+                font-family: Arial Unicode MS, Helvetica, sans-serif, sans-serif;
+                font-size: 12px;
+                margin: 40px;
+                margin-top:10px;
+                }
+                th, td {
+                padding: 3px;
+                font-family: Arial Unicode MS, Helvetica, sans-serif, sans-serifn;
+                font-size:12px;
+                }
+                
+                .nopad{
+                padding:0px;
+                }
+                
+                div.header {
+                
+                padding-top:40px;
+                padding-left: 15px;
+                padding-right: 15px;
+                width: 700px;
+                //height: 150px;
+                }
+                .pagenumber:before {
+                content: counter(page);
+                }
+                .pagecount:before {
+                content: counter(pages);
+                }
+                
+                .invoice-info{
+                height: 55px;
+                vertical-align: text-top;
+                font-size: 10px;
+                padding-left: 10px;
+                font-weight: 600;
+                }
+                
+                .invoive-info-text{
+                padding-top: 5px;
+                font-weight: 400;
+                }
+                .invoice-billing-text{
+                font-size: 10px;
+                }
+            </style>
+        </head>
+        
+        <body style="font-family: Arial Unicode MS; width: 800px; margin-left:auto; margin-right:auto;">
+            
+            <div class="header">
+                <table style="width: 100%;">
+                    <tr style="width: 100%;">
+                        <td style="width: 40%;">
+                            <div>
+                                <apex:outputPanel rendered="{! invoiceLogo.Name == 'Quest Logo'}">
+                                    <img height="35px" src="{!$Resource.QuestInvoiceLogo}" alt="Logo" />
+                                </apex:outputPanel>
+                                <apex:outputPanel rendered="{! invoiceLogo.Name == 'OI logo'}">
+                                    <img height="35px" src="{!$Resource.QuestOILogo}" alt="Logo" />
+                                </apex:outputPanel>
+                                
+                                <!--<img height="50px" src="{!invoiceLogo.Header_Company_Address__c}" alt="Logo" />-->
+                            </div>
+                            <div style="width: 250px;font-weight: 500; font-size:12px;padding-top: 15px;">
+                                <apex:outputField value="{!sbInvoiceTemplateObj.Header_Company_Address__c}"/>
+                            </div>
+                        </td>
+                        <td style="width: 60%; text-align: left; color: #000;vertical-align: middle;">
+                            <table style="width: 100%;">
+                                <thead>
+                                    <table style="width: 100%; border-collapse: collapse;margin-left:-1px;">
+                                        <tbody>                    
+                                            <tr>
+                                                <td colspan="4" style="border: 1px solid #595959;font-size: 1em;font-weight: bold;background-color:#595959; color:#FFFFFF;text-align:left;"> {!pageLabelsMap['Invoice']}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="invoice-info">
+                                                    <div class="">
+                                                        {!pageLabelsMap['Invoice Number']}
+                                                        
+                                                    </div>
+                                                    <div class="invoive-info-text">
+                                                        {!invoiceRec.Name}
+                                                    </div>
+                                                </td>
+                                                <td class="invoice-info" style="border:2px solid #595959;">
+                                                    <div>
+                                                        {!pageLabelsMap['Invoice Date']}
+                                                        
+                                                    </div>
+                                                    <div class="invoive-info-text">
+                                                        <apex:outputText value="{0, date, MM/dd/yyyy}">
+                                                            <apex:param value="{!invoiceRec.blng__InvoiceDate__c}" />
+                                                        </apex:outputText>
+                                                    </div> 
+                                                </td>
+                                                <td class="invoice-info" style="border:2px solid #595959;">
+                                                    <div>
+                                                        {!pageLabelsMap['Customer Number']}                                                    
+                                                    </div>
+                                                    <div class="invoive-info-text">
+                                                        {!invoiceAccount.SB_Order__r.Bill_To_Account__r.AccountNumber}
+                                                    </div>
+                                                </td>
+                                                <td class="invoice-info">
+                                                    <div>
+                                                        {!pageLabelsMap['Page']}                                                    
+                                                    </div>
+                                                    <div class="invoive-info-text">
+                                                        <p id="pageNumber"></p>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="invoice-info" colspan="2" style="border:2px solid #595959;border-left:none;">
+                                                    {!pageLabelsMap['Purchase Order Number']}
+                                                    <div class="invoive-info-text">
+                                                        {!poNumber}
+                                                    </div>
+                                                </td>
+                                                <td class="invoice-info" colspan="2" style="border:2px solid #595959;border-right:none;">                                            
+                                                    {!pageLabelsMap['End User']}
+                                                    <div class="invoive-info-text">
+                                                        {!endUserContact} 
+                                                    </div>
+                                                </td>
+                                            </tr>                 
+                                        </tbody>
+                                    </table>               
+                                </thead>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="width: 40%;vertical-align:text-top;padding: 0px;">
+                            <table style="width: 100%; border-collapse: collapse;margin-left:-1px;">
+                                <tbody>                    
+                                    <tr>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:left;font-size: 1em;font-weight: bold;">{!pageLabelsMap['Bill To']}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="invoice-billing-text">
+                                                {!invoiceAccount.SB_Order__r.Bill_To_Account__r.AccountNumber}
+                                            </div>                                                        
+                                            <div class="invoice-billing-text">
+                                                {!invoiceAccount.SB_Order__r.Bill_To_Account__r.Name}
+                                            </div>                            
+                                            <div class="invoice-billing-text">
+                                                {!invoiceOrder.SB_Order__r.Bill_To_Location__r.Street__c},
+                                                <div> 
+                                                    {!invoiceOrder.SB_Order__r.Bill_To_Location__r.City__c},
+                                                    {!invoiceOrder.SB_Order__r.Bill_To_Location__r.Zip_Postal_Code__c}
+                                                </div>
+                                                <div>
+                                                    {!invoiceOrder.SB_Order__r.Bill_To_Location__r.Country_Name__c}
+                                                </div>
+                                                <div style ="{!IF((invoiceOrder.SB_Order__r.SBQQ__Quote__r.VAT_Registration_Number__c ==''),'display:none','display:block')}">                                                
+                                                    VAT No. {!invoiceOrder.SB_Order__r.SBQQ__Quote__r.VAT_Registration_Number__c}
+                                                </div>
+                                                <div style ="{!IF((invoiceOrder.SB_Order__r.SBQQ__Quote__r.VAT_Registration_Number__c =='' && invoiceOrder.SB_Order__r.SBQQ__Quote__r.Quote_Source__c =='Direct' && invoiceOrder.SB_Order__r.SBQQ__Quote__r.VAT_Registration__c != null),'display:block','display:none')}">                                                
+                                                    VAT No. {!invoiceOrder.SB_Order__r.SBQQ__Quote__r.VAT_Registration__c}
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>               
+                        </td>
+                        <td style="width: 60%; text-align: left; color: #000; vertical-align: top;padding: 0px;">
+                            
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tbody>                    
+                                    <tr>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:left;font-size: 1em;font-weight: bold;"> {!pageLabelsMap['Ship To']}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            
+                                            <div class="invoice-billing-text">
+                                                {!invoiceAccount.SB_Order__r.Ship_To_Account__r.Name}
+                                            </div>
+                                            
+                                            <div class="invoice-billing-text">
+                                                {!invoiceOrder.SB_Order__r.Ship_To_Location__r.Street__c}, 
+                                                <div>
+                                                    {!invoiceOrder.SB_Order__r.Ship_To_Location__r.City__c},
+                                                    {!invoiceOrder.SB_Order__r.Ship_To_Location__r.Zip_Postal_Code__c},
+                                                </div>
+                                                <div>
+                                                    {!invoiceOrder.SB_Order__r.Ship_To_Location__r.Country_Name__c}
+                                                </div>
+                                                <div style ="{!IF((invoiceOrder.SB_Order__r.SBQQ__Quote__r.VAT_Registration__c ==''),'display:none','display:block')}">                                                
+                                                    VAT No. {!invoiceOrder.SB_Order__r.SBQQ__Quote__r.VAT_Registration__c}
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>               
+                            
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="footer">
+                <table style="width: 100%;padding-top:20px;">
+                    <tr>
+                        <td style="width: 100%;">
+                            <table style="width: 100%; border-collapse: collapse;margin-left:-1px;">
+                                <tbody>                    
+                                    <tr>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:left;font-size: 1em;font-weight: bold;width:35%;">{!pageLabelsMap['Payment Instructions']}</td>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:left;font-size: 1em;font-weight: bold;width:20%;">{!pageLabelsMap['Payment Terms']}</td>
+                                        <td  colspan="2" style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:left;font-size: 1em;font-weight: bold;width:45%;">{!pageLabelsMap['Summary']}</td>
+                                    </tr>   
+                                    <tr>
+                                        <td  style="border: 1px solid #595959;text-align:left;font-size:10px;">
+                                            <div style="line-height: 15px;">
+                                                <apex:outputField value="{!sbInvoiceTemplateObj.Footer_Remit_To__c}"/>
+                                            </div>
+                                            
+                                            <div style="line-height: 15px; margin-top:10px;">
+                                                <apex:outputField value="{!sbInvoiceTemplateObj.Footer_Payment_Bank_Info__c}"/>
+                                                
+                                            </div>
+                                        </td>
+                                        <td  style="border: 1px solid #595959;text-align:left;font-size:10px;vertical-align:text-top;font-size:10px;">
+                                            {!invoiceOrder.SB_Order__r.SBQQ__PaymentTerm__c}
+                                        </td>
+                                        <td  style="border: 1px solid #595959;text-align:right;font-size:10px;vertical-align:bottom;font-size:10px;">
+                                            <div>
+                                                {!pageLabelsMap['Subtotal']}:
+                                            </div>
+                                            <div style="{!IF(invoiceOrder.Tax_Label__c != null && invoiceOrder.Tax_Label__c == 'Sales Tax', 'display:block; margin-top:15px;', 'display:none')}">
+                                                {!pageLabelsMap['Sales Tax']} 
+                                                <apex:outputPanel rendered="{!isTaxInclusive}">  
+                                                    ({! pageLabelsMap['Included'] })
+                                                </apex:outputPanel>
+                                            </div>
+                                            <div style="{!IF(invoiceOrder.Tax_Label__c != null && invoiceOrder.Tax_Label__c == 'VAT', 'display:block; margin-top:15px;', 'display:none')}">
+                                                {!pageLabelsMap['VAT']} 
+                                            </div>
+                                            <div style="{!IF(invoiceOrder.Tax_Label__c != null && invoiceOrder.Tax_Label__c == 'VAT', 'display:block; margin-top:15px;', 'display:none')}">
+                                                {!pageLabelsMap['VAT Rate']} 
+                                            </div>
+                                            <div style="margin-top:15px;">
+                                                {!pageLabelsMap['Total']}:
+                                            </div>
+                                        </td>
+                                        <td  style="border: 1px solid #595959;text-align:right;vertical-align:bottom;font-size:10px;">
+                                            <div>
+                                                {!invoiceOrder.SB_Order__r.CurrencyIsoCode}  
+                                                <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                    <apex:param value="{!totalSubtotal}" />
+                                                </apex:outputText> 
+                                            </div>
+                                            <div style="{!IF(invoiceOrder.Tax_Label__c != null && (invoiceOrder.Tax_Label__c == 'Sales Tax' || invoiceOrder.Tax_Label__c == 'VAT'), 'display:block; margin-top:15px;', 'display:none')}">
+                                                {!invoiceOrder.SB_Order__r.CurrencyIsoCode}  
+                                                <apex:outputPanel rendered="{! !isTaxInclusive }"> 
+                                                    <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                        <apex:param value="{! totalTax }" />
+                                                    </apex:outputText>   
+                                                </apex:outputPanel>
+                                                <apex:outputPanel rendered="{! isTaxInclusive }"> 
+                                                    <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                        <apex:param value="{! totalEstimatedTax }" />
+                                                    </apex:outputText>   
+                                                </apex:outputPanel>
+                                            </div>
+                                            <div style="{!IF(invoiceOrder.Tax_Label__c != null && invoiceOrder.Tax_Label__c == 'VAT', 'display:block; margin-top:15px;', 'display:none')}">
+                                                {!invoiceOrder.Tax_Rate__c/100}%
+                                            </div>
+                                            <div style="margin-top:15px;">
+                                                {!invoiceOrder.SB_Order__r.CurrencyIsoCode}  
+                                                <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                    <apex:param value="{!totalAmount}" />
+                                                </apex:outputText>                                                                                     
+                                            </div>
+                                        </td>
+                                    </tr>         
+                                </tbody>
+                            </table>               
+                        </td>
+                    </tr>
+                </table>
+                <apex:outputText rendered="{!(invoiceLogo.Name == 'OI logo' && invoiceOrder.SB_Order__r.SBQQ__Quote__r.VAT_Registration__c != null)}">
+                    <p>Deliveries and services within the European Union are VAT exempt and should be accounted for by reverse charge under Article 44 EU Council Directive 2006/112/EC. Non-EU deliveries and services are outside the scope of VAT </p>
+                </apex:outputText>  
+            </div>      
+            <div class="content" style="width: 89%;">
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="width: 100%;">
+                            <table style="width: 100%; border-collapse: collapse;margin-left:-1px;">
+                                <tbody>                    
+                                    <tr>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:center;font-size: 1em;font-weight: bold;width:15%;">{!pageLabelsMap['Reference']}</td>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:center;font-size: 1em;font-weight: bold;width:10%;">{!pageLabelsMap['Charge Period']}</td>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:center;font-size: 1em;font-weight: bold;width:25%;">{!pageLabelsMap['Item Description']}</td>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:center;font-size: 1em;font-weight: bold;width:7%;">{!pageLabelsMap['Qty']}</td>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:center;font-size: 1em;font-weight: bold;width:10%;">{!pageLabelsMap['Subtotal']}</td>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:center;font-size: 1em;font-weight: bold;width:10%;">
+                                            {!pageLabelsMap['VAT / Tax']}
+                                            <apex:outputPanel rendered="{!isTaxInclusive}">  
+                                                ({! pageLabelsMap['Included'] })
+                                            </apex:outputPanel>
+                                        </td>
+                                        <td  style="border: 1px solid #595959;background-color:#595959; color:#FFFFFF;text-align:center;font-size: 1em;font-weight: bold;width:13%;">{!pageLabelsMap['TOTAL']}</td>
+                                    </tr>       
+                                    
+                                    <apex:variable value="{!1}" var="rowNum"/>
+                                    <apex:repeat value="{!invoiceLines}" var="line">
+                                        
+                                        
+                                        <tr style="{!'background-color: #fff;vertical-align:top;font-size:10px;'}">
+                                            
+                                            <td style="border: 1px solid black;text-align: center;font-size:10px;vertical-align: middle;">
+                                                {!rowNum} ({!line.Quote_Number__c})
+                                            </td>
+                                            <td style="border: 1px solid black;text-align: center;font-size:10px;vertical-align: middle;">
+                                                <apex:outputText value="{0, date, MM/dd/yyyy}">
+                                                    <apex:param value="{!line.blng__StartDate__c}"/>
+                                                </apex:outputText>
+                                                -                             
+                                                <apex:outputText value="{0, date, MM/dd/yyyy}">
+                                                    <apex:param value="{!line.blng__EndDate__c}"/>
+                                                </apex:outputText>      
+                                            </td>
+                                            <td style="border: 1px solid black;text-align: left;font-size:10px;vertical-align: middle;padding-top: 10px;
+                                                       padding-bottom: 10px;">
+                                                {!line.blng__Product__r.Description}
+                                                <apex:outputPanel layout="none" rendered="{!line.blng__UnitPrice__c != null }">                                               
+                                                    <div>     
+                                                        {!invoiceOrder.SB_Order__r.CurrencyIsoCode}    
+                                                        <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                            <apex:param value="{!line.blng__UnitPrice__c}" />
+                                                        </apex:outputText>   
+                                                        <apex:outputPanel layout="none" rendered="{!line.blng__Product__r.QuantityUnitOfMeasure != '' }">                                               
+                                                            per {!line.blng__Product__r.QuantityUnitOfMeasure}
+                                                        </apex:outputPanel>
+                                                    </div>  
+                                                </apex:outputPanel>                                                                 
+                                                <apex:outputPanel layout="none" rendered="{!line.MSP_Client_Name__c != '' }"> 
+                                                    <div>
+                                                        {!pageLabelsMap['Client Name']} : {!line.MSP_Client_Name__c}
+                                                    </div>                                         
+                                                </apex:outputPanel>
+                                                <apex:outputPanel layout="none" rendered="{!line.MSP_License_Type__c != '' }"> 
+                                                    <div>
+                                                        {!pageLabelsMap['Client License Type']} : {!line.MSP_License_Type__c}
+                                                    </div>                                         
+                                                </apex:outputPanel>                                                          
+                                            </td>
+                                            
+                                            <td style="border: 1px solid black;text-align: center;font-size:10px;vertical-align: middle;">                                            
+                                                <apex:outputText value="{0, Number, ###,###,###}">
+                                                    <apex:param value="{!line.blng__Quantity__c}" />
+                                                </apex:outputText>                                        
+                                            </td>
+                                            
+                                            <td style="border: 1px solid black;text-align: center;font-size:10px;vertical-align: middle;">  
+                                                <apex:outputPanel layout="none" rendered="{!line.blng__Subtotal__c != null }">                                               
+                                                    {!invoiceOrder.SB_Order__r.CurrencyIsoCode}    
+                                                    <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                        <apex:param value="{!line.blng__Subtotal__c}" />
+                                                    </apex:outputText>   
+                                                </apex:outputPanel>     
+                                            </td>
+                                            <td style="border: 1px solid black;text-align: center;font-size:10px;vertical-align: middle;">
+                                                <apex:outputPanel layout="none" rendered="{! and(line.blng__TaxAmount__c != null, !isTaxInclusive) }">                                               
+                                                    {!invoiceOrder.SB_Order__r.CurrencyIsoCode}    
+                                                    <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                        <apex:param value="{!line.blng__TaxAmount__c}" />
+                                                    </apex:outputText>   
+                                                </apex:outputPanel>  
+                                                <apex:outputPanel layout="none" rendered="{! and(line.Estimated_Inclusive_Tax__c != null, isTaxInclusive) }">                                               
+                                                    {!invoiceOrder.SB_Order__r.CurrencyIsoCode}    
+                                                    <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                        <apex:param value="{!line.Estimated_Inclusive_Tax__c}" />
+                                                    </apex:outputText>   
+                                                </apex:outputPanel>  
+                                            </td> 
+                                            <td style="border: 1px solid black;text-align: center;font-size:10px;vertical-align: middle;">  
+                                                <apex:outputPanel layout="none" rendered="{! line.blng__TotalAmount__c != null }">                                               
+                                                    {!invoiceOrder.SB_Order__r.CurrencyIsoCode}    
+                                                    <apex:outputText value="{0, Number, ###,###,###.##}">
+                                                        <apex:param value="{!line.blng__TotalAmount__c}" />
+                                                    </apex:outputText>   
+                                                </apex:outputPanel>                 
+                                            </td>                    
+                                        </tr>
+                                        <apex:variable var="rowNum" value="{!rowNum + 1}"/>
+                                    </apex:repeat>
+                                </tbody>
+                            </table>               
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </body>
+    </html>
+</apex:page>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>OID-OLI-EMEA-NORDICS-BDR-REP 1 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>Faroe Islands,Finland,Greenland,Iceland,Sweden</value>
+    </ruleItems>
+</Territory2Rule>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Level_of_Effort__c</fullName>
+    <label>Level of Effort</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>High (weeks)</fullName>
+                <default>false</default>
+                <label>High (weeks)</label>
+            </value>
+            <value>
+                <fullName>Medium (days)</fullName>
+                <default>false</default>
+                <label>Medium (days)</label>
+            </value>
+            <value>
+                <fullName>Low (hours)</fullName>
+                <default>false</default>
+                <label>Low (hours)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

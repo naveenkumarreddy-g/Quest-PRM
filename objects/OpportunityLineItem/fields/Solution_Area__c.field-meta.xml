@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Solution_Area__c</fullName>
+    <description>Pulled from Product Hierarchy. Q2C - product hierarchy is no longer a lookup on the oppty line so this goes through the product record.</description>
+    <externalId>false</externalId>
+    <formula>TEXT( PricebookEntry.Product2.Product_Hierarchy__r.Solution_Area__c )</formula>
+    <label>Solution Area</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

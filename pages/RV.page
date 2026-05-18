@@ -1,0 +1,48 @@
+<!--
+ * @author(s): Rick Baker, Treehouse Interactive.
+ * Description:
+ *
+ * This class provides functionality for initializing custom settings for:
+ *
+ * -- the Impartner Onboarding Team, after the package is installed initially and before any customization work, and
+ * -- the customer, after the package is installed in their production environment and after any customized settings
+ *    have been identified by adding a customization Apex class that contains the customized settings.
+ *
+ * Contact: rick.baker@impartner.com for any questions or concerns about this or related logic.
+ -->
+
+<apex:page controller="RVPCApplyCustomerSettings" Id="RVApplyCustomerSettings">
+    <apex:form >
+        <h1>Impartner Reseller View PE Managed Package</h1>
+        <apex:pageBlock >
+            <table style="width:75%" title="Impartner" border="">
+                <tr>
+                    <td>Congratulations. Your Reseller View PE managed package has been successfully
+                        installed.<br/><br/>
+                    </td>
+                </tr>
+                <tr>
+                    <td>The Impartner Onboarding team configures the package to run in your Salesforce environment
+                        according to your requirements. Some of this configuration may require changes or additions to
+                        custom settings that the package uses. If your environment requires any setting changes that
+                        were configured and tested in your sandbox then these settings must be initialized here before
+                        they will take affect.
+                        <br/><br/>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Click the <b>Apply Configured Customer Settings</b> button to apply these changes now. Then click
+                        <b>OK</b> to go to your Salesforce Home page.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <apex:commandButton action="{!applyCustomerSettings}" value="Apply Configured Settings"/>
+                        <apex:commandButton action="{!goHome}" value="OK"/>
+                    </td>
+                </tr>
+            </table>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

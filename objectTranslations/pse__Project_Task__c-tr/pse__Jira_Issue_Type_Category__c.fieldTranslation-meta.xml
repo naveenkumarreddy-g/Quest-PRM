@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Proje görevinin Jira’daki gibi oluşturulacağı sorun türünün standart bir sorun mu yoksa bir alt görev sorun türü mü olduğunu belirtir. Bir değer seçtikten sonra, bir Jira Sorun Türü seçmelisiniz.</help>
+    <label><!-- Jira Issue Type Category --></label>
+    <name>pse__Jira_Issue_Type_Category__c</name>
+    <picklistValues>
+        <masterLabel>Standard Issue Type</masterLabel>
+        <translation>Standart Sorun Türü</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sub-Task Issue Type</masterLabel>
+        <translation>Alt Görev Sorun Türü</translation>
+    </picklistValues>
+</CustomFieldTranslation>

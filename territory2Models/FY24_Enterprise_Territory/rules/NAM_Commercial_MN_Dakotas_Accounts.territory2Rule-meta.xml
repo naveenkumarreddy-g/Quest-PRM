@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>NAM-Commercial-MN-Dakotas Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country_State__c</field>
+        <operation>equals</operation>
+        <value>USA_Minnesota,USA_North Dakota,USA_South Dakota,CAN_Manitoba,CAN_Saskatchewan</value>
+    </ruleItems>
+</Territory2Rule>

@@ -1,0 +1,13 @@
+<!--
+ - Created by hmudunuri on 7/28/20.
+ -->
+
+<aura:component description="SBPriceJobConfiguration" implements="flexipage:availableForAllPageTypes,force:appHostable,force:hasRecordId">
+
+    <lightning:tabset variant="vertical">
+        <lightning:tab label="Price Jobs">
+            <c:SBPriceJobsGrid />
+        </lightning:tab>
+    </lightning:tabset>
+
+</aura:component>

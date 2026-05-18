@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>D_B_Domestic_Ultimate_Sales_USD_Override__c</fullName>
+    <description>Override to the d&amp;b domestic ultimate sales volume, used for the sales volume for lead assignment. If the account isn&apos;t matched to a d&amp;b number or the number from d&amp;b represents too much of the hierarchy, EDQ can edit this to set a more suitable number to calculate into the range.</description>
+    <label>D&amp;B Domestic Ultimate Sales USD Override</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>SRC_Sales_Volume</valueSetName>
+    </valueSet>
+</CustomField>

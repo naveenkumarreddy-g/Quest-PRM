@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cancel_Order_JS</fullName>
+    <availability>online</availability>
+    <description>Q2C: Added for order cancellation process</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Cancel Order</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/42.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/42.0/apex.js&quot;)}
+
+var oId = &quot;{!Order.Id}&quot;; 
+var status = &quot;{!Order.Status}&quot;; 
+
+if(&apos;{!$Permission.Cancel_Orders}&apos; == &apos;true&apos;){
+
+	if (status == &apos;1-Received by O.P.&apos; || status == &apos;Open&apos; || status == &apos;Draft&apos; || status == &apos;11-Cancelled&apos; || status == &apos;6-Interface Failed-See Rpt&apos; || status == &apos;Compliance Failed&apos;) {
+
+		
+	if (confirm(&apos;Are you sure you want to cancel this order? this operation cannot be undone.&apos;) == true) {
+	
+
+		var quote = new sforce.SObject(&quot;Order&quot;); 
+		quote.Id = oId; 
+		quote.Status = &apos;11-Cancelled&apos;; 
+		sforce.connection.update([quote]); 
+		window.location.reload(); 
+			
+		}
+		
+	} else {
+		alert(&apos;The order has been submitted and cannot be cancelled, please contact a system administrator&apos;);
+	} 
+
+} else {
+	alert(&apos;You do not have permission to cancel orders, please contact a system administrator&apos;);
+}</url>
+</WebLink>

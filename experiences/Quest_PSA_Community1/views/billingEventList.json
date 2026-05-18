@@ -1,0 +1,46 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "064ebef0-3839-48cf-8362-f5ad75515c5e",
+  "label" : "Billing Event List",
+  "regions" : [ {
+    "id" : "c2ce2e76-be03-4ec4-aa9c-5e63d53812a5",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "enableInlineEdit" : true,
+        "filterName" : "00B01000000NLaPEAW",
+        "layout" : "STANDARD",
+        "pageSize" : 25,
+        "scope" : "pse__Billing_Event__c",
+        "showActionBar" : true,
+        "showChartsPanel" : true,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "99fa9981-1b25-4ad4-bc03-feaf934e4c7f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "1ff2f5d8-7a35-4500-9b5f-7bc1844f85d1",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "5c1d4fa6-c84c-402d-95a7-689cfad1a7f0",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "list-aHo"
+}

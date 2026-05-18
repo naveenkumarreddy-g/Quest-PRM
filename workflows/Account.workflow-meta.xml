@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Partner_Tier_Change</fullName>
+        <ccEmails>DSG.IS.Apps.Sales@software.dell.com</ccEmails>
+        <description>Partner Tier Change</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Partner_Tier_Change_Notification</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Partner_Management/Partner_Tier_Change_VF</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Account_Status_to_under_Review</fullName>
+        <description>Change account status to under review</description>
+        <field>Status__c</field>
+        <literalValue>Under Review</literalValue>
+        <name>Account Status to under Review</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Add_Country_Calling_Code</fullName>
+        <field>Phone</field>
+        <formula>Country__r.Country_Calling_Code__c</formula>
+        <name>Add Country Calling Code</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_CI</fullName>
+        <field>Skip_CI__c</field>
+        <literalValue>0</literalValue>
+        <name>Clear CI</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_CI_Process_Flag</fullName>
+        <description>Set CastIron Process Flag to false</description>
+        <field>CastIron_Process_Flag__c</field>
+        <literalValue>0</literalValue>
+        <name>Clear CI Process Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>DAI_Updated</fullName>
+        <field>DAI_Last_Updated__c</field>
+        <formula>Now()</formula>
+        <name>DAI Updated</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Default_Assignment_Area_Code</fullName>
+        <description>If blank set to 999</description>
+        <field>Assignment_Area_Code__c</field>
+        <formula>&quot;999&quot;</formula>
+        <name>Default Assignment Area Code</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Default_Phone</fullName>
+        <description>Default blank phone field with country calling code.</description>
+        <field>Phone</field>
+        <formula>&quot;9999999999&quot;</formula>
+        <name>Default Phone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Remove_Manual_Export_Flag</fullName>
+        <field>Manual_Affinity_Export__c</field>
+        <literalValue>0</literalValue>
+        <name>Remove Manual Export Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Remove_and_from_Fax</fullName>
+        <field>Fax</field>
+        <formula>IF( 
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))= 11,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)=&quot;1&quot;), 
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),2,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),5,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),8,4), 
+	IF(
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))= 10,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)&lt;&gt;&quot;1&quot;),	
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),4,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),7,4), 
+		IF(
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))&gt; 11,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)=&quot;1&quot;,
+			MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax  , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),12,2)=&quot; x&quot;), 
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),2,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),5,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),8,
+					LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Fax , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))-7), 
+		Fax ) 
+	) 
+)</formula>
+        <name>Remove . and + from Fax</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Remove_and_from_Fax_clone</fullName>
+        <field>Fax</field>
+        <formula>Text(Today())</formula>
+        <name>Remove . and + from Fax clone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Remove_and_from_Phone</fullName>
+        <field>Phone</field>
+        <formula>IF( 
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))= 11,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)=&quot;1&quot;), 
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),2,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),5,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),8,4), 
+	IF(
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))= 10,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)&lt;&gt;&quot;1&quot;),	
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),4,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),7,4), 
+		IF(
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))&gt; 11,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)=&quot;1&quot;,
+			MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),12,2)=&quot; x&quot;), 
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),2,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),5,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),8,
+					LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))-7), 
+		Phone ) 
+	) 
+)</formula>
+        <name>Remove . and + from Phone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SNWL_T_C_checkbox_field_update</fullName>
+        <field>SNWL_T_C__c</field>
+        <literalValue>1</literalValue>
+        <name>SNWL T &amp; C checkbox field update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Export_Flag</fullName>
+        <description>Set Manual Affinity Export Flag to True</description>
+        <field>Manual_Affinity_Export__c</field>
+        <literalValue>1</literalValue>
+        <name>Set Export Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Open_Address_Popup</fullName>
+        <field>IsOpenAddressPopup__c</field>
+        <literalValue>1</literalValue>
+        <name>Set Open Address Popup</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Disti_Type</fullName>
+        <field>Type</field>
+        <literalValue>Distributor</literalValue>
+        <name>Update Disti Type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Hierarchy_Status</fullName>
+        <description>Set hierarchy status to approved when Cindy&apos;s team is making edits to the parent account field.</description>
+        <field>Hierarchy_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Update Hierarchy Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Postal_Prefix</fullName>
+        <field>Postal_Prefix__c</field>
+        <formula>IF( country_desc__c = &apos;France&apos;,  LEFT( Zip_Postal_Code__c , 2) , 
+IF( country_desc__c = &apos;Germany&apos;,  LEFT( Zip_Postal_Code__c , 2) , 
+IF( country_desc__c = &apos;Sweden&apos;,  LEFT( Zip_Postal_Code__c , 3) , 
+IF( AND(country_desc__c = &apos;United Kingdom&apos;, OR( BEGINS(Zip_Postal_Code__c, &apos;EC&apos;), BEGINS(Zip_Postal_Code__c, &apos;WC&apos;) ) ), LEFT( Zip_Postal_Code__c , 3) , 
+IF( country_desc__c = &apos;United Kingdom&apos;, LEFT( Zip_Postal_Code__c , 2) , 
+IF( country_desc__c = &apos;Brazil&apos;,  LEFT( Zip_Postal_Code__c , 3) , 
+IF( country_desc__c = &apos;Belgium&apos;,  LEFT( Zip_Postal_Code__c , 2) , 
+IF( country_desc__c = &apos;Italy&apos;,  LEFT( Zip_Postal_Code__c , 2) , 
+ &apos;&apos;) ) ) ) ) ) ) )</formula>
+        <name>Update Postal Prefix</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Record_Type</fullName>
+        <field>RecordTypeId</field>
+        <lookupValue>Partner_Account_Record_Type</lookupValue>
+        <lookupValueType>RecordType</lookupValueType>
+        <name>Update Record Type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>change_partner_flag</fullName>
+        <field>Partner__c</field>
+        <literalValue>0</literalValue>
+        <name>change partner flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>change_partner_flag1</fullName>
+        <field>Partner__c</field>
+        <literalValue>0</literalValue>
+        <name>change partner flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>change_type</fullName>
+        <field>Type</field>
+        <literalValue>Commercial</literalValue>
+        <name>change type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>update_parrtner_type</fullName>
+        <field>Partner__c</field>
+        <literalValue>1</literalValue>
+        <name>update parrtner type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>update_recordtype</fullName>
+        <field>RecordTypeId</field>
+        <lookupValue>Partner_Account_Record_Type</lookupValue>
+        <lookupValueType>RecordType</lookupValueType>
+        <name>update recordtype</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>update_type</fullName>
+        <field>Type</field>
+        <literalValue>Partner</literalValue>
+        <name>update type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <outboundMessages>
+        <fullName>ConnectAccountTrigger</fullName>
+        <apiVersion>37.0</apiVersion>
+        <endpointUrl>https://178709fc-9640-4b35-abe1-0cebb3f766c3.trayapp.io</endpointUrl>
+        <fields>BillingCity</fields>
+        <fields>BillingCountry</fields>
+        <fields>BillingPostalCode</fields>
+        <fields>BillingState</fields>
+        <fields>BillingStreet</fields>
+        <fields>DNBConnect__D_B_Match_Confidence_Code__c</fields>
+        <fields>DNBConnect__D_B_Match_Data_Profile__c</fields>
+        <fields>DNBConnect__D_B_Match_Grade__c</fields>
+        <fields>DNBConnect__D_B_Match_Type__c</fields>
+        <fields>DNBConnect__D_B_Name_Match_Score__c</fields>
+        <fields>DNBConnect__matchedDuns__c</fields>
+        <fields>D_B_DUNS_Number__c</fields>
+        <fields>D_B_Domestic_Ultimate_DUNS__c</fields>
+        <fields>D_B_Global_Ultimate_DUNS__c</fields>
+        <fields>D_B_HQ_DUNS__c</fields>
+        <fields>D_B_Parent_DUNS__c</fields>
+        <fields>Id</fields>
+        <fields>Name</fields>
+        <fields>Phone</fields>
+        <fields>Website</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>integration.user@quest.com</integrationUser>
+        <name>ConnectAccountTrigger</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <rules>
+        <fullName>Account Status to Under Review on Name or Type change</fullName>
+        <actions>
+            <name>Account_Status_to_under_Review</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>If account name or account type are changed, then change account status to under review exclusive Quest Integration Only profile.  Q2C - adding address, CSZ.</description>
+        <formula>AND ( OR(ISCHANGED(Name), ISCHANGED(Type), ISCHANGED(Street__c), ISCHANGED(City__c), ISCHANGED(Country__c), ISCHANGED(State__c), ISCHANGED(Zip_Postal_Code__c), ISCHANGED( Province__c )),   ISPICKVAL(Status__c , &quot;Approved&quot;),  $User.ProfileId != &apos;00e30000001bAPj&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Account%3A Fax Number remove %2E and %2B</fullName>
+        <actions>
+            <name>Remove_and_from_Fax</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(  ISCHANGED( Fax ),  or(CONTAINS( Fax, &quot;.&quot;),  CONTAINS( Fax, &quot;+&quot;)),  OR(  Country__r.Name = &quot;United States&quot;,  Country__r.Name = &quot;Canada&quot;,  Country__r.Name = &quot;American Samoa&quot;,  Country__r.Name = &quot;Anguilla&quot;,  Country__r.Name = &quot;Antigua and Barbuda&quot;,  Country__r.Name = &quot;Bahamas&quot;,  Country__r.Name = &quot;Barbados&quot;,  Country__r.Name = &quot;Bermuda&quot;,  Country__r.Name = &quot;Canada&quot;,  Country__r.Name = &quot;Cayman Islands&quot;,  Country__r.Name = &quot;Dominica&quot;,  Country__r.Name = &quot;Dominican Republic&quot;,  Country__r.Name = &quot;Grenada&quot;,  Country__r.Name = &quot;Guam&quot;,  Country__r.Name = &quot;Jamaica&quot;,  Country__r.Name = &quot;Montserrat&quot;,  Country__r.Name = &quot;Northern Mariana Islands&quot;,  Country__r.Name = &quot;Puerto Rico&quot;,  Country__r.Name = &quot;Saint Kitts and Nevis&quot;,  Country__r.Name = &quot;Saint Lucia&quot;,  Country__r.Name = &quot;Saint Vincent &amp; the Grenadines&quot;,  Country__r.Name = &quot;Sint Maarten&quot;,  Country__r.Name = &quot;Trinidad and Tobago&quot;,  Country__r.Name = &quot;Turks and Caicos Islands&quot;,  Country__r.Name = &quot;United States&quot;,  Country__r.Name = &quot;Virgin Islands, British&quot;,  Country__r.Name = &quot;Virgin Islands, U.S.&quot;  ),  $User.ProfileId != &apos;00e30000001bAPj&apos;,  $User.ProfileId != &apos;00ea0000001dlYs&apos;  )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Account%3A Phone Number remove %2E and %2B</fullName>
+        <actions>
+            <name>Remove_and_from_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(  ISCHANGED( Phone ),  or(CONTAINS( Phone, &quot;.&quot;),  CONTAINS( Phone, &quot;+&quot;)),  OR(  Country__r.Name = &quot;United States&quot;,  Country__r.Name = &quot;Canada&quot;,  Country__r.Name = &quot;American Samoa&quot;,  Country__r.Name = &quot;Anguilla&quot;,  Country__r.Name = &quot;Antigua and Barbuda&quot;,  Country__r.Name = &quot;Bahamas&quot;,  Country__r.Name = &quot;Barbados&quot;,  Country__r.Name = &quot;Bermuda&quot;,  Country__r.Name = &quot;Canada&quot;,  Country__r.Name = &quot;Cayman Islands&quot;,  Country__r.Name = &quot;Dominica&quot;,  Country__r.Name = &quot;Dominican Republic&quot;,  Country__r.Name = &quot;Grenada&quot;,  Country__r.Name = &quot;Guam&quot;,  Country__r.Name = &quot;Jamaica&quot;,  Country__r.Name = &quot;Montserrat&quot;,  Country__r.Name = &quot;Northern Mariana Islands&quot;,  Country__r.Name = &quot;Puerto Rico&quot;,  Country__r.Name = &quot;Saint Kitts and Nevis&quot;,  Country__r.Name = &quot;Saint Lucia&quot;,  Country__r.Name = &quot;Saint Vincent &amp; the Grenadines&quot;,  Country__r.Name = &quot;Sint Maarten&quot;,  Country__r.Name = &quot;Trinidad and Tobago&quot;,  Country__r.Name = &quot;Turks and Caicos Islands&quot;,  Country__r.Name = &quot;United States&quot;,  Country__r.Name = &quot;Virgin Islands, British&quot;,  Country__r.Name = &quot;Virgin Islands, U.S.&quot;  ),  $User.ProfileId != &apos;00e30000001bAPj&apos;,  $User.ProfileId != &apos;00ea0000001dlYs&apos;  )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Add Country Calling Code</fullName>
+        <actions>
+            <name>Add_Country_Calling_Code</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Set Country Calling Code for non U.S. and Canada Accounts</description>
+        <formula>AND(ISBLANK(Phone), Country__r.Name &lt;&gt; &apos;United States&apos; || Country__r.Name &lt;&gt; &apos;Canada&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Clear CI Process Flag</fullName>
+        <actions>
+            <name>Clear_CI_Process_Flag</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>Set CastIron_Process_Flag__c = false when record manually updated by a user. QI and QDM excluded.</description>
+        <formula>AND(ISCHANGED( LastModifiedById), 
+ISCHANGED(LastModifiedDate) 
+&amp;&amp; LastModifiedById &lt;&gt; &apos;00530000004CnwN&apos; 
+&amp;&amp; LastModifiedById &lt;&gt; &apos;00530000004Cnwh&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>DAI Updated</fullName>
+        <actions>
+            <name>DAI_Updated</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>Inserts Date Dell Affinity was updated.</description>
+        <formula>ISCHANGED( Dell_Affinity_Id__c )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Default Assignment Area Code</fullName>
+        <actions>
+            <name>Default_Assignment_Area_Code</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>Set Default Assignment Area Code number for U.S. and Canada</description>
+        <formula>AND(ISBLANK( Assignment_Area_Code__c ),
+Country__r.Name = &apos;United States&apos;||Country__r.Name = &apos;Canada&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Default Phone</fullName>
+        <actions>
+            <name>Default_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Set Default phone number for U.S. and Canada</description>
+        <formula>AND(ISBLANK(Phone), Country__r.Name == &apos;United States&apos;,Country__r.Name == &apos;Canada&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Do Not MergeClear CI</fullName>
+        <actions>
+            <name>Clear_CI_Process_Flag</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>Set CastIron_Process_Flag__c = false</description>
+        <formula>AND(AND(AND(ISCHANGED(Do_Not_Merge__c ), 
+Do_Not_Merge__c = true, 
+CastIron_Process_Flag__c = true)))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Manual Export Q2D</fullName>
+        <actions>
+            <name>Set_Export_Flag</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Account.DAI_Last_Updated__c</field>
+            <operation>equals</operation>
+            <value>TODAY</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Account.DAI_Updated_By__c</field>
+            <operation>notEqual</operation>
+            <value>00530000004CnwN</value>
+        </criteriaItems>
+        <description>When a Affinity Id is manually updated, Set flag to export via Q2D.</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Open Address Popup</fullName>
+        <actions>
+            <name>Set_Open_Address_Popup</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Account.IsOpenAddressPopup__c</field>
+            <operation>notEqual</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Partner Tier Change</fullName>
+        <actions>
+            <name>Partner_Tier_Change</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <description>Notification on Partner Tier Change via EMAIL to selected distribution lists</description>
+        <formula>AND(ISCHANGED( NS_Partner_Tier__c ), TEXT(PRIORVALUE(NS_Partner_Tier__c))&lt;&gt;TEXT(NS_Partner_Tier__c), NOT(ISNEW()))  /* PRIORVALUE checks performed to prevent workflow re-evaluation due to touch from integration platform. TEXT casts picklist value so it can be compared */</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SNWL T %26 C checkbox update</fullName>
+        <actions>
+            <name>SNWL_T_C_checkbox_field_update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Account.SNWL_T_C_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Postal Prefix</fullName>
+        <actions>
+            <name>Update_Postal_Prefix</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.Zip_Postal_Code__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Account.country_desc__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>Sets postal prefix based on rules for certain countries</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>change Record type</fullName>
+        <actions>
+            <name>change_partner_flag1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Default Account Record Type</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>update Record Type</fullName>
+        <actions>
+            <name>Update_Record_Type</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.LeadSource__c</field>
+            <operation>equals</operation>
+            <value>Partner Registration</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+</Workflow>

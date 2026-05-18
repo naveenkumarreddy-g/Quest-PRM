@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Channel_Source_Approved</fullName>
+        <description>Channel Source - Approved</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Channel_Source_Approval_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Channel_Source_Rejected</fullName>
+        <description>Channel Source - Rejected</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Channel_Source_Approval_Rejected</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Chanel_Sourced_Status_Approved</fullName>
+        <field>Channel_Sourced_Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Chanel Sourced Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Chanel_Sourced_Status_Recalled</fullName>
+        <field>Channel_Sourced_Approval_Status__c</field>
+        <literalValue>Recalled</literalValue>
+        <name>Chanel Sourced Status Recalled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Chanel_Sourced_Status_Rejected</fullName>
+        <field>Channel_Sourced_Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Chanel Sourced Status Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Check_Source_Flag</fullName>
+        <field>Sourced__c</field>
+        <literalValue>1</literalValue>
+        <name>Check Source Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Remove_Chanel_Sourced_Approval</fullName>
+        <field>In_Approval__c</field>
+        <literalValue>0</literalValue>
+        <name>Remove Chanel Sourced Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_In_Approval_Flag</fullName>
+        <field>In_Approval__c</field>
+        <literalValue>1</literalValue>
+        <name>Set In Approval Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Sourced_Status_In_Approval</fullName>
+        <field>Channel_Sourced_Approval_Status__c</field>
+        <literalValue>In Approval</literalValue>
+        <name>Sourced Status In Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

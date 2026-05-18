@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Leads_by_Campaign_View_FiltersOpen</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Out_of_SLA__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>LEAD.LAST_ACTIVITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Campaign__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Campaign__c</field>
+        <operation>equals</operation>
+        <value>FY2024_Q3_AMER_erwin_campaign_jeremy_akins</value>
+    </filters>
+    <label>Leads by Campaign View - Filters Open</label>
+    <sharedTo>
+        <role>QST_IM_AMER_NATIONAL_CENTRAL_REP</role>
+        <role>QST_IM_AMER_erwin_ISR_Rep</role>
+    </sharedTo>
+</ListView>

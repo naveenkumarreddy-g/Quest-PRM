@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Impostazione previsione entrate</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Impostazione previsione entrate</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Revenue Forecast Setup Layout</layout>
+        <sections>
+            <label>Link personalizzati</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Impostazioni batch previsioni</label>
+            <section>Forecast Batch Settings</section>
+        </sections>
+        <sections>
+            <label>Impostazioni batch versione previsione</label>
+            <section>Forecast Version Batch Settings</section>
+        </sections>
+        <sections>
+            <label>Impostazioni versione previsione</label>
+            <section>Forecast Version Settings</section>
+        </sections>
+        <sections>
+            <label>Impostazioni opportunità</label>
+            <section>Opportunity Settings</section>
+        </sections>
+        <sections>
+            <label>Impostazioni del progetto</label>
+            <section>Project Settings</section>
+        </sections>
+        <sections>
+            <label>Integrazione del Revenue Management</label>
+            <section>Revenue Management Integration</section>
+        </sections>
+        <sections>
+            <label>Dettagli di installazione</label>
+            <section>Setup Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome impostazione previsione entrate</nameFieldLabel>
+    <quickActions>
+        <label><!-- Schedule Forecast --></label>
+        <name>pse__Schedule_Forecast</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Schedule Version --></label>
+        <name>pse__Schedule_Version</name>
+    </quickActions>
+    <startsWith>Vowel</startsWith>
+</CustomObjectTranslation>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Erwin_Rep_View_All_Opps</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>Legacy_OpportunityId__c</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.NEXT_STEP</columns>
+    <columns>Next_Step_Date__c</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>notEqual</operation>
+        <value>07 - Closed Won,08 - Booked,09 - Closed Lost,10 - Cancelled</value>
+    </filters>
+    <label>Erwin Rep View  - All Opps</label>
+</ListView>

@@ -1,0 +1,25 @@
+<apex:page showHeader="false" sidebar="false" title="Delegate Approver - Help Page"  >
+            
+        <apex:pageBlock title="Important Notes">
+            <apex:outputpanel style="font-size:14px" layout="block">
+                The Delegate Approver will apply to approval requests sent to you as an individual Approver and to Approval Groups where you are the 
+                only member.  If you are a member of Approver Groups that contain multiple members, no Delegate will apply to those.
+                <br /><br />
+                Delegated approvers do not receive requests until the Delegation Start date, and they will not receive 
+                requsts after the Delegation End date.  The Delegation Start date <strong>is not retroactive</strong>, it only applies to future approval 
+                requests.  
+                <br /><br />
+                Your Delegate will not be able to approve requests you received prior to the Delegation Start date. <font color="red">Please be sure to approve or 
+                reject all outstanding requests prior to your leave.</font> 
+                <br /><br />
+                You will not be able to approve requests that your Delegate received prior to the Delegation End date.  <font color="red">Please make sure your Delegate 
+                knows to approve or reject all outstanding requests prior to your return.</font>
+                <br /><br />
+                Advanced Approvals does not pass approvals from one Delegate to another.  If the Delegate selected above also has a Delegate specified 
+                on their approver record, the approval request <strong>does not forward</strong> to their Delegate.  A warning message will idicate if this
+                is the case when you save your changes.
+                <br /><br />
+            </apex:outputpanel>
+            
+        </apex:pageBlock>
+</apex:page>

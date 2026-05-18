@@ -1,0 +1,5 @@
+<apex:component access="global" controller="getSalesCreditUserController" >
+    
+    <apex:attribute name="qlID" description="Quote Line item Id" type="Id" required="required" assignTo="{!qLineItemID}" />
+    {!salesCreditUser}
+</apex:component>

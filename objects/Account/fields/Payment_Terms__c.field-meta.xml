@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Terms__c</fullName>
+    <label>Payment Terms</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>0/30-Jan-14</fullName>
+                <default>false</default>
+                <label>0/30-Jan-14</label>
+            </value>
+            <value>
+                <fullName>0m ramp 12m ARS</fullName>
+                <default>false</default>
+                <label>0m ramp 12m ARS</label>
+            </value>
+            <value>
+                <fullName>0m ramp 36m ARS</fullName>
+                <default>false</default>
+                <label>0m ramp 36m ARS</label>
+            </value>
+            <value>
+                <fullName>0mth ramp 12m</fullName>
+                <default>false</default>
+                <label>0mth ramp 12m</label>
+            </value>
+            <value>
+                <fullName>1/10NET30</fullName>
+                <default>false</default>
+                <label>1/10NET30</label>
+            </value>
+            <value>
+                <fullName>1/30NET45</fullName>
+                <default>false</default>
+                <label>1/30NET45</label>
+            </value>
+            <value>
+                <fullName>1/60NET60</fullName>
+                <default>false</default>
+                <label>1/60NET60</label>
+            </value>
+            <value>
+                <fullName>10m rmp 12m ARS</fullName>
+                <default>false</default>
+                <label>10m rmp 12m ARS</label>
+            </value>
+            <value>
+                <fullName>10 Mthly Pmts</fullName>
+                <default>false</default>
+                <label>10 Mthly Pmts</label>
+            </value>
+            <value>
+                <fullName>10mth ramp 12m</fullName>
+                <default>false</default>
+                <label>10mth ramp 12m</label>
+            </value>
+            <value>
+                <fullName>10 of 3rd Mth</fullName>
+                <default>false</default>
+                <label>10 of 3rd Mth</label>
+            </value>
+            <value>
+                <fullName>120/210/300/390</fullName>
+                <default>false</default>
+                <label>120/210/300/390</label>
+            </value>
+            <value>
+                <fullName>12 Mthly Pmts</fullName>
+                <default>false</default>
+                <label>12 Mthly Pmts</label>
+            </value>
+            <value>
+                <fullName>12mth ramp 12m</fullName>
+                <default>false</default>
+                <label>12mth ramp 12m</label>
+            </value>
+            <value>
+                <fullName>15close End M2</fullName>
+                <default>false</default>
+                <label>15close End M2</label>
+            </value>
+            <value>
+                <fullName>15close End M2B</fullName>
+                <default>false</default>
+                <label>15close End M2B</label>
+            </value>
+            <value>
+                <fullName>15close End M3</fullName>
+                <default>false</default>
+                <label>15close End M3</label>
+            </value>
+            <value>
+                <fullName>15close End M3B</fullName>
+                <default>false</default>
+                <label>15close End M3B</label>
+            </value>
+            <value>
+                <fullName>15 of 3rd Mth</fullName>
+                <default>false</default>
+                <label>15 of 3rd Mth</label>
+            </value>
+            <value>
+                <fullName>15 of 4th Mth</fullName>
+                <default>false</default>
+                <label>15 of 4th Mth</label>
+            </value>
+            <value>
+                <fullName>1st of M4</fullName>
+                <default>false</default>
+                <label>1st of M4</label>
+            </value>
+            <value>
+                <fullName>1st of M5</fullName>
+                <default>false</default>
+                <label>1st of M5</label>
+            </value>
+            <value>
+                <fullName>2/10NET30</fullName>
+                <default>false</default>
+                <label>2/10NET30</label>
+            </value>
+            <value>
+                <fullName>2/15NET30</fullName>
+                <default>false</default>
+                <label>2/15NET30</label>
+            </value>
+            <value>
+                <fullName>2% 10 Days</fullName>
+                <default>false</default>
+                <label>2% 10 Days</label>
+            </value>
+            <value>
+                <fullName>2% Net 15</fullName>
+                <default>false</default>
+                <label>2% Net 15</label>
+            </value>
+            <value>
+                <fullName>20close 10 M3</fullName>
+                <default>false</default>
+                <label>20close 10 M3</label>
+            </value>
+            <value>
+                <fullName>20close 10ofM3B</fullName>
+                <default>false</default>
+                <label>20close 10ofM3B</label>
+            </value>
+            <value>
+                <fullName>20close End M2</fullName>
+                <default>false</default>
+                <label>20close End M2</label>
+            </value>
+            <value>
+                <fullName>20close End M2B</fullName>
+                <default>false</default>
+                <label>20close End M2B</label>
+            </value>
+            <value>
+                <fullName>20close End M3</fullName>
+                <default>false</default>
+                <label>20close End M3</label>
+            </value>
+            <value>
+                <fullName>20close End M3B</fullName>
+                <default>false</default>
+                <label>20close End M3B</label>
+            </value>
+            <value>
+                <fullName>25th of M2</fullName>
+                <default>false</default>
+                <label>25th of M2</label>
+            </value>
+            <value>
+                <fullName>29th of M1</fullName>
+                <default>false</default>
+                <label>29th of M1</label>
+            </value>
+            <value>
+                <fullName>29th of M2</fullName>
+                <default>false</default>
+                <label>29th of M2</label>
+            </value>
+            <value>
+                <fullName>30/120/210/300</fullName>
+                <default>false</default>
+                <label>30/120/210/300</label>
+            </value>
+            <value>
+                <fullName>30/120/480</fullName>
+                <default>false</default>
+                <label>30/120/480</label>
+            </value>
+            <value>
+                <fullName>30/365/730</fullName>
+                <default>false</default>
+                <label>30/365/730</label>
+            </value>
+            <value>
+                <fullName>30/395/760</fullName>
+                <default>false</default>
+                <label>30/395/760</label>
+            </value>
+            <value>
+                <fullName>30/60</fullName>
+                <default>false</default>
+                <label>30/60</label>
+            </value>
+            <value>
+                <fullName>30/60/90</fullName>
+                <default>false</default>
+                <label>30/60/90</label>
+            </value>
+            <value>
+                <fullName>30/90/180/270</fullName>
+                <default>false</default>
+                <label>30/90/180/270</label>
+            </value>
+            <value>
+                <fullName>3m ramp 12m ARS</fullName>
+                <default>false</default>
+                <label>3m ramp 12m ARS</label>
+            </value>
+            <value>
+                <fullName>3mth ramp 12m</fullName>
+                <default>false</default>
+                <label>3mth ramp 12m</label>
+            </value>
+            <value>
+                <fullName>5m ramp 12m ARS</fullName>
+                <default>false</default>
+                <label>5m ramp 12m ARS</label>
+            </value>
+            <value>
+                <fullName>5 Mthly Pmts</fullName>
+                <default>false</default>
+                <label>5 Mthly Pmts</label>
+            </value>
+            <value>
+                <fullName>5mth ramp 12m</fullName>
+                <default>false</default>
+                <label>5mth ramp 12m</label>
+            </value>
+            <value>
+                <fullName>5mth ramp 36m</fullName>
+                <default>false</default>
+                <label>5mth ramp 36m</label>
+            </value>
+            <value>
+                <fullName>5 of 4th Mth</fullName>
+                <default>false</default>
+                <label>5 of 4th Mth</label>
+            </value>
+            <value>
+                <fullName>60/365/730</fullName>
+                <default>false</default>
+                <label>60/365/730</label>
+            </value>
+            <value>
+                <fullName>7/30-1/2</fullName>
+                <default>false</default>
+                <label>7/30-1/2</label>
+            </value>
+            <value>
+                <fullName>9/2 Annu 5yr</fullName>
+                <default>false</default>
+                <label>9/2 Annu 5yr</label>
+            </value>
+            <value>
+                <fullName>90/180/270/360</fullName>
+                <default>false</default>
+                <label>90/180/270/360</label>
+            </value>
+            <value>
+                <fullName>90/360/720</fullName>
+                <default>false</default>
+                <label>90/360/720</label>
+            </value>
+            <value>
+                <fullName>Credit Card</fullName>
+                <default>false</default>
+                <label>Credit Card</label>
+            </value>
+            <value>
+                <fullName>CUS TERM 4INS A</fullName>
+                <default>false</default>
+                <label>CUS TERM 4INS A</label>
+            </value>
+            <value>
+                <fullName>DFS Net 30</fullName>
+                <default>false</default>
+                <label>DFS Net 30</label>
+            </value>
+            <value>
+                <fullName>DFS Net 45</fullName>
+                <default>false</default>
+                <label>DFS Net 45</label>
+            </value>
+            <value>
+                <fullName>DFS Net 60</fullName>
+                <default>false</default>
+                <label>DFS Net 60</label>
+            </value>
+            <value>
+                <fullName>Due on receipt</fullName>
+                <default>false</default>
+                <label>Due on receipt</label>
+            </value>
+            <value>
+                <fullName>End of 3rd Mth</fullName>
+                <default>false</default>
+                <label>End of 3rd Mth</label>
+            </value>
+            <value>
+                <fullName>End of 4th Mth</fullName>
+                <default>false</default>
+                <label>End of 4th Mth</label>
+            </value>
+            <value>
+                <fullName>End of Nxt Mth</fullName>
+                <default>false</default>
+                <label>End of Nxt Mth</label>
+            </value>
+            <value>
+                <fullName>EXCHANGE</fullName>
+                <default>false</default>
+                <label>EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>IMMEDIATE</fullName>
+                <default>false</default>
+                <label>IMMEDIATE</label>
+            </value>
+            <value>
+                <fullName>LOC</fullName>
+                <default>false</default>
+                <label>LOC</label>
+            </value>
+            <value>
+                <fullName>Mth12m delay30</fullName>
+                <default>false</default>
+                <label>Mth12m delay30</label>
+            </value>
+            <value>
+                <fullName>Mth12m delay60</fullName>
+                <default>false</default>
+                <label>Mth12m delay60</label>
+            </value>
+            <value>
+                <fullName>Mth12m delay90</fullName>
+                <default>false</default>
+                <label>Mth12m delay90</label>
+            </value>
+            <value>
+                <fullName>Mth30m delay30</fullName>
+                <default>false</default>
+                <label>Mth30m delay30</label>
+            </value>
+            <value>
+                <fullName>Mth6m delay30</fullName>
+                <default>false</default>
+                <label>Mth6m delay30</label>
+            </value>
+            <value>
+                <fullName>Net 120</fullName>
+                <default>false</default>
+                <label>Net 120</label>
+            </value>
+            <value>
+                <fullName>Net 15</fullName>
+                <default>false</default>
+                <label>Net 15</label>
+            </value>
+            <value>
+                <fullName>Net 150</fullName>
+                <default>false</default>
+                <label>Net 150</label>
+            </value>
+            <value>
+                <fullName>Net 180</fullName>
+                <default>false</default>
+                <label>Net 180</label>
+            </value>
+            <value>
+                <fullName>Net 270</fullName>
+                <default>false</default>
+                <label>Net 270</label>
+            </value>
+            <value>
+                <fullName>Net 30</fullName>
+                <default>false</default>
+                <label>Net 30</label>
+            </value>
+            <value>
+                <fullName>Net30/1125/1490</fullName>
+                <default>false</default>
+                <label>Net30/1125/1490</label>
+            </value>
+            <value>
+                <fullName>Net 30/365/730</fullName>
+                <default>false</default>
+                <label>Net 30/365/730</label>
+            </value>
+            <value>
+                <fullName>Net30/Annu 3yr</fullName>
+                <default>false</default>
+                <label>Net30/Annu 3yr</label>
+            </value>
+            <value>
+                <fullName>Net30/Annu 5yr</fullName>
+                <default>false</default>
+                <label>Net30/Annu 5yr</label>
+            </value>
+            <value>
+                <fullName>Net30/Annu 7yr</fullName>
+                <default>false</default>
+                <label>Net30/Annu 7yr</label>
+            </value>
+            <value>
+                <fullName>Net 35</fullName>
+                <default>false</default>
+                <label>Net 35</label>
+            </value>
+            <value>
+                <fullName>Net 365</fullName>
+                <default>false</default>
+                <label>Net 365</label>
+            </value>
+            <value>
+                <fullName>Net 40</fullName>
+                <default>false</default>
+                <label>Net 40</label>
+            </value>
+            <value>
+                <fullName>Net 42</fullName>
+                <default>false</default>
+                <label>Net 42</label>
+            </value>
+            <value>
+                <fullName>Net 45</fullName>
+                <default>false</default>
+                <label>Net 45</label>
+            </value>
+            <value>
+                <fullName>Net 50</fullName>
+                <default>false</default>
+                <label>Net 50</label>
+            </value>
+            <value>
+                <fullName>Net 55</fullName>
+                <default>false</default>
+                <label>Net 55</label>
+            </value>
+            <value>
+                <fullName>Net 60</fullName>
+                <default>false</default>
+                <label>Net 60</label>
+            </value>
+            <value>
+                <fullName>Net60/1155/1520</fullName>
+                <default>false</default>
+                <label>Net60/1155/1520</label>
+            </value>
+            <value>
+                <fullName>Net 60/425</fullName>
+                <default>false</default>
+                <label>Net 60/425</label>
+            </value>
+            <value>
+                <fullName>Net 65</fullName>
+                <default>false</default>
+                <label>Net 65</label>
+            </value>
+            <value>
+                <fullName>Net 70</fullName>
+                <default>false</default>
+                <label>Net 70</label>
+            </value>
+            <value>
+                <fullName>Net 75</fullName>
+                <default>false</default>
+                <label>Net 75</label>
+            </value>
+            <value>
+                <fullName>Net 85</fullName>
+                <default>false</default>
+                <label>Net 85</label>
+            </value>
+            <value>
+                <fullName>Net 90</fullName>
+                <default>false</default>
+                <label>Net 90</label>
+            </value>
+            <value>
+                <fullName>Net 95</fullName>
+                <default>false</default>
+                <label>Net 95</label>
+            </value>
+            <value>
+                <fullName>PP/CC</fullName>
+                <default>false</default>
+                <label>PP/CC</label>
+            </value>
+            <value>
+                <fullName>PP/CK</fullName>
+                <default>false</default>
+                <label>PP/CK</label>
+            </value>
+            <value>
+                <fullName>PP/WT</fullName>
+                <default>false</default>
+                <label>PP/WT</label>
+            </value>
+            <value>
+                <fullName>Prepaid</fullName>
+                <default>false</default>
+                <label>Prepaid</label>
+            </value>
+            <value>
+                <fullName>Qtr12m delay120</fullName>
+                <default>false</default>
+                <label>Qtr12m delay120</label>
+            </value>
+            <value>
+                <fullName>Qtr12m delay150</fullName>
+                <default>false</default>
+                <label>Qtr12m delay150</label>
+            </value>
+            <value>
+                <fullName>Qtr18m delay90</fullName>
+                <default>false</default>
+                <label>Qtr18m delay90</label>
+            </value>
+            <value>
+                <fullName>Qtr24mdelay120</fullName>
+                <default>false</default>
+                <label>Qtr24mdelay120</label>
+            </value>
+            <value>
+                <fullName>Qtr24m delay90</fullName>
+                <default>false</default>
+                <label>Qtr24m delay90</label>
+            </value>
+            <value>
+                <fullName>Qtr27m delay90</fullName>
+                <default>false</default>
+                <label>Qtr27m delay90</label>
+            </value>
+            <value>
+                <fullName>Qtr30m delay120</fullName>
+                <default>false</default>
+                <label>Qtr30m delay120</label>
+            </value>
+            <value>
+                <fullName>Qtr36 54/96/126</fullName>
+                <default>false</default>
+                <label>Qtr36 54/96/126</label>
+            </value>
+            <value>
+                <fullName>Qtr36m delay120</fullName>
+                <default>false</default>
+                <label>Qtr36m delay120</label>
+            </value>
+            <value>
+                <fullName>Qtr36m delay150</fullName>
+                <default>false</default>
+                <label>Qtr36m delay150</label>
+            </value>
+            <value>
+                <fullName>Qtr36m delay210</fullName>
+                <default>false</default>
+                <label>Qtr36m delay210</label>
+            </value>
+            <value>
+                <fullName>Qtr36m delay90</fullName>
+                <default>false</default>
+                <label>Qtr36m delay90</label>
+            </value>
+            <value>
+                <fullName>Qtr48m delay135</fullName>
+                <default>false</default>
+                <label>Qtr48m delay135</label>
+            </value>
+            <value>
+                <fullName>Qtr48m delay3m</fullName>
+                <default>false</default>
+                <label>Qtr48m delay3m</label>
+            </value>
+            <value>
+                <fullName>Qtr48m delay455</fullName>
+                <default>false</default>
+                <label>Qtr48m delay455</label>
+            </value>
+            <value>
+                <fullName>Qtr48m delay90</fullName>
+                <default>false</default>
+                <label>Qtr48m delay90</label>
+            </value>
+            <value>
+                <fullName>Qtr54m delay90</fullName>
+                <default>false</default>
+                <label>Qtr54m delay90</label>
+            </value>
+            <value>
+                <fullName>Qtr60m D120n45</fullName>
+                <default>false</default>
+                <label>Qtr60m D120n45</label>
+            </value>
+            <value>
+                <fullName>Qtr60m D120n45B</fullName>
+                <default>false</default>
+                <label>Qtr60m D120n45B</label>
+            </value>
+            <value>
+                <fullName>Qtr60m delay120</fullName>
+                <default>false</default>
+                <label>Qtr60m delay120</label>
+            </value>
+            <value>
+                <fullName>Qtr60m delay90</fullName>
+                <default>false</default>
+                <label>Qtr60m delay90</label>
+            </value>
+            <value>
+                <fullName>Qtr6m delay120</fullName>
+                <default>false</default>
+                <label>Qtr6m delay120</label>
+            </value>
+            <value>
+                <fullName>TSI PYMT</fullName>
+                <default>false</default>
+                <label>TSI PYMT</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

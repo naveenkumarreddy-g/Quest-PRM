@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Marco histórico</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Milestones</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- FFX Create Project from Template Opp Product --></label>
+        <name>FFX_CreateProjectfromTemplateOppProduct</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Create Project From Template Alt Copy Milestone Fields --></label>
+        <name>pse__CreateProjFromTempAltCopyMilestoneFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Create Project from Template Milestones Columns --></label>
+        <name>pse__CreateProjFromTemplateMilestoneColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Link Assignment Milestone Columns --></label>
+        <name>pse__LinkAssignmentMilestoneColumns</name>
+    </fieldSets>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Billing Milestone</layout>
+        <sections>
+            <label><!-- Auditing --></label>
+            <section>Auditing</section>
+        </sections>
+        <sections>
+            <label><!-- Billing &amp; Cost --></label>
+            <section>Billing &amp; Cost</section>
+        </sections>
+        <sections>
+            <label><!-- Rev Rec --></label>
+            <section>Rev Rec</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Billing Milestone - Read Only</layout>
+        <sections>
+            <label><!-- Auditing --></label>
+            <section>Auditing</section>
+        </sections>
+        <sections>
+            <label><!-- Billing &amp; Cost --></label>
+            <section>Billing &amp; Cost</section>
+        </sections>
+        <sections>
+            <label><!-- Rev Rec --></label>
+            <section>Rev Rec</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>FFX PSA Milestone Layout</layout>
+        <sections>
+            <label><!-- Auditing --></label>
+            <section>Auditing</section>
+        </sections>
+        <sections>
+            <label><!-- Billing &amp; Cost --></label>
+            <section>Billing &amp; Cost</section>
+        </sections>
+        <sections>
+            <label><!-- Milestone Totals --></label>
+            <section>Milestone Totals</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Milestone Layout</layout>
+        <sections>
+            <label>Auditoria</label>
+            <section>Auditing</section>
+        </sections>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Em formação</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Totais de marcos</label>
+            <section>Milestone Totals</section>
+        </sections>
+        <sections>
+            <label>Status</label>
+            <section>Status</section>
+        </sections>
+        <sections>
+            <label>Informação do sistema</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Product Tracking</layout>
+        <sections>
+            <label><!-- Auditing --></label>
+            <section>Auditing</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Milestone Totals --></label>
+            <section>Milestone Totals</section>
+        </sections>
+        <sections>
+            <label><!-- Rev Rec --></label>
+            <section>Rev Rec</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Product Tracking - Read Only</layout>
+        <sections>
+            <label><!-- Auditing --></label>
+            <section>Auditing</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Milestone Totals --></label>
+            <section>Milestone Totals</section>
+        </sections>
+        <sections>
+            <label><!-- Rev Rec --></label>
+            <section>Rev Rec</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Vendor Milestone</layout>
+        <sections>
+            <label><!-- Auditing --></label>
+            <section>Auditing</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Vendor Milestone - Read Only</layout>
+        <sections>
+            <label><!-- Auditing --></label>
+            <section>Auditing</section>
+        </sections>
+        <sections>
+            <label><!-- Status --></label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome do marco</nameFieldLabel>
+    <quickActions>
+        <label><!-- Re-sync Billable Hours --></label>
+        <name>Re_sync_Billable_Hours</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Revert Billing --></label>
+        <name>pse__RevertBilling</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- Billing Milestone --></label>
+        <name>Billing_Milestone</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Milestone --></label>
+        <name>Milestone</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Product Tracking --></label>
+        <name>QSI_Product_Tracking</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Vendor Milestone --></label>
+        <name>QSI_Vendor_Milestone</name>
+    </recordTypes>
+    <sharingReasons>
+        <label><!-- PSE Approver Share --></label>
+        <name>pse__PSE_Approver_Share</name>
+    </sharingReasons>
+    <sharingReasons>
+        <label><!-- PSE Member Share --></label>
+        <name>pse__PSE_Member_Share</name>
+    </sharingReasons>
+    <sharingReasons>
+        <label><!-- PSE PM Share --></label>
+        <name>pse__PSE_PM_Share</name>
+    </sharingReasons>
+    <validationRules>
+        <errorMessage><!-- Adjusted Planned Hours must be greater than Billable Hours In Financials --></errorMessage>
+        <name>Adj_Planned_Hours_More_Than_Billed_Hours</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Product Milestones require the related Order and Order Product unless Project is Ahead Of Paper. --></errorMessage>
+        <name>Order_OrderProduct_Required_If_Not_AOP</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Planned Hours must be greater than 0 for Product Milestones. --></errorMessage>
+        <name>Planned_Hours_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Product Milestone is required for Customer Projects --></errorMessage>
+        <name>Product_Milestone_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Order and Order Product must be present in a product tracking milestone for any project type Customer unless Ahead of Paper. --></errorMessage>
+        <name>QSI_ProductTracking_CustomerProj_Rule</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invoice Number or Date is not allowed on record unless it is invoiced --></errorMessage>
+        <name>pse__Invoiced</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- For a Milestone to be marked as Billed, it must also be marked as Included In Financials and Approved. --></errorMessage>
+        <name>pse__Milestone_Billing_Requires_Inclusion</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- For a Milestone to be marked as Invoiced, it must also be marked as Billed. --></errorMessage>
+        <name>pse__Milestone_Invoicing_Requires_Billing</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- A Milestone&apos;s Project field value may not be blank and may not be updated once set (unless Admin Global Edit is checked, Audit Notes are provided, and Actuals Calculation Mode is Scheduled). --></errorMessage>
+        <name>pse__Milestone_Project_is_Constant</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Vendor Invoice Item cannot be changed --></errorMessage>
+        <name>pse__Vendor_Invoice_Constant</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Clear_Billing_Data --></label>
+        <name>pse__Clear_Billing_Data</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Link_to_Assignments --></label>
+        <name>pse__Link_to_Assignments</name>
+    </webLinks>
+</CustomObjectTranslation>

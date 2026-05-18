@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Entitled_Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Entitled Product</label>
+    <referenceTo>Support_Product__c</referenceTo>
+    <relationshipLabel>Support Product Groups</relationshipLabel>
+    <relationshipName>Support_Product_Groups</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

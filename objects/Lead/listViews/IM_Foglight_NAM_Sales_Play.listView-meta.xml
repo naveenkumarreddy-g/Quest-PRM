@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IM_Foglight_NAM_Sales_Play</fullName>
+    <columns>LEAD.COMPANY</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.TITLE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>Country_Name__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Asset_Code__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACTION_CADENCE</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Asset_Code__c</field>
+        <operation>equals</operation>
+        <value>FY2025_Q2_AMER_IM_Foglight_SalesPlay_Taft_List</value>
+    </filters>
+    <label>IM Foglight NAM Sales Play</label>
+    <sharedTo>
+        <role>QST_IM_AMER_INSIDE_MGR</role>
+        <role>QST_IM_AMER_INSIDE_REP</role>
+        <role>QST_IM_AMER_NATIONAL_CENTRAL_MGR</role>
+        <role>QST_IM_AMER_NATIONAL_CENTRAL_REP</role>
+        <role>QST_IM_AMER_NATIONAL_EAST_MGR</role>
+        <role>QST_IM_AMER_NATIONAL_EAST_REP</role>
+        <role>QST_IM_AMER_NATIONAL_NAMED_MGR</role>
+        <role>QST_IM_AMER_NATIONAL_NAMED_REP</role>
+        <role>QST_IM_AMER_NATIONAL_REP</role>
+        <role>QST_IM_AMER_NATIONAL_WEST_MGR</role>
+        <role>QST_IM_AMER_NATIONAL_WEST_REP</role>
+        <role>QST_IM_AMER_NA_MGR</role>
+        <role>QST_IM_AMER_SLED_MGR</role>
+        <role>QST_IM_AMER_SLED_REP</role>
+    </sharedTo>
+</ListView>

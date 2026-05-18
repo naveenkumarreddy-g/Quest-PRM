@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Record_Type_CE_Auto_Complete</name>
+        <label>Record Type-CE-Auto Complete</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Record_Type_P_P_Auto_Complete</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Record_Type_Auto_Complete</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CE Record Type</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Record_type_as_CE</targetReference>
+            </connector>
+            <label>Record Type-Auto Complete</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Record_Type_P_P_Auto_Complete</name>
+        <label>Record Type-P&amp;P-Auto Complete</label>
+        <locationX>182</locationX>
+        <locationY>587</locationY>
+        <defaultConnector>
+            <targetReference>SC_Case_Follow_Up_Date_Last_Updated_Set_Blank_Rule</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Record_Type_P_P</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Products &amp; Pricing Record Type</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Updates_Record_Type_field_to_Products_Pricing</targetReference>
+            </connector>
+            <label>Record Type-P&amp;P</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SC_Case_Follow_Up_Date_Last_Updated_Set_Blank_Rule</name>
+        <label>SC Case Follow Up Date Last Updated Set Blank Rule</label>
+        <locationX>182</locationX>
+        <locationY>887</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Follow_Up_Last</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CheckFollowUpDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Follow_Up_Last_Updated</targetReference>
+            </connector>
+            <label>Update Follow Up Last</label>
+        </rules>
+    </decisions>
+    <description>Record Type-CE-Auto Complete
+Record Type-P&amp;P-Auto Complete
+SC Case Follow Up Date Last Updated Set Blank Rule</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CheckFollowUpDate</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( ISCHANGED( {!$Record.Follow_Up_Date__c} ), ISBLANK( {!$Record.Follow_Up_Date__c} )  )</expression>
+    </formulas>
+    <formulas>
+        <name>NewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Case - Streamlined Field Updates(Group E) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Streamlined Field Updates (Group E)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Follow_Up_Last_Updated</name>
+        <label>Update Follow Up Last Updated</label>
+        <locationX>50</locationX>
+        <locationY>995</locationY>
+        <inputAssignments>
+            <field>Follow_Up_Date_Last_Updated__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Record_type_as_CE</name>
+        <label>Update Record type as CE</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>Record_Type_P_P_Auto_Complete</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Record_Type__c</field>
+            <value>
+                <stringValue>Customer Experience  Record Type</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Updates_Record_Type_field_to_Products_Pricing</name>
+        <label>Updates Record Type field to Products &amp; Pricing</label>
+        <locationX>50</locationX>
+        <locationY>695</locationY>
+        <connector>
+            <targetReference>SC_Case_Follow_Up_Date_Last_Updated_Set_Blank_Rule</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Record_Type__c</field>
+            <value>
+                <stringValue>Products &amp; Pricing Record Type</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Record_Type_CE_Auto_Complete</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>交易</value>
+    </caseValues>
+    <layouts>
+        <layout>Transaction Layout</layout>
+        <sections>
+            <label>货币信息</label>
+            <section>Currency Information</section>
+        </sections>
+        <sections>
+            <label>自定义链接</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>信息</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>地区，实践和小组</label>
+            <section>Region, Practice, and Group</section>
+        </sections>
+        <sections>
+            <label>系统信息</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>交易号</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Transactions must have an Effective Date. --></errorMessage>
+        <name>pse__Transactions_must_have_an_Effective_Date</name>
+    </validationRules>
+</CustomObjectTranslation>

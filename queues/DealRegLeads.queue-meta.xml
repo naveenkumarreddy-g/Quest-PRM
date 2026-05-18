@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Deal Reg Leads</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>Deal_Registration_Views</publicGroup>
+        </publicGroups>
+        <users>
+            <user>61121@quest.com</user>
+            <user>57632@quest.com</user>
+            <user>57422@quest.com</user>
+            <user>9570@quest.com</user>
+            <user>63180@quest.com</user>
+            <user>65929@quest.com</user>
+            <user>9661@quest.com</user>
+            <user>10208@quest.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+</Queue>

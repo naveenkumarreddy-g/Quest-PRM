@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_MSW_Account</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Create MSW Account</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>var ctenable=&apos;{!Contact.LatteContactId__c}&apos;;
+var invalid=&apos;{!Contact.InvalidCharFlag__c}&apos;;
+var ctcheckbox=&apos;{!Contact.Create_MSW_Account_flag__c}&apos;;
+
+/* Required Fields */
+var cemail=&apos;{!Contact.Email}&apos;;
+var accpcode=&apos;{!Contact.Account_Postal__c}&apos;;
+var csibelrid=&apos;{!Contact.Siebel_Row_Id__c}&apos;;
+var asibelrid=&apos;{!Contact.Account_Siebel_Row_Id__c}&apos;;
+var astate=&apos;{!Contact.Account_State_Provience__c}&apos;;
+var acountry=&apos;{!Contact.Account_Country__c}&apos;;
+
+//United States, Canada
+
+if(cemail==&apos;&apos;||accpcode==&apos;&apos;||csibelrid==&apos;&apos;||asibelrid==&apos;&apos;||acountry==&apos;&apos;||(acountry==&quot;United States&quot; &amp;&amp; astate==&apos;&apos;)||(acountry==&quot;Canada&quot; &amp;&amp; astate==&apos;&apos;)){
+
+alert(&quot;One or more of the following required fields are missing, please update and re-submit the request:\n1.Account - Zip/Postal Code,State/Province\n2.Contact – Email&quot;);
+}else if(invalid==1){
+alert(&quot;One or more Account or Contact fields contain invalid characters.\n Please try again after 24 hours&quot;);
+}else if(ctenable==&apos;&apos;&amp;&amp; ctcheckbox==0){
+window.top.location.href=&quot;/apex/Create_New_MSW_Account?id={!Contact.Id}&quot;
+}else{
+alert(&quot;Contact Already Enabled or Request is Submitted&quot;);
+}</url>
+</WebLink>

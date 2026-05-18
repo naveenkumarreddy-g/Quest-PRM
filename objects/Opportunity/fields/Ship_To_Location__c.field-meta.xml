@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ship_To_Location__c</fullName>
+    <complianceGroup>PII</complianceGroup>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Q2CP2</description>
+    <label>Ship To Location</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Location__c.Account__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.Ship_To_Account__c</valueField>
+        </filterItems>
+        <infoMessage>Ship to Location should belong to the Ship to Account.  If your Location is not visible, try changing the Ship to Account.</infoMessage>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Location__c</referenceTo>
+    <relationshipLabel>Opportunities (Ship To Location)</relationshipLabel>
+    <relationshipName>Opportunities_ShipTo</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

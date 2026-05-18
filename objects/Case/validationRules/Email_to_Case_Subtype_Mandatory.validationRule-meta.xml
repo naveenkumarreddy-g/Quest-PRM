@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_to_Case_Subtype_Mandatory</fullName>
+    <active>true</active>
+    <description>This is created for E2CP of EMEA. removing oe order, sales support record types (LDW)</description>
+    <errorConditionFormula>AND( 
+OR( 
+ISPICKVAL(Type,&quot;Renewal Request&quot;), 
+ISPICKVAL(Type,&quot;SKU approval&quot;), 
+ISPICKVAL(Type,&quot;Upgrade/Version&quot;), 
+ISPICKVAL(Type,&quot;Price/Sku/quote&quot;), 
+ISPICKVAL(Type,&quot;RFI&quot;),
+ISPICKVAL(Type,&quot;Asset Creation&quot;),
+ISPICKVAL(Type,&quot;Asset Split&quot;),
+ISPICKVAL(Type,&quot;Asset Update&quot;),
+ISPICKVAL(Type,&quot;Swap&quot;), 
+ISPICKVAL(Type,&quot;Routing&quot;),
+ISPICKVAL(Type,&quot;Asset Management&quot;),
+ISPICKVAL(Type,&quot;Name Change/License Transfer&quot;),
+ISPICKVAL(Type,&quot;License Request&quot;),  
+ISPICKVAL(Type,&quot;Training&quot;), 
+ISPICKVAL(Type,&quot;Product Return&quot;), 
+ISPICKVAL(Type,&quot;ELA&quot;), 
+ISPICKVAL(Type,&quot;Order booking&quot;), 
+ISPICKVAL(Type,&quot;Order Status&quot;), 
+ISPICKVAL(Type,&quot;Vendor Profile&quot;)),
+ISBLANK(TEXT(SubType__c)), 
+RecordType.Name = &quot;SS Renewal&quot;)</errorConditionFormula>
+    <errorDisplayField>SubType__c</errorDisplayField>
+    <errorMessage>Sub Type can not be blank when Case Type is selected</errorMessage>
+</ValidationRule>

@@ -1,0 +1,1267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSA_Resource</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Community_Contact_Compact_Layout</compactLayoutAssignment>
+    <label>PSA Resource</label>
+    <picklistValues>
+        <picklist>Contact_Type__c</picklist>
+        <values>
+            <fullName>Contact</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Prospect</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>DOZISF__ZoomInfo_Enrich_Status__c</picklist>
+        <values>
+            <fullName>Company Enrich Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enriched</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No-Match</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Gong__Flow_Status__c</picklist>
+        <values>
+            <fullName>Bounced</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished %28CRM change%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished %28account CRM change%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished %28account meeting booked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished %28account reply%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished %28meeting booked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished %28no reply%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished %28removed manually%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finished %28replied%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Flow deleted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No license</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opted Out</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Person deleted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Removed %28other%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>To-do expired</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Job_Function__c</picklist>
+        <values>
+            <fullName>Channel %2F Partner %2F MSP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Compliance %2F Risk %2F Governance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cybersecurity %2F Security Operations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data %26 Analytics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering %2F Architecture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IT Infrastructure %26 Operations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal %2F Procurement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Business Function</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales %2F Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Student %2F Academic</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Job_Level__c</picklist>
+        <values>
+            <fullName>C level</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Director</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Individual Contributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LID__Level__c</picklist>
+        <values>
+            <fullName>Primary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secondary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tertiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LID__No_longer_at_Company__c</picklist>
+        <values>
+            <fullName>Ignore</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not at Company</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Attend - Seminar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - User Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - Virtual Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - Webcast</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaigns</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cross-sell</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DSG Lead Sharing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Registration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Admin Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Beta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Evaluator Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Feature Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Freeware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Installation Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Data Sheet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Overview</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Quick Start Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - System Requirements</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Technical Brief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - User Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - What%27s New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Whitepaper</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - eBook</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - eLit Pack</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intent Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Linkedin Sales Navigator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Call List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing List Upload No SLA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Misc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Registration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prescriptive Guidance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promotion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - ISV Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - More Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Quote</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Road Show - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Road Show - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Prospecting List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Beta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Conference Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Road Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Seminar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Training</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - User Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Virtual Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Webcast</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Webcast Archive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup-Promo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SupportLink Download</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Swap Conv Team - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemarketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemarketing Leads</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party Email Promotion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade - Fail%2FDoes Not Own</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virtual Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webcast - Results</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>White Papers</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Legacy_Source__c</picklist>
+        <values>
+            <fullName>ApexSQL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AppAssure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BakBone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bakbone Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BalaBit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BiTKOO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BinaryTree</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeBASE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Metalogix</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OneLogin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PacketTrap Networks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PartnerZone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quadrotech</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SVG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ScriptLogic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SonicWall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>StatSoft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voelcker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vKernel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Litmos__Level__c</picklist>
+        <values>
+            <fullName>Primary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secondary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tertiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>NPS_Survey_Opt_in__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Name</picklist>
+        <values>
+            <fullName>Dr%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mr%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mrs%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ms%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prof%2E</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Preferred_Method_of_Communication__c</picklist>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Face to Face</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Text Messaging</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>QSI_Can_Over_schedule__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Role__c</picklist>
+        <values>
+            <fullName>Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Executive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchasing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technical</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SCP_Preferred_Language__c</picklist>
+        <values>
+            <fullName>en_US</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SCP_Timezone__c</picklist>
+        <values>
+            <fullName>%28GMT%29 Casablanca%2C Monrovia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%29 Greenwich Mean Time %3A Dublin%2C Edinburgh%2C Lisbon%2C London</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%29 Rabat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%29 UTC - Coordinated Universal Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B00%3A00%29 Casablanca%2C Morocco</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B01%3A00%29 Amsterdam%2C Berlin%2C Bern%2C Rome%2C Stockholm%2C Vienna</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B01%3A00%29 Belgrade%2C Bratislava%2C Budapest%2C Ljubljana%2C Prague</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B01%3A00%29 Brussels%2C Copenhagen%2C Madrid%2C Paris</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B01%3A00%29 Sarajevo%2C Skopje%2C Warsaw%2C Zagreb</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B01%3A00%29 West Central Africa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B01%3A00%29 Windhoek%2C Namibia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Amman%2C Jordan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Athens%2C Beirut%2C Istanbul%2C Minsk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Bucharest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Cairo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Damascus%2C Syria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Gaza Strip</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Harare%2C Pretoria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Helsinki%2C Kyiv%2C Riga%2C Sofia%2C Tallinn%2C Vilnius</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Istanbul%2C Ankara</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Jerusalem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 Tel Aviv%2C Israel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B02%3A00%29 West Bank%2C Bethlehem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B03%3A00%29 Baghdad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B03%3A00%29 Kaliningrad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B03%3A00%29 Kuwait%2C Riyadh</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B03%3A00%29 Moscow%2C St%2E Petersburg%2C Volgograd</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B03%3A00%29 Nairobi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B03%3A00%29 Riyadh%2C Saudi Arabia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B03%3A30%29 Tehran</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B04%3A00%29 Abu Dhabi%2C Muscat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B04%3A00%29 Baku%2C Azerbaijan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B04%3A00%29 Baku%2C Tbilisi%2C Yerevan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B04%3A00%29 Port Louis%2C Mauritius</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B04%3A00%29 Tbilisi%2C Georgia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B04%3A00%29 Yerevan%2C Armenia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B04%3A30%29 Kabul</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B05%3A00%29 Ekaterinburg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B05%3A00%29 Islamabad%2C Karachi%2C Pakistan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B05%3A00%29 Islamabad%2C Karachi%2C Tashkent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B05%3A30%29 Chennai%2C Kolkata%2C Mumbai%2C New Delhi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B05%3A45%29 Kathmandu</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B06%3A00%29 Almaty%2C Novosibirsk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B06%3A00%29 Astana%2C Dhaka</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B06%3A00%29 Dhaka%2C Bangladesh</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B06%3A00%29 Sri Jayawardenepura</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B06%3A30%29 Rangoon</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B07%3A00%29 Bangkok%2C Hanoi%2C Jakarta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B07%3A00%29 Bangkok%2C Thailand</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B07%3A00%29 Krasnoyarsk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B07%3A00%29 Omsk%2C Novosibirsk%2C Kermerovo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B08%3A00%29 Beijing%2C Chongqing%2C Hong Kong%2C Urumqi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B08%3A00%29 Irkutsk%2C Ulaan Bataar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B08%3A00%29 Kuala Lumpur%2C Singapore</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B08%3A00%29 Perth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B08%3A00%29 Singapore</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B08%3A00%29 Taipei</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B09%3A00%29 Irkutsk%2C Buryatia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B09%3A00%29 Osaka%2C Sapporo%2C Tokyo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B09%3A00%29 Seoul</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B09%3A00%29 Yakutsk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B09%3A30%29 Adelaide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B09%3A30%29 Darwin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B10%3A00%29 Brisbane</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B10%3A00%29 Canberra%2C Melbourne%2C Sydney</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B10%3A00%29 Guam%2C Port Moresby</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B10%3A00%29 Hobart</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B10%3A00%29 Vladivostok</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B11%3A00%29 Magadan%2C Solomon Is%2E%2C New Caledonia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B12%3A00%29 Auckland%2C Wellington</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B12%3A00%29 Fiji%2C Kamchatka%2C Marshall Is%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B12%3A00%29 Petropavlovsk-Kamchatsky%2C Russia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT%2B13%3A00%29 Nuku%27alofa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-01%3A00%29 Azores</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-01%3A00%29 Cape Verde Is%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-02%3A00%29 Mid-Atlantic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-03%3A00%29 Brasilia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-03%3A00%29 Buenos Aires%2C Georgetown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-03%3A00%29 Cayenne%2C French Guiana</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-03%3A00%29 Greenland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-03%3A00%29 Montevideo%2C Uruguay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-03%3A30%29 Newfoundland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-04%3A00%29 Asuncion%2C Paraguay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-04%3A00%29 Atlantic Time %28Canada%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-04%3A00%29 Caracas%2C La Paz</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-04%3A00%29 Rio Branco%2C Brazil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-04%3A00%29 Santiago</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-04%3A00%29 Stanley%2C Falklands</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-04%3A30%29 Caracas%2C Venezuela</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-05%3A00%29 Bogota%2C Lima%2C Quito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-05%3A00%29 Eastern Time %28US %26 Canada%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-05%3A00%29 Havana%2C Cuba</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-05%3A00%29 Indiana %28East%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-05%3A00%29 Kingston%2C Port-au-Prince</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-06%3A00%29 Central America</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-06%3A00%29 Central Time %28US %26 Canada%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-06%3A00%29 Guadalajara%2C Mexico City%2C Monterrey</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-06%3A00%29 Saskatchewan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-07%3A00%29 Arizona</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-07%3A00%29 Chihuahua%2C La Paz%2C Mazatlan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-07%3A00%29 Mountain Time %28US %26 Canada%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-08%3A00%29 Baja California Norte%3B Tijuana</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-08%3A00%29 Pacific Time %28US %26 Canada%29%3B Tijuana</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-09%3A00%29 Alaska</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-10%3A00%29 Hawaii</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-11%3A00%29 Midway Island%2C Samoa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%28GMT-12%3A00%29 International Date Line West</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status_Disposition__c</picklist>
+        <values>
+            <fullName>Bad Data</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Longer at Account</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Inactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inactive Purge</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>appirio_core__Licensed_Features__c</picklist>
+        <values>
+            <fullName>Expenses Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open Enrollment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resource</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Timecard Only</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ccrz__CompanyType__c</picklist>
+        <values>
+            <fullName>Type1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Type2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Type3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Type4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Type5</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>pse__Employment_Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Terminated</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>pse__Level__c</picklist>
+        <values>
+            <fullName>Primary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secondary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tertiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>pse__Resource_Role__c</picklist>
+        <values>
+            <fullName>Architect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Associate Consultant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consultant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Program Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solutions Analyst</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

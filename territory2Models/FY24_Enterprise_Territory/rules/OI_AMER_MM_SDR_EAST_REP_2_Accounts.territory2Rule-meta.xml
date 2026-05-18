@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>OI-AMER-MM-SDR-EAST-REP 2 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country_State__c</field>
+        <operation>equals</operation>
+        <value>USA_Connecticut,USA_Illinois,USA_Indiana,USA_Kentucky,USA_Maine,USA_Massachusetts,USA_Michigan,USA_New Hampshire,USA_Ohio,USA_Pennsylvania,USA_Rhode Island,USA_Tennessee,USA_Vermont,USA_West Virginia,USA_Wisconsin,CAN_Ontario,CAN_Quebec</value>
+    </ruleItems>
+</Territory2Rule>

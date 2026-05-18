@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amount_USD_DP__c</fullName>
+    <description>Summary of Forecast Group &quot;Amount USD&quot; where Solution Area = DP (BU is combined DP/UEM or BU = DP), used for territory planning</description>
+    <inlineHelpText>Summary of Forecast Group &quot;Amount USD&quot; where Solution Area = DP (BU is combined DP/UEM or BU = DP), used for territory planning</inlineHelpText>
+    <label>Amount USD - DP</label>
+    <summarizedField>Opportunity_Forecast_Group__c.Amount_USD_at_Oppty_Close__c</summarizedField>
+    <summaryFilterItems>
+        <field>Opportunity_Forecast_Group__c.Solution_Area__c</field>
+        <operation>equals</operation>
+        <value>Data Protection</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Opportunity_Forecast_Group__c.Opportunity__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

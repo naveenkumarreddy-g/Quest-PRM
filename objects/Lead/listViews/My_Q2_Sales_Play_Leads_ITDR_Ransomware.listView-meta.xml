@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Q2_Sales_Play_Leads_ITDR_Ransomware</fullName>
+    <booleanFilter>1 OR 2</booleanFilter>
+    <columns>Asset_Code__c</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.UNREAD</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Campaign__c</field>
+        <operation>equals</operation>
+        <value>FY2026_Q2_All_Sales_Play_ITDR_SG_Upsell_To_CA_Accounts_1A,FY2026_Q2_All_Sales_Play_ITDR_SG_Upsell_To_Migration_Accounts_1B,FY2026_Q2_All_Sales_Play_Ransomware_Recovery</value>
+    </filters>
+    <filters>
+        <field>Asset_Code__c</field>
+        <operation>contains</operation>
+        <value>ITDR,Ransomware</value>
+    </filters>
+    <label>My Q2 Sales Play Leads:ITDR &amp; Ransomware</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

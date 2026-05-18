@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Participant_Language_Suffix__c</fullName>
+    <description>Translates participant&apos;s language to the suffix for the survey link.  Only certain languages are supported and different per survey.</description>
+    <externalId>false</externalId>
+    <formula>IF( LOWER( SCP_SourceObjectAPI__c ) = &quot;pse__proj__c&quot;, 
+  CASE( Participant_Language__c, 
+    &quot;fr&quot;, &quot;fr&quot;, 
+    &quot;de&quot;, &quot;de&quot;, 
+    &quot;it&quot;, &quot;it&quot;, 
+    &quot;es&quot;, &quot;es&quot;, 
+    &quot;en_US&quot;), 
+&quot;en_US&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Participant Language Suffix</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

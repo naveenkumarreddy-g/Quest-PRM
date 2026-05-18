@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OracleLineType__c</fullName>
+    <label>Oracle LineType</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>US - Consignment Line</fullName>
+                <default>false</default>
+                <label>US - Consignment Line</label>
+            </value>
+            <value>
+                <fullName>US - Demo/Eval Line</fullName>
+                <default>false</default>
+                <label>US - Demo/Eval Line</label>
+            </value>
+            <value>
+                <fullName>US - Demo/Eval Sale Line</fullName>
+                <default>false</default>
+                <label>US - Demo/Eval Sale Line</label>
+            </value>
+            <value>
+                <fullName>US - Internal FA Line</fullName>
+                <default>false</default>
+                <label>US - Internal FA Line</label>
+            </value>
+            <value>
+                <fullName>US - Internal Line</fullName>
+                <default>false</default>
+                <label>US - Internal Line</label>
+            </value>
+            <value>
+                <fullName>US - Internal Training Line</fullName>
+                <default>false</default>
+                <label>US - Internal Training Line</label>
+            </value>
+            <value>
+                <fullName>US - Promo Line</fullName>
+                <default>false</default>
+                <label>US - Promo Line</label>
+            </value>
+            <value>
+                <fullName>US - Promo Marketing Line</fullName>
+                <default>false</default>
+                <label>US - Promo Marketing Line</label>
+            </value>
+            <value>
+                <fullName>US - Return Only Line</fullName>
+                <default>false</default>
+                <label>US - Return Only Line</label>
+            </value>
+            <value>
+                <fullName>US - Ship Only Line</fullName>
+                <default>false</default>
+                <label>US - Ship Only Line</label>
+            </value>
+            <value>
+                <fullName>CA - Bill Only Line</fullName>
+                <default>false</default>
+                <label>CA - Bill Only Line</label>
+            </value>
+            <value>
+                <fullName>CA - Internal Line</fullName>
+                <default>false</default>
+                <label>CA - Internal Line</label>
+            </value>
+            <value>
+                <fullName>IAM BR - Bill Only Line</fullName>
+                <default>false</default>
+                <label>IAM BR - Bill Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM BR - Return Only Line</fullName>
+                <default>false</default>
+                <label>IAM BR - Return Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM BR - Ship Only Line</fullName>
+                <default>false</default>
+                <label>IAM BR - Ship Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM BR - Standard Line</fullName>
+                <default>false</default>
+                <label>IAM BR - Standard Line</label>
+            </value>
+            <value>
+                <fullName>IAM CA - Bill Only Line</fullName>
+                <default>false</default>
+                <label>IAM CA - Bill Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM CA - Return Only Line</fullName>
+                <default>false</default>
+                <label>IAM CA - Return Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM CA - Ship Only Line</fullName>
+                <default>false</default>
+                <label>IAM CA - Ship Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM CA - Standard Line</fullName>
+                <default>false</default>
+                <label>IAM CA - Standard Line</label>
+            </value>
+            <value>
+                <fullName>IAM IE - Bill Only Line</fullName>
+                <default>false</default>
+                <label>IAM IE - Bill Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM IE - Return Only Line</fullName>
+                <default>false</default>
+                <label>IAM IE - Return Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM IE - Ship Only Line</fullName>
+                <default>false</default>
+                <label>IAM IE - Ship Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM IE - Standard Line</fullName>
+                <default>false</default>
+                <label>IAM IE - Standard Line</label>
+            </value>
+            <value>
+                <fullName>IAM PSI - Bill Only Line</fullName>
+                <default>false</default>
+                <label>IAM PSI - Bill Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM PSI - Return Only Line</fullName>
+                <default>false</default>
+                <label>IAM PSI - Return Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM PSI - Ship Only Line</fullName>
+                <default>false</default>
+                <label>IAM PSI - Ship Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM PSI - Standard Line</fullName>
+                <default>false</default>
+                <label>IAM PSI - Standard Line</label>
+            </value>
+            <value>
+                <fullName>IAM US - Bill Only Line</fullName>
+                <default>false</default>
+                <label>IAM US - Bill Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM US - Return Only Line</fullName>
+                <default>false</default>
+                <label>IAM US - Return Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM US - Ship Only Line</fullName>
+                <default>false</default>
+                <label>IAM US - Ship Only Line</label>
+            </value>
+            <value>
+                <fullName>IAM US - Standard Line</fullName>
+                <default>false</default>
+                <label>IAM US - Standard Line</label>
+            </value>
+            <value>
+                <fullName>IE - Bill Only Line</fullName>
+                <default>false</default>
+                <label>IE - Bill Only Line</label>
+            </value>
+            <value>
+                <fullName>IE - Consignment Line</fullName>
+                <default>false</default>
+                <label>IE - Consignment Line</label>
+            </value>
+            <value>
+                <fullName>IE - Demo/Eval Line</fullName>
+                <default>false</default>
+                <label>IE - Demo/Eval Line</label>
+            </value>
+            <value>
+                <fullName>IE - Demo/Eval Sale Line</fullName>
+                <default>false</default>
+                <label>IE - Demo/Eval Sale Line</label>
+            </value>
+            <value>
+                <fullName>IE - Internal FA Line</fullName>
+                <default>false</default>
+                <label>IE - Internal FA Line</label>
+            </value>
+            <value>
+                <fullName>IE - Internal Line</fullName>
+                <default>false</default>
+                <label>IE - Internal Line</label>
+            </value>
+            <value>
+                <fullName>IE - Internal Training Line</fullName>
+                <default>false</default>
+                <label>IE - Internal Training Line</label>
+            </value>
+            <value>
+                <fullName>IE - Japan Consignment Line</fullName>
+                <default>false</default>
+                <label>IE - Japan Consignment Line</label>
+            </value>
+            <value>
+                <fullName>IE - Promo Line</fullName>
+                <default>false</default>
+                <label>IE - Promo Line</label>
+            </value>
+            <value>
+                <fullName>IE - Promo Marketing Line</fullName>
+                <default>false</default>
+                <label>IE - Promo Marketing Line</label>
+            </value>
+            <value>
+                <fullName>IE - Return Only Line</fullName>
+                <default>false</default>
+                <label>IE - Return Only Line</label>
+            </value>
+            <value>
+                <fullName>IE - Ship Only Line</fullName>
+                <default>false</default>
+                <label>IE - Ship Only Line</label>
+            </value>
+            <value>
+                <fullName>MXE - Bill Only Line</fullName>
+                <default>false</default>
+                <label>MXE - Bill Only Line</label>
+            </value>
+            <value>
+                <fullName>MXE - Standard Line</fullName>
+                <default>false</default>
+                <label>MXE - Standard Line</label>
+            </value>
+            <value>
+                <fullName>US - Bill Only Line</fullName>
+                <default>false</default>
+                <label>US - Bill Only Line</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

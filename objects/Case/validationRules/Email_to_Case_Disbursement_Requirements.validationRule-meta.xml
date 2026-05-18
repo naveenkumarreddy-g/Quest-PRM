@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_to_Case_Disbursement_Requirements</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( 
+OR(
+ISPICKVAL(Status, &quot;Processed Sent to Disbursement&quot;),
+ISPICKVAL(Status,&quot;Closed&quot;)),
+OR(
+ISPICKVAL(Disbursement_Status__c,&quot;In Process&quot;),
+ISPICKVAL(Disbursement_Status__c,&quot;For Completion&quot;),
+ISPICKVAL(Disbursement_Status__c,&quot;Closed&quot;)),
+ISBLANK(Credit_Memo_Debit_Memo_Check_Number__c))</errorConditionFormula>
+    <errorMessage>Credit Memo/Debit Memo/Check Number is mandatory for Disbursement Process when Case Status = &apos;Processed Sent to Disbursement&quot;.</errorMessage>
+</ValidationRule>

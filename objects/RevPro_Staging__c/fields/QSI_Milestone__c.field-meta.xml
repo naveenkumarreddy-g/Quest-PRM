@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_Milestone__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to the Milestone object. Should be the ID of an Opportunity Product Milestone</description>
+    <inlineHelpText>Lookup to the Milestone object. Should be the ID of an Opportunity Product Milestone</inlineHelpText>
+    <label>Milestone</label>
+    <referenceTo>pse__Milestone__c</referenceTo>
+    <relationshipLabel>RevPro Stagings</relationshipLabel>
+    <relationshipName>RevPro_Stagings</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

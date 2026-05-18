@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PresenceUserConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <capacity>150</capacity>
+    <declineReasons>SCP_Accidentally_logged_in</declineReasons>
+    <declineReasons>SCP_At_Capacity</declineReasons>
+    <declineReasons>SCP_Not_an_area_of_expertise</declineReasons>
+    <declineReasons>SCP_On_Phone</declineReasons>
+    <enableAutoAccept>false</enableAutoAccept>
+    <enableDecline>true</enableDecline>
+    <enableDeclineReason>true</enableDeclineReason>
+    <enableDisconnectSound>true</enableDisconnectSound>
+    <enableRequestSound>true</enableRequestSound>
+    <hasAfterConvoWorkTimer>false</hasAfterConvoWorkTimer>
+    <label>Default Presence Configuration</label>
+</PresenceUserConfig>

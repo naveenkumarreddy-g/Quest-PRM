@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Article_Creation_Date__c</fullName>
+    <description>Tim I - SCP1-2759 - This field is set to the original creation date of the Article, even if the Article was originally created in another system</description>
+    <inlineHelpText>This represents the original creation date of the Article, even if the Article originated from another system. Created Date may mean when the Article was first loaded into Salesforce, but not when it may have been originally created in another system.</inlineHelpText>
+    <label>Article Creation Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>DateTime</type>
+</CustomField>

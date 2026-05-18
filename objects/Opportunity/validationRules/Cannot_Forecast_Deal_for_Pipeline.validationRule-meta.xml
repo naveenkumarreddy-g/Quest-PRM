@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Forecast_Deal_for_Pipeline</fullName>
+    <active>false</active>
+    <description>if forecast category is pipeline and manager marks the forecasted deal box, not allowed.  Has to be best case. (turned off 6/11/2025 - we are no longer using Forecast_Category_Custom__c - JDE)</description>
+    <errorConditionFormula>ISCHANGED( Executive_Sponsorship__c )  &amp;&amp; 
+Executive_Sponsorship__c = true &amp;&amp;
+ ISPICKVAL( Forecast_Category_Custom__c , &quot;Pipeline&quot;)</errorConditionFormula>
+    <errorDisplayField>Executive_Sponsorship__c</errorDisplayField>
+    <errorMessage>Forecast Category must be in &quot;Best Case&quot; in order to mark the Forecasted Deal checkbox.</errorMessage>
+</ValidationRule>

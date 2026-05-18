@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Territory_Planning_Employee_Range_Glob__c</fullName>
+    <description>If we have an associated Global Ultimate D&amp;B Account, return the Global Ultimate Account&apos;s translated Employee Range else return the Domestic Ultimate Account&apos;s translated Employee Range.  In either case, the corresponding &quot;Override&quot; field is taken into account if populated.</description>
+    <externalId>false</externalId>
+    <formula>IF( D_B_Global_Ultimate_Employee_Range__c = null, D_B_Domestic_Ultimate_Employee_Range__c,  D_B_Global_Ultimate_Employee_Range__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>If we have an associated Global Ultimate D&amp;B Account, return the Global Ultimate Account&apos;s translated Employee Range else return the Domestic Ultimate Account&apos;s translated Employee Range.  In either case, the corresponding &quot;Override&quot; field is taken into account if populated.</inlineHelpText>
+    <label>Territory Planning Employee Range (Glob)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

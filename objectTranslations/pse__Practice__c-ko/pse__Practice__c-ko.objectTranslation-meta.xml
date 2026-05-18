@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>연습</value>
+    </caseValues>
+    <layouts>
+        <layout>Practice Layout</layout>
+        <sections>
+            <label>실제</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>백 로그</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>당기 계획</label>
+            <section>Current Period Plan</section>
+        </sections>
+        <sections>
+            <label>맞춤 링크</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>프랙티스 계층 구조</label>
+            <section>Practice Hierarchy</section>
+        </sections>
+        <sections>
+            <label>선택된 기간</label>
+            <section>Selected Time Period</section>
+        </sections>
+        <sections>
+            <label>시간 실제</label>
+            <section>Time Actuals</section>
+        </sections>
+        <sections>
+            <label>이용</label>
+            <section>Utilization</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>연습 명</nameFieldLabel>
+    <quickActions>
+        <label><!-- Calculate Backlog --></label>
+        <name>pse__CalculateBacklog</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Calculate Utilization --></label>
+        <name>pse__CalculateUtilization</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Calculate Missing Timecard --></label>
+        <name>pse__Missing_Timecard</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Calculate Time Variance --></label>
+        <name>pse__Time_Variance</name>
+    </quickActions>
+    <validationRules>
+        <errorMessage><!-- A Practice&apos;s Currency field value may not be updated once set. --></errorMessage>
+        <name>pse__Practice_Currency_is_Constant</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Calculate_Backlog --></label>
+        <name>pse__Calculate_Backlog</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Calculate_Backlog_old --></label>
+        <name>pse__Calculate_Backlog_old</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Calculate_Forecast --></label>
+        <name>pse__Calculate_Forecast</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Calculate_Missing_Timecard --></label>
+        <name>pse__Calculate_Missing_Timecard</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Calculate_Time_Variance --></label>
+        <name>pse__Calculate_Time_Variance</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Calculate_Utilization --></label>
+        <name>pse__Calculate_Utilization</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Update_Utilization --></label>
+        <name>pse__Update_Utilization</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- View_Hierarchy --></label>
+        <name>pse__View_Hierarchy</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- View_Transactions --></label>
+        <name>pse__View_Transactions</name>
+    </webLinks>
+</CustomObjectTranslation>

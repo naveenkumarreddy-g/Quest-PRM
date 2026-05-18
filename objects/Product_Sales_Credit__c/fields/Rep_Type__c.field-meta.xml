@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rep_Type__c</fullName>
+    <label>Rep Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Account Manager</fullName>
+                <default>false</default>
+                <label>Account Manager</label>
+            </value>
+            <value>
+                <fullName>Applications Specialist</fullName>
+                <default>false</default>
+                <label>Applications Specialist</label>
+            </value>
+            <value>
+                <fullName>Channel Rep</fullName>
+                <default>false</default>
+                <label>Channel Rep</label>
+            </value>
+            <value>
+                <fullName>DB2 Specialist</fullName>
+                <default>false</default>
+                <label>DB2 Specialist</label>
+            </value>
+            <value>
+                <fullName>Dev/Deploy Specialist</fullName>
+                <default>false</default>
+                <label>Dev/Deploy Specialist</label>
+            </value>
+            <value>
+                <fullName>Foglight Specialist</fullName>
+                <default>false</default>
+                <label>Foglight Specialist</label>
+            </value>
+            <value>
+                <fullName>Java Field Specialist</fullName>
+                <default>false</default>
+                <label>Java Field Specialist</label>
+            </value>
+            <value>
+                <fullName>Java Inside Specialist</fullName>
+                <default>false</default>
+                <label>Java Inside Specialist</label>
+            </value>
+            <value>
+                <fullName>MPE Rep</fullName>
+                <default>false</default>
+                <label>MPE Rep</label>
+            </value>
+            <value>
+                <fullName>Microsoft Field Specialist</fullName>
+                <default>false</default>
+                <label>Microsoft Field Specialist</label>
+            </value>
+            <value>
+                <fullName>Microsoft Inside Specialist</fullName>
+                <default>false</default>
+                <label>Microsoft Inside Specialist</label>
+            </value>
+            <value>
+                <fullName>Stealth Rep</fullName>
+                <default>false</default>
+                <label>Stealth Rep</label>
+            </value>
+            <value>
+                <fullName>Support Renewal Rep</fullName>
+                <default>false</default>
+                <label>Support Renewal Rep</label>
+            </value>
+            <value>
+                <fullName>XRT Rep</fullName>
+                <default>false</default>
+                <label>XRT Rep</label>
+            </value>
+            <value>
+                <fullName>Sales Rep</fullName>
+                <default>false</default>
+                <label>Sales Rep</label>
+            </value>
+            <value>
+                <fullName>Renewal Rep</fullName>
+                <default>false</default>
+                <label>Renewal Rep</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

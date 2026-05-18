@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Richard_s_Hot_Leads_Hope_s_View</fullName>
+    <columns>LEAD.TITLE</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Product_Group__c</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>City__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Out_of_SLA__c</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>TOTAL_ACTIVITY_30DAYS</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>notEqual</operation>
+        <value>Sales Prospecting List</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>2/1/2021 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>LEAD.COUNTRY</field>
+        <operation>equals</operation>
+        <value>Canada,CA,CAN</value>
+    </filters>
+    <filters>
+        <field>Product_Group__c</field>
+        <operation>equals</operation>
+        <value>MPM</value>
+    </filters>
+    <filters>
+        <field>LEAD.PHONE</field>
+        <operation>startsWith</operation>
+        <value>226,249,289,365,382,416,437,519,548,613,647,683,705,742,753,807,905,942</value>
+    </filters>
+    <label>Richard&apos;s Hot Leads - Hope&apos;s View</label>
+    <sharedTo>
+        <role>QST_IS_NAM_STRATEGIC_WEST</role>
+    </sharedTo>
+</ListView>

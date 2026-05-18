@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>IAM_Core_NonCore_Alert</fullName>
+        <ccEmails>Ryan.Schertzer@software.dell.com</ccEmails>
+        <ccEmails>Suzi.Clark.Mansour@software.dell.com</ccEmails>
+        <ccEmails>Mike.Meyer@software.dell.com</ccEmails>
+        <ccEmails>Roberta.Miller@software.dell.com</ccEmails>
+        <description>IAM Core/NonCore Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/IAM_Core_NonCore_Alert</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>FFX_PSA_Set_IsServices_Flag_Opp_Products</fullName>
+        <field>pse__IsServicesProductLine__c</field>
+        <literalValue>1</literalValue>
+        <name>PSA Set IsServices Flag On Opp Products</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Maintenance_Revenue</fullName>
+        <description>Set Maintenance Revenue flag</description>
+        <field>Maintenance_Revenue__c</field>
+        <literalValue>1</literalValue>
+        <name>Maintenance Revenue</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Part_Number</fullName>
+        <field>Part_Number_Text__c</field>
+        <formula>Product2.ProductCode</formula>
+        <name>Part Number</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_License_Rev_Checkbox</fullName>
+        <field>License_Revenue__c</field>
+        <literalValue>1</literalValue>
+        <name>Update License Rev Checkbox</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Service_Rev_Checkbox</fullName>
+        <field>Service_Revenue__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Service Rev Checkbox</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>FFX PSA Set Opportunity Product IsServicesProductLine</fullName>
+        <actions>
+            <name>FFX_PSA_Set_IsServices_Flag_Opp_Products</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>Mark as Services Opp Product, if product is a Services Product</description>
+        <formula>Product2.pse__IsServicesProduct__c = TRUE</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update License Rev Checkbox</fullName>
+        <actions>
+            <name>Update_License_Rev_Checkbox</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Product2.Family</field>
+            <operation>equals</operation>
+            <value>License</value>
+        </criteriaItems>
+        <description>Checks the License Revenue Field on Product Line Items when Product Family = License on Product</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Maintenance Rev Checkbox</fullName>
+        <actions>
+            <name>Maintenance_Revenue</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Product2.Family</field>
+            <operation>equals</operation>
+            <value>Forward Maintenance,Maintenance Renewal</value>
+        </criteriaItems>
+        <description>Checks the Maintenance Revenue Field on Product Line Items when Product Family = Maintenance</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Service Rev Checkbo</fullName>
+        <actions>
+            <name>Update_Service_Rev_Checkbox</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Product2.Family</field>
+            <operation>equals</operation>
+            <value>Professional Services</value>
+        </criteriaItems>
+        <description>Checks the Service Revenue Field on Product Line Items when Product Family = Professional Service on Product</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Updates Part Number - Text Field</fullName>
+        <actions>
+            <name>Part_Number</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>OpportunityLineItem.Part_Number_Text__c</field>
+            <operation>notEqual</operation>
+            <value>1</value>
+        </criteriaItems>
+        <description>used to update part number text field that is used in a roll up summary</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

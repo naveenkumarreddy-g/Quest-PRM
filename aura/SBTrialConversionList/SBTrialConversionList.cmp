@@ -1,0 +1,42 @@
+<aura:component controller="SBTrialConversionController" description="SBTrialConversionController" implements="lightning:isUrlAddressable,lightning:actionOverride,flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global">
+
+    <!--Base Attributes for the current component -->
+    <aura:attribute name="recordId" type="String" access="global"/>
+    <aura:attribute name ="opportunity" type="Opportunity" access="global" />
+    <aura:attribute name="cacheQuoteId" type="String"/>
+    <aura:attribute name="cpqQuoteCount" type="Integer"/>
+    <aura:attribute name="btnWrapper" type="object"/>
+    <aura:attribute name="evals" type="object" access="global"/>
+    <aura:attribute name="actionType" type="String" access="global"/>
+    <aura:attribute name="action" type="String" access="global"/>
+    <aura:attribute name="showEvalConversion" type="boolean" default="false"/>
+    
+    <aura:attribute type="object" name="selectedEntitlements" access="global" />
+    <aura:attribute name="showQuoteSwitch" type="boolean" default="false"/>
+    <aura:dependency resource="markup://c:SBEvalConversionComponent" />
+    <aura:dependency resource="markup://c:QuoteSwitch" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.action}" action="{!c.takeAction}"/>
+
+    <!-- Event Handler for destroying modal component -->
+    <aura:handler name="evalConversionDestroyEvent" event="c:SBEvalConversionDestroyEvent" action="{!c.handleEvalConversionDestroyEvent}"/>
+    <!-- Event Handler for creating net new quote -->
+    <aura:handler name="evalConversionNetNewQuoteEvent" event="c:SBEvalConversionNetNewQuoteEvent" action="{!c.handleEvalConversionNetNewQuoteEvent}"/>
+    
+    <aura:handler name="evalConversionSearchEvent" event="c:SBEvalConversionSearchEvent" action="{!c.handleEvalConversionSearchEvent}"/>
+
+    <c:QuoteSwitch showQuoteSwitch= "{!v.showQuoteSwitch}" aura:id="quoteSwitchCompId" />
+    <aura:if isTrue="{!v.showEvalConversion}">
+        <c:SBEvalConversionComponent evals= "{!v.evals}" opportunity= "{!v.opportunity}" />
+    </aura:if>
+
+    <!-- Product Selection  -->
+    <aura:attribute name="savedProduct" type="Object"/>
+    <aura:attribute name="isOpen" type="Boolean" default="false" />
+    <aura:attribute name="productsList" type="Object[]" default="[]"/>
+    <aura:handler name="change" value="{!v.isOpen}" action="{!c.onAddProductDialogChange}"/>
+    <aura:if isTrue="{!v.isOpen}">
+        <c:SSEvalConversionProductSelection productsList="{!v.productsList}" selectedEntitlements= "{!v.selectedEntitlements}" savedProduct= "{!v.savedProduct}" isOpen="{!v.isOpen}" />
+    </aura:if>
+
+</aura:component>

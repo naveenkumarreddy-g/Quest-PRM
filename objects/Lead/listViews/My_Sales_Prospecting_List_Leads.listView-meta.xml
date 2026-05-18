@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Sales_Prospecting_List_Leads</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>ACTION_CADENCE_ASSIGNEE</columns>
+    <columns>LAST_ACTIVITY_DATETIME</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>equals</operation>
+        <value>,Sales Prospecting List</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>2/1/2023 12:00 AM</value>
+    </filters>
+    <label>My Sales Prospecting List Leads</label>
+</ListView>

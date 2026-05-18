@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_RecordType_DeveloperName__c</fullName>
+    <description>RecordType DeveloperName for use in automation to not have to hardcode recordtypeId&apos;s</description>
+    <externalId>false</externalId>
+    <formula>RecordType.DeveloperName</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>SCP_RecordType_DeveloperName</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,43 @@
+<apex:page standardController="Account" >
+<script src="/soap/ajax/19.0/connection.js"></script> 
+
+<script>
+
+try{
+   var isOpenPopup = '{!Account.IsOpenAddressPopup__c}';
+   if(isOpenPopup == 'true'){
+     window.top.location.href ='/apex/AccountAddressEdit?id={!Account.Id}';
+     var QR= new sforce.SObject("Account");
+	
+	 QR.id = '{!Account.Id}';
+	 QR.IsOpenAddressPopup__c=false;
+
+	 var result = sforce.connection.update([QR]);
+   }
+   
+ /*
+  var isOpenPopup = '{!Account.IsOpenAddressPopup__c}';
+  if(isOpenPopup == 'true'){
+
+ 	// Scontrol: Address_Edit_Account 
+ 	// 00bQ0000000ML27 is Account's Edit Address button Id and need to change after deployment if its different
+ 	
+ 	//var mywin=window.open('/servlet/servlet.Integration?scontrolCaching=1&lid=00bQ0000000ML27&eid={!Account.Id}&ic=1','windowname1', 'width=800, height=300, left=200, top=200, resizable=no, scrollbars=1');
+    var mywin=window.open('/apex/AccountAddressEdit?id={!Account.Id}','windowname1', 'width=800, height=320, left=200, top=200, resizable=no, scrollbars=1');
+	mywin.focus();
+ 
+	var QR= new sforce.SObject("Account");
+	
+	QR.id = '{!Account.Id}';
+	QR.IsOpenAddressPopup__c=false;
+
+	var result = sforce.connection.update([QR]);
+   */	
+ }
+catch(e){
+ // alert(e);
+} 
+</script>
+
+
+</apex:page>

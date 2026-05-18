@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Review_Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1-Open</fullName>
+                <default>true</default>
+                <label>1-Open</label>
+            </value>
+            <value>
+                <fullName>2-Requirements Complete</fullName>
+                <default>false</default>
+                <label>2-Requirements Complete</label>
+            </value>
+            <value>
+                <fullName>3-Design Complete</fullName>
+                <default>false</default>
+                <label>3-Design Complete</label>
+            </value>
+            <value>
+                <fullName>4-Assigned</fullName>
+                <default>false</default>
+                <label>4-Assigned</label>
+            </value>
+            <value>
+                <fullName>5-In Progress</fullName>
+                <default>false</default>
+                <label>5-In Progress</label>
+            </value>
+            <value>
+                <fullName>6-Dev Complete</fullName>
+                <default>false</default>
+                <label>6-Dev Complete</label>
+            </value>
+            <value>
+                <fullName>7-Ready for Test</fullName>
+                <default>false</default>
+                <label>7-Ready for Test</label>
+            </value>
+            <value>
+                <fullName>7-Ready for UAT</fullName>
+                <default>false</default>
+                <label>7-Ready for UAT</label>
+            </value>
+            <value>
+                <fullName>8-Pass</fullName>
+                <default>false</default>
+                <label>8-Pass</label>
+            </value>
+            <value>
+                <fullName>9-Failed</fullName>
+                <default>false</default>
+                <label>9-Failed</label>
+            </value>
+            <value>
+                <fullName>10-Closed</fullName>
+                <default>false</default>
+                <label>10-Closed</label>
+            </value>
+            <value>
+                <fullName>11-Canceled</fullName>
+                <default>false</default>
+                <label>11-Canceled</label>
+            </value>
+            <value>
+                <fullName>12-Deferred</fullName>
+                <default>false</default>
+                <label>12-Deferred</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

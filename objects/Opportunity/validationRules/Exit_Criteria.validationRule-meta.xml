@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exit_Criteria</fullName>
+    <active>true</active>
+    <description>Ensures users can only advance Opportunity stages if all required checkboxes in every previous stage are checked, allowing skips only when all prior exit criteria are fully met.</description>
+    <errorConditionFormula>AND(
+  NOT($Profile.Name == &apos;System Administrator&apos;),
+  NOT($Profile.Name == &apos;Quest Integration Only&apos;),
+  $RecordType.DeveloperName = &apos;New&apos;, /*New*/
+
+  /* moving forward*/
+  VALUE(LEFT(TEXT(StageName) , FIND(&quot; -&quot;, TEXT(StageName) ) - 1)) &gt; VALUE(LEFT(TEXT(PRIORVALUE(StageName)), FIND(&quot; -&quot;, TEXT(PRIORVALUE(StageName))) - 1)),
+
+  OR(
+    /* s1 missing */
+    AND(
+      VALUE(LEFT(TEXT(PRIORVALUE(StageName)), FIND(&quot; -&quot;, TEXT(PRIORVALUE(StageName))) - 1)) &lt;= 1,
+      VALUE(LEFT(TEXT(StageName) ,FIND(&quot; -&quot;, TEXT(StageName)) - 1)) &gt; 1,
+      NOT(AND(EC_Customer_Agrees_to_Meeting__c))
+    ),
+
+    /* s2 missing */
+    AND(
+      VALUE(LEFT(TEXT(PRIORVALUE(StageName)), FIND(&quot; -&quot;, TEXT(PRIORVALUE(StageName))) - 1)) &lt;= 2,
+      VALUE(LEFT(TEXT(StageName) ,FIND(&quot; -&quot;, TEXT(StageName)) - 1)) &gt; 2,
+      NOT(AND(EC_Customer_Agrees_to_Discovery__c, EC_Begin_Shaping_VisionMatchd__c))
+    ),
+
+    /* s3 missing */
+    AND(
+      VALUE(LEFT(TEXT(PRIORVALUE(StageName)), FIND(&quot; -&quot;, TEXT(PRIORVALUE(StageName))) - 1)) &lt;= 3,
+      VALUE(LEFT(TEXT(StageName) ,FIND(&quot; -&quot;, TEXT(StageName) ) - 1)) &gt; 3,
+      NOT(AND(EC_Key_Stakeholders_Identified__c, EC_Customer_Agrees_to_Fit_POC__c, EC_Initial_Mutual_Plan_Built__c))
+    ),
+
+    /* s4 missing */
+    AND(
+      VALUE(LEFT(TEXT(PRIORVALUE(StageName)), FIND(&quot; -&quot;, TEXT(PRIORVALUE(StageName))) - 1)) &lt;= 4,
+      VALUE(LEFT(TEXT(StageName) ,FIND(&quot; -&quot;, TEXT(StageName) ) - 1)) &gt; 4,
+      NOT(AND(EC_Technical_Win_Confirmed__c, EC_Power_Agrees_to_VisionMatchd__c))
+    ),
+
+    /* s5 missing */
+    AND(
+      VALUE(LEFT(TEXT(PRIORVALUE(StageName)), FIND(&quot; -&quot;, TEXT(PRIORVALUE(StageName))) - 1)) &lt;= 5,
+      VALUE(LEFT(TEXT(StageName) , FIND(&quot; -&quot;, TEXT(StageName) ) - 1)) &gt; 5,
+      NOT(AND(EC_EB_Receives_Proposal__c, EC_Customer_Articulates_Why_Quest_WhyNow__c))
+    ),
+
+    /* s6 missing*/
+    AND(
+      VALUE(LEFT(TEXT(PRIORVALUE(StageName)), FIND(&quot; -&quot;, TEXT(PRIORVALUE(StageName))) - 1)) &lt;= 6,
+      VALUE(LEFT(TEXT(StageName) , FIND(&quot; -&quot;, TEXT(StageName) ) - 1)) &gt; 6,
+      NOT(AND(EC_Customer_Receives_FinalApprovedQuote__c, EC_PO_Paperwork_Received__c))
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>Please complete all exit criteria before advancing to the next stage. Skipping stages is only permitted when all prior exit criteria have been met.</errorMessage>
+</ValidationRule>

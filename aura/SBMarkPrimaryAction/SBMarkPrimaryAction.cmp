@@ -1,0 +1,44 @@
+<!--
+ - Created by hmudunuri on 7/14/20.
+ -->
+
+<aura:component description="SBMarkPrimaryAction" implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" controller="SBMarkPrimaryActionCtrl">
+
+    <!-- context record Id attribute -->
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="oppId" type="String" />
+
+
+    <!-- onload event handler -->
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+
+    <!-- boolean attribute to drive the spinner -->
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+
+    <!-- LDS attributes -->
+    <aura:attribute name="record" type="Object" />
+    <aura:attribute name="quoteRecord" type="Object" />
+    <aura:attribute name="fields" type="String[]" default="['Id',Name','SBQQ__Opportunity2__c']" />
+    <aura:handler name="change" value="{!v.fields}" action="{!c.fieldsChange}"/>
+
+    <!-- Handling it onchange of attribute instead
+on init because force:recorddata isn't fetching data onload-->
+
+    <aura:handler name="change" value="{!v.quoteRecord}"
+                  action="{!c.onsimpleRecordAttrChange}"/>
+
+    <force:recordData recordId="{!v.recordId}"
+
+                      targetRecord="{!v.record}"
+
+                      targetFields="{!v.quoteRecord}"
+
+                      fields="Id, Name, SBQQ__Opportunity2__c "/>
+
+
+    <!-- condition spinner  -->
+    <aura:if isTrue="{!v.showSpinner}">
+        <lightning:spinner variant="brand" size="large" aura:id="serverSpinner" style="position: initial !important;"/>
+    </aura:if>
+
+</aura:component>

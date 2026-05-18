@@ -1,0 +1,110 @@
+<!--
+  @description       : 
+  @author            : Yurii Pinchuk
+  @group             : 
+  @last modified on  : 03-01-2021
+  @last modified by  : Yurii Pinchuk
+  Modifications Log 
+  Ver   Date         Author          Modification
+  1.0   02-24-2021   Yurii Pinchuk   Initial Version
+-->
+<apex:page standardController="Draft_Revenue_Events__c" 
+  recordSetVar="prestages" 
+  extensions="QSI_CreatePrestageController" 
+  lightningStylesheets="true" 
+  action="{!runCreatePrestageBatch}">
+    <script>
+    	function rerenderApexFunc(){
+        	getProjectsRefresh();
+        }
+    
+    	var timer;
+    	function runGenerateEvents(btnEvent){
+       		console.log('Run Generate Events');
+            var generateButton = btnEvent;
+            generateButton.value = 'Generating...';
+            generateButton.disabled = true;
+            clearTimeout(timer);
+            timer = setTimeout(()=>{generateEvts()}, 700);
+        }
+    </script>
+    
+    
+    <style>
+        .input-label{
+            text-align: left;
+            width: 30%;
+        }
+        
+        .errorMsg{
+            margin-top:10px; 
+            font-weight:bold;
+        }
+        
+        .pageTitle{
+        	font-weight: bold; 
+            font-size:20px; 
+            padding:15px;
+        }
+        
+        .inputsContainer{
+        	width: 30%; 
+            display:inline-block; 
+            margin-left:15%;
+        }
+        
+        .btnContainer{
+        	width: 20%; 
+            display:inline-block; 
+            vertical-align:top;
+        }
+       
+        td{
+        	padding-bottom:15px;
+        }
+    </style>
+    
+    <apex:form >
+      <apex:actionFunction action="{!refreshFilter}" name="getProjectsRefresh"/>
+      <apex:actionFunction action="{!generateEvents}" name="generateEvts"/>
+    	<div style="background-color: white;">
+        <p class="pageTitle">Generate Draft Revenue Events</p>
+        <div class="float-container">
+          <div class="inputsContainer">
+              <table>
+                <tr>
+                  <td class="input-label">Region:</td>
+                  <td><apex:inputField style="width:100%" id="Region" label="Region" onchange="rerenderApexFunc()" value="{!project.pse__Region__c}"/></td>
+                </tr>
+                <tr>
+                  <td class="input-label">Legal Entity:</td>
+                  <td>
+                    <apex:selectList style="width:100%" id="Legal_Entity" value="{!chosenEntity}" onchange="rerenderApexFunc()" size="1">
+                      <apex:selectOptions value="{!LegalEntities}"/>
+                    </apex:selectList>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="input-label">Category:</td>
+                  <td>
+                    <apex:selectList style="width:100%" id="Proj_Category" onchange="rerenderApexFunc()" value="{!chosenCategory}" size="1">
+                      <apex:selectOptions value="{!ProjectCategories}"/>
+                    </apex:selectList>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="input-label">Project:</td>
+                  <td><apex:inputField style="width:100%" id="Project" onchange="rerenderApexFunc()" value="{!project.pse__Parent_Project__c}"/></td>
+                </tr>
+              </table>
+          </div>
+          <div class="btnContainer">
+            <div>
+              <apex:commandButton disabled="{!disableGenerateButton}" onclick="runGenerateEvents(this)" value="Generate"/>
+              <apex:outputText rendered="{!displayNoProjectError}"> <p class="errorMsg"> No projects could be found with the criteria entered</p></apex:outputText>
+            </div>
+          </div>
+        </div>
+      </div>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Convert_Lead</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Convert Lead</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/apex.js&quot;)}
+var strLeadStatus=&quot;{!Lead.Status}&quot;;
+
+//add by Link (hiSoft)
+var flag = 0;
+var strLeadCountry = &quot;{!Lead.Country__c}&quot;;
+if(!{!BEGINS( Lead.OwnerId , &apos;005&apos;)}){
+     flag = 1;
+     alert(&quot;Please change Lead Owner to User.&quot;);
+}
+
+var phone = &quot;{!Lead.Phone}&quot;; 
+phone = phone.replace(/[^\d]/g,&quot;&quot;); 
+if((phone.length &lt; 10) &amp;&amp; (&quot;{!Lead.Country__c}&quot;== &quot;United States&quot; || &quot;{!Lead.Country__c}&quot;== &quot;Canada&quot; )){ 
+flag = 1; 
+alert(&quot;Phone number must be at least 10 characters if country is United States or Canada&quot;); 
+}
+
+if(strLeadCountry  == &quot;&quot;){    
+flag = 1;
+alert(&quot;Please select a Country.&quot;); 
+}else{      
+if(strLeadCountry == &quot;United States&quot; ||  strLeadCountry  == &quot;Canada&quot; || strLeadCountry  == &quot;Australia&quot; || strLeadCountry == &quot;Mexico&quot;){            
+if({!ISBLANK( Lead.City__c )} || {!ISBLANK( Lead.Street__c)} || {!ISBLANK( Lead.State__c)} ){
+flag = 1;                  
+alert(&quot;Please enter City, Postal Code, State/Province and Street. If your Country is United States, Canada, Mexico or Australia.&quot;);           
+}        
+}else{
+     if({!ISBLANK( Lead.City__c )} || {!ISBLANK( Lead.Street__c)}){
+          flag = 1;                  
+          alert(&quot;Please enter City,Postal Code and Street&quot;);           
+     }  
+}
+}
+
+//add by Link (hiSoft) end
+
+//alert(strLeadStatus);
+if(strLeadStatus==&quot;Accept&quot;)
+{
+if(flag == 0){
+      window.top.location.href=&quot;/apex/existingRecords?accName=&quot;+&quot;{!Lead.Company}&quot;+&quot;&amp;accEmail=&quot;+&quot;{!Lead.Email}&quot;+&quot;&amp;leadId=&quot;+&quot;{!Lead.Id}&quot;;
+}
+}
+else
+{
+ alert(&quot;Please change the Lead Status to Accept&quot; );
+}</url>
+</WebLink>

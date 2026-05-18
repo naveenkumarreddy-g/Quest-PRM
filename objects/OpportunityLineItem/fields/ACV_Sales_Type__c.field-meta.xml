@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACV_Sales_Type__c</fullName>
+    <description>Automated field to determine the sales booking categorization. Twinned from Quote Line.</description>
+    <inlineHelpText>Automated field to determine the sales booking categorization. Twinned from Quote Line.</inlineHelpText>
+    <label>ACV - Sales Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>Upsell</fullName>
+                <default>false</default>
+                <label>Upsell</label>
+            </value>
+            <value>
+                <fullName>Cross Sell</fullName>
+                <default>false</default>
+                <label>Cross Sell</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

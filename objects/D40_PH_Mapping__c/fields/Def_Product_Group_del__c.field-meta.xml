@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Def_Product_Group_del__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Def Product Group</label>
+    <referenceTo>Product_Group__c</referenceTo>
+    <relationshipLabel>D40 PH Mappings</relationshipLabel>
+    <relationshipName>D40_PH_Mappings_del</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

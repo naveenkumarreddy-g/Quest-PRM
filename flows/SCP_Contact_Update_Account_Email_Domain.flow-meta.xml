@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Contact_Email_Domain</name>
+        <label>Assign Contact Email Domain</label>
+        <locationX>182</locationX>
+        <locationY>455</locationY>
+        <assignmentItems>
+            <assignToReference>varContactEmailDomain</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.SCP_Email_Domain__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Account_Email_Domain_Blank</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Original_MS_Picklist_Values</name>
+        <label>Original MS Picklist Values</label>
+        <locationX>182</locationX>
+        <locationY>335</locationY>
+        <assignmentItems>
+            <assignToReference>varOriginalPicklistValues</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account.SCP_Account_Email_Domain_text__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Contact_Email_Domain</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Updated_MS_Picklist_Value</name>
+        <label>Updated MS Picklist Value</label>
+        <locationX>314</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>varUpdatedPicklistValue</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varOriginalPicklistValues</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varUpdatedPicklistValue</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varUpdatedPicklistValue</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varContactEmailDomain</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Does_Email_Domain_Already_Exist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Updated_MS_Picklist_Value_0</name>
+        <label>Updated MS Picklist Value</label>
+        <locationX>50</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>varUpdatedPicklistValue</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varContactEmailDomain</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Does_Email_Domain_Already_Exist</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Account_Email_Domain_Blank</name>
+        <label>Account Email Domain Blank?</label>
+        <locationX>182</locationX>
+        <locationY>575</locationY>
+        <defaultConnector>
+            <targetReference>Updated_MS_Picklist_Value</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.SCP_Account_Email_Domain_text__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Updated_MS_Picklist_Value_0</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Does_Email_Domain_Already_Exist</name>
+        <label>Does Email Domain Already Exist?</label>
+        <locationX>182</locationX>
+        <locationY>911</locationY>
+        <defaultConnector>
+            <targetReference>Update_Account_Email_Domain</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varOriginalPicklistValues</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>varContactEmailDomain</elementReference>
+                </rightValue>
+            </conditions>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>formulaEmailDomain</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE({!$Record.Email}, LEFT({!$Record.Email}, FIND(&quot;@&quot;, {!$Record.Email})), NULL)</expression>
+    </formulas>
+    <interviewLabel>SCP - Contact - Update Account Email Domain {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCP - Contact - Update Account Email Domain</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Account_Email_Domain</name>
+        <label>Update Account Email Domain</label>
+        <locationX>314</locationX>
+        <locationY>1031</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>SCP_Account_Email_Domain_text__c</field>
+            <value>
+                <elementReference>varUpdatedPicklistValue</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Original_MS_Picklist_Values</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND(
+ISNEW(),
+NOT(ISBLANK({!$Record.Email}))
+),
+ISCHANGED({!$Record.Email}),
+NOT(ISBLANK({!$Record.Email}))
+)</filterFormula>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <name>varContactEmailDomain</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varOriginalPicklistValues</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varUpdatedPicklistValue</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

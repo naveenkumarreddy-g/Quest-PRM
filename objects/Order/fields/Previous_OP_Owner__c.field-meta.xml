@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Previous_OP_Owner__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Save the previous OP owner incase the auto book has been turned off or the user has changed from the user who created the order</description>
+    <label>Previous OP Owner</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Orders1</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

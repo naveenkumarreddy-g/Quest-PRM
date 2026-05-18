@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Abonnement</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Abonnements</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Messaging System Subscription Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Détails d&apos;implémentation</label>
+            <section>Implementation Details</section>
+        </sections>
+        <sections>
+            <label>Détails d&apos;acheminement</label>
+            <section>Routing Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de l&apos;abonnement</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <webLinks>
+        <label><!-- DeepClone --></label>
+        <name>fferpcore__DeepClone</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Export --></label>
+        <name>fferpcore__Export</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ExportList --></label>
+        <name>fferpcore__ExportList</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SubscriptionActivateLinkControl --></label>
+        <name>fferpcore__SubscriptionActivateLinkControl</name>
+    </webLinks>
+</CustomObjectTranslation>

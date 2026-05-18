@@ -1,0 +1,453 @@
+<aura:component controller="SBLicenceTransferController" implements="force:appHostable,lightning:isUrlAddressable,lightning:actionOverride,flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global">
+    
+    <aura:attribute name="sourceAssetObj" type="Asset" default="{'sobjectType':'Asset','AccountId': ''}"/>
+    <aura:attribute name="targetAssetObj" type="Asset" default="{'sobjectType':'Asset','AccountId': ''}"/>
+
+    <aura:attribute name="productFamilyObj" type="Asset" default="{'sobjectType':'Product2','Family': ''}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:attribute name="IsSpinner" type="Boolean" default="false"/>
+
+    <aura:attribute name="selectedTab" type="String" default="Entitlement"/> 
+
+    <aura:attribute name="assetColumns" type="List"/>
+    <aura:attribute name="subscriptionColumns" type="List"/>
+    <aura:attribute name="contractColumns" type="List"/>
+    <aura:attribute name="entitilmentsColumns" type="List"/>
+
+    <aura:attribute name="entitilmentsColumnsForUpdate" type="List"/>
+    <aura:attribute name="assetColumnsForUpdate" type="List"/>
+    <aura:attribute name="subscriptionColumnsForUpdate" type="List"/>
+    
+    <aura:attribute name="assetsData" type="Object"/>
+    <aura:attribute name="subscriptionData" type="Object"/>
+    <aura:attribute name="contractData" type="Object"/>
+    <aura:attribute name="entitlementData" type="Object"/>
+    <aura:attribute name="entitlementDataForUpdate" type="Object"/> 
+    <aura:attribute name="assetDataForUpdate" type="Object"/> 
+    <aura:attribute name="subscriptionDataForUpdate" type="Object"/> 
+    
+    <aura:attribute name="hasData" type="Boolean" default="false"/>
+
+    <aura:attribute name="selectedAssets" type="Object"/>
+    
+    <aura:attribute name="isLoading" type="Boolean" default="true"/>
+    <aura:attribute name="assetsLoading" type="Boolean" default="false"/>
+    
+    <aura:attribute name="searchAssetNameText" type="String"/>
+    <aura:attribute name="searchSubscriptionNoText" type="String"/>
+    <aura:attribute name="searchProductCodeText" type="String"/>
+    <aura:attribute name="searchProductGroupText" type="String"/>
+   
+
+    <aura:attribute name="isOpen" type="boolean" default="false" />
+    <aura:attribute name="isEntitlementOpen" type="boolean" default="false" />
+    <aura:attribute name="isAssetOpen" type="boolean" default="false" />
+    <aura:attribute name="isSubscriptionOpen" type="boolean" default="false" />
+
+    <aura:attribute name="hasComponentAccess" type="Boolean" default="false"/>
+    <aura:attribute name="noComponentAccessMsg" type="Boolean" default="false"/>
+
+    <aura:attribute name="updatableRecordList" type="List"/>
+    <aura:attribute name="recordsUpdated" type="Integer" default="0"/>
+    <aura:attribute name="recordsProcessed" type="Integer" default="0"/>
+    <aura:attribute name="batchSize" type="Integer" default="5"/>
+
+    <aura:attribute name="resetDatatable" type="Boolean" default="true"/>
+
+    <aura:if isTrue="{! v.noComponentAccessMsg}">
+        <div style="background: white;padding: 10px;">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_12-of-12 no-cmp-access">
+                    You do not have access to this feature. Please Contact your System administrator.
+                </div>
+            </div>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{! v.hasComponentAccess}">
+
+        <div style="background: white;padding: 10px;">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_6-of-12">
+                    <lightning:recordEditForm objectApiName="Asset">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1">
+                                <div class="slds-p-bottom_small slds-p-left_x-small field_title">
+                                    Select Account
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_2-of-4 account-search">
+                                <lightning:inputField  fieldName="AccountId" value="{!v.sourceAssetObj.AccountId}" onchange="{!c.handleSourceAccount}"/> 
+                            </div>
+                        </div>
+                    </lightning:recordEditForm>
+                </div>
+
+                <div class="slds-col slds-size_6-of-12">
+
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_4-of-4">
+                                    <div onkeyup="{! c.handleSearchAssetNameTextKeyUp }">
+                                        <lightning:input
+                                            aura:id="searchAssetNameText"
+                                            name="searchAssetNameText"
+                                            label="Asset/Entitlement Name"
+                                            type="search"
+                                            placeholder="Search for Asset/Entitlement Name ..."
+                                            value="{!v.searchAssetNameText}"             
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_x-small">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_4-of-4">
+                                    <div onkeyup="{! c.handleSearchSubscriptionNoTextKeyUp }">
+                                        <lightning:input
+                                            aura:id="searchSubscriptionNoText"
+                                            name="searchSubscriptionNoText"
+                                            label="Subscription Name"
+                                            type="search"
+                                            placeholder="Search for Subscription Name ..."
+                                            value="{!v.searchSubscriptionNoText}"             
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slds-grid slds-wrap" style="padding-top: .5rem;">
+                        <div class="slds-col slds-size_1-of-2">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_4-of-4">
+                                    <div onkeyup="{! c.handleSearchProductCodeTextKeyUp }">
+                                        <lightning:input
+                                            aura:id="searchProductCodeText"
+                                            name="searchProductCodeText"
+                                            label="Product Code"
+                                            type="search"
+                                            placeholder="Search for Product Code ..."
+                                            value="{!v.searchProductCodeText}"             
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_x-small">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_4-of-4">
+                                    <div onkeyup="{! c.handleSearchProductGroupTextKeyUp }">
+                                        <lightning:input
+                                            aura:id="searchProductGroupText"
+                                            name="searchProductGroupText"
+                                            label="Product Group"
+                                            type="search"
+                                            placeholder="Search for Product Group ..."
+                                            value="{!v.searchProductGroupText}"             
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                        
+                    <div class="slds-grid slds-wrap" style="padding-top: .5rem;">
+                        <div class="slds-col slds-size_1-of-1 slds-p-left_x-small">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_4-of-4">
+                                    <lightning:recordEditForm objectApiName="Product2">
+                                        <div class="slds-grid slds-wrap">
+                                            <div class="slds-col slds-size_4-of-4">
+                                                <lightning:inputField  fieldName="Family" value="{!v.productFamilyObj.Family}" onchange="{!c.handleProductFamily}"/> 
+                                            </div>
+                                        </div>
+                                    </lightning:recordEditForm>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_6-of-12">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-grow-none ">
+                            <lightning:input type="toggle" label="" aura:id="account-hierarchy" name="accountHierarchy" messageToggleActive="On" messageToggleInactive="Off" onchange="{!c.handleAccountHierarchy}"/>
+                        </div>
+                        <div class="slds-col slds-size_9-of-12 slds-p-left_medium field_title">
+                            Include Licence from Account Hierarchy
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_6-of-12">
+                
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_4-of-12 field_title" style="padding-top: 1.5rem;">
+                            Created Date (Range)
+                        </div> 
+                        <div class="slds-col slds-size_4-of-12">
+                            <lightning:input  aura:id="start-date" type="date" name="startDate" label="Start Date" onchange="{!c.handleStartDate}"/>
+                        </div>
+                        <div class="slds-col slds-size_4-of-12 slds-p-left_x-small">
+                            <lightning:input  aura:id="end-date" type="date" name="endDate" label="End Date" onchange="{!c.handleStartDate}"/>
+                        </div>
+                    </div>
+                </div>  
+            </div>
+            <div class="slds-grid slds-wrap slds-p-top_x-small">
+                <div class="slds-col slds-size_12-of-12" style="text-align:right;">
+                    <button class="slds-button slds-button_brand" onclick="{!c.handleApplyFilter}">Search</button>
+                </div>
+            </div>   
+
+            <div class="slds-grid slds-wrap slds-p-top_x-small">
+                <div class="slds-col slds-size_12-of-12">
+                    <lightning:tabset selectedTabId="Entitlements">
+                        <lightning:tab label="Assets" id="Assets" onactive="{!c.handleAssetTab}">
+
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-1">
+                                    <div class="slds-m-top_x-small table-container" style="height: 300px">
+                                        <lightning:datatable columns="{!v.assetColumns}"
+                                                                data="{!v.assetsData}"
+                                                                keyField="id"
+                                                                resizeColumnDisabled="true"
+                                                                onrowselection="{! c.updateSelectedRow }"
+                                                            />
+                                        <aura:if isTrue="{! !v.hasData}">
+                                            <div class="no-asset">
+                                                No Assets
+                                            </div>
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.IsSpinner}">
+                                            <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>  
+                            
+                        </lightning:tab>
+                        <lightning:tab label="Subscriptions" id="Subscriptions" onactive="{!c.handleSubscriptionTab}">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-1">
+                                    <div class="slds-m-top_x-small" style="height: 300px">
+                                        <lightning:datatable columns="{!v.subscriptionColumns}"
+                                                                data="{!v.subscriptionData}"
+                                                                keyField="id"
+                                                                resizeColumnDisabled="true"
+                                                                onrowselection="{! c.updateSelectedRow }"
+                                                            />
+                                        <aura:if isTrue="{! !v.hasData}">
+                                            <div class="no-asset">
+                                                No Subscriptions
+                                            </div>
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.IsSpinner}">
+                                            <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>  
+                        </lightning:tab>
+                   
+                        <lightning:tab label="Entitlements" id="Entitlements" onactive="{!c.handleEntitlementTab}">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-1">
+                                    <div class="slds-m-top_x-small" style="height: 300px">
+                                        <lightning:datatable columns="{!v.entitilmentsColumns}"
+                                                                data="{!v.entitlementData}"
+                                                                keyField="id"
+                                                                resizeColumnDisabled="true"
+                                                                onrowselection="{! c.updateSelectedRow }"
+                                                            />
+                                        <aura:if isTrue="{! !v.hasData}">
+                                            <div class="no-asset">
+                                                No Entitlements
+                                            </div>
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.IsSpinner}">
+                                            <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>  
+                        </lightning:tab>
+                    </lightning:tabset>
+                </div>
+            </div>
+
+            <div class="slds-grid slds-wrap slds-p-top_x-small">
+                <div class="slds-col slds-size_12-of-12">
+                    <button class="slds-button slds-button_brand" onclick="{!c.handleUpdateLicence}">Open For Edit</button>
+                </div>
+            </div>   
+
+        </div>
+
+        
+        <aura:if isTrue="{! v.resetDatatable}">
+
+            <!--Entitilement Update -->
+            <div class="{!v.isEntitlementOpen ? '' : 'slds-hide'}">
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+                    <div class="slds-modal__container" style="width: 100%;display:block !important;">
+                        
+                        <header class="slds-modal__header">
+                            <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                                Licence Update
+                            </h2>
+                            <button class="slds-button slds-button--icon-inverse slds-modal__close" onclick="{!c.hideModal}">
+                                <lightning:icon iconName="utility:close" size="small" variant="bare"/>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                        </header>
+
+                        <div class="slds-modal__content slds-p-around_medium" style="height: 25rem;max-height: auto;position: relative;top: 0%;max-height: fit-content;" id="modal-content-id-1">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-1">
+                                    <div class="slds-m-top_x-small" style="height: 300px">
+                                        <lightning:datatable columns="{!v.entitilmentsColumnsForUpdate}"
+                                                                data="{!v.entitlementDataForUpdate}"
+                                                                keyField="id"
+                                                                resizeColumnDisabled="true"
+                                                                hideCheckboxColumn="true"
+                                                                onsave="{! c.handleSaveLicenceUpdate }"
+                                                            />
+                                        <aura:if isTrue="{! !v.hasData}">
+                                            <div class="no-asset">
+                                                No Licence
+                                            </div>
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.IsSpinner}">
+                                            <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>  
+                        </div>
+
+                        <!--
+                            <footer class="slds-modal__footer">
+                                <button class="slds-button slds-button_neutral" onclick="{!c.hideModal}">Cancel</button>
+                                <button class="slds-button slds-button_brand" onclick="{!c.handleUpdateLicenceModalAction}">Update Licence</button>
+                            </footer>
+                        -->
+                    </div>
+                </section>  
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </div>
+
+            <!--Asset Update -->
+            <div class="{!v.isAssetOpen ? '' : 'slds-hide'}">
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+                    <div class="slds-modal__container" style="width: 100%;display:block !important;">
+                        
+                        <header class="slds-modal__header">
+                            <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                                Licence Update
+                            </h2>
+                            <button class="slds-button slds-button--icon-inverse slds-modal__close" onclick="{!c.hideModal}">
+                                <lightning:icon iconName="utility:close" size="small" variant="bare"/>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                        </header>
+
+                        <div class="slds-modal__content slds-p-around_medium" style="height: 25rem;max-height: auto;position: relative;top: 0%;max-height: fit-content;" id="modal-content-id-1">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-1">
+                                    <div class="slds-m-top_x-small" style="height: 300px">
+                                        <lightning:datatable columns="{!v.assetColumnsForUpdate}"
+                                                                data="{!v.assetDataForUpdate}"
+                                                                keyField="id"
+                                                                resizeColumnDisabled="true"
+                                                                hideCheckboxColumn="true"
+                                                                onsave="{! c.handleSaveLicenceUpdate }"
+                                                            />
+                                        <aura:if isTrue="{! !v.hasData}">
+                                            <div class="no-asset">
+                                                No Licence
+                                            </div>
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.IsSpinner}">
+                                            <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>  
+                        </div>
+
+                        <!--
+                            <footer class="slds-modal__footer">
+                                <button class="slds-button slds-button_neutral" onclick="{!c.hideModal}">Cancel</button>
+                                <button class="slds-button slds-button_brand" onclick="{!c.handleUpdateLicenceModalAction}">Update Licence</button>
+                            </footer>
+                        -->
+                    </div>
+                </section>  
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </div>
+
+            <!--Entitilement Update -->
+            <div class="{!v.isSubscriptionOpen ? '' : 'slds-hide'}">
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+                    <div class="slds-modal__container" style="width: 100%;display:block !important;">
+                        
+                        <header class="slds-modal__header">
+                            <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                                Licence Update
+                            </h2>
+                            <button class="slds-button slds-button--icon-inverse slds-modal__close" onclick="{!c.hideModal}">
+                                <lightning:icon iconName="utility:close" size="small" variant="bare"/>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                        </header>
+
+                        <div class="slds-modal__content slds-p-around_medium" style="height: 25rem;max-height: auto;position: relative;top: 0%;max-height: fit-content;" id="modal-content-id-1">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-size_1-of-1">
+                                    <div class="slds-m-top_x-small" style="height: 300px">
+                                        <lightning:datatable columns="{!v.subscriptionColumnsForUpdate}"
+                                                                data="{!v.subscriptionDataForUpdate}"
+                                                                keyField="id"
+                                                                resizeColumnDisabled="true"
+                                                                hideCheckboxColumn="true"
+                                                                onsave="{! c.handleSaveLicenceUpdate }"
+                                                            />
+                                        <aura:if isTrue="{! !v.hasData}">
+                                            <div class="no-asset">
+                                                No Licence
+                                            </div>
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.IsSpinner}">
+                                            <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                                        </aura:if>
+                                    </div>
+                                </div>
+                            </div>  
+                        </div>
+
+                        <!--
+                            <footer class="slds-modal__footer">
+                                <button class="slds-button slds-button_neutral" onclick="{!c.hideModal}">Cancel</button>
+                                <button class="slds-button slds-button_brand" onclick="{!c.handleUpdateLicenceModalAction}">Update Licence</button>
+                            </footer>
+                        -->
+                    </div>
+                </section>  
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </div>
+        </aura:if>
+    </aura:if>
+    
+            
+</aura:component>

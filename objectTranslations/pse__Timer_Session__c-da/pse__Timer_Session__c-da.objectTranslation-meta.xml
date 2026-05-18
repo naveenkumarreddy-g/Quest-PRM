@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>Timer session</value>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>false</plural>
+        <value>Timer session</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>Timer session</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>Timer sessioner</value>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>true</plural>
+        <value>Timer sessioner</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>Timer sessioner</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Timer Session Layout</layout>
+        <sections>
+            <label>Brugerdefinerede links</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Navn på timersession</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Timer session can only have one currently running timer session event. --></errorMessage>
+        <name>pse__One_Running_Timer_Event_Per_Session</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot change the User associated with a Timer Session. --></errorMessage>
+        <name>pse__User_Field_Is_Constant</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- User is a required field. --></errorMessage>
+        <name>pse__User_Field_Required</name>
+    </validationRules>
+</CustomObjectTranslation>

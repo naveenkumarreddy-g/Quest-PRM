@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Audit_is_completed_with_0_findings</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( NOT( ISBLANK( Opportunity__c ) ) , ISPICKVAL( Project_Phase__c , &apos;Completed&apos;) , Compliance_Audit_Findings_Total__c  = 0)</errorConditionFormula>
+    <errorMessage>If the Audit is completed with $0 findings, please remove the Compliance number from the Opportunity record and remove the opportunity from this record.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>SCP - Knowledge Article Creation Date</label>
+    <protected>false</protected>
+    <values>
+        <field>How_is_this_record_used__c</field>
+        <value xsi:type="xsd:string">Tim I - SCP1-2782 - This record enables the record-triggered flow &apos;SCP - Knowledge - Set Article Creation Date&apos;. This flow will set the Knowledge.Article_Creation_Date__c datetime field to the createdate field when a new Knowledge Article is created. Disable this if you want to bulk upload Articles and want to manually set their origination date.</value>
+    </values>
+    <values>
+        <field>SCP_Turn_on_Feature__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+</CustomMetadata>

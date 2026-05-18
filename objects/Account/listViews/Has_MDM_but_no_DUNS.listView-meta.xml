@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_MDM_but_no_DUNS</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>D_B_DUNS_Number__c</columns>
+    <columns>MDM_ID__c</columns>
+    <columns>ACCOUNT.SITE</columns>
+    <columns>ACCOUNT.TYPE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>MDM_ID__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>D_B_DUNS_Number__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>notEqual</operation>
+        <value>binte</value>
+    </filters>
+    <label>Has MDM but no DUNS</label>
+    <sharedTo>
+        <group>CRM_Admin_Team</group>
+    </sharedTo>
+</ListView>

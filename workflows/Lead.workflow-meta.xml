@@ -1,0 +1,695 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Email_alert_for_SNWL_Partner_Reg_Approved</fullName>
+        <description>Email alert for SNWL Partner Reg Approved</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Partner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>SNWL_Deal_Reg_Partner_Reg/SNWL_Partner_Reg_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_alert_for_SNWL_Partner_Registration_Confirmation</fullName>
+        <description>Email alert for SNWL Partner Registration Confirmation.</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Email</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>noreply@sonicwall.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SNWL_Deal_Reg_Partner_Reg/SNWL_Partner_Reg_Confirmation</template>
+    </alerts>
+    <alerts>
+        <fullName>Lead_Assignment_Alert</fullName>
+        <description>Lead Assignment Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>sales@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Leads_New_assignment_notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_New_Deal_Reg_APJ</fullName>
+        <ccEmails>PartnerCircle.APJDealReg@quest.com</ccEmails>
+        <description>QPC New Deal Reg APJ</description>
+        <protected>false</protected>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_New_Deal_Registration_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_New_Deal_Reg_EMEA</fullName>
+        <ccEmails>PartnerCircle.EMEADealReg@quest.com</ccEmails>
+        <description>QPC New Deal Reg EMEA</description>
+        <protected>false</protected>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_New_Deal_Registration_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_New_Deal_Reg_LATAM</fullName>
+        <ccEmails>PartnerCircle.LATAMDealReg@quest.com</ccEmails>
+        <description>QPC New Deal Reg LATAM</description>
+        <protected>false</protected>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_New_Deal_Registration_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_New_Deal_Reg_NAM</fullName>
+        <ccEmails>PartnerCircle.NAMDealReg@quest.com</ccEmails>
+        <description>QPC New Deal Reg NAM</description>
+        <protected>false</protected>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_New_Deal_Registration_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Pending_Deal_Reg_Update_APJ</fullName>
+        <ccEmails>PartnerCircle.APJDealReg@quest.com</ccEmails>
+        <description>QPC Pending Deal Reg Update APJ</description>
+        <protected>false</protected>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Pending_Deal_Reg_Update_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Pending_Deal_Reg_Update_EMEA</fullName>
+        <ccEmails>PartnerCircle.EMEADealReg@quest.com</ccEmails>
+        <description>QPC Pending Deal Reg Update EMEA</description>
+        <protected>false</protected>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Pending_Deal_Reg_Update_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Pending_Deal_Reg_Update_LATAM</fullName>
+        <ccEmails>PartnerCircle.LATAMDealReg@quest.com</ccEmails>
+        <description>QPC Pending Deal Reg Update LATAM</description>
+        <protected>false</protected>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Pending_Deal_Reg_Update_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Pending_Deal_Reg_Update_NAM</fullName>
+        <ccEmails>PartnerCircle.NAMDealReg@quest.com</ccEmails>
+        <description>QPC Pending Deal Reg Update NAM</description>
+        <protected>false</protected>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Pending_Deal_Reg_Update_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>SNWL_Deal_Reg_Approved_email_alert</fullName>
+        <description>SNWL Deal Reg Approved email alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Partner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>noreply@sonicwall.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SNWL_Deal_Reg_Partner_Reg/SNWL_Deal_Reg_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>SNWL_Deal_Reg_Rejected_email_alert</fullName>
+        <description>SNWL Deal Reg Rejected email alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Partner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>noreply@sonicwall.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SNWL_Deal_Reg_Partner_Reg/SNWL_Deal_Reg_Rejected</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_email_to_Partner_email</fullName>
+        <description>Send email to Partner email</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Partner_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>noreply@sonicwall.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SNWL_Deal_Reg_Partner_Reg/SNWL_Deal_Reg_Confirmation</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Change_Lead_Status_to_New</fullName>
+        <field>Status</field>
+        <literalValue>New</literalValue>
+        <name>Change Lead Status to New_deal_referral</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_CI</fullName>
+        <field>Skip_CI__c</field>
+        <literalValue>0</literalValue>
+        <name>Clear CI</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Insert_Default_Email_Lead</fullName>
+        <description>Insert default email when no email address is provided</description>
+        <field>Email</field>
+        <formula>SUBSTITUTE(FirstName , &quot; &quot;, &quot;&quot;)+&quot;.&quot;+ SUBSTITUTE(LastName , &quot; &quot;, &quot;&quot;)+&quot;-no.email@no-email.import&quot;</formula>
+        <name>Insert Default Email Lead</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Manual_Consent_By</fullName>
+        <description>Manual consent obtained by</description>
+        <field>Manual_Consent_By__c</field>
+        <formula>$User.Full_Name__c</formula>
+        <name>Manual Consent By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Manual_Consent_Date</fullName>
+        <description>Date Rep obtained customer consent to Opt-In</description>
+        <field>Opt_In_Date__c</field>
+        <formula>Today()</formula>
+        <name>Manual Consent Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Manual_Consent_Method</fullName>
+        <description>Method of Manual Consent</description>
+        <field>Opt_In_Method__c</field>
+        <formula>&quot;Rep Initiated&quot;</formula>
+        <name>Manual Consent Method</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Re_run_Territory_Assignment3</fullName>
+        <field>Run_Territory_Assignment__c</field>
+        <literalValue>1</literalValue>
+        <name>Re-run Territory Assignment3</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reason_Lead</fullName>
+        <field>Reason__c</field>
+        <literalValue>SMB-ScriptLogic</literalValue>
+        <name>Reason Lead</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>ReassignLeadToQueue</fullName>
+        <field>OwnerId</field>
+        <lookupValue>ReassignLeads</lookupValue>
+        <lookupValueType>Queue</lookupValueType>
+        <name>ReassignLeadToQueue</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SNWL_Clear_zip</fullName>
+        <description>Used to change the zip code to NULL if the lead is in a country that conflicts with DSG SFDC rules</description>
+        <field>PostalCode</field>
+        <name>SNWL - Clear zip</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SNWL_Clear_zip1</fullName>
+        <description>Used to change the zip code to NULL if the lead is in a country that conflicts with DSG SFDC rules.</description>
+        <field>Zip_Postal_Code__c</field>
+        <name>SNWL - Clear zip</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SNWL_T_C_Date</fullName>
+        <description>SNWL Temp Field: This field can be deleted once the Full SNWL Partner Program Goes Live on 2/1
+Used to record the DateTime the T&amp;Cs were created.</description>
+        <field>SNWL_T_C_Date__c</field>
+        <formula>NOW()</formula>
+        <name>SNWL T&amp;C Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SNWL_T_C_checkbox_update</fullName>
+        <description>When the T&amp;C date field is populated, update the T&amp;C checkbox to true.</description>
+        <field>SNWL_Terms_Conditions__c</field>
+        <literalValue>1</literalValue>
+        <name>SNWL T&amp;C checkbox update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SNWL_TempWF_PartnerReg</fullName>
+        <field>SNWL_Terms_Conditions__c</field>
+        <literalValue>1</literalValue>
+        <name>SNWL_TempWF_PartnerReg</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Sales_Accepted_Date</fullName>
+        <description>Set Sales Accepted Date to current date/time.</description>
+        <field>Sales_Accepted_Date__c</field>
+        <formula>Today()</formula>
+        <name>Set Sales Accepted Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_Lead</fullName>
+        <field>Status</field>
+        <literalValue>Reassign</literalValue>
+        <name>Status Lead</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Unassigned_Queue_Public_Sector_Leads</fullName>
+        <description>Moves Unassigned Queue Leads for Public Sector to Unassigned Queue Public Sector</description>
+        <field>OwnerId</field>
+        <lookupValue>Unassigned_Queue_Public_Sector_OLD</lookupValue>
+        <lookupValueType>Queue</lookupValueType>
+        <name>Unassigned Queue Public Sector Leads</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>UpdateLeadStatus</fullName>
+        <field>Status</field>
+        <literalValue>Oppty Created</literalValue>
+        <name>UpdateLeadStatus</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>UpdateReason</fullName>
+        <field>Reason__c</field>
+        <literalValue>Opportunity Created</literalValue>
+        <name>UpdateReason</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>UpdateRejectLeadStatus</fullName>
+        <field>Status</field>
+        <literalValue>Reject</literalValue>
+        <name>UpdateRejectLeadStatus</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Lead_Status_to_Accept</fullName>
+        <field>Status</field>
+        <literalValue>Accept</literalValue>
+        <name>Update Lead Status to Accept</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Postal_Prefix</fullName>
+        <field>Postal_Prefix__c</field>
+        <formula>IF( Country_Name__c = &apos;France&apos;, LEFT( Zip_Postal_Code__c , 2) , 
+IF( Country_Name__c = &apos;Germany&apos;, LEFT( Zip_Postal_Code__c , 2) , 
+IF( Country_Name__c = &apos;Sweden&apos;, LEFT( Zip_Postal_Code__c , 3) , 
+IF( AND(Country_Name__c = &apos;United Kingdom&apos;, OR( BEGINS(Zip_Postal_Code__c, &apos;EC&apos;), BEGINS(Zip_Postal_Code__c, &apos;WC&apos;) ) ), LEFT( Zip_Postal_Code__c , 3) , 
+IF( Country_Name__c = &apos;United Kingdom&apos;, LEFT( Zip_Postal_Code__c , 2) , 
+IF( Country_Name__c = &apos;Brazil&apos;, LEFT( Zip_Postal_Code__c , 3) , 
+IF( Country_Name__c = &apos;Belgium&apos;, LEFT( Zip_Postal_Code__c , 2) , 
+IF( Country_Name__c = &apos;Italy&apos;, LEFT( Zip_Postal_Code__c , 2) , 
+&apos;&apos;) ) ) ) ) ) ) )</formula>
+        <name>Update Postal Prefix</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Sales_Accepted_Flag</fullName>
+        <description>Update Sales Accepted Flag to be checked</description>
+        <field>Sales_Accepted__c</field>
+        <literalValue>1</literalValue>
+        <name>Check Sales Accepted Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Test_Field</fullName>
+        <field>Test_Update__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Test Field</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>rvee__AssignedToPartnerModified</fullName>
+        <field>rvpe__PartnerLastModifiedDate__c</field>
+        <name>Assigned to Partner Modified</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>rvee__AssignedToPartnerPending</fullName>
+        <field>rvpe__PartnerLeadAcceptance__c</field>
+        <literalValue>Pending</literalValue>
+        <name>Assigned to Partner Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>rvee__AssignedToPartnerTimestamp</fullName>
+        <field>rvpe__DateAssignedToPartner__c</field>
+        <formula>NOW()</formula>
+        <name>Assigned to Partner Timestamp</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>rvee__NotifyRVMemberReset</fullName>
+        <field>rvpe__NotifyRVMember__c</field>
+        <literalValue>0</literalValue>
+        <name>Notify RV Member Reset</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>update_deal_reg_record_type</fullName>
+        <field>RecordTypeId</field>
+        <lookupValue>Deal_Registration_Lead_Record_Type</lookupValue>
+        <lookupValueType>RecordType</lookupValueType>
+        <name>update deal reg record type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>update_partner_reg_record_type</fullName>
+        <field>RecordTypeId</field>
+        <lookupValue>Partner_Registration_Lead_Record_Type</lookupValue>
+        <lookupValueType>RecordType</lookupValueType>
+        <name>update partner reg record type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <outboundMessages>
+        <fullName>Deal_Registration_Denied_Outbound</fullName>
+        <apiVersion>38.0</apiVersion>
+        <endpointUrl>https://partners.quest.com/services/SFDC-DealRegistrationDenied.ashx</endpointUrl>
+        <fields>Id</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>sfdapi@software.dell.com.api</integrationUser>
+        <name>Deal Registration Denied Outbound</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>Notify_Partner_Outbound</fullName>
+        <apiVersion>37.0</apiVersion>
+        <endpointUrl>https://partners.quest.com/services/SFDC-LeadNotifyRVMember.ashx</endpointUrl>
+        <fields>Id</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>sfdapi@software.dell.com.api</integrationUser>
+        <name>Notify Partner Outbound</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <rules>
+        <fullName>Check Reject Status</fullName>
+        <actions>
+            <name>UpdateRejectLeadStatus</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>NOT($Profile.Name == &apos;Quest Partner Ops&apos;)&amp;&amp;  NOT($Profile.Name == &apos;Quest Sales Ops Admin&apos;) &amp;&amp; NOT($Profile.Name == &apos;System Administrator&apos;) &amp;&amp; NOT($Profile.Name == &apos;Business Sys Admin&apos;) &amp;&amp; ISCHANGED(Status) &amp;&amp; Text(PRIORVALUE(Status))==&quot;Reject&quot;</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Lead Assignment Notification</fullName>
+        <actions>
+            <name>Lead_Assignment_Alert</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <description>Alert user when a new lead for prospect has been assigned to him or her.</description>
+        <formula>AND(Lead_Owner_ID__r.Receive_Inbound_Lead_Notification__c = True,  NOT(ISPICKVAL(LeadSource, &quot;Sales Prospecting List&quot;)), ISPICKVAL( Lead_Owner_ID__r.UserType, &quot;Standard&quot;), OR(ISNEW(), ISCHANGED( OwnerId )))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Lead Status Updated</fullName>
+        <actions>
+            <name>Set_Sales_Accepted_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Sales_Accepted_Flag</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Check the Status of the Lead for specific values and update other fields accordingly.</description>
+        <formula>OR (ISPICKVAL(  Status  , &apos;Accept&apos;), ISPICKVAL(  Status  , &apos;Oppty Created&apos;))</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Manual Consent</fullName>
+        <actions>
+            <name>Manual_Consent_By</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Manual_Consent_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Manual_Consent_Method</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(  ISCHANGED(Email_Opt_In__c),  Email_Opt_In__c = true,  $Profile.Name &lt;&gt; &apos;DAPI&apos;, /*DAPI*/  $Profile.Name &lt;&gt; &apos;Marketing Admin&apos; /*Eloqua User*/  )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>ReassignLead</fullName>
+        <actions>
+            <name>ReassignLeadToQueue</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Lead.Status</field>
+            <operation>equals</operation>
+            <value>Reassign</value>
+        </criteriaItems>
+        <description>Lead is reassigned to Queue - Reassign Leads, when LeadStatus is Reassign.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Unassigned Deal Reg Routing</fullName>
+        <actions>
+            <name>Update_Test_Field</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Lead.CreatedDate</field>
+            <operation>greaterThan</operation>
+            <value>1/1/2014 8:00 AM</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.LeadSource</field>
+            <operation>equals</operation>
+            <value>Deal Registration</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.Status</field>
+            <operation>equals</operation>
+            <value>New</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.OwnerId</field>
+            <operation>equals</operation>
+            <value>Deal Reg Leads</value>
+        </criteriaItems>
+        <description>Edit/Save unassigned Deal Reg leads due to SFDC bug.</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Postal Prefix</fullName>
+        <actions>
+            <name>Update_Postal_Prefix</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Lead.Country_Name__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.PostalCode</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>This workflow sets postal prefix based on rules for certain countries.</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update deal reg Record Type</fullName>
+        <actions>
+            <name>update_deal_reg_record_type</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Lead.LeadSource</field>
+            <operation>equals</operation>
+            <value>Deal Registration</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>rvee__Assigned to Partner</fullName>
+        <actions>
+            <name>rvee__AssignedToPartnerModified</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>rvee__AssignedToPartnerPending</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>rvee__AssignedToPartnerTimestamp</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>(rvpe__IsDealRegistration__c == false) &amp;&amp; (ISNEW() || ISCHANGED(rvpe__RVMember__c)) &amp;&amp; (rvpe__RVMember__c != null)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>rvee__Deal Registration Denied</fullName>
+        <actions>
+            <name>Deal_Registration_Denied_Outbound</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>true</active>
+        <formula>(rvpe__IsDealRegistration__c == true) &amp;&amp; (rvpe__DealRegistrationDenied__c == true)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>rvee__Notify RV Member</fullName>
+        <actions>
+            <name>rvee__NotifyRVMemberReset</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Notify_Partner_Outbound</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>true</active>
+        <formula>(rvpe__NotifyRVMember__c == true)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>update partner reg record type</fullName>
+        <actions>
+            <name>update_partner_reg_record_type</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Lead.LeadSource</field>
+            <operation>equals</operation>
+            <value>Partner Registration</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <tasks>
+        <fullName>Partner_Request_Approved</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>1</dueDateOffset>
+        <notifyAssignee>true</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>Partner Request Approved</subject>
+    </tasks>
+    <tasks>
+        <fullName>Partner_Request_Rejected</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>1</dueDateOffset>
+        <notifyAssignee>true</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>Partner Request Rejected</subject>
+    </tasks>
+</Workflow>

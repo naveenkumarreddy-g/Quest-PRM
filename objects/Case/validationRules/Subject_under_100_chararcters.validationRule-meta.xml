@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subject_under_100_chararcters</fullName>
+    <active>true</active>
+    <description>Subject under 100 chararcters</description>
+    <errorConditionFormula>AND
+(
+RecordType.Id = &apos;01214000001Ft54&apos;,
+OR
+(
+ISPICKVAL( Sales_Case_Reason__c, &apos;General Customer issue (CS resolution)&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;Reset Services on Demo or other Non-Production Appliance&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;Service or entitlement extension up to 14 days&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;Transfer of services for different type units&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;Transfer of services for same type units&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;Convert HA unit to Primary unit&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;Customer purchased wrong service for hardware&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;MegaPath License Request&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;Missing services upon activation&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;NFR renewal or services needed&apos;),
+ISPICKVAL( Sales_Case_Reason__c, &apos;Waive services reinstatement fees&apos;)
+),
+LEN(Subject)&gt;99
+)</errorConditionFormula>
+    <errorMessage>Subject should be under 100 chararcters</errorMessage>
+</ValidationRule>

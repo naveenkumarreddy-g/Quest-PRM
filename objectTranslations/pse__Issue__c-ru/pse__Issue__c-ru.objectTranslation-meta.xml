@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Проблема</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>вопросы</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Проблема</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>вопросы</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Проблема</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>вопросы</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Проблема</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>вопросы</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>false</plural>
+        <value>Проблема</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>true</plural>
+        <value>вопросы</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Prepositional</caseType>
+        <plural>false</plural>
+        <value>Проблема</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Prepositional</caseType>
+        <plural>true</plural>
+        <value>вопросы</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Issue Layout</layout>
+        <sections>
+            <label>Аудитнг</label>
+            <section>Auditng</section>
+        </sections>
+        <sections>
+            <label>Пользовательские ссылки</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Деталь</label>
+            <section>Detail</section>
+        </sections>
+        <sections>
+            <label>Положение дел</label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Номер выпуска</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- The Closed Date cannot be blank if the status is set to Completed or Closed - No Action. --></errorMessage>
+        <name>pse__Close_date_mandatory_if_status_is_closed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Closed date must be blank if the status is set to Not Yet Started, In Progress or On Hold. --></errorMessage>
+        <name>pse__Closed_Date_Blank_If_Status_Not_Closed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The issue&apos;s closed date must be after it was raised. --></errorMessage>
+        <name>pse__Closed_Date_Greater_Than_Date_Raised</name>
+    </validationRules>
+</CustomObjectTranslation>

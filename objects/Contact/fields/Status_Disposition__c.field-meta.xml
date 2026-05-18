@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Disposition__c</fullName>
+    <description>Needed for CI/BI sync ONLY.  To be removed from dependent systems prior to deleting in SFDC</description>
+    <label>Status Disposition</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Longer at Account</fullName>
+                <default>false</default>
+                <label>No Longer at Account</label>
+            </value>
+            <value>
+                <fullName>Duplicate</fullName>
+                <default>false</default>
+                <label>Duplicate</label>
+            </value>
+            <value>
+                <fullName>Bad Data</fullName>
+                <default>false</default>
+                <label>Bad Data</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Inactive</controllingFieldValue>
+            <controllingFieldValue>Inactive Purge</controllingFieldValue>
+            <valueName>No Longer at Account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Inactive</controllingFieldValue>
+            <controllingFieldValue>Inactive Purge</controllingFieldValue>
+            <valueName>Duplicate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Inactive</controllingFieldValue>
+            <controllingFieldValue>Inactive Purge</controllingFieldValue>
+            <valueName>Bad Data</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

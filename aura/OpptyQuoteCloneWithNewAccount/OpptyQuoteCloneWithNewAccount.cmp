@@ -1,0 +1,77 @@
+<aura:component implements="lightning:availableForFlowScreens,force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global" controller="OpptyQuoteCloneWithNewAccount">
+    <aura:attribute name="view" type="string" default="spinner"/>
+
+    <aura:attribute name="opptyId" type="String"/>
+    <aura:attribute name="quoteId" type="String"/>
+    <aura:attribute name="contactId" type="String"/>
+    <aura:attribute name="accountId" type="String"/>
+    <aura:attribute name="newPB" type="String"/>
+    <aura:attribute name="oldPB" type="String"/>
+    
+    <aura:attribute name="clonedOpptyId" type="String"/>
+    <aura:attribute name="clonedQuoteId" type="String"/>
+    <aura:attribute name="quoteLineMap" type="String"/>
+    
+    <aura:attribute name="errorMsg" type="String"/>
+    
+    <aura:attribute name="opportunityRecord" type="Object"/>
+    <aura:attribute name="recordLoadError" type="String"/>
+    <aura:attribute name="errorMessage" type="String"/>    
+
+    <aura:attribute name="genHeader" type="String"/>
+    <aura:attribute name="genStatus" type="String"/>
+    <aura:attribute name="genStatusNewOppty" type="String"/>
+    <aura:attribute name="genStatusNewQuote" type="String"/>
+    <aura:attribute name="genStatusRetry" type="String"/>
+    
+    <aura:attribute name="genStep" type="String" default="0"/>
+    <aura:attribute name="genError" type="Boolean" default="false"/>
+
+	<aura:attribute name="progress" type="Integer" default="0"/>
+    <aura:attribute name="apexJob" type="AsyncApexJob"/>
+    <force:recordData aura:id="recordLoader" recordId="{!v.opptyId}" targetFields="{!v.opportunityRecord}" targetError="{!v.recordLoadError}" 
+                      recordUpdated="{!c.handleOpptyClone }"
+                      fields="Id" />
+
+    <div class="container">
+        <div aura:id="generate-view" class="view">
+            <div class="slds-text-heading_medium gen-header">{!v.genHeader}</div>
+            <br></br>
+            <lightning:progressIndicator currentStep="{!v.genStep}" type="base" hasError="{!v.genError}" variant="base">
+                <lightning:progressStep label="Validate" value="1"/>
+                <lightning:progressStep label="Clone Opportunity" value="2"/>
+                <lightning:progressStep label="Set Close Date" value="3"/>
+                <lightning:progressStep label="Add Opportunity Partners" value="4"/>
+                <lightning:progressStep label="Add Opportunity Products" value="5"/>
+                <lightning:progressStep label="Add Opportunity Forecast Groups" value="6"/>
+                <lightning:progressStep label="Clone Quote" value="7"/>
+                <lightning:progressStep label="Add Quote Partners" value="8"/>
+                <lightning:progressStep label="Add Quote Lines" value="9"/>
+                <lightning:progressStep label="Add Quote Line Sales Credits" value="10"/>
+                <lightning:progressStep label="Sync Quote to Opportunity" value="11"/>
+                <lightning:progressStep label="Update Original Opportunity/Quote Status" value="12"/>
+                <lightning:progressStep label="Success!" value="13"/>
+            </lightning:progressIndicator>
+
+            <br></br>
+            
+            <div aura:id="gen-status" class="slds-text-color_success slds-text-align_center gen-status ">{!v.genStatus}</div>
+            <br></br>
+            <div aura:id="gen-retry" class="slds-text-color_error slds-text-align_center gen-status ">
+                <p><a onclick="{!c.handleClickRetry}">{!v.genStatusRetry}</a></p>
+            </div>
+            <br></br>
+            <div aura:id="gen-oppty" class="slds-text-color_normal slds-text-align_center gen-status ">
+                <p><a onclick="{!c.handleClickOppty}">{!v.genStatusNewOppty}</a></p>
+            </div>
+            <div aura:id="gen-quote" class="slds-text-color_normal slds-text-align_center gen-status ">
+                <p><a onclick="{!c.handleClickQuote}">{!v.genStatusNewQuote}</a></p>
+            </div>
+        </div>
+
+        <br></br>
+        <div aura:id="error-view" class="view">
+            <div class="slds-text-color_error slds-text-heading_small">{!v.errorMessage}</div>
+        </div>
+    </div>
+</aura:component>

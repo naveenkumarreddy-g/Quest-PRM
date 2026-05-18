@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Запуск утилизации</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Утилизация запускается</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Запуск утилизации</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Утилизация запускается</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Запуск утилизации</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Утилизация запускается</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Запуск утилизации</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Утилизация запускается</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>false</plural>
+        <value>Запуск утилизации</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>true</plural>
+        <value>Утилизация запускается</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Prepositional</caseType>
+        <plural>false</plural>
+        <value>Запуск утилизации</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Prepositional</caseType>
+        <plural>true</plural>
+        <value>Утилизация запускается</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Utilization Run Calculation Layout</layout>
+        <sections>
+            <label>Даты изменения</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>Пользовательские ссылки</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Настройки уведомлений</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>Даты обработки</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Пороговые значения</label>
+            <section>Threshold Values</section>
+        </sections>
+        <sections>
+            <label>Сроки использования</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Deletion Layout</layout>
+        <sections>
+            <label>Пользовательские ссылки</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Настройки уведомлений</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>Даты обработки</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Сроки использования</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Layout</layout>
+        <sections>
+            <label>Изменить даты</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>Сроки обработки</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Сроки использования</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Имя прогона использования</nameFieldLabel>
+    <recordTypes>
+        <description><!-- A Utilization calculation run. --></description>
+        <label><!-- Calculation --></label>
+        <name>pse__Calculation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Utilization deletion run. --></description>
+        <label><!-- Deletion --></label>
+        <name>pse__Deletion</name>
+    </recordTypes>
+</CustomObjectTranslation>

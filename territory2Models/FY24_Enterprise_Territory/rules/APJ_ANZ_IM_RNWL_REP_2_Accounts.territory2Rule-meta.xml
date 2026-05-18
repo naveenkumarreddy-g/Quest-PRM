@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <booleanFilter>1 OR (2 AND 3)</booleanFilter>
+    <name>APJ-ANZ-IM-RNWL-REP 2 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>Antarctica,Cook Islands,New Caledonia,Papua New Guinea,Solomon Islands,Timor-Leste</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>Australia</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Territory_Planning_State__c</field>
+        <operation>notEqual</operation>
+        <value>Victoria,New South Wales</value>
+    </ruleItems>
+</Territory2Rule>

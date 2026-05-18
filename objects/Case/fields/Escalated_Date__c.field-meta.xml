@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalated_Date__c</fullName>
+    <description>When Escalation Checkbox is checked the first time, set the Escalated Date field with the current date/time
+If escalation Checkbox is subsequently unchecked and or checked, do not edit the Escalated Date field. (ADO 7553 - there is a standard EscalatedDateTime field but it doesn&apos;t appear to be writeable with flow so have to use custom field)</description>
+    <label>Escalated Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

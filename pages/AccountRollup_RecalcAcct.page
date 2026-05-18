@@ -1,0 +1,17 @@
+<apex:page standardController="Account" extensions="AccountRollup_RecalcAcct_Controller" >
+  
+	<apex:form >
+		<apex:outputPanel id="CalcPanel" layout="block" style="background-color: {!IF($User.UIThemeDisplayed = 'Theme2', '#F3F3EC', 'white')};">
+            <apex:actionStatus id="saveStatus">
+                <apex:facet name="stop">
+                    <apex:commandButton styleclass="alt button" action="{!runCalcOnDemand}" value="Refresh" rendered="{!NOT(ShowErrMsg)}" rerender="CalcPanel" status="saveStatus"/>
+                </apex:facet>
+                <apex:facet name="start" >
+                	<apex:commandButton styleclass="alt button" value="Processing..." disabled="true" />
+                </apex:facet>
+            </apex:actionStatus>
+	        <apex:outputText value="{!ErrorMsg}"  rendered="{!ShowErrMsg}" />
+	    </apex:outputPanel>
+ 	</apex:form>
+ 	
+</apex:page>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage__c</fullName>
+    <description>dentifies the current phase in the Product Lifecycle. 
+Setting the stage should automate enable/disable various checkboxes in the product (logic defined below). 
+The checkboxes “Active”, “Chat Entitlement”, “Commercial”, “License” and “EOL” are set to appropriate values and replicated to support portal to control visibility of product attributes within the support portal.</description>
+    <label>Stage</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pre-Release</fullName>
+                <default>false</default>
+                <label>Pre-Release</label>
+            </value>
+            <value>
+                <fullName>Full Support</fullName>
+                <default>false</default>
+                <label>Full Support</label>
+            </value>
+            <value>
+                <fullName>Limited Support</fullName>
+                <default>false</default>
+                <label>Limited Support</label>
+            </value>
+            <value>
+                <fullName>End of Support</fullName>
+                <default>false</default>
+                <label>End of Support</label>
+            </value>
+            <value>
+                <fullName>End of Life</fullName>
+                <default>false</default>
+                <label>End of Life</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

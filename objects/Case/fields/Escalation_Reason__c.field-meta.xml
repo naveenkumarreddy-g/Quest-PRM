@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_Reason__c</fullName>
+    <label>Escalation Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Complex Issue</fullName>
+                <default>false</default>
+                <label>Complex Issue</label>
+            </value>
+            <value>
+                <fullName>Customer Knowledge</fullName>
+                <default>false</default>
+                <label>Customer Knowledge</label>
+            </value>
+            <value>
+                <fullName>Environmental Challenges</fullName>
+                <default>false</default>
+                <label>Environmental Challenges</label>
+            </value>
+            <value>
+                <fullName>Integration or Implementation Challenges</fullName>
+                <default>false</default>
+                <label>Integration or Implementation Challenges</label>
+            </value>
+            <value>
+                <fullName>Outage / Cloud Infrastructure Issues</fullName>
+                <default>false</default>
+                <label>Outage / Cloud Infrastructure Issues</label>
+            </value>
+            <value>
+                <fullName>Partner/PSO Knowledge</fullName>
+                <default>false</default>
+                <label>Partner/PSO Knowledge</label>
+            </value>
+            <value>
+                <fullName>Product Quality</fullName>
+                <default>false</default>
+                <label>Product Quality</label>
+            </value>
+            <value>
+                <fullName>R&amp;D Delays</fullName>
+                <default>false</default>
+                <label>R&amp;D Delays</label>
+            </value>
+            <value>
+                <fullName>RMA - Logistics</fullName>
+                <default>false</default>
+                <label>RMA - Logistics</label>
+            </value>
+            <value>
+                <fullName>Sales Pending/VIP Customer</fullName>
+                <default>false</default>
+                <label>Sales Pending/VIP Customer</label>
+            </value>
+            <value>
+                <fullName>Security Concerns</fullName>
+                <default>false</default>
+                <label>Security Concerns</label>
+            </value>
+            <value>
+                <fullName>Sudden Urgency</fullName>
+                <default>false</default>
+                <label>Sudden Urgency</label>
+            </value>
+            <value>
+                <fullName>Support Delays/Customer Communication</fullName>
+                <default>false</default>
+                <label>Support Delays/Customer Communication</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

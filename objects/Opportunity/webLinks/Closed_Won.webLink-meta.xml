@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Won</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Closed Won</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/33.0/connection.js&quot;)}
+
+
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;;
+
+
+var resultoppty = sforce.connection.query(&quot;select id,name,Trigger_Function__c from Trigger_Switch__c where name =&apos;OpportunityHandler&apos;&quot;);
+
+var oppty1= resultoppty.getArray(&quot;records&quot;);
+oppty1[0].Trigger_Function__c=true;
+result0 = sforce.connection.update([oppty1[0]]);
+
+
+var Oppty = new sforce.SObject(&quot;Opportunity&quot;);
+Oppty.id=&quot;{!Opportunity.Id}&quot;;
+Oppty.StageName=&quot;07 - Closed Won&quot;;
+result2 = sforce.connection.update([Oppty]);
+
+var resultoppty1 = sforce.connection.query(&quot;select id,name,Trigger_Function__c from Trigger_Switch__c where name =&apos;OpportunityHandler&apos;&quot;);
+
+var oppty2= resultoppty1.getArray(&quot;records&quot;);
+oppty2[0].Trigger_Function__c=false;
+result1 = sforce.connection.update([oppty2[0]]);
+
+
+window.location.reload();</url>
+</WebLink>

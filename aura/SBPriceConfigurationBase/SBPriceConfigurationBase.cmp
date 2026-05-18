@@ -1,0 +1,23 @@
+<!--
+ * @File Name          : SBPriceConfigurationBase
+ * @Description        : 
+ * @Author             : Docmation LLC
+ * @Group              : 
+ * @Created By   	   : Sathiya
+ * @Created On   	   : 08/20/2020
+ * @Modification Log   : 
+ * Ver       Date            Author      		    Modification
+* 1.0    08/20/2020   		Sathiya     			Initial Version
+-->
+<aura:component description="SBPriceConfigurationBase" extensible="true" abstract="true" 
+                controller="SBPriceConfigurationBaseCX"
+                implements="force:appHostable,flexipage:availableForAllPageTypes">
+	<!--START ATTRIBUTES-->
+    <!--END ATTRIBUTES--> 
+    <!--START EVENTS-->
+    <aura:handler name="init" value="{! this }" action="{! c.onInit }"/>
+    <!--END EVENTS-->
+    <!--START BODY-->
+    {!v.body}
+    <!--END BODY-->
+</aura:component>

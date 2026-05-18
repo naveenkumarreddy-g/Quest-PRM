@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>MISSING_ENTITLEMENT_ADDITIONAL_CRITERIA</label>
+    <protected>false</protected>
+    <values>
+        <field>Module_Name__c</field>
+        <value xsi:type="xsd:string">ENTITLEMENT</value>
+    </values>
+    <values>
+        <field>Value__c</field>
+        <value xsi:type="xsd:string">AND Status NOT IN (&apos;10-Completed&apos;) AND Order_type__c not in (&apos;Professional Service&apos;) AND Type__c NOT IN (&apos;SAAS Only&apos;, &apos;Subscription Only&apos;, &apos;SHO&apos;)  ORDER BY CreatedDate DESC</value>
+    </values>
+</CustomMetadata>

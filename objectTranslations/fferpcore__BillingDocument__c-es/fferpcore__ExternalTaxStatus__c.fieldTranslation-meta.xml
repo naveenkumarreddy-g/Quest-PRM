@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Estado del cálculo de impuestos externos si se utiliza un sistema externo para calcular los impuestos en el documento de facturación. El valor puede ser No calculado, Calculado, Finalizado o Anulado.</help>
+    <label><!-- External Tax Status --></label>
+    <name>fferpcore__ExternalTaxStatus__c</name>
+    <picklistValues>
+        <masterLabel>Calculated</masterLabel>
+        <translation>Calculado</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finalized</masterLabel>
+        <translation>Finalizado</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Calculated</masterLabel>
+        <translation>No calculado</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Voided</masterLabel>
+        <translation>Anulado</translation>
+    </picklistValues>
+</CustomFieldTranslation>

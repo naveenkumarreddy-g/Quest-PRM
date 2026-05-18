@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MDM_managed_Fields_validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+NOT(ISBLANK(MDM_ID__c)),
+NOT($Profile.Name = &apos;Quest Integration Only&apos; ||
+$Profile.Name = &apos;System Administrator&apos; ||
+$Profile.Name = &apos;IS Administrator&apos; ||
+$Profile.Name = &apos;DAPI&apos; || $Profile.Name = &apos;Quest Sales Ops Admin&apos;),
+OR(
+				ISCHANGED(Account__c),
+				ISCHANGED(City__c),
+				ISCHANGED(Country_Name__c),
+				ISCHANGED(Location_Name__c),
+				ISCHANGED(State_Name__c),
+				ISCHANGED(Street__c),
+				ISCHANGED(Zip_Postal_Code__c)
+)
+)</errorConditionFormula>
+    <errorMessage>MDM maintains this field. No changes are allowed to this field once MDM ID is populated.</errorMessage>
+</ValidationRule>

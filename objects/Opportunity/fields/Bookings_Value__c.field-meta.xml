@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bookings_Value__c</fullName>
+    <description>rollup of currency field (not formula field) from oppty line, used in oppty splits</description>
+    <label>Bookings Value - (ACV - ALL BUs))</label>
+    <summarizedField>OpportunityLineItem.Bookings_Value_Copy__c</summarizedField>
+    <summaryForeignKey>OpportunityLineItem.OpportunityId</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

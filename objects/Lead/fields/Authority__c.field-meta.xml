@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Authority__c</fullName>
+    <label>Authority</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Access to Buyer Confirmed</fullName>
+                <default>false</default>
+                <label>Access to Buyer Confirmed</label>
+            </value>
+            <value>
+                <fullName>Access to Buyer Unconfirmed</fullName>
+                <default>false</default>
+                <label>Access to Buyer Unconfirmed</label>
+            </value>
+            <value>
+                <fullName>No Access to Buyer</fullName>
+                <default>false</default>
+                <label>No Access to Buyer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

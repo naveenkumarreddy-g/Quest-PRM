@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_SLA_Minutes_Until_Expire__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF((NOW() &gt; SCP_SLA_Commit_To__c), 0, (SCP_SLA_Commit_To__c - NOW())*24*60)</formula>
+    <inlineHelpText>This field shows the remaining minute left until Case expiration.</inlineHelpText>
+    <label>SLA Minutes Until Expire</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

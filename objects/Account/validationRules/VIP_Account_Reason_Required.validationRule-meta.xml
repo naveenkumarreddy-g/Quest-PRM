@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VIP_Account_Reason_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND((VIP_Account__c), ISBLANK(VIP_Account_Reason__c))</errorConditionFormula>
+    <errorDisplayField>VIP_Account_Reason__c</errorDisplayField>
+    <errorMessage>The VIP Account Reason field is required if the Account is flagged as a VIP Account</errorMessage>
+</ValidationRule>

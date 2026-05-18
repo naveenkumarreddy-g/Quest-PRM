@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Solution_Area__c</fullName>
+    <label>Solution Area</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Database Management</fullName>
+                <default>false</default>
+                <label>Database Management</label>
+            </value>
+            <value>
+                <fullName>Data Protection</fullName>
+                <default>false</default>
+                <label>Data Protection</label>
+            </value>
+            <value>
+                <fullName>erwin</fullName>
+                <default>false</default>
+                <label>erwin</label>
+            </value>
+            <value>
+                <fullName>Microsoft Platform Management</fullName>
+                <default>false</default>
+                <label>Microsoft Platform Management</label>
+            </value>
+            <value>
+                <fullName>Performance Monitoring</fullName>
+                <default>false</default>
+                <label>Performance Monitoring</label>
+            </value>
+            <value>
+                <fullName>Unified Endpoint Management</fullName>
+                <default>false</default>
+                <label>Unified Endpoint Management</label>
+            </value>
+            <value>
+                <fullName>One Identity/OneLogin</fullName>
+                <default>false</default>
+                <label>One Identity/OneLogin</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>3</visibleLines>
+</CustomField>

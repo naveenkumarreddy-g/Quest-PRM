@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Referral</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Referrals</value>
+    </caseValues>
+    <layouts>
+        <layout>Hardware Referral</layout>
+        <sections>
+            <label><!-- Additional Lead Details --></label>
+            <section>Additional Lead Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Dell SFDC Info (to be filled out by Dell) --></label>
+            <section>Dell SFDC Info (to be filled out by Dell)</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Dell Financial Services Referral --></description>
+        <label><!-- DFS Referral --></label>
+        <name>DFS_Referral</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Dell Hardware Referral --></description>
+        <label><!-- HW Referral --></label>
+        <name>HW_Referral</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Channel Partner required for this Channel Status. --></errorMessage>
+        <name>Channel_Partner_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Partner Sales Rep is required for this Hardware Referral --></errorMessage>
+        <name>Partner_Sales_Rep_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This record type requires a Related Opportunity --></errorMessage>
+        <name>Related_Oppty_Required</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Create_Partner_Sales_Rep --></label>
+        <name>Create_Partner_Sales_Rep</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- New_Dell_Referral --></label>
+        <name>New_Dell_Referral</name>
+    </webLinks>
+</CustomObjectTranslation>

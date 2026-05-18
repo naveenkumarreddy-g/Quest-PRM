@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dell_Segment__c</fullName>
+    <description>Custom CE field. Dependent picklist to Dell Support Region field.</description>
+    <inlineHelpText>Custom CE field. Dependent picklist to Dell Support Region field.</inlineHelpText>
+    <label>Dell Segment</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Applicable</fullName>
+                <default>false</default>
+                <label>Not Applicable</label>
+            </value>
+            <value>
+                <fullName>SMB</fullName>
+                <default>false</default>
+                <label>SMB</label>
+            </value>
+            <value>
+                <fullName>LE</fullName>
+                <default>false</default>
+                <label>LE</label>
+            </value>
+            <value>
+                <fullName>G500</fullName>
+                <default>false</default>
+                <label>G500</label>
+            </value>
+            <value>
+                <fullName>FEDERAL</fullName>
+                <default>false</default>
+                <label>FEDERAL</label>
+            </value>
+            <value>
+                <fullName>MPA</fullName>
+                <default>false</default>
+                <label>MPA</label>
+            </value>
+            <value>
+                <fullName>SPA</fullName>
+                <default>false</default>
+                <label>SPA</label>
+            </value>
+            <value>
+                <fullName>HCLS</fullName>
+                <default>false</default>
+                <label>HCLS</label>
+            </value>
+            <value>
+                <fullName>GCC/CHANNEL</fullName>
+                <default>false</default>
+                <label>GCC/CHANNEL</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

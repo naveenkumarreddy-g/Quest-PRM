@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OracleOrderType__c</fullName>
+    <label>Oracle Order Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>ShipToLegalEntity__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BR - Standard Order</fullName>
+                <default>false</default>
+                <label>BR - Standard Order</label>
+            </value>
+            <value>
+                <fullName>BR - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>BR - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>BR - Local</fullName>
+                <default>false</default>
+                <label>BR - Local</label>
+            </value>
+            <value>
+                <fullName>BR - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>BR - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>BR - Local Rebill with Deliv</fullName>
+                <default>false</default>
+                <label>BR - Local Rebill with Deliv</label>
+            </value>
+            <value>
+                <fullName>CA - Standard Order</fullName>
+                <default>false</default>
+                <label>CA - Standard Order</label>
+            </value>
+            <value>
+                <fullName>CA - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>CA - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>CA - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>CA - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>CA - Bill Only Order</fullName>
+                <default>false</default>
+                <label>CA - Bill Only Order</label>
+            </value>
+            <value>
+                <fullName>CA - Internal - No Invoice</fullName>
+                <default>false</default>
+                <label>CA - Internal - No Invoice</label>
+            </value>
+            <value>
+                <fullName>CNB - Standard Order</fullName>
+                <default>false</default>
+                <label>CNB - Standard Order</label>
+            </value>
+            <value>
+                <fullName>CNB - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>CNB - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>CNB - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>CNB - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>CNB - Local</fullName>
+                <default>false</default>
+                <label>CNB - Local</label>
+            </value>
+            <value>
+                <fullName>CNB - Local Rebill with Deliv</fullName>
+                <default>false</default>
+                <label>CNB - Local Rebill with Deliv</label>
+            </value>
+            <value>
+                <fullName>DE - Standard Order</fullName>
+                <default>false</default>
+                <label>DE - Standard Order</label>
+            </value>
+            <value>
+                <fullName>DE - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>DE - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>DE - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>DE - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM BR - Standard Order</fullName>
+                <default>false</default>
+                <label>IAM BR - Standard Order</label>
+            </value>
+            <value>
+                <fullName>IAM BR - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>IAM BR - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM BR - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>IAM BR - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM BR - Local</fullName>
+                <default>false</default>
+                <label>IAM BR - Local</label>
+            </value>
+            <value>
+                <fullName>IAM BR - Local Delivery Rebill</fullName>
+                <default>false</default>
+                <label>IAM BR - Local Delivery Rebill</label>
+            </value>
+            <value>
+                <fullName>IAM BR - RMA Repl Order</fullName>
+                <default>false</default>
+                <label>IAM BR - RMA Repl Order</label>
+            </value>
+            <value>
+                <fullName>IAM CA - Standard Order</fullName>
+                <default>false</default>
+                <label>IAM CA - Standard Order</label>
+            </value>
+            <value>
+                <fullName>IAM CA - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>IAM CA - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM CA - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>IAM CA - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM CA - RMA Repl Order</fullName>
+                <default>false</default>
+                <label>IAM CA - RMA Repl Order</label>
+            </value>
+            <value>
+                <fullName>IAM IE - Standard Order</fullName>
+                <default>false</default>
+                <label>IAM IE - Standard Order</label>
+            </value>
+            <value>
+                <fullName>IAM IE - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>IAM IE - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM IE - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>IAM IE - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM IE - RMA Repl Order</fullName>
+                <default>false</default>
+                <label>IAM IE - RMA Repl Order</label>
+            </value>
+            <value>
+                <fullName>IAM PSI - Standard Order</fullName>
+                <default>false</default>
+                <label>IAM PSI - Standard Order</label>
+            </value>
+            <value>
+                <fullName>IAM PSI - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>IAM PSI - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM PSI - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>IAM PSI - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM PSI - RMA Repl Order</fullName>
+                <default>false</default>
+                <label>IAM PSI - RMA Repl Order</label>
+            </value>
+            <value>
+                <fullName>IAM US - Standard Order</fullName>
+                <default>false</default>
+                <label>IAM US - Standard Order</label>
+            </value>
+            <value>
+                <fullName>IAM US - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>IAM US - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM US - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>IAM US - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>IAM US - RMA Repl Order</fullName>
+                <default>false</default>
+                <label>IAM US - RMA Repl Order</label>
+            </value>
+            <value>
+                <fullName>IE - Standard Order</fullName>
+                <default>false</default>
+                <label>IE - Standard Order</label>
+            </value>
+            <value>
+                <fullName>IE - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>IE - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>IE - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>IE - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>IE - Local</fullName>
+                <default>false</default>
+                <label>IE - Local</label>
+            </value>
+            <value>
+                <fullName>IE - Local Rebill with Deliv</fullName>
+                <default>false</default>
+                <label>IE - Local Rebill with Deliv</label>
+            </value>
+            <value>
+                <fullName>IE - Bill Only Order</fullName>
+                <default>false</default>
+                <label>IE - Bill Only Order</label>
+            </value>
+            <value>
+                <fullName>IE - RMA Replacement Order</fullName>
+                <default>false</default>
+                <label>IE - RMA Replacement Order</label>
+            </value>
+            <value>
+                <fullName>IE - Demo/Eval Order</fullName>
+                <default>false</default>
+                <label>IE - Demo/Eval Order</label>
+            </value>
+            <value>
+                <fullName>IE - Demo/Eval Sale Order</fullName>
+                <default>false</default>
+                <label>IE - Demo/Eval Sale Order</label>
+            </value>
+            <value>
+                <fullName>IE - Internal - No Invoice</fullName>
+                <default>false</default>
+                <label>IE - Internal - No Invoice</label>
+            </value>
+            <value>
+                <fullName>JP - Standard Order</fullName>
+                <default>false</default>
+                <label>JP - Standard Order</label>
+            </value>
+            <value>
+                <fullName>JP - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>JP - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>JP - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>JP - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>JP - Local</fullName>
+                <default>false</default>
+                <label>JP - Local</label>
+            </value>
+            <value>
+                <fullName>JP - Local Rebill with Deliv</fullName>
+                <default>false</default>
+                <label>JP - Local Rebill with Deliv</label>
+            </value>
+            <value>
+                <fullName>JP - Tokyo Standard Order</fullName>
+                <default>false</default>
+                <label>JP - Tokyo Standard Order</label>
+            </value>
+            <value>
+                <fullName>JP - Tokyo ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>JP - Tokyo ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>JP - Tokyo ReBill w/ Delivery</fullName>
+                <default>false</default>
+                <label>JP - Tokyo ReBill w/ Delivery</label>
+            </value>
+            <value>
+                <fullName>MXE - Standard Order</fullName>
+                <default>false</default>
+                <label>MXE - Standard Order</label>
+            </value>
+            <value>
+                <fullName>MXE - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>MXE - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>MXE - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>MXE - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>MXE - Local</fullName>
+                <default>false</default>
+                <label>MXE - Local</label>
+            </value>
+            <value>
+                <fullName>MXE - Local Rebill with Deliv</fullName>
+                <default>false</default>
+                <label>MXE - Local Rebill with Deliv</label>
+            </value>
+            <value>
+                <fullName>PSI - Standard Order</fullName>
+                <default>false</default>
+                <label>PSI - Standard Order</label>
+            </value>
+            <value>
+                <fullName>PSI - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>PSI - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>PSI - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>PSI - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>UK - Standard Order</fullName>
+                <default>false</default>
+                <label>UK - Standard Order</label>
+            </value>
+            <value>
+                <fullName>UK - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>UK - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>UK - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>UK - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>US - Standard Order</fullName>
+                <default>false</default>
+                <label>US - Standard Order</label>
+            </value>
+            <value>
+                <fullName>US - ReBill No Delivery</fullName>
+                <default>false</default>
+                <label>US - ReBill No Delivery</label>
+            </value>
+            <value>
+                <fullName>US - ReBill with Delivery</fullName>
+                <default>false</default>
+                <label>US - ReBill with Delivery</label>
+            </value>
+            <value>
+                <fullName>US - RMA Replacement Order</fullName>
+                <default>false</default>
+                <label>US - RMA Replacement Order</label>
+            </value>
+            <value>
+                <fullName>US - Bill Only Order</fullName>
+                <default>false</default>
+                <label>US - Bill Only Order</label>
+            </value>
+            <value>
+                <fullName>US - Demo/Eval Order</fullName>
+                <default>false</default>
+                <label>US - Demo/Eval Order</label>
+            </value>
+            <value>
+                <fullName>US - Demo/Eval Sale Order</fullName>
+                <default>false</default>
+                <label>US - Demo/Eval Sale Order</label>
+            </value>
+            <value>
+                <fullName>US - Internal - No Invoice</fullName>
+                <default>false</default>
+                <label>US - Internal - No Invoice</label>
+            </value>
+            <value>
+                <fullName>BR - SaaS Order</fullName>
+                <default>false</default>
+                <label>BR - SaaS Order</label>
+            </value>
+            <value>
+                <fullName>CA - SaaS Order</fullName>
+                <default>false</default>
+                <label>CA - SaaS Order</label>
+            </value>
+            <value>
+                <fullName>CNB - SaaS Order</fullName>
+                <default>false</default>
+                <label>CNB - SaaS Order</label>
+            </value>
+            <value>
+                <fullName>IE - SaaS Order</fullName>
+                <default>false</default>
+                <label>IE - SaaS Order</label>
+            </value>
+            <value>
+                <fullName>JP - SaaS Order</fullName>
+                <default>false</default>
+                <label>JP - SaaS Order</label>
+            </value>
+            <value>
+                <fullName>MXE - SaaS Order</fullName>
+                <default>false</default>
+                <label>MXE - SaaS Order</label>
+            </value>
+            <value>
+                <fullName>PSI - SaaS Order</fullName>
+                <default>false</default>
+                <label>PSI - SaaS Order</label>
+            </value>
+            <value>
+                <fullName>US - SaaS Order</fullName>
+                <default>false</default>
+                <label>US - SaaS Order</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>1764 - Brazil</controllingFieldValue>
+            <valueName>IAM BR - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1764 - Brazil</controllingFieldValue>
+            <valueName>IAM BR - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1764 - Brazil</controllingFieldValue>
+            <valueName>IAM BR - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1764 - Brazil</controllingFieldValue>
+            <valueName>IAM BR - Local</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1764 - Brazil</controllingFieldValue>
+            <valueName>IAM BR - Local Delivery Rebill</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1764 - Brazil</controllingFieldValue>
+            <valueName>IAM BR - RMA Repl Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1466 - Public Sector</controllingFieldValue>
+            <valueName>IAM PSI - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1466 - Public Sector</controllingFieldValue>
+            <valueName>IAM PSI - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1466 - Public Sector</controllingFieldValue>
+            <valueName>IAM PSI - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1466 - Public Sector</controllingFieldValue>
+            <valueName>IAM PSI - RMA Repl Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <valueName>US - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <valueName>US - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <valueName>US - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <valueName>US - RMA Replacement Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <valueName>US - Bill Only Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <valueName>US - Demo/Eval Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <valueName>US - Demo/Eval Sale Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <valueName>US - Internal - No Invoice</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>84 - United States</controllingFieldValue>
+            <controllingFieldValue>2804 - United States</controllingFieldValue>
+            <controllingFieldValue>1425 - United States</controllingFieldValue>
+            <valueName>US - SaaS Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>2804 - United States</controllingFieldValue>
+            <controllingFieldValue>1425 - United States</controllingFieldValue>
+            <valueName>IAM US - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>2804 - United States</controllingFieldValue>
+            <controllingFieldValue>1425 - United States</controllingFieldValue>
+            <valueName>IAM US - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>2804 - United States</controllingFieldValue>
+            <controllingFieldValue>1425 - United States</controllingFieldValue>
+            <valueName>IAM US - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>2804 - United States</controllingFieldValue>
+            <controllingFieldValue>1425 - United States</controllingFieldValue>
+            <valueName>IAM US - RMA Repl Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - Local</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - Local Rebill with Deliv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - Bill Only Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - RMA Replacement Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - Demo/Eval Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - Demo/Eval Sale Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - Internal - No Invoice</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>161 - Ireland</controllingFieldValue>
+            <valueName>IE - SaaS Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>95 - Canada</controllingFieldValue>
+            <valueName>CA - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>95 - Canada</controllingFieldValue>
+            <valueName>CA - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>95 - Canada</controllingFieldValue>
+            <valueName>CA - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>95 - Canada</controllingFieldValue>
+            <valueName>CA - Bill Only Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>95 - Canada</controllingFieldValue>
+            <valueName>CA - Internal - No Invoice</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>95 - Canada</controllingFieldValue>
+            <valueName>CA - SaaS Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>462 - Brazil</controllingFieldValue>
+            <valueName>BR - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>462 - Brazil</controllingFieldValue>
+            <valueName>BR - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>462 - Brazil</controllingFieldValue>
+            <valueName>BR - Local</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>462 - Brazil</controllingFieldValue>
+            <valueName>BR - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>462 - Brazil</controllingFieldValue>
+            <valueName>BR - Local Rebill with Deliv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>462 - Brazil</controllingFieldValue>
+            <valueName>BR - SaaS Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>548 - China</controllingFieldValue>
+            <valueName>CNB - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>548 - China</controllingFieldValue>
+            <valueName>CNB - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>548 - China</controllingFieldValue>
+            <valueName>CNB - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>548 - China</controllingFieldValue>
+            <valueName>CNB - Local</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>548 - China</controllingFieldValue>
+            <valueName>CNB - Local Rebill with Deliv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>548 - China</controllingFieldValue>
+            <valueName>CNB - SaaS Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - Local</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - Local Rebill with Deliv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - Tokyo Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - Tokyo ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - Tokyo ReBill w/ Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>602 - Japan</controllingFieldValue>
+            <valueName>JP - SaaS Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1287 - Mexico</controllingFieldValue>
+            <valueName>MXE - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1287 - Mexico</controllingFieldValue>
+            <valueName>MXE - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1287 - Mexico</controllingFieldValue>
+            <valueName>MXE - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1287 - Mexico</controllingFieldValue>
+            <valueName>MXE - Local</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1287 - Mexico</controllingFieldValue>
+            <valueName>MXE - Local Rebill with Deliv</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1287 - Mexico</controllingFieldValue>
+            <valueName>MXE - SaaS Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>464 - PSI</controllingFieldValue>
+            <valueName>PSI - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>464 - PSI</controllingFieldValue>
+            <valueName>PSI - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>464 - PSI</controllingFieldValue>
+            <valueName>PSI - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>464 - PSI</controllingFieldValue>
+            <valueName>PSI - SaaS Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1467 - Ireland</controllingFieldValue>
+            <valueName>IAM IE - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1467 - Ireland</controllingFieldValue>
+            <valueName>IAM IE - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1467 - Ireland</controllingFieldValue>
+            <valueName>IAM IE - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1467 - Ireland</controllingFieldValue>
+            <valueName>IAM IE - RMA Repl Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1444 - Canada</controllingFieldValue>
+            <valueName>IAM CA - Standard Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1444 - Canada</controllingFieldValue>
+            <valueName>IAM CA - ReBill No Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1444 - Canada</controllingFieldValue>
+            <valueName>IAM CA - ReBill with Delivery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>1444 - Canada</controllingFieldValue>
+            <valueName>IAM CA - RMA Repl Order</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACV_New__c</fullName>
+    <description>New ACV to PM, ISM, and OID level. No existing active Contract with PM, ISM, or OID Individually. Pulled from Quote Line.</description>
+    <formula>SBQQ__QuoteLine__r.ACV_New__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>New ACV to PM, ISM, and OID level. No existing active Contract with PM, ISM, or OID Individually. Pulled from Quote Line.</inlineHelpText>
+    <label>ACV - New</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllProducts</fullName>
+    <columns>PRODUCT2.ACTIVE</columns>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.DESCRIPTION</columns>
+    <columns>PRODUCT2.FAMILY</columns>
+    <columns>Product_Count__c</columns>
+    <columns>Support_Percentage__c</columns>
+    <columns>Product_Hierarchy__c</columns>
+    <columns>Level2_Name__c</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>Business_Unit__c</columns>
+    <columns>Solution_Area__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <filters>
+        <field>Product_Type2__c</field>
+        <operation>equals</operation>
+        <value>LICENSE/MAINTENANCE</value>
+    </filters>
+    <label>All Products</label>
+</ListView>

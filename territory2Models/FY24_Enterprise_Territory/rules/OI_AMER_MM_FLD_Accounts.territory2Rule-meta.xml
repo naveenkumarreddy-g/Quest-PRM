@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5</booleanFilter>
+    <name>OI-AMER-MM-FLD Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>United States</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Type</field>
+        <operation>notEqual</operation>
+        <value>Federal/Central Government,Government Contractor</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.D_B_Domestic_Ultimate_Employee_Range__c</field>
+        <operation>equals</operation>
+        <value>,1-49,50-199,&quot;200-1,000&quot;,&quot;1,001-2,000&quot;,&quot;2,001-2,499&quot;,&quot;2,500-3,999&quot;,&quot;4,000-4,999&quot;</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.D_B_Domestic_Ultimate_Sales_USD_Range__c</field>
+        <operation>equals</operation>
+        <value>,&quot;0 - 500,000,000&quot;,&quot;500,000,001 - 750,000,000&quot;,&quot;750,000,001 - 1,000,000,000&quot;,&quot;1,000,000,001 - 5,000,000,000&quot;</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Named_Account_Teams__c</field>
+        <operation>notContain</operation>
+        <value>OI &amp; OLI FIELD,OI MIDMARKET</value>
+    </ruleItems>
+</Territory2Rule>

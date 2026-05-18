@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>vsa__ValuePrompters_List_RO__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&quot;/lightning/r/&quot;&amp;  CASESAFEID(Id) &amp;&quot;/related/vsa__ValuePrompter__r/view&quot;,
+
+
+
+(CASE(  vsa__Count_of_ValuePrompters__c,
+0,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__NoValuePrompterIcon&quot;, &quot;No ValuePrompter®&quot; , 50, 50)),
+1,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__ValuePrompters1&quot;, &quot;1 ValuePrompter®&quot; , 50, 50)),
+2,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__ValuePrompters2&quot;, &quot;2 ValuePrompters&quot; , 50, 50)),
+3,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__ValuePrompters3&quot;, &quot;3 ValuePrompters&quot; , 50, 50)),
+4,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__ValuePrompters4&quot;, &quot;4 ValuePrompters&quot; , 50, 50)),
+5,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__ValuePrompters5&quot;, &quot;5 ValuePrompters&quot; , 50, 50)),
+(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__ValuePrompters6&quot;, &quot;More than 5 ValuePrompters&quot; , 50, 50))
+))
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>ValuePrompter®</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,106 @@
+<apex:component controller="LookupComponentController" allowDML="true">
+    <apex:attribute name="FieldName" description="Unique Id for this AutoComplete Component" type="String" assignTo="{!pFieldName}" required="true" default="Bill to contact name"/>
+    <apex:attribute name="DisplayFieldName" description="Unique Id for this AutoComplete Component" type="String" assignTo="{!pFieldName}" required="true" default="Bill to contact name"/>
+    <apex:attribute name="ObjectName" description="Unique Id for this AutoComplete Component" type="String" assignTo="{!pObjectName}" required="true" default="Bill to contact name"/>
+    <apex:attribute name="RecordId" description="Unique Id for this AutoComplete Component" type="String" assignTo="{!pRecordId}" required="true"/>
+    <apex:attribute name="ReloadUrl" description="Unique Id for this AutoComplete Component" type="String" assignTo="{!pReloadUrl}" required="true"/>
+    <apex:attribute name="AccountId" description="Unique Id for this AutoComplete Component" type="String" assignTo="{!pAccountId}" required="true"/>
+    
+    <script>
+    
+    function openLookupPopUp(theField) {
+        console.log('hi');
+        var modalHeight = 500;
+        var modalWidth = 700;
+        var x = screen.width / 2 - modalWidth / 2;
+        var y = screen.height / 2 - modalHeight / 2;
+        var inputValue = '';    //document.getElementById('inputValue').value;
+        var newwindow = window.open('/apex/Lookup?parentId={!RecordId}&lookup=Contact&AccountId={!pAccountId}&fn=' + theField + '&val='
+                                    + inputValue, '_blank', 'height=' + modalHeight + ',width=' + modalWidth + ',left=' + x + ',top=' + y);
+        newwindow.onbeforeunload = function () {
+            let updatedURL = this.location.href;
+            
+            debugger;
+            if (updatedURL.indexOf('nr=') > -1 && updatedURL.substring(updatedURL.indexOf('nr=') + 3, updatedURL.length) === 'true') {
+                reloadApex();
+            }
+        }
+    }
+    
+    function showLookupInput() {
+        let lookupOutp = document.getElementById('lookup-value-output');
+        if (lookupOutp) {
+            lookupOutp.style.display = 'none';    
+        }
+        let lookupInp = document.getElementById('lookup-value-input');
+        if (lookupInp) {
+            lookupInp.style.display = 'block';    
+        }
+    }
+    </script>
+    
+    <style>
+        body .individualPalette .secondaryPalette.bPageBlock {
+            background-color: #00000000;
+            border-bottom: none;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+        }
+        .lookup-table {
+            width: 100%;
+        }
+        .apexp .bPageBlock.apexDefaultPageBlock .pbBody {
+            margin: 0px 0px 0px;
+        }
+        .pbBody td {
+            color: #4a4a56;
+        }
+        #lookup-lable {
+            width: 33%;
+        }
+        
+        [id*=lookup-lable] {
+            white-space:nowrap;
+            text-align: left;
+            padding-right: 16px;
+        }
+    </style>
+    
+<!--    <apex:pageBlock > -->
+        <apex:form >
+            <apex:actionFunction action="{!realoadPage}" name="reloadApex" rerender="redirectPanel" />
+
+            <apex:outputPanel id="redirectPanel">
+                <apex:outputText rendered="{!shouldRedirect}">
+                    <script type="text/javascript">
+                    location.reload(true);
+                    //window.top.location.href = '{!redirectUrl}';
+                    </script>
+                </apex:outputText>
+            </apex:outputPanel>
+            
+            <table class="lookup-table">
+                <tr>
+                    <td id="lookup-lable" width="47%">{!DisplayFieldName} </td>
+                    <td id="lookup-value-output" width="47%">
+                        <apex:outputLink style="color: #1976D2;" value="{!URLFOR($Action.Contact.View, pId)}" rendered="{!pId != null}">
+                            {!pValue}
+                        </apex:outputLink>
+                    </td>
+                    <td id="lookup-icon" width="3%">
+                        <a onclick="openLookupPopUp('{!FieldName}');" style="cursor: pointer; text-decoration: none;" title="Search"> &#x1F50D; </a>
+                    </td>
+                    <td id="lookup-icon" width="3%">
+                        <apex:commandLink action="{!clearField}" rerender="redirectPanel" style="text-decoration: none;" title="Remove">&#128473;
+                            <apex:param name="objName" value="{!ObjectName}" assignTo="{!ObjectName}" />
+                            <apex:param name="recId" value="{!RecordId}" assignTo="{!RecordId}" />
+                            <apex:param name="fieldName" value="{!FieldName}" assignTo="{!FieldName}" />
+                        </apex:commandLink>
+                    </td>
+                </tr>
+            </table>
+        </apex:form>
+<!--    </apex:pageBlock> -->
+    
+</apex:component>

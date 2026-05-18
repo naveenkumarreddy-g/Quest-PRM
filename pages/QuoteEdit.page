@@ -1,0 +1,15 @@
+<apex:page standardController="SBQQ__Quote__c" extensions="QuoteEditController" action="{!editQuoteDetail}">
+    <apex:sectionHeader title="Edit Quote"/>
+    <apex:outputPanel >
+        Failed to display quote in edit mode:
+        <br/>
+
+        <apex:messages />
+        <br/>
+        <apex:form >
+            <apex:commandButton value="Back" action="{!goBack}"/>
+        </apex:form>
+
+
+    </apex:outputPanel>
+</apex:page>

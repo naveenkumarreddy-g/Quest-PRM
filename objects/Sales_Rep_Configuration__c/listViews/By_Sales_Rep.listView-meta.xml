@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>By_Sales_Rep</fullName>
+    <columns>Sales_Rep__c</columns>
+    <columns>NAME</columns>
+    <columns>Sales_Rep_Name__c</columns>
+    <columns>Assignment_Object__c</columns>
+    <columns>MQL_Type__c</columns>
+    <columns>Rep_Status__c</columns>
+    <columns>Rollup_Business_Units__c</columns>
+    <columns>Territory__c</columns>
+    <columns>Rollup_Products_Primary__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Sales_Rep_Name__c</field>
+        <operation>contains</operation>
+        <value>hartley</value>
+    </filters>
+    <label>By Sales Rep</label>
+</ListView>

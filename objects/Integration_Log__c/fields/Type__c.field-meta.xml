@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CMS: Token</fullName>
+                <default>false</default>
+                <label>CMS: Token</label>
+            </value>
+            <value>
+                <fullName>CMS: Get Document URL</fullName>
+                <default>false</default>
+                <label>CMS: Get Document URL</label>
+            </value>
+            <value>
+                <fullName>AWS: Send Document</fullName>
+                <default>false</default>
+                <label>AWS: Send Document</label>
+            </value>
+            <value>
+                <fullName>Boomi:Account Merge</fullName>
+                <default>false</default>
+                <label>Boomi:Account Merge</label>
+            </value>
+            <value>
+                <fullName>TradeComplianceCheck</fullName>
+                <default>false</default>
+                <label>TradeComplianceCheck</label>
+            </value>
+            <value>
+                <fullName>Calculate Tax</fullName>
+                <default>false</default>
+                <label>Calculate Tax</label>
+            </value>
+            <value>
+                <fullName>VAT</fullName>
+                <default>false</default>
+                <label>VAT</label>
+            </value>
+            <value>
+                <fullName>Order</fullName>
+                <default>false</default>
+                <label>Order</label>
+            </value>
+            <value>
+                <fullName>Boomi: Siebel Sync</fullName>
+                <default>false</default>
+                <label>Boomi: Siebel Sync</label>
+            </value>
+            <value>
+                <fullName>Quest API: Customer Support</fullName>
+                <default>false</default>
+                <label>Quest API: Customer Support</label>
+            </value>
+            <value>
+                <fullName>Platform Event: Knowledge State</fullName>
+                <default>false</default>
+                <label>Platform Event: Knowledge State</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

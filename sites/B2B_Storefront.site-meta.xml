@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomSite xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowGuestPaymentsApi>false</allowGuestPaymentsApi>
+    <allowHomePage>false</allowHomePage>
+    <allowStandardAnswersPages>false</allowStandardAnswersPages>
+    <allowStandardIdeasPages>false</allowStandardIdeasPages>
+    <allowStandardLookups>false</allowStandardLookups>
+    <allowStandardPortalPages>true</allowStandardPortalPages>
+    <allowStandardSearch>false</allowStandardSearch>
+    <authorizationRequiredPage>ccrz__CCSiteLogin</authorizationRequiredPage>
+    <bandwidthExceededPage>ccrz__CCBandwidthExceeded</bandwidthExceededPage>
+    <browserXssProtection>true</browserXssProtection>
+    <cachePublicVisualforcePagesInProxyServers>true</cachePublicVisualforcePagesInProxyServers>
+    <changePasswordPage>ccrz__CCChangePassword</changePasswordPage>
+    <clickjackProtectionLevel>SameOriginOnly</clickjackProtectionLevel>
+    <contentSniffingProtection>true</contentSniffingProtection>
+    <enableAuraRequests>true</enableAuraRequests>
+    <fileNotFoundPage>ccrz__CCFileNotFound</fileNotFoundPage>
+    <forgotPasswordPage>ccrz__CCForgotPassword</forgotPasswordPage>
+    <genericErrorPage>ccrz__CCException</genericErrorPage>
+    <inMaintenancePage>ccrz__CCInMaintenance</inMaintenancePage>
+    <inactiveIndexPage>ccrz__CCInMaintenance</inactiveIndexPage>
+    <indexPage>ccrz__HomePage</indexPage>
+    <masterLabel>B2B Storefront</masterLabel>
+    <redirectToCustomDomain>false</redirectToCustomDomain>
+    <referrerPolicyOriginWhenCrossOrigin>true</referrerPolicyOriginWhenCrossOrigin>
+    <selfRegPage>ccrz__CCSiteRegister</selfRegPage>
+    <siteAdmin>quest.apps@quest.com</siteAdmin>
+    <siteGuestRecordDefaultOwner>quest.apps@quest.com</siteGuestRecordDefaultOwner>
+    <siteType>ChatterNetwork</siteType>
+    <subdomain>questsoftware</subdomain>
+    <urlPathPrefix>DefaultStore</urlPathPrefix>
+</CustomSite>

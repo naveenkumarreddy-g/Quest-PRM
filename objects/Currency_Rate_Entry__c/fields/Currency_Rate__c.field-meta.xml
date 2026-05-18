@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Currency_Rate__c</fullName>
+    <label>Currency Rate</label>
+    <referenceTo>Currency_Rate__c</referenceTo>
+    <relationshipLabel>Currency Rate Entries</relationshipLabel>
+    <relationshipName>Currency_Rate_Entries</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

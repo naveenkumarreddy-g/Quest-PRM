@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Change_Primary_End_User_Location</fullName>
+    <active>true</active>
+    <description>Once the account has a primary end user location set, it cannot be changed.  maintenance is done through the Main Address field on the account.</description>
+    <errorConditionFormula>OR( ISPICKVAL( Status__c , &apos;Interfaced&apos;), Read_Only__c) &amp;&amp;
+NOT( ISBLANK( PRIORVALUE(  Primary_End_User_Location__c ))) &amp;&amp;
+ISCHANGED( Primary_End_User_Location__c ) &amp;&amp;
+NOT( $Profile.Name = &apos;Quest Integration Only&apos;) &amp;&amp;
+NOT( $Profile.Name = &apos;Business Sys Admin&apos;) &amp;&amp;
+NOT( $Profile.Name = &apos;DAPI&apos;) &amp;&amp;
+NOT( $Profile.Name = &apos;System Administrator&apos;) &amp;&amp;
+NOT( $Profile.Name = &apos;IS Administrator&apos;) &amp;&amp;
+NOT( $Permission.Edit_Account_Primary_End_User_Location )</errorConditionFormula>
+    <errorDisplayField>Primary_End_User_Location__c</errorDisplayField>
+    <errorMessage>Only certain Admin users are allowed to make changes to the Main Address / Primary End User Location when the Account is &quot;Read Only&quot;.  Please reach out to Sales Support.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Purchase_Order_Id__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Q2C2 lookup to PO so that I can skip the location maintenance.  cindy also wants this as a lookup (rather than a flag) so they can pull in PO fields for reporting</description>
+    <label>Purchase Order</label>
+    <referenceTo>Purchase_Order__c</referenceTo>
+    <relationshipLabel>Opportunities</relationshipLabel>
+    <relationshipName>Opportunities</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

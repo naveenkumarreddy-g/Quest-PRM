@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <description>If the Account or Business Unit look ups are modified on an Account Plan, this flow will update all child records to re-set the Account and Business Unit looks ups based on the change to the Account Plan</description>
+    <environments>Default</environments>
+    <label>Update Account and Business Unit when Account Plan is Moved</label>
+    <processType>AutoLaunchedFlow</processType>
+</Flow>

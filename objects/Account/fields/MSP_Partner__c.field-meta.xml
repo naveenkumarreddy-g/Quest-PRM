@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MSP_Partner__c</fullName>
+    <label>MSP Partner</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Data Protection</fullName>
+                <default>false</default>
+                <label>Data Protection</label>
+            </value>
+            <value>
+                <fullName>Endpoint Management</fullName>
+                <default>false</default>
+                <label>Endpoint Management</label>
+            </value>
+            <value>
+                <fullName>Hosted Desktop</fullName>
+                <default>false</default>
+                <label>Hosted Desktop</label>
+            </value>
+            <value>
+                <fullName>Identity and Access Management</fullName>
+                <default>false</default>
+                <label>Identity and Access Management</label>
+            </value>
+            <value>
+                <fullName>Information Management</fullName>
+                <default>false</default>
+                <label>Information Management</label>
+            </value>
+            <value>
+                <fullName>Performance Management</fullName>
+                <default>false</default>
+                <label>Performance Management</label>
+            </value>
+            <value>
+                <fullName>SonicWALL</fullName>
+                <default>false</default>
+                <label>SonicWALL</label>
+            </value>
+            <value>
+                <fullName>Windows Server Management</fullName>
+                <default>false</default>
+                <label>Windows Server Management</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TPS_QUEUE_Med</fullName>
+    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Case__c</columns>
+    <columns>CR_Priority__c</columns>
+    <columns>Support_Product__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>Status__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>Case_Subject__c</columns>
+    <columns>Case_Owner__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Type__c</field>
+        <operation>equals</operation>
+        <value>Technical Product Specialist</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>notEqual</operation>
+        <value>Completed</value>
+    </filters>
+    <filters>
+        <field>Support_Product__c</field>
+        <operation>notContain</operation>
+        <value>erwin,KACE</value>
+    </filters>
+    <label>*ON_PREM_MIG_SME_FLQ</label>
+    <queue>SCP_TPS_Collaboration_Request</queue>
+</ListView>

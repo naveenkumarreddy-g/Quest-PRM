@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>使用設定が選択されている場合、使用結果データセットを作成します。使用率の計算が選択されている場合は、容量と使用率のデータセットにデータを作成します。両方の計算タイプ (移行目的) が選択されている場合、使用率の結果、使用率の概要/詳細、および使用率のデータセットが作成されます。これらのデータセットから作成できるダッシュボードとアプリについては、Business Analytics のヘルプを参照してください。</help>
+    <label><!-- Utilization Calculation Type --></label>
+    <name>fferpcore__Utilization_Calculation_Type__c</name>
+    <picklistValues>
+        <masterLabel>Both Calculation Types (for migration purposes)</masterLabel>
+        <translation>両方の計算タイプ (移行目的)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Calculation</masterLabel>
+        <translation>使用率計算</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Setup</masterLabel>
+        <translation>利用設定</translation>
+    </picklistValues>
+</CustomFieldTranslation>

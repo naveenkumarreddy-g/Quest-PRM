@@ -1,0 +1,18 @@
+<apex:component access="global" controller="RenewalOrderLinesController">
+  <apex:attribute name="OrderId" description="Order ID" type="Id" required="required" assignTo="{!InputOrderID}" />
+    <table width = "100%"><TR><TD><TABLE width = "100%"><tr><td align ='center' style='font-size: 12px; font-weight:bold; font-family: Noto Sans, Verdana, Geneva, sans-serif;' width='50%'>Product<br /><hr color='#000000'/></td><TD></TD><td align ='center' style='font-size: 12px; font-weight:bold; font-family: Noto Sans, Verdana, Geneva, sans-serif;' width='5%'>&nbsp;Qty&nbsp;<br /><hr color='#000000'/></td><td></td><td></td><td></td><td align ='center' style='font-size: 12px; font-weight:bold; font-family: Noto Sans, Verdana, Geneva, sans-serif;' width='30%'>Maint. End Date<br /><hr color='#000000'/></td></tr>
+<apex:repeat var="ol" value="{!RenewalOrderLines}">
+<TR align='center'>
+<TD style='font-family: Noto Sans, Verdana;font-size: 12px' align='left' width='55%'>{!ol.Product_Description__c}</TD>
+<td></td>
+<TD style='font-family: Noto Sans, Verdana;font-size: 12px' width='10%'>&nbsp;{!ol.Quantity}&nbsp;</TD>
+<td></td><TD></TD>
+<TD></TD>
+<TD style='font-family: Noto Sans, Verdana;font-size: 12px' align='center'>{!MONTH(ol.EndDate)}/{!DAY(ol.EndDate)}/{!YEAR(ol.EndDate)}
+    <!--<apex:outputText value="{0, date, MM'/'dd'/'YY}">
+                  <apex:param value="{!ol.EndDate}" />
+                </apex:outputText>-->&nbsp;</TD>
+</TR>
+</apex:repeat>
+        </TABLE></td></tr></TABLE>
+</apex:component>

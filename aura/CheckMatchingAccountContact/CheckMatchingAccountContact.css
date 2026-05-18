@@ -1,0 +1,24 @@
+.THIS .component-container {
+    max-width: 1800px;
+    box-sizing: border-box;
+    min-height: 500px; /* Make the component window bigger */
+    width: 800px; /* Ensure it takes full width */
+    padding: 10px;
+    overflow: hidden;
+}
+
+.THIS .scrollable-table {
+    max-width: 100%; /* Full width of the component */
+    overflow-x: auto; /* Enable horizontal scrolling */
+    white-space: nowrap; /* Prevent table from wrapping */
+    padding: 10px 0;
+}
+
+.THIS .slds-table td,
+.THIS .slds-table th {
+    padding: 0.5rem; /* Ensure enough padding for readability */
+}
+
+.THIS .slds-table {
+    min-width: 900px; /* Ensure there's enough width for horizontal scrolling */
+}

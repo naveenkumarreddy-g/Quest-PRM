@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Address_Required_for_Onsite_Work_Order</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND (
+ISPICKVAL( Work_Order_Location__c  , &apos;Onsite&apos;),
+DATEVALUE( CreatedDate ) &gt;= DATE(2020, 03, 02), 
+OR (
+ISBLANK( Street ),
+ISBLANK( City ),
+ISBLANK( State ),
+ISBLANK( PostalCode ),
+ISBLANK( Country )
+)
+)</errorConditionFormula>
+    <errorDisplayField>Street</errorDisplayField>
+    <errorMessage>All onsite work orders require a full address; Including Street, City, State, Zip/Postal Code, and Country.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Make_Desc_required_for_Case_Origin_SFDC</fullName>
+    <active>true</active>
+    <description>As part of ITSM558730 - make Case Description required for a Case created out of Create EDQ Case button in Accounts. Case Origin should be SFDC and the record type should be EDQ record type for the description to be required.</description>
+    <errorConditionFormula>AND(ISBLANK(Description), ISPICKVAL( Origin , &apos;SFDC&apos;), RecordType.Name = &apos;EDQ Record Type&apos; )</errorConditionFormula>
+    <errorMessage>Description is required for cases created from &quot;Create EDQ Case&quot; button.
+Please enter the Description.</errorMessage>
+</ValidationRule>

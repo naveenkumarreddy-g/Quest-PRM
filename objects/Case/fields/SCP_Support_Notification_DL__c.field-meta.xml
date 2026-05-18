@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Support_Notification_DL__c</fullName>
+    <description>SCP1-2478 - Tim I - This field is populated via Flow trigger from related Support Product field of the same name. It is populated with an email address to send notifications at various case events</description>
+    <externalId>false</externalId>
+    <label>Support Notification DL</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Email</type>
+    <unique>false</unique>
+</CustomField>

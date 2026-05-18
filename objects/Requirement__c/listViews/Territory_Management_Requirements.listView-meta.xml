@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Territory_Management_Requirements</fullName>
+    <columns>NAME</columns>
+    <columns>RFP_ID__c</columns>
+    <columns>Title__c</columns>
+    <columns>Assigned_To__c</columns>
+    <columns>Ready_for_QA1_Testing__c</columns>
+    <columns>Review_Status__c</columns>
+    <columns>Project__c</columns>
+    <columns>RECORDTYPE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Process__c</field>
+        <operation>equals</operation>
+        <value>P-012</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Requirement__c.Sales_Requirement</value>
+    </filters>
+    <label>Territory Management Requirements</label>
+</ListView>

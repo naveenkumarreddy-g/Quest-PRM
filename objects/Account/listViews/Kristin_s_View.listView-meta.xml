@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Kristin_s_View</fullName>
+    <columns>Account_Classification__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>SFDC_Account_ID__c</columns>
+    <columns>ACCOUNT.TYPE</columns>
+    <columns>LAST_ACTIVITY_DATETIME</columns>
+    <columns>Global_Geographic_Region__c</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>Country__c</columns>
+    <columns>ACCOUNT.INDUSTRY</columns>
+    <columns>Company_Size__c</columns>
+    <columns>D_B_Domestic_Ultimate_Employee_Range__c</columns>
+    <columns>D_B_Domestic_Ultimate_Sales_USD_Range__c</columns>
+    <columns>D_B_Parent_DUNS__c</columns>
+    <columns>Hierarchy_Has_D_B_Parent__c</columns>
+    <filterScope>ScopingRule</filterScope>
+    <filters>
+        <field>Account_Classification__c</field>
+        <operation>equals</operation>
+        <value>customer</value>
+    </filters>
+    <label>ZoomInfo/Cust. Accts - ALL Territorities</label>
+</ListView>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Booking__c</fullName>
+    <description>New + Upsell + Cross Sell ACV. Pulled from Quote Line.</description>
+    <formula>SBQQ__QuoteLine__r.Sales_Booking__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>New + Upsell + Cross Sell ACV. Pulled from Quote Line.</inlineHelpText>
+    <label>Sales Booking</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

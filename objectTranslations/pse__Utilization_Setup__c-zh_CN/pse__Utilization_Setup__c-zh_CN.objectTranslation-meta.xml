@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>利用率设置</value>
+    </caseValues>
+    <layouts>
+        <layout>Utilization Setup Layout</layout>
+        <sections>
+            <label>批次设定</label>
+            <section>Batch Settings</section>
+        </sections>
+        <sections>
+            <label>设置细节</label>
+            <section>Setup Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>利用率设置名称</nameFieldLabel>
+    <quickActions>
+        <label><!-- Start Utilization Run --></label>
+        <name>pse__Run_Now</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Schedule Utilization Run --></label>
+        <name>pse__Schedule</name>
+    </quickActions>
+</CustomObjectTranslation>

@@ -1,0 +1,128 @@
+<apex:page standardController="Sales_Rep_Configuration__c" extensions="SalesRepConfigController" cache="false" sidebar="false" showHeader="false">
+    
+    <script>
+    var err;
+    
+    function SaveUpdates(){
+        //var valid = '{!acctTypeNotSelected}'; <-- if I do this, the code has to be in a panel that i can reRender.
+        var valid = err;
+        
+        if(valid=='false') {
+            
+            var rep='{!Sales_Rep_Configuration__c.Sales_Rep_Name__c}';
+            var repid='{!Sales_Rep_Configuration__c.id}';
+            window.top.close(); 
+            window.opener.location.href="/apex/SalesRepConfig_VF?salesrep="+rep+"&id="+repid;
+            window.reload();
+        }
+    }
+    
+    </script>   
+    
+    <!-- LDW this appears to be used to edit account type and named accounts on the SRC VF page -->
+   
+    <apex:form >
+        <apex:outputPanel id="code">
+            <apex:pageMessages id="acctTypeNotSelected" rendered="{!acctTypeNotSelected}"/>
+            <script>
+            err = '{!acctTypeNotSelected}';
+            </script>
+            
+        </apex:outputPanel>
+        
+        <apex:pageBlock tabStyle="contact">
+
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Submit" action="{!SubmitAccountType}" oncomplete="SaveUpdates();" rerender="code"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="Select Account Type"  collapsible="false" rendered="{!acctypedisplay}" >
+                <apex:pageBlockTable value="{!acctypewrapperList}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}" />
+                    </apex:column>
+                    <apex:column headerValue="Account Type" value="{!item.atypes}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Select Industry"  collapsible="false" rendered="{!industrydisplay}" >
+                <apex:pageBlockTable value="{!industryList}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Industry" value="{!item.ind}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Select Company Size"  collapsible="false" rendered="{!sizedisplay}" >
+                <apex:pageBlockTable value="{!sizeList}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Company Size" value="{!item.size}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Select Routing Type"  collapsible="false" rendered="{!mqldisplay}" >
+                <apex:pageBlockTable value="{!mtypelist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Company Size" value="{!item.mtype}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Select Assignment Object"  collapsible="false" rendered="{!assigndisplay}" >
+                <apex:pageBlockTable value="{!assignlist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Assignment Object" value="{!item.aotype}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            <!-- LDW 8/23/21 adding annual revenue -->
+            <apex:pageBlockSection title="Select Sales Volume USD"  collapsible="false" rendered="{!revenuedisplay}" >
+                <apex:pageBlockTable value="{!revenuelist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Sales Volume USD" value="{!item.revenue}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Select Company Size AND/OR Sales Volume USD"  collapsible="false" rendered="{!andordisplay}" >
+                <apex:selectRadio value="{!selectedAndOr}" layout="pageDirection">
+                    <apex:selectOptions value="{!andorlist}"/>
+                </apex:selectRadio>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Select Response Routing Address"  collapsible="false" rendered="{!routingaddressdisplay}" >
+                <apex:selectRadio value="{!selectedaddr}" layout="pageDirection">
+                    <apex:selectOptions value="{!addrlist}"/>
+                </apex:selectRadio>
+            </apex:pageBlockSection>
+            
+            <apex:panelGrid columns="4" rendered="{!stpgedisplay}" >
+                <apex:pageBlockSection title="States" collapsible="false" >
+                    <apex:pageBlockTable value="{!nasrlist}" var="item">
+                        <apex:column headerValue="Action">
+                            <apex:inputCheckbox value="{!item.selected}"/>
+                        </apex:column>
+                        <apex:column headerValue="State" value="{!item.state}"/>
+                    </apex:pageBlockTable>
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="Product Groups" collapsible="false">
+                    <apex:pageBlockTable value="{!napgList}" var="item">
+                        <apex:column headerValue="Action">
+                            <apex:inputCheckbox value="{!item.selected}"/>
+                        </apex:column>
+                        <apex:column headerValue="State" value="{!item.prg}"/>
+                        
+                    </apex:pageBlockTable>
+                    
+                </apex:pageBlockSection>
+            </apex:panelGrid>  
+        </apex:pageBlock>
+    </apex:form>   
+</apex:page>

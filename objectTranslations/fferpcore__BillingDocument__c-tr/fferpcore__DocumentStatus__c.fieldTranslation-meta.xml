@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Fatura belgesinin durumu. Durum Taslak veya Tamamlandı olabilir. Durum tamamlandığında, yalnızca Belge Son Tarihini, Müşteri Referansını ve Açıklamasını düzenleyebilirsiniz.</help>
+    <label><!-- Document Status --></label>
+    <name>fferpcore__DocumentStatus__c</name>
+    <picklistValues>
+        <masterLabel>Complete</masterLabel>
+        <translation>Tamamlayınız</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Discarded</masterLabel>
+        <translation>Atılan</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Draft</masterLabel>
+        <translation>Taslak</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Superseded</masterLabel>
+        <translation>Değiştirildi</translation>
+    </picklistValues>
+</CustomFieldTranslation>

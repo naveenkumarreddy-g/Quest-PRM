@@ -1,0 +1,26 @@
+<!--
+ - Created by hmudunuri on 7/26/20.
+ -->
+
+<aura:component description="SBPriceConfiguration" implements="flexipage:availableForAllPageTypes,force:appHostable,force:hasRecordId">
+	<div class="configContainer">
+        <lightning:tabset variant="vertical" class="maxHeight">
+            <lightning:tab label="Pricebook Mapping">
+                <c:SBPriceBookConfiguration />
+            </lightning:tab>
+            <lightning:tab label="Currency Conversion">
+                <c:SBCurrencyRatesGrid />
+            </lightning:tab>
+            <lightning:tab label="Price Rules">
+                <c:SBPriceRulesGrid />
+            </lightning:tab>
+            <lightning:tab label="Exclusion Rules">
+                <c:SBPriceExclusionRulesGrid />
+            </lightning:tab>
+            <lightning:tab label="Pricing Calculator">
+                <c:SBPricingCalculator />
+            </lightning:tab>
+        </lightning:tabset>
+    </div>
+
+</aura:component>

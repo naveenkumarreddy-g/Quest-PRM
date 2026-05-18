@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dell_Order_Mgmt_System__c</fullName>
+    <description>For the Sales Rep to indicate when they have submitted a DL or DR order in the Dell order management system</description>
+    <inlineHelpText>For the Sales Rep to indicate when they have submitted a DL or DR order in the Dell order management system</inlineHelpText>
+    <label>Dell Order Mgmt System</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>DR APPLIANCE</fullName>
+                <default>false</default>
+                <label>DR APPLIANCE</label>
+            </value>
+            <value>
+                <fullName>DL APPLIANCE</fullName>
+                <default>false</default>
+                <label>DL APPLIANCE</label>
+            </value>
+            <value>
+                <fullName>DR APPLIANCE AND DL APPLIANCE</fullName>
+                <default>false</default>
+                <label>DR APPLIANCE AND DL APPLIANCE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

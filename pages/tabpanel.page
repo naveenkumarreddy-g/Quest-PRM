@@ -1,0 +1,7 @@
+<apex:page id="thePage" controller="tabPanelController">
+    <apex:tabPanel switchType="client" id="theTabPanel">
+    <apex:repeat value="{!Records}" var="rec">
+        <apex:tab label="{!rec.Name}" name="{!rec.Name}"><apex:outputLabel value="{!rec.Name}" /></apex:tab>
+        </apex:repeat>
+    </apex:tabPanel>
+</apex:page>

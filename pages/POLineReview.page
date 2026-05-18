@@ -1,0 +1,51 @@
+<apex:page standardController="Purchase_Order__c" extensions="POLineReviewController" lightningstylesheets="true" sidebar="true" showHeader="false" >
+<style>
+.custom1{
+  font-family: Arial,Helvetica,sans-serif;
+  color: #222;
+  background-color: #52AEC9
+}
+.custom3 {
+    background-color: #DCDCDC
+}
+</style>
+   
+<apex:form styleClass="custom1" >
+<apex:pageBlock title="Purchase Order" tabStyle="Purchase_Order__c" >
+    <apex:pageBlockSection title="{!Purchase_Order__c.Name}" collapsible="false" columns="2" >
+    <apex:outputField value="{!Purchase_Order__c.Partner__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.Transaction_Id__c}" styleClass="custom3"/>
+<!--    <apex:outputField value="{!Purchase_Order__c.CurrencyIsoCode}"/>-->
+    <apex:outputField value="{!Purchase_Order__c.PO_Date__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.PO_Number__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.Price_Book__c}"/>
+  <!--  <apex:outputField value="{!Purchase_Order__c.PO_Region__c}"/>-->
+ 
+ </apex:pageBlockSection>
+</apex:pageBlock>
+<apex:pageBlock title="PO Lines" >
+<apex:pageblockTable value="{!POLines}" var="Lines">
+<apex:column value="{!Lines.Line_Number__c}"/>
+<apex:column headerValue="Reject">
+<apex:inputField value="{!Lines.Reject__c}" />
+</apex:column>
+<apex:column value="{!Lines.Line_Exceptions__c}"/>
+<apex:column value="{!Lines.Line_Item_Type__c}"/>
+<apex:column value="{!Lines.Part_Number__c}"/>
+<apex:column value="{!Lines.Quantity__c}"/>
+<apex:column value="{!Lines.Unit_Price__c}"/>
+<apex:column value="{!Lines.List_Price__c}"/>
+<apex:column value="{!Lines.PO_Product__c}"/>
+<apex:column value="{!Lines.Delivery_Method__c}"/>
+<apex:column value="{!Lines.Purchase_Order__c}"/>
+</apex:pageblockTable>
+</apex:pageBlock>
+<apex:pageBlock >
+<div align="center" draggable="false" class ="custom3">
+<!--<apex:commandButton id="SaveBtn" value="Save" action="{!save}"  />-->
+<apex:commandButton id="ContBtn" value="Save & Continue" action="{!saveAndReturn}" />
+<apex:commandButton id="CancelBtn" value="Cancel" action="{!Cancel}"  />
+    </div>
+</apex:pageBlock>
+</apex:form> 
+</apex:page>

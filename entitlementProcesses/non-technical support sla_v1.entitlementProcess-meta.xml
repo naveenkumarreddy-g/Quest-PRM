@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntitlementProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <SObjectType>Case</SObjectType>
+    <active>true</active>
+    <description>This Entitlement process catches the Cases with External Vulnerability, Support Admin, or Licensing Record Types</description>
+    <entryStartDateField>Case.SCP_Last_Opened_Date_Time__c</entryStartDateField>
+    <exitCriteriaFilterItems>
+        <field>Case.IsClosed</field>
+        <operation>equals</operation>
+        <value>true</value>
+    </exitCriteriaFilterItems>
+    <isVersionDefault>true</isVersionDefault>
+    <milestones>
+        <businessHours>24X5</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCriteriaFilterItems>
+            <field>Case.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>External Vulnerability</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneCriteriaFilterItems>
+            <field>Case.SLA_Milestone_Completed__c</field>
+            <operation>equals</operation>
+            <value>false</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneCriteriaFilterItems>
+            <field>Case.SCP_SLA_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneName>SLA 60 Mins - Vulnerability</milestoneName>
+        <minutesToComplete>60</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SLA_Expired</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <businessHours>24X7</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCriteriaFilterItems>
+            <field>Case.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Support Admin</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneCriteriaFilterItems>
+            <field>Case.SLA_Milestone_Completed__c</field>
+            <operation>equals</operation>
+            <value>false</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneCriteriaFilterItems>
+            <field>Case.SCP_SLA_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneName>SLA 720 Mins - Customer Service</milestoneName>
+        <minutesToComplete>720</minutesToComplete>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <businessHours>24X5</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCriteriaFilterItems>
+            <field>Case.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Licensing</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneCriteriaFilterItems>
+            <field>Case.SLA_Milestone_Completed__c</field>
+            <operation>equals</operation>
+            <value>false</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneCriteriaFilterItems>
+            <field>Case.SCP_SLA_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending</value>
+        </milestoneCriteriaFilterItems>
+        <milestoneName>SLA 720 Mins - Licensing</milestoneName>
+        <minutesToComplete>720</minutesToComplete>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <name>non-technical support sla</name>
+    <versionMaster>552O900000hl44D</versionMaster>
+    <versionNumber>1</versionNumber>
+</EntitlementProcess>

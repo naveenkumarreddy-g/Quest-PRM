@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Abandoned_Reason__c</fullName>
+    <description>Custom CE field.  Dependent picklist to Status field</description>
+    <label>Closed Abandoned Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No customer reply</fullName>
+                <default>false</default>
+                <label>No customer reply</label>
+            </value>
+            <value>
+                <fullName>SPAM email</fullName>
+                <default>false</default>
+                <label>SPAM email</label>
+            </value>
+            <value>
+                <fullName>Duplicate case</fullName>
+                <default>false</default>
+                <label>Duplicate case</label>
+            </value>
+            <value>
+                <fullName>Undeliverable Email</fullName>
+                <default>false</default>
+                <label>Undeliverable Email</label>
+            </value>
+            <value>
+                <fullName>No Action Required</fullName>
+                <default>false</default>
+                <label>No Action Required</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>No customer reply</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Duplicate case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>No Action Required</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

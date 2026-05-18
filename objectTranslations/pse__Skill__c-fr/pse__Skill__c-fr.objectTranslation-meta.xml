@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Compétence ou certification</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Compétences et certifications</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Search Skills Custom Columns --></label>
+        <name>pse__Search_Skills_Custom_Columns</name>
+    </fieldSets>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Category Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Certification Layout</layout>
+        <sections>
+            <label>Détails de la certification</label>
+            <section>Certification Details</section>
+        </sections>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Profile wo Resource Rating</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Skill Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de la compétence ou de la certificat</nameFieldLabel>
+    <quickActions>
+        <label><!-- Cascade Delete --></label>
+        <name>pse__CascadeDelete</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- A level in a hierarchy. Skills and certifications can belong to a category. --></description>
+        <label><!-- Category --></label>
+        <name>pse__Category</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A document relating to a status or a level of achievement. --></description>
+        <label><!-- Certification --></label>
+        <name>pse__Certification</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- An ability, proficiency, or expertise, in a subject area. --></description>
+        <label><!-- Skill --></label>
+        <name>pse__Skill</name>
+    </recordTypes>
+    <startsWith>Vowel</startsWith>
+    <webLinks>
+        <label><!-- CascadeDelete --></label>
+        <name>pse__CascadeDelete</name>
+    </webLinks>
+</CustomObjectTranslation>

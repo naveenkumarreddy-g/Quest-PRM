@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>PM-AMER-TERM-RNWL-REP 4 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>United States</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Type</field>
+        <operation>equals</operation>
+        <value>Commercial,College/University,Consulting Organization,Distributor,Solution Provider,Internal,Partner,State/Local Government</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.state_province_desc__c</field>
+        <operation>equals</operation>
+        <value>Alabama,Arkansas,Connecticut,District of Columbia,Florida,Georgia,Kentucky,Louisiana,Maine,Massachusetts,Mississippi,New Jersey,North Carolina,Rhode Island,South Carolina,Tennessee,Texas,Vermont</value>
+    </ruleItems>
+</Territory2Rule>

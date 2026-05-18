@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Support_Product__c</baseObject>
+    <category>cases</category>
+    <deployed>false</deployed>
+    <description>Articles with Products</description>
+    <join>
+        <join>
+            <outerJoin>true</outerJoin>
+            <relationship>Article_Support_Product_Versions__r</relationship>
+        </join>
+        <outerJoin>true</outerJoin>
+        <relationship>Support_Products__r</relationship>
+    </join>
+    <label>Articles with Products</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Active</displayNameOverride>
+            <field>Active__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Commercial</displayNameOverride>
+            <field>Commercial__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Departments</displayNameOverride>
+            <field>Departments__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Activity Date</displayNameOverride>
+            <field>LastActivityDate</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Licensing</displayNameOverride>
+            <field>Licensing__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Portfolio</displayNameOverride>
+            <field>Portfolio__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Family</displayNameOverride>
+            <field>Product_Family__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Group</displayNameOverride>
+            <field>Product_Group__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Line</displayNameOverride>
+            <field>Product_Line__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>R&amp;D Notification DL</displayNameOverride>
+            <field>R_D_Notification_DL__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>R&amp;D Queue</displayNameOverride>
+            <field>R_D_Queue__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Siebel Row Id</displayNameOverride>
+            <field>Siebel_Row_Id__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Level</displayNameOverride>
+            <field>Support_Level__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Notification DL</displayNameOverride>
+            <field>SCP_Support_Notification_DL__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Support Product</displayNameOverride>
+            <field>Name</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Product ID</displayNameOverride>
+            <field>Id</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Queue</displayNameOverride>
+            <field>Support_Queue__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>External Id</displayNameOverride>
+            <field>External_Id__c</field>
+            <table>Support_Product__c</table>
+        </columns>
+        <masterLabel>Support Products</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article</displayNameOverride>
+            <field>Article__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product ID</displayNameOverride>
+            <field>Id</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Number</displayNameOverride>
+            <field>Name</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Siebel Row Id</displayNameOverride>
+            <field>Siebel_SR__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Product Name</displayNameOverride>
+            <field>SCP_Support_Product_Name__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Version Attribute (DEPRECATED)</displayNameOverride>
+            <field>Support_Product_Version__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <masterLabel>Article Support Products</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product Version ID</displayNameOverride>
+            <field>Id</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Article Support Product Version Name</displayNameOverride>
+            <field>Name</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Product Version (DEPRECATED)</displayNameOverride>
+            <field>SCP_Support_Product_Version__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Product Version Name</displayNameOverride>
+            <field>SCP_Support_Product_Version_Name__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SCP_Support_Product_Version2__c.Commercial__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SCP_Support_Product_Version2__c.Discontinued_Date__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SCP_Support_Product_Version2__c.End_of_Life_Date__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SCP_Support_Product_Version2__c.General_Availability_Date__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SCP_Support_Product_Version2__c.Licensing__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SCP_Support_Product_Version2__c.Stage__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SCP_Support_Product_Version2__c.Portal_Searchable__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SCP_Support_Product_Version2__c.Status__c</field>
+            <table>Support_Product__c.Support_Products__r.Article_Support_Product_Versions__r</table>
+        </columns>
+        <masterLabel>Article Support Product Versions</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Article Type</displayNameOverride>
+            <field>Article__c.RecordType.DeveloperName</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : External Article Number</displayNameOverride>
+            <field>Article__c.External_Article_Number__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : External Article Number</displayNameOverride>
+            <field>Article__c.SCP_External_Article_Number__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : External Tracking ID</displayNameOverride>
+            <field>Article__c.External_Tracking_ID__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Has Video</displayNameOverride>
+            <field>Article__c.Has_Video__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Is Latest Version</displayNameOverride>
+            <field>Article__c.IsLatestVersion</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Language</displayNameOverride>
+            <field>Article__c.Language</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Summary</displayNameOverride>
+            <field>Article__c.Summary</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Title</displayNameOverride>
+            <field>Article__c.Title</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Owner : Full Name</displayNameOverride>
+            <field>Article__c.Owner.Name</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Visible In Public Knowledge Base</displayNameOverride>
+            <field>Article__c.IsVisibleInPkb</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Publication Status</displayNameOverride>
+            <field>Article__c.PublishStatus</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Article Status</displayNameOverride>
+            <field>Article__c.Article_Status__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Article Type</displayNameOverride>
+            <field>Article__c.ArticleType</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Link to External Article</displayNameOverride>
+            <field>Article__c.SCP_Link_to_External_Article__c</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Article: Author: Full Name</displayNameOverride>
+            <field>Article__c.Author__c.Name</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Knowledge Article Version ID</displayNameOverride>
+            <field>Article__c.Id</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Article Support Product : Article : Is Primary Language</displayNameOverride>
+            <field>Article__c.IsMasterLanguage</field>
+            <table>Support_Product__c.Support_Products__r</table>
+        </columns>
+        <masterLabel>Article</masterLabel>
+    </sections>
+</ReportType>

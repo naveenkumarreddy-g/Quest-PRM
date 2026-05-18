@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>At_Risk_Reason__c</fullName>
+    <label>At-Risk Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Lack of Usage</fullName>
+                <default>false</default>
+                <label>Lack of Usage</label>
+            </value>
+            <value>
+                <fullName>Moving to Competitor</fullName>
+                <default>false</default>
+                <label>Moving to Competitor</label>
+            </value>
+            <value>
+                <fullName>Partner Issues</fullName>
+                <default>false</default>
+                <label>Partner Issues</label>
+            </value>
+            <value>
+                <fullName>Pricing</fullName>
+                <default>false</default>
+                <label>Pricing</label>
+            </value>
+            <value>
+                <fullName>Product Defects</fullName>
+                <default>false</default>
+                <label>Product Defects</label>
+            </value>
+            <value>
+                <fullName>Product Enhancements</fullName>
+                <default>false</default>
+                <label>Product Enhancements</label>
+            </value>
+            <value>
+                <fullName>PSO Issues</fullName>
+                <default>false</default>
+                <label>PSO Issues</label>
+            </value>
+            <value>
+                <fullName>Support Issues</fullName>
+                <default>false</default>
+                <label>Support Issues</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

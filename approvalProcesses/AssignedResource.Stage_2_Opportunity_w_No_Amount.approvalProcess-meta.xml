@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>creator</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>IsPrimaryResource</field>
+        <field>IsRequiredResource</field>
+        <field>ServiceAppointment</field>
+        <field>ServiceResource</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>true</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <type>adhoc</type>
+            </approver>
+        </assignedApprover>
+        <label>Step 1</label>
+        <name>Step_1</name>
+    </approvalStep>
+    <description>Related opportunity is in stage 2 and has a zero amount.</description>
+    <emailTemplate>Scheduler_Email_Templates/Scheduler_Approval_Required_Approver_Notification</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND (
+ISPICKVAL(ServiceAppointment.Opportunity__r.StageName , &apos;02 - Business Qualification&apos;),
+NOT( ISPICKVAL(ServiceAppointment.B_U__c , &apos;DP&apos; )),
+NOT( ISPICKVAL(ServiceAppointment.B_U__c, &apos;MPM&apos; ) &amp;&amp; ISPICKVAL(ServiceAppointment.Region__c, &apos;NAM&apos;)),
+OR (
+ServiceAppointment.Opportunity__r.Amount = 0,
+ISBLANK(ServiceAppointment.Opportunity__r.Amount)
+)
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Scheduler_Approved_Requestor_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Scheduler_Approved_Resource_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Set_Status_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>true</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Scheduler_Rejected_Requestor_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Scheduler_Rejected_Resource_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Set_Status_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Stage 2 Opportunity w/ No Amount</label>
+    <processOrder>9</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

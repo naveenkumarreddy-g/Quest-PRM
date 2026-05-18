@@ -1,0 +1,187 @@
+<apex:page showHeader="false" sidebar="false" docType="html-5.0" controller="LookupController">
+
+    <head>
+        <title>Select lookup</title>
+
+        <script type="text/javascript" src="{!URLFOR($Resource.autocompletejs)}"/>
+        <apex:stylesheet value="{!$Resource.autocompletecss}"/>
+
+        <script type="text/javascript">
+            function closeJs(isRefreshNeeded) {
+                debugger;
+                window.opener = self;
+
+                let wasUpdated = (!(document.getElementById("{!$Component.f.errors}")) ||
+                        document.getElementById("{!$Component.f.errors}").textContent === '');
+                if (wasUpdated) {
+                    let newLc = window.location.href + (isRefreshNeeded && wasUpdated ? '&nr=true' : '');
+                    let obj = {Title: "title", Url: newLc};
+                    history.pushState(obj, obj.Title, obj.Url);
+
+                    debugger;
+                    window.close();
+                }
+            }
+
+            function setSelectedRecord(event) {
+                debugger;
+                let recordId = event.target.parentElement.id;
+                setApexLookup(recordId);
+                console.log('i should be visible');
+            }
+        </script>
+
+        <style>
+            body {
+                background: #fff url(/img/alohaSkin/lookup_bg.png) repeat-x;
+                padding: 0;
+                margin-left: 10px;
+            }
+
+            h1 {
+                margin: 5px 0 4px;
+                font-size: 1.8em;
+                color: #333435;
+                padding-top: 8px;
+                display: block;
+            }
+
+            h4 {
+                padding: 4px 3px;
+                font-family: 'Arial', 'Helvetica', sans-serif;
+                font-weight: bold;
+                font-size: 118%;
+            }
+
+            p {
+            	font-size: .9em;
+                margin-top: 0;
+                margin-bottom: 0;
+                padding-left: 5px ;
+                padding-bottom: 15px ;
+                font-family: 'Arial', 'Helvetica', sans-serif;
+                font-weight: bold;
+            }
+
+            .pageTitleIcon {
+                margin-top: 5px;
+                background-image: url(/img/sprites/master.png);
+                background-position: 0 -1202px;
+                width: 32px;
+                height: 32px;
+                float: left;
+                margin-right: 5px;
+            }
+
+            .lookup-form {
+                margin-top: 10px;
+                border-bottom: 1px solid #eaeaea;
+                border-left: 1px solid #eaeaea;
+                border-right: 1px solid #eaeaea;
+                -moz-border-radius: 4px;
+                -webkit-border-radius: 4px;
+                border-radius: 4px;
+                border-top: 3px solid #236fbd;
+                border-left-color: #e0e3e5;
+                border-right-color: #e0e3e5;
+                border-bottom-color: #e0e3e5;
+                background-color: #f8f8f8;
+                table-layout: fixed;
+                width: 100%;
+                text-align: left;
+            }
+
+            .headerRow th {
+                background: #f2f3f3;
+                color: #000;
+                font-size: .9em;
+                font-weight: bold;
+                padding: 5px 2px 4px 5px;
+                border: 1px solid #ededed;
+                border-bottom: 2px solid #ccc;
+                white-space: nowrap;
+            }
+
+            .dataCell {
+                border-width: 0 0 1px 0;
+            }
+
+            .dataCell:first-child {
+                cursor: pointer;
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+
+    <body>
+
+    <apex:form id="f">
+        <apex:actionFunction name="setApexLookup" action="{!setLookupId}" rerender="errors"
+                             oncomplete="closeJs(true);" status="pendingStatus">
+            <apex:param value="" name="lookupId"/>
+        </apex:actionFunction>
+
+        <apex:actionStatus id="pendingStatus">
+            <apex:facet name="start">
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.25; z-index: 1000; background-color: black;">
+                    &nbsp;
+                </div>
+                <div style="position: fixed; left: 0; top: 0; bottom: 0; right: 0; z-index: 1001; margin: 15% 50%">
+                    <div style="display: inline-block; padding: 2px; background-color: #fff; width: 125px;">
+                        <img src="/img/loading.gif" style="float: left; margin: 8px;"/>
+                        <span style="display: inline-block; padding: 10px 0px;">Please Wait...</span>
+                    </div>
+                </div>
+            </apex:facet>
+        </apex:actionStatus>
+
+        <img src="/img/s.gif" alt="magnifier" class="pageTitleIcon" title=""/>
+        <br />
+        <h2>Contacts Directly and Indirectly Related to Account</h2><br /><br />
+        <p style="color: #222; display: block;vertical-align: middle;">
+                        (click on the name to save the lookup result)</p>
+        <apex:pageMessages id="errors"></apex:pageMessages>
+        
+          <apex:outputPanel id="top" layout="block" style="margin:5px;padding:10px;padding-top:2px;">
+            <apex:outputLabel value="Search" style="font-weight:Bold;padding-right:10px;" for="txtSearch"/>
+            <apex:inputText id="txtSearch" value="{!InputTextSearch}" />
+              <span style="padding-left:5px"><apex:commandButton id="btnGo" value="Go" action="{!search}" rerender="searchResults"></apex:commandButton></span>
+          </apex:outputPanel>
+        
+        <!-- <apex:inputText value="{!lookupValue}" id="lookupValue"/><br/> -->
+        <!-- <input type="text" value="" id="lookupValue" /> <br/> <br/> -->
+        <apex:outputpanel id="searchResults">
+        <h4>Search Results</h4>
+        <table class="lookup-form">
+            <tr class="headerRow">
+                <th>Name</th>
+                <th>Account Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Siebel Row Id</th>
+            </tr>
+            <apex:repeat value="{!records}" var="record">
+                <tr onclick="setSelectedRecord(event);return false;" id="{!record['Id']}">
+                    <td class=" dataCell">
+                            {!record['Name']}
+                    </td>
+                    <td class=" dataCell">
+                            {!record['Account_Name__c']}
+                    </td>
+                    <td class=" dataCell">
+                            {!record['Email']}
+                    </td>
+                    <td class=" dataCell">
+                            {!record['Role__c']}
+                    </td>
+                    <td class=" dataCell">
+                            {!record['Siebel_Row_Id__c']}
+                    </td>
+                </tr>
+            </apex:repeat>
+        </table>
+            </apex:outputpanel>
+    </apex:form>
+
+    </body>
+</apex:page>

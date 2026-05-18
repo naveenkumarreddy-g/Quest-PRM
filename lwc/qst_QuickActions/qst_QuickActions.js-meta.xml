@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <description>Quick Actions component displaying up to 3 configurable action buttons</description>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+
+            <!-- Button 1 -->
+            <property name="button1Label" type="String" label="Button 1 Label" default="Register a Deal"/>
+            <property name="button1Url"   type="String" label="Button 1 URL"   default="#"/>
+
+            <!-- Button 2 -->
+            <property name="button2Label" type="String" label="Button 2 Label" default="Submit MDF Request"/>
+            <property name="button2Url"   type="String" label="Button 2 URL"   default="#"/>
+
+            <!-- Button 3 -->
+            <property name="button3Label"    type="String" label="Button 3 Label"     default="Contact Support"/>
+            <property name="button3SubLabel" type="String" label="Button 3 Sub-Label" default="Cases &amp; AI Assistant"/>
+            <property name="button3Url"      type="String" label="Button 3 URL"       default="#"/>
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

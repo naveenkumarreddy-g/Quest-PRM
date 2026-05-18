@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Informations fiscales sur l&apos;entreprise</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Informations fiscales sur l&apos;entreprise</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Company Tax Information Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informations sur la TVA / TPS</label>
+            <section>VAT/GST Tax Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de l&apos;information fiscale de l&apos;entrep</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <webLinks>
+        <label><!-- AssignToCompanies --></label>
+        <name>fferpcore__AssignToCompanies</name>
+    </webLinks>
+</CustomObjectTranslation>

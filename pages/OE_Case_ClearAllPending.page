@@ -1,0 +1,5 @@
+<apex:page standardController="Case">
+    <flow:interview name="OE_Case_ClearAllPending_Flow" finishLocation="/{!Case.Id}">
+        <apex:param name="CaseId" value="{!Case.Id}"/>
+    </flow:interview>
+</apex:page>

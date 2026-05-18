@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Business_Units__c</fullName>
+    <description>Q2C2-1207 Product Business Units related to Matched Opportunity</description>
+    <externalId>false</externalId>
+    <formula>IF(INCLUDES( Matched_Opportunity__r.Product_Business_Units2__c , &quot;Data Protection and Unified Endpoint Management&quot;), &quot;Data Protection and Unified Endpoint Management; &quot;, NULL) +
+IF(INCLUDES( Matched_Opportunity__r.Product_Business_Units2__c , &quot;Identity and Security Management&quot;), &quot;Identity and Security Management; &quot;, NULL) +
+IF(INCLUDES( Matched_Opportunity__r.Product_Business_Units2__c , &quot;Information Management&quot;), &quot;Information Management; &quot;, NULL) +
+IF(INCLUDES( Matched_Opportunity__r.Product_Business_Units2__c , &quot;Platform Management&quot;), &quot;Platform Management; &quot;, NULL) +
+IF(INCLUDES( Matched_Opportunity__r.Product_Business_Units2__c , &quot;NON-DSG&quot;), &quot;NON-DSG&quot;, NULL)</formula>
+    <label>Product Business Units</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

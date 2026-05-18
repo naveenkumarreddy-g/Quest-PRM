@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_Upsell__c</fullName>
+    <description>Sum of ACV - Upsell for ISM, PM, and OID.</description>
+    <formula>ISM_Upsell__c + OID_Upsell__c + PM_Upsell__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Sum of ACV - Upsell for ISM, PM, and OID.</inlineHelpText>
+    <label>Quest - Upsell</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

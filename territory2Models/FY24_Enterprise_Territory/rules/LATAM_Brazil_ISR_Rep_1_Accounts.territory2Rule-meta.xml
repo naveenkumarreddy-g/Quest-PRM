@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+    <name>LATAM-Brazil-ISR-Rep 1 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>Brazil</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Industry__c</field>
+        <operation>equals</operation>
+        <value>Automotive,Construction,Defense &amp; Intelligence,Engineering &amp; BioTech,Government &amp; Administration,Hospitality &amp; Travel,Manufacturing,&quot;Media, Telco &amp; Entertainment&quot;,&quot;Mining, Oil &amp; Gas&quot;,Not Available,Power &amp; Utilities,Real Estate,Retail &amp; Distribution,Transportation &amp; Logistics</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Industry__c</field>
+        <operation>equals</operation>
+        <value>Automotive,Architecture &amp; Engineering,Defense &amp; Aerospace,Biotechnology,Government,Hospitality &amp; Entertainment,Manufacturing,Media &amp; Communications,Other,Energy &amp; Utilities,Retail,Transportation &amp; Logistics</value>
+    </ruleItems>
+</Territory2Rule>

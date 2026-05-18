@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Configuração da previsão de receita</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Configuração da previsão de receita</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Revenue Forecast Setup Layout</layout>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Configurações de lote de previsão</label>
+            <section>Forecast Batch Settings</section>
+        </sections>
+        <sections>
+            <label>Configurações de lote de versão de previsão</label>
+            <section>Forecast Version Batch Settings</section>
+        </sections>
+        <sections>
+            <label>Configurações da versão da previsão</label>
+            <section>Forecast Version Settings</section>
+        </sections>
+        <sections>
+            <label>Configurações de oportunidade</label>
+            <section>Opportunity Settings</section>
+        </sections>
+        <sections>
+            <label>Configurações do projeto</label>
+            <section>Project Settings</section>
+        </sections>
+        <sections>
+            <label>Integração de gerenciamento de receita</label>
+            <section>Revenue Management Integration</section>
+        </sections>
+        <sections>
+            <label>Detalhes de configuração</label>
+            <section>Setup Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome da configuração da previsão de rece</nameFieldLabel>
+    <quickActions>
+        <label><!-- Schedule Forecast --></label>
+        <name>pse__Schedule_Forecast</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Schedule Version --></label>
+        <name>pse__Schedule_Version</name>
+    </quickActions>
+</CustomObjectTranslation>

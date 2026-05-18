@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>vsa__QP_Formula_RO__c</fullName>
+    <deprecated>false</deprecated>
+    <externalId>false</externalId>
+    <formula>IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__X&quot;, &quot;None&quot;,0,0) &amp; &quot; &quot; &amp;
+
+IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__QP&quot;, &quot;Times&quot;,30,34) &amp; &quot; &quot; &amp;
+
+
+vsa__VisionMatch_Image_RO__c &amp;
+
+IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__X&quot;, &quot;Times&quot;,30,12) &amp; &quot; &quot; &amp;
+
+vsa__Value_Image_RO__c &amp;
+
+IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__X&quot;, &quot;Times&quot;,30,12) &amp; &quot; &quot; &amp;
+
+vsa__Power_Image_RO__c &amp;
+
+IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__X&quot;, &quot;Times&quot;,30,12) &amp; &quot; &quot; &amp;
+
+vsa__Plan_Image_RO__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>QP Formula</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

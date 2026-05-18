@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Account_has_Country_Added</name>
+        <label>Account has Country Added</label>
+        <locationX>974</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Has_Country</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Country__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.BillingCountry</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Account_Language</targetReference>
+            </connector>
+            <label>Has Country</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Account_Language</name>
+        <label>Account Language</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Support_Account_Language_to_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>French</name>
+            <conditionLogic>1 AND (2 OR 3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>accountCountryFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>France</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Support_Queue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>erwin DI</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Support_Queue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>erwin DM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Support_Queue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>erwin Evolve</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Support_Account_Language_French</targetReference>
+            </connector>
+            <label>French</label>
+        </rules>
+        <rules>
+            <name>Korean</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>accountCountryFormula</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Korea</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Support_Queue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Shareplex</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Support_Account_Language_Korean</targetReference>
+            </connector>
+            <label>Korean &amp; SharePlex</label>
+        </rules>
+        <rules>
+            <name>Chinese</name>
+            <conditionLogic>(1 OR 2 OR 3) and 4</conditionLogic>
+            <conditions>
+                <leftValueReference>accountCountryFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>China</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>accountCountryFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Taiwan</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>accountCountryFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hong Kong</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Support_Queue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Shareplex</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Support_Account_Language_Chinese</targetReference>
+            </connector>
+            <label>Chinese &amp; SharePlex</label>
+        </rules>
+        <rules>
+            <name>Portugese</name>
+            <conditionLogic>1 and (2 or 3 or 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>accountCountryFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Brazil</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Support_Queue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KACE SDA</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Support_Queue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KACE SMA</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Support_Queue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KACE Cloud</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Support_Account_Language_Portuguese</targetReference>
+            </connector>
+            <label>Portuguese</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <description>take billing country, else if null take custom country field</description>
+        <name>accountCountryFormula</name>
+        <dataType>String</dataType>
+        <expression>IF( ISBLANK( {!$Record.Account.BillingCountry} ) &amp;&amp; {!$Record.Account.Country__c} != null, 
+{!$Record.Account.Country__r.Name}, 
+{!$Record.Account.BillingCountry} )</expression>
+    </formulas>
+    <formulas>
+        <name>ISNEW</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>SCP - Case - Account Country Support Language Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCP - Case - Account Country Support Language Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Support_Account_Language_to_Blank</name>
+        <label>Support Account Language to Blank</label>
+        <locationX>1106</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Support_Account_Language__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Support_Account_Language_Chinese</name>
+        <label>Update Support Account Language - Chinese</label>
+        <locationX>578</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Support_Account_Language__c</field>
+            <value>
+                <stringValue>SharePlex Chinese</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Support_Account_Language_French</name>
+        <label>Update Support Account Language - French</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Support_Account_Language__c</field>
+            <value>
+                <stringValue>Erwin French</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Support_Account_Language_Korean</name>
+        <label>Update Support Account Language - Korean</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Support_Account_Language__c</field>
+            <value>
+                <stringValue>SharePlex Korean</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Support_Account_Language_Portuguese</name>
+        <label>Update Support Account Language - Portuguese</label>
+        <locationX>842</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Support_Account_Language__c</field>
+            <value>
+                <stringValue>KACE Portuguese</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>848</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Account_has_Country_Added</targetReference>
+        </connector>
+        <filterFormula>OR(ISNEW(),
+ISCHANGED({!$Record.AccountId}),
+ISCHANGED({!$Record.SCP_Support_Product__c})
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

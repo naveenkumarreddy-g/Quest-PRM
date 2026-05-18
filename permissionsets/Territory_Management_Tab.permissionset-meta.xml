@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>CustomLookupController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>TerritoryTreeAuraController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Tab to let field ops do simple maintenance of the territory tree - namely add/remove users from territory.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Territory Management Tab</label>
+    <tabSettings>
+        <tab>Territory_Management</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

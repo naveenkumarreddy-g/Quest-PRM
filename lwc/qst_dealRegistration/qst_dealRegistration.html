@@ -1,0 +1,1011 @@
+<template>
+
+    <!-- ═══════════════════════════════════════════════════════
+         TRIGGER CARD
+    ════════════════════════════════════════════════════════ -->
+    <div class="trigger-card">
+        <div class="trigger-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M9 12l2 2 4-4" stroke="#E55A2B" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M3 6l4-2h10l4 2v5c0 4-4 7-9 9-5-2-9-5-9-9V6z" stroke="#E55A2B" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+        <div class="trigger-text">
+            <h3>{triggerButtonLabel}</h3>
+            <p>Qualify for deeper discounts and rebates by registering your potential deal.</p>
+        </div>
+        <template if:true={isActorLoaded}>
+            <button class="btn-register-trigger" onclick={handleOpenModal}>
+                {triggerButtonLabel}
+            </button>
+        </template>
+        <template if:false={isActorLoaded}>
+            <div class="trigger-loading">
+                <span class="loading-dot"></span>
+                <span class="loading-text">Loading...</span>
+            </div>
+        </template>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MODAL
+    ════════════════════════════════════════════════════════ -->
+    <template if:true={isModalOpen}>
+        <div class="custom-backdrop" onclick={handleBackdropClick}></div>
+
+        <section class="custom-modal">
+            <div class="modal-container" onclick={stopPropagation}>
+
+                <button class="modal-close" onclick={handleCloseModal}>✕</button>
+
+                <div class="portal-wrapper">
+
+                    <!-- HEADER -->
+                    <div class="portal-header">
+                        <div class="header-inner">
+                            <div class="header-icon-wrap">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                    <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M3 6l4-2h10l4 2v5c0 4-4 7-9 9-5-2-9-5-9-9V6z" stroke="white"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="header-text">
+                                <h1>{modalHeaderTitle}</h1>
+                                <p>{modalHeaderSubtitle}</p>
+                            </div>
+                        </div>
+                        <div class="header-badges">
+                            <div class="header-badge">Partner Portal</div>
+                            <template if:true={isActorLoaded}>
+                                <div class={actorBadgeCls}>{actorTypeLabel}</div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- ACTOR LOADING -->
+                    <template if:false={isActorLoaded}>
+                        <div class="actor-loading">
+                            <span class="loading-dot"></span>
+                            <span class="loading-text">Verifying account type...</span>
+                        </div>
+                    </template>
+
+                    <!-- SUCCESS SCREEN -->
+                    <template if:true={isSuccess}>
+                        <div class="success-card">
+                            <div class="success-icon">&#10003;</div>
+                            <h2>Deal Registered Successfully!</h2>
+                            <p>Your deal has been submitted and is <strong>pending review</strong>.<br/>
+                               A confirmation will be sent to <strong>{formData.email}</strong>.</p>
+                            <p class="success-ref">Reference: <strong>{createdLeadId}</strong></p>
+                        </div>
+                    </template>
+
+                    <!-- MAIN FORM -->
+                    <template if:true={showForm}>
+
+                        <!-- Progress bar -->
+                        <div class="progress-bar-outer">
+                            <div class="progress-steps">
+                                <template for:each={steps} for:item="step">
+                                    <div key={step.id} class={step.cls} onclick={handleStepClick} data-step={step.id}>
+                                        <div class="step-circle">
+                                            <template if:true={step.done}>&#10003;</template>
+                                            <template if:false={step.done}>{step.num}</template>
+                                        </div>
+                                        <span class="step-label">{step.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="progress-line">
+                                <div class="progress-fill" style={progressStyle}></div>
+                            </div>
+                        </div>
+
+                        <!-- Error banner -->
+                        <template if:true={hasError}>
+                            <div class="error-banner" data-id="error-banner">
+                                <span class="error-icon">&#9888;</span>
+                                <span>{errorMessage}</span>
+                            </div>
+                        </template>
+
+                        <!-- ═══════════════════════════════════════════════
+                             STEP 1 — Contact & Company
+                        ════════════════════════════════════════════════ -->
+                        <template if:true={isStep1}>
+
+                            <!-- Contact -->
+                            <div class="form-card animate-in">
+                                <div class="card-header">
+                                    <div class="step-badge">Step 1 of 3</div>
+                                    <h2>End User Contact Information</h2>
+                                    <p>Please enter the contact's information for this opportunity</p>
+                                </div>
+                                <div class="card-body">
+                                    <div class="field-row">
+                                        <div class="field-group" data-field-wrap="firstName">
+                                            <label class="field-label required">First Name</label>
+                                            <input type="text" class={firstNameCls} data-field="firstName"
+                                                value={formData.firstName} onchange={handleChange}
+                                                placeholder="Enter first name" />
+                                            <template if:true={fieldErrors.firstName}>
+                                                <span class="field-error">{fieldErrors.firstName}</span>
+                                            </template>
+                                        </div>
+                                        <div class="field-group" data-field-wrap="lastName">
+                                            <label class="field-label required">Last Name</label>
+                                            <input type="text" class={lastNameCls} data-field="lastName"
+                                                value={formData.lastName} onchange={handleChange}
+                                                placeholder="Enter last name" />
+                                            <template if:true={fieldErrors.lastName}>
+                                                <span class="field-error">{fieldErrors.lastName}</span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <div class="field-row">
+                                        <div class="field-group" data-field-wrap="email">
+                                            <label class="field-label required">Email Address</label>
+                                            <input type="email" class={emailCls} data-field="email"
+                                                value={formData.email} onchange={handleChange}
+                                                placeholder="Enter email address" />
+                                            <template if:true={fieldErrors.email}>
+                                                <span class="field-error">{fieldErrors.email}</span>
+                                            </template>
+                                        </div>
+                                        <div class="field-group" data-field-wrap="phone">
+                                            <label class="field-label required">Phone</label>
+                                            <input type="tel" class={phoneCls} data-field="phone"
+                                                value={formData.phone} onchange={handleChange}
+                                                placeholder="+1 (000) 000-0000" />
+                                            <span class="field-hint">Non US Countries: (+)(Country Code)</span>
+                                            <template if:true={fieldErrors.phone}>
+                                                <span class="field-error">{fieldErrors.phone}</span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Company -->
+                            <div class="form-card animate-in delay-1">
+                                <div class="card-header">
+                                    <h2>End User Company Information</h2>
+                                    <p>Please enter the contact's company information for this opportunity</p>
+                                </div>
+                                <div class="card-body">
+                                    <div class="field-group" data-field-wrap="company">
+                                        <label class="field-label required">Company Name</label>
+                                        <input type="text" class={companyCls} data-field="company"
+                                            value={formData.company} onchange={handleChange}
+                                            placeholder="Company Name (max 50 characters)" maxlength="50" />
+                                        <template if:true={fieldErrors.company}>
+                                            <span class="field-error">{fieldErrors.company}</span>
+                                        </template>
+                                    </div>
+                                    <div class="field-group" data-field-wrap="address">
+                                        <label class="field-label required">Address</label>
+                                        <input type="text" class={addressCls} data-field="address"
+                                            value={formData.address} onchange={handleChange}
+                                            placeholder="Company Address (max 100 characters)" maxlength="100" />
+                                        <template if:true={fieldErrors.address}>
+                                            <span class="field-error">{fieldErrors.address}</span>
+                                        </template>
+                                    </div>
+                                    <div class="field-row">
+                                        <div class="field-group" data-field-wrap="country">
+                                            <label class="field-label required">Country</label>
+                                            <div class="select-wrapper">
+                                                <select class={countryCls} data-field="country"
+                                                    value={formData.country} onchange={handleCountryChange}>
+                                                    <option value="">— Select Country —</option>
+                                                    <template for:each={countries} for:item="c">
+                                                        <option key={c.value} value={c.value}>{c.label}</option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                            <template if:true={fieldErrors.country}>
+                                                <span class="field-error">{fieldErrors.country}</span>
+                                            </template>
+                                        </div>
+                                        <div class="field-group">
+                                            <label class="field-label">State / Province</label>
+                                            <div class="select-wrapper">
+                                                <select class="form-select" data-field="state"
+                                                    value={formData.state} onchange={handleChange}
+                                                    disabled={isStateDisabled}>
+                                                    <option value="">— Select State —</option>
+                                                    <template for:each={filteredStates} for:item="s">
+                                                        <option key={s.value} value={s.value}>{s.label}</option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="field-row">
+                                        <div class="field-group" data-field-wrap="city">
+                                            <label class="field-label required">City</label>
+                                            <input type="text" class={cityCls} data-field="city"
+                                                value={formData.city} onchange={handleChange}
+                                                placeholder="Enter city" />
+                                            <template if:true={fieldErrors.city}>
+                                                <span class="field-error">{fieldErrors.city}</span>
+                                            </template>
+                                        </div>
+                                        <div class="field-group" data-field-wrap="postalCode">
+                                            <label class="field-label required">Postal Code</label>
+                                            <input type="text" class={postalCodeCls} data-field="postalCode"
+                                                value={formData.postalCode} onchange={handleChange}
+                                                placeholder="Enter postal code" />
+                                            <template if:true={fieldErrors.postalCode}>
+                                                <span class="field-error">{fieldErrors.postalCode}</span>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <div class="field-group" data-field-wrap="website">
+                                        <label class="field-label">Website</label>
+                                        <input type="url" class={websiteCls} data-field="website"
+                                            value={formData.website} onchange={handleChange}
+                                            placeholder="https://www.company.com" />
+                                        <template if:true={fieldErrors.website}>
+                                            <span class="field-error">{fieldErrors.website}</span>
+                                        </template>
+                                    </div>
+                                    <div class="field-group" data-field-wrap="industry">
+                                        <label class="field-label required">Industry</label>
+                                        <template if:true={hasIndustries}>
+                                            <div class="select-wrapper">
+                                                <select class={industryCls} data-field="industry"
+                                                    value={formData.industry} onchange={handleChange}>
+                                                    <option value="">— Select Industry —</option>
+                                                    <template for:each={industries} for:item="i">
+                                                        <option key={i.value} value={i.value}>{i.label}</option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                        </template>
+                                        <template if:false={hasIndustries}>
+                                            <div class="loading-placeholder">
+                                                <span class="loading-dot"></span>
+                                                <span class="loading-text">Loading industries...</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={fieldErrors.industry}>
+                                            <span class="field-error">{fieldErrors.industry}</span>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- ═══════════════════════════════════════════════
+                             STEP 2 — Opportunity Information
+                        ════════════════════════════════════════════════ -->
+                        <template if:true={isStep2}>
+                            <div class="form-card animate-in">
+                                <div class="card-header">
+                                    <div class="step-badge">Step 2 of 3</div>
+                                    <h2>Opportunity Information</h2>
+                                    <p>Please enter the details for this opportunity</p>
+                                </div>
+                                <div class="card-body">
+
+                                    <!-- Partner Motion -->
+                                    <div class="field-group" data-field-wrap="partnerMotion">
+                                        <label class="field-label required">Partner Motion</label>
+                                        <p class="field-hint-top">Select all that apply</p>
+                                        <template if:true={isPartnerMotionLoading}>
+                                            <div class="loading-placeholder">
+                                                <span class="loading-dot"></span>
+                                                <span class="loading-text">Loading partner motions...</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={hasPartnerMotionOptions}>
+                                            <div class={partnerMotionGroupCls}>
+                                                <template for:each={partnerMotionOptions} for:item="opt">
+                                                    <label key={opt.value} class="checkbox-item">
+                                                        <input type="checkbox"
+                                                            data-motion={opt.value}
+                                                            checked={opt.checked}
+                                                            onchange={handleMotionChange} />
+                                                        <span class="checkbox-label">{opt.label}</span>
+                                                    </label>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:true={_partnerMotionLoadError}>
+                                            <div class="error-banner" style="margin:0;">Unable to load Partner Motion
+                                                values</div>
+                                        </template>
+                                        <template if:true={fieldErrors.partnerMotion}>
+                                            <span class="field-error">{fieldErrors.partnerMotion}</span>
+                                        </template>
+                                    </div>
+
+                                    <!-- Geo Served -->
+                                    <div class="field-group">
+                                        <label class="field-label">Geo Served</label>
+                                        <p class="field-hint-top">Select all regions that apply</p>
+                                        <template if:true={isGeoServedLoading}>
+                                            <div class="loading-placeholder">
+                                                <span class="loading-dot"></span>
+                                                <span class="loading-text">Loading regions...</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={hasGeoServedOptions}>
+                                            <div class="checkbox-group">
+                                                <template for:each={geoServedOptions} for:item="geo">
+                                                    <label key={geo.value} class="checkbox-item">
+                                                        <input type="checkbox"
+                                                            data-geo={geo.value}
+                                                            checked={geo.checked}
+                                                            onchange={handleGeoServedChange} />
+                                                        <span class="checkbox-label">{geo.label}</span>
+                                                    </label>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:true={_geoServedLoadError}>
+                                            <div class="error-banner" style="margin:0;">Unable to load Geo Served values
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <!-- Solution Area + Products -->
+                                    <div class="dependent-picklist-block" data-field-wrap="solutionAreas">
+                                        <div class="dependent-picklist-header">
+                                            <span class="dep-badge">Picklist</span>
+                                            <span class="dep-hint">
+                                                Select Solution Area(s) → Products filter automatically
+                                            </span>
+                                        </div>
+
+                                        <div class="optd-two-col">
+
+                                            <!-- LEFT: Solution Area -->
+                                            <div class="optd-col">
+                                                <label class="field-label required">Solution Area</label>
+                                                <p class="field-hint-top">Select all that apply</p>
+
+                                                <template if:true={isSolutionAreaLoading}>
+                                                    <div class="loading-placeholder">
+                                                        <span class="loading-dot"></span>
+                                                        <span class="loading-text">Loading solution areas...</span>
+                                                    </div>
+                                                </template>
+                                                <template if:true={isSolutionAreaError}>
+                                                    <div class="error-banner" style="margin:0;">
+                                                        Unable to load solution areas. Please refresh.
+                                                    </div>
+                                                </template>
+
+                                                <template if:true={hasSolutionAreas}>
+                                                    <div class="optd-panel">
+                                                        <div class="optd-search-wrap">
+                                                            <span class="optd-search-icon">&#128269;</span>
+                                                            <input type="text" class="optd-search-input"
+                                                                placeholder="Filter solution areas..."
+                                                                value={solutionAreaFilter}
+                                                                oninput={handleSolutionAreaFilterChange} />
+                                                            <template if:true={solutionAreaFilter}>
+                                                                <button class="optd-clear-btn"
+                                                                    onclick={clearSolutionAreaFilter}
+                                                                    title="Clear filter">&#10005;</button>
+                                                            </template>
+                                                        </div>
+                                                        <div class="optd-list optd-list--multi" role="listbox"
+                                                            aria-multiselectable="true" aria-label="Solution Area">
+                                                            <template if:true={hasFilteredSolutionAreas}>
+                                                                <template for:each={filteredSolutionAreas}
+                                                                    for:item="sa">
+                                                                    <div key={sa.value} class={sa.rowCls}
+                                                                        data-value={sa.value}
+                                                                        onclick={handleSolutionAreaCheckClick}
+                                                                        role="option" aria-selected={sa.selected}>
+                                                                        <span class={sa.boxCls} aria-hidden="true">
+                                                                            <template if:true={sa.selected}>&#10003;</template>
+                                                                        </span>
+                                                                        <span class="optd-item-label">{sa.label}</span>
+                                                                    </div>
+                                                                </template>
+                                                            </template>
+                                                            <template if:false={hasFilteredSolutionAreas}>
+                                                                <div class="optd-empty">No solution areas match</div>
+                                                            </template>
+                                                        </div>
+                                                        <div class="optd-selection-footer">
+                                                            <span class="optd-sel-label">Selected:</span>
+                                                            <span class="optd-sel-value">
+                                                                <template if:true={hasSelectedSolutionAreas}>{selectedSolutionAreaCount} area(s)</template>
+                                                                <template if:false={hasSelectedSolutionAreas}>None</template>
+                                                            </span>
+                                                            <template if:true={hasSelectedSolutionAreas}>
+                                                                <button class="optd-clear-all-btn" onclick={clearAllSolutionAreas}>Clear all</button>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                                <template if:true={fieldErrors.solutionAreas}>
+                                                    <span class="field-error">{fieldErrors.solutionAreas}</span>
+                                                </template>
+                                            </div>
+
+                                            <!-- RIGHT: Products -->
+                                            <div class="optd-col" data-field-wrap="products">
+                                                <label class="field-label required">Product(s)</label>
+                                                <p class="field-hint-top">
+                                                    Products shown based on selected Solution Area(s)
+                                                </p>
+
+                                                <template if:true={isProductsLoading}>
+                                                    <div class="loading-placeholder">
+                                                        <span class="loading-dot"></span>
+                                                        <span class="loading-text">Loading products...</span>
+                                                    </div>
+                                                </template>
+
+                                                <template if:true={_productsLoadError}>
+                                                    <div class="error-banner" style="margin:0;">
+                                                        Unable to load products. Please refresh.
+                                                    </div>
+                                                </template>
+
+                                                <template if:false={isProductsLoading}>
+                                                    <template if:false={_productsLoadError}>
+                                                        <div class="optd-panel">
+                                                            <div class="optd-search-wrap">
+                                                                <span class="optd-search-icon">&#128269;</span>
+                                                                <input type="text" class="optd-search-input"
+                                                                        placeholder="Filter products..."
+                                                                        value={productFilter}
+                                                                        oninput={handleProductFilterChange} />
+                                                                <template if:true={productFilter}>
+                                                                    <button class="optd-clear-btn"
+                                                                            onclick={clearProductFilter}
+                                                                            title="Clear filter">&#10005;</button>
+                                                                </template>
+                                                            </div>
+                                                            <div class="optd-list optd-list--multi" role="listbox"
+                                                                aria-multiselectable="true" aria-label="Products">
+                                                                <template if:true={hasFilteredProducts}>
+                                                                    <template for:each={filteredProductsOptionD}
+                                                                        for:item="p">
+                                                                        <div key={p.value} class={p.rowCls}
+                                                                            data-value={p.value}
+                                                                            onclick={handleProductCheckClick}
+                                                                            role="option" aria-selected={p.selected}>
+                                                                            <span class={p.boxCls} aria-hidden="true">
+                                                                                <template if:true={p.selected}>&#10003;</template>
+                                                                            </span>
+                                                                            <span class="optd-item-label">{p.label}</span>
+                                                                        </div>
+                                                                    </template>
+                                                                </template>
+                                                                <template if:false={hasFilteredProducts}>
+                                                                    <div class="optd-empty">
+                                                                        <template if:true={productFilter}>No products
+                                                                            match your filter</template>
+                                                                        <template if:false={productFilter}>No products
+                                                                            found for selected solution
+                                                                            area(s)</template>
+                                                                    </div>
+                                                                </template>
+                                                            </div>
+                                                            <div class="optd-selection-footer">
+                                                                <span class="optd-sel-label">Selected:</span>
+                                                                <span class="optd-sel-value">
+                                                                    <template if:true={hasSelectedProducts}>{selectedProductCount} product(s)</template>
+                                                                    <template if:false={hasSelectedProducts}>None</template>
+                                                                </span>
+                                                                <template if:true={hasSelectedProducts}>
+                                                                    <button class="optd-clear-all-btn" onclick={clearAllProducts}>Clear all</button>
+                                                                </template>
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                </template>
+
+                                                <template if:true={fieldErrors.products}>
+                                                    <span class="field-error">{fieldErrors.products}</span>
+                                                </template>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <!-- Deal Type — DYNAMIC from CRM -->
+                                    <div class="field-group" data-field-wrap="dealType">
+                                        <label class="field-label required">Deal Type</label>
+                                        <template if:true={isDealTypeLoading}>
+                                            <div class="loading-placeholder">
+                                                <span class="loading-dot"></span>
+                                                <span class="loading-text">Loading deal types...</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={hasDealTypeOptions}>
+                                            <div class="select-wrapper">
+                                                <select class={dealTypeCls} data-field="dealType"
+                                                    value={formData.dealType} onchange={handleChange}>
+                                                    <option value="">— Select Deal Type —</option>
+                                                    <template for:each={dealTypeOptions} for:item="opt">
+                                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                        </template>
+                                        <template if:true={_dealTypeLoadError}>
+                                            <div class="error-banner" style="margin:0;">Unable to load Deal Type values</div>
+                                        </template>
+                                        <template if:true={fieldErrors.dealType}>
+                                            <span class="field-error">{fieldErrors.dealType}</span>
+                                        </template>
+                                    </div>
+
+                                    <!-- ── PARTNER actor branch ── -->
+                                    <template if:true={isPartner}>
+
+                                        <!-- Partner Role — DYNAMIC from CRM -->
+                                        <div class="field-group">
+                                            <label class="field-label required">Partner Role</label>
+                                            <template if:true={isPartnerRoleLoading}>
+                                                <div class="loading-placeholder">
+                                                    <span class="loading-dot"></span>
+                                                    <span class="loading-text">Loading partner roles...</span>
+                                                </div>
+                                            </template>
+                                            <template if:true={hasPartnerRoleOptions}>
+                                                <div class="select-wrapper">
+                                                    <select class="form-select" data-field="partnerRole"
+                                                        value={formData.partnerRole}
+                                                        onchange={handlePartnerRoleChange}>
+                                                        <template for:each={partnerRoleOptions} for:item="opt">
+                                                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                                        </template>
+                                                    </select>
+                                                </div>
+                                            </template>
+                                            <template if:true={_partnerRoleLoadError}>
+                                                <div class="error-banner" style="margin:0;">Unable to load Partner Role values</div>
+                                            </template>
+                                        </div>
+
+                                        <!-- Role = Reseller → Distributor picklist -->
+                                        <template if:true={showDistributorField}>
+                                            <div class="info-callout">
+                                                <span class="callout-icon">ℹ️</span>
+                                                As a <strong>Reseller</strong>, please identify the Distributor for this
+                                                deal.
+                                            </div>
+                                            <div class="field-group" data-field-wrap="distributor">
+                                                <label class="field-label required">Select your Distributor for this Deal</label>
+                                                <template if:true={_distributorLoadError}>
+                                                    <div class="error-banner" style="margin:0;">
+                                                        Unable to load distributors. Please refresh.
+                                                    </div>
+                                                </template>
+                                                <template if:false={_distributorLoadError}>
+                                                    <template if:true={hasDistributors}>
+                                                        <div class="select-wrapper">
+                                                            <select class={distributorCls} data-field="distributor"
+                                                                value={formData.distributor} onchange={handleChange}>
+                                                                <option value="">— Select Distributor —</option>
+                                                                <template for:each={distributors} for:item="d">
+                                                                    <option key={d.value} value={d.value}>{d.label}</option>
+                                                                </template>
+                                                            </select>
+                                                        </div>
+                                                    </template>
+                                                    <template if:false={hasDistributors}>
+                                                        <div class="loading-placeholder">
+                                                            <span class="loading-dot"></span>
+                                                            <span class="loading-text">Loading distributors...</span>
+                                                        </div>
+                                                    </template>
+                                                </template>
+                                                <template if:true={fieldErrors.distributor}>
+                                                    <span class="field-error">{fieldErrors.distributor}</span>
+                                                </template>
+                                            </div>
+                                        </template>
+
+                                        <!-- Role = Distributor → Reseller Name -->
+                                        <template if:true={showResellerNameField}>
+                                            <div class="field-group" data-field-wrap="resellerName">
+                                                <label class="field-label required">
+                                                    Reseller Name for this Deal
+                                                </label>
+                                                <input
+                                                    type="text"
+                                                    class={resellerNameCls}
+                                                    data-field="resellerName"
+                                                    value={formData.resellerName}
+                                                    onchange={handleChange}
+                                                    placeholder="Enter reseller name"
+                                                />
+                                                <template if:true={fieldErrors.resellerName}>
+                                                    <span class="field-error">
+                                                        {fieldErrors.resellerName}
+                                                    </span>
+                                                </template>
+                                            </div>
+                                        </template>
+
+                                    </template>
+
+                                    <!-- ── DISTRIBUTOR actor branch ── -->
+                                    <template if:true={isDistributor}>
+                                        <div class="info-callout distributor-callout">
+                                            <span class="callout-icon">🏢</span>
+                                            As a <strong>Distributor</strong>, you are registering on behalf of a
+                                            reseller.
+                                            Please declare the Reseller of Record for this deal.
+                                        </div>
+                                        <div class="field-group" data-field-wrap="resellerOfRecordId">
+                                            <label class="field-label required">Reseller of Record</label>
+                                            <p class="field-hint-top">
+                                                Showing resellers approved for
+                                                <strong>{resellerCountryHint}</strong>
+                                                and <strong>{resellerSolutionHint}</strong>
+                                            </p>
+                                            <template if:true={isResellerListLoading}>
+                                                <div class="loading-placeholder">
+                                                    <span class="loading-dot"></span>
+                                                    <span class="loading-text">Loading approved resellers...</span>
+                                                </div>
+                                            </template>
+                                            <template if:false={isResellerListLoading}>
+                                                <template if:true={approvedResellers.length}>
+                                                    <div class="select-wrapper">
+                                                        <select class={resellerOfRecordCls}
+                                                            data-field="resellerOfRecordId"
+                                                            value={formData.resellerOfRecordId}
+                                                            onchange={handleChange}>
+                                                            <option value="">— Select Reseller of Record —</option>
+                                                            <template for:each={approvedResellers} for:item="r">
+                                                                <option key={r.value} value={r.value}>{r.label}</option>
+                                                            </template>
+                                                        </select>
+                                                    </div>
+                                                </template>
+                                                <template if:false={approvedResellers.length}>
+                                                    <div class="empty-product-state muted">
+                                                        No approved resellers found for this country and solution area.
+                                                        Please contact your channel manager.
+                                                    </div>
+                                                </template>
+                                            </template>
+                                            <template if:true={fieldErrors.resellerOfRecordId}>
+                                                <span class="field-error">{fieldErrors.resellerOfRecordId}</span>
+                                            </template>
+                                        </div>
+                                    </template>
+
+                                    <!-- Deal Value + Close Date -->
+                                    <div class="field-row">
+                                        <div class="field-group" data-field-wrap="dealValue">
+                                            <label class="field-label required">Deal Size ($$)</label>
+                                            <div class={dealValuePrefixCls}>
+                                                <span class="prefix-symbol">$</span>
+                                                <input type="number"
+                                                        class={dealValueCls}
+                                                        data-field="dealValue"
+                                                        value={formData.dealValue}
+                                                        onchange={handleChange}
+                                                        placeholder="0.00"
+                                                        min="0.01" step="0.01" />
+                                            </div>
+                                            <template if:true={fieldErrors.dealValue}>
+                                                <span class="field-error">{fieldErrors.dealValue}</span>
+                                            </template>
+                                        </div>
+
+                                        <div class="field-group" data-field-wrap="closeDate">
+                                            <label class="field-label required">Expected Close Date</label>
+                                            <input type="date" class={closeDateCls} data-field="closeDate"
+                                                value={formData.closeDate}
+                                                min={todayISO}
+                                                onchange={handleChange} />
+                                            <template if:true={fieldErrors.closeDate}>
+                                                <span class="field-error">{fieldErrors.closeDate}</span>
+                                            </template>
+                                        </div>
+                                    </div>
+
+                                    <!-- Open RFP -->
+                                    <div class="field-group">
+                                        <label class="field-label">Public Open RFP or Invitation to Bid?</label>
+                                        <template if:true={isOpenRFPLoading}>
+                                            <div class="loading-placeholder">
+                                                <span class="loading-dot"></span>
+                                                <span class="loading-text">Loading options...</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={hasOpenRFPOptions}>
+                                            <div class="select-wrapper">
+                                                <select class={openRFPCls} data-field="isOpenRFP"
+                                                    value={formData.isOpenRFP}
+                                                    onchange={handleOpenRFPChange}>
+                                                    <option value="">— Select —</option>
+                                                    <template for:each={openRFPOptions} for:item="opt">
+                                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                        </template>
+                                        <template if:true={_openRFPLoadError}>
+                                            <div class="error-banner" style="margin:0;">Unable to load Open RFP values
+                                            </div>
+                                        </template>
+                                        <template if:true={fieldErrors.isOpenRFP}>
+                                            <span class="field-error">{fieldErrors.isOpenRFP}</span>
+                                        </template>
+                                    </div>
+
+                                    <!-- Main Competitor -->
+                                    <div class="field-group">
+                                        <label class="field-label">Main Competitor</label>
+                                        <input type="text" class="form-input" data-field="mainCompetitor"
+                                            value={formData.mainCompetitor}
+                                            onchange={handleChange}
+                                            placeholder="e.g. Competitor name" />
+                                    </div>
+
+                                    <!-- Description -->
+                                    <div class="field-group">
+                                        <label class="field-label">Project Description</label>
+                                        <textarea class="form-textarea" data-field="projectDescription"
+                                            value={formData.projectDescription} onchange={handleChange}
+                                            placeholder="Describe the project and customer requirements..."
+                                            rows="3"></textarea>
+                                    </div>
+
+                                    <!-- Transaction Type -->
+                                    <div class="field-group" data-field-wrap="transactionType">
+                                        <label class="field-label required">Transaction Type</label>
+                                        <template if:true={isTransactionTypeLoading}>
+                                            <div class="loading-placeholder">
+                                                <span class="loading-dot"></span>
+                                                <span class="loading-text">Loading transaction types...</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={hasTransactionTypeOptions}>
+                                            <div class="select-wrapper">
+                                                <select class={transactionTypeCls}
+                                                    data-field="transactionType"
+                                                    value={formData.transactionType}
+                                                    onchange={handleTransactionTypeChange}>
+                                                    <option value="">— Select Transaction Type —</option>
+                                                    <template for:each={transactionTypeOptions} for:item="opt">
+                                                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                                    </template>
+                                                </select>
+                                            </div>
+                                        </template>
+                                        <template if:true={_transactionTypeLoadError}>
+                                            <div class="error-banner" style="margin:0;">Unable to load Transaction Type
+                                                values</div>
+                                        </template>
+                                        <template if:true={fieldErrors.transactionType}>
+                                            <span class="field-error">{fieldErrors.transactionType}</span>
+                                        </template>
+                                    </div>
+
+                                    <!-- Is Azure Co-Sell -->
+                                    <div class="field-group">
+                                        <div class="flags-row">
+                                            <label class="toggle-item">
+                                                <span class="toggle-label">
+                                                    Is Azure Co-Sell
+                                                </span>
+                                                <input type="checkbox"
+                                                    data-field="isAzureCoSell"
+                                                    checked={formData.isAzureCoSell}
+                                                    onchange={handleCheckboxChange} />
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Additional Notes -->
+                                    <div class="field-group">
+                                        <label class="field-label">Additional Notes</label>
+                                        <p class="field-hint-top">Include Reseller sales contact name, email and phone
+                                        </p>
+                                        <textarea class="form-textarea" data-field="additionalNotes"
+                                            value={formData.additionalNotes} onchange={handleChange}
+                                            placeholder="Add any additional notes here..."
+                                            rows="3"></textarea>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- ═══════════════════════════════════════════════
+                             STEP 3 — Review & Submit
+                        ════════════════════════════════════════════════ -->
+                        <template if:true={isStep3}>
+                            <div class="form-card animate-in">
+                                <div class="card-header">
+                                    <div class="step-badge">Step 3 of 3</div>
+                                    <h2>Review &amp; Submit</h2>
+                                    <p>Please review your registration details before submitting</p>
+                                </div>
+                                <div class="card-body">
+                                    <p class="review-intro">
+                                        By submitting this registration, you confirm that all information is accurate.
+                                        Your deal will be reviewed within <strong>24 hours</strong> and a confirmation
+                                        will be sent to <strong>{formData.email}</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Summary Card -->
+                            <div class="summary-card animate-in delay-1">
+                                <h3>Registration Summary</h3>
+
+                                <!-- Contact & Company -->
+                                <div class="summary-section">
+                                    <div class="summary-section-title">Contact &amp; Company</div>
+                                    <div class="summary-grid">
+                                        <div class="summary-item">
+                                            <span class="summary-label">Contact</span>
+                                            <span class="summary-value">{formData.firstName} {formData.lastName}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Email</span>
+                                            <span class="summary-value">{formData.email}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Company</span>
+                                            <span class="summary-value">{formData.company}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Industry</span>
+                                            <span class="summary-value">{formData.industry}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Country</span>
+                                            <span class="summary-value">{selectedCountryLabel}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Opportunity -->
+                                <div class="summary-section">
+                                    <div class="summary-section-title">Opportunity</div>
+                                    <div class="summary-grid">
+                                        <div class="summary-item">
+                                            <span class="summary-label">Solution Area(s)</span>
+                                            <span class="summary-value">{selectedSolutionAreasDisplay}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Product(s)</span>
+                                            <span class="summary-value">{selectedProductsDisplay}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Partner Motion</span>
+                                            <span class="summary-value">{partnerMotionDisplay}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Geo Served</span>
+                                            <span class="summary-value">{geoServedDisplay}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Deal Type</span>
+                                            <span class="summary-value">{formData.dealType}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Partner Details -->
+                                <div class="summary-section">
+                                    <div class="summary-section-title">Partner Details</div>
+                                    <div class="summary-grid">
+                                        <div class="summary-item">
+                                            <span class="summary-label">Submitter Type</span>
+                                            <span class="summary-value">{actorTypeLabel}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Partner Role</span>
+                                            <span class="summary-value">{partnerRoleDisplay}</span>
+                                        </div>
+                                        <template if:true={isDistributor}>
+                                            <div class="summary-item">
+                                                <span class="summary-label">Reseller of Record</span>
+                                                <span class="summary-value">{selectedResellerLabel}</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={showDistributorDropdown}>
+                                            <div class="summary-item">
+                                                <span class="summary-label">Distributor</span>
+                                                <span class="summary-value">{distributorDisplay}</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={showResellerNameField}>
+                                            <div class="summary-item">
+                                                <span class="summary-label">Reseller Name</span>
+                                                <span class="summary-value">{formData.resellerName}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                <!-- Deal Attributes -->
+                                <div class="summary-section">
+                                    <div class="summary-section-title">Deal Attributes</div>
+                                    <div class="summary-grid">
+                                        <div class="summary-item">
+                                            <span class="summary-label">Deal Value</span>
+                                            <span class="summary-value">{dealValueDisplay}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Close Date</span>
+                                            <span class="summary-value">{formData.closeDate}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Open RFP</span>
+                                            <span class="summary-value">{formData.isOpenRFP}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Transaction Type</span>
+                                            <span class="summary-value">{transactionTypeDisplay}</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <span class="summary-label">Is Azure Co-Sell</span>
+                                            <span class="summary-value">{isAzureCoSellDisplay}</span>
+                                        </div>
+                                        <template if:true={formData.mainCompetitor}>
+                                            <div class="summary-item">
+                                                <span class="summary-label">Main Competitor</span>
+                                                <span class="summary-value">{formData.mainCompetitor}</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={formData.projectDescription}>
+                                            <div class="summary-item" style="grid-column: 1 / -1;">
+                                                <span class="summary-label">Project Description</span>
+                                                <span class="summary-value">{formData.projectDescription}</span>
+                                            </div>
+                                        </template>
+                                        <template if:true={formData.additionalNotes}>
+                                            <div class="summary-item" style="grid-column: 1 / -1;">
+                                                <span class="summary-label">Additional Notes</span>
+                                                <span class="summary-value">{formData.additionalNotes}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </template>
+
+                        <!-- Footer Navigation -->
+                        <div class="form-footer">
+                            <button class="btn-secondary" onclick={handlePrev} disabled={isFirstStep}>
+                                &#8592; Previous
+                            </button>
+                            <div class="footer-step-info">Step {currentStep} of {totalSteps}</div>
+                            <template if:false={isLastStep}>
+                                <button class="btn-primary" onclick={handleNext}>Continue &#8594;</button>
+                            </template>
+                            <template if:true={isLastStep}>
+                                <button class="btn-submit" onclick={handleSubmit} disabled={isLoading}>
+                                    <template if:true={isLoading}>
+                                        <span class="spinner"></span> Submitting...
+                                    </template>
+                                    <template if:false={isLoading}>&#128640; Register Deal</template>
+                                </button>
+                            </template>
+                        </div>
+
+                    </template><!-- end showForm -->
+
+                </div>
+            </div>
+        </section>
+    </template>
+
+</template>

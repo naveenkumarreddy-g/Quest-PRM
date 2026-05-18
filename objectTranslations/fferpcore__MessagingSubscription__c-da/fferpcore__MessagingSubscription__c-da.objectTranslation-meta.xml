@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>Abonnement</value>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>false</plural>
+        <value>Abonnement</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>Abonnement</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>Abonnementer</value>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>true</plural>
+        <value>Abonnementer</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>Abonnementer</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Messaging System Subscription Layout</layout>
+        <sections>
+            <label>Brugerdefinerede links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Implementeringsdetaljer</label>
+            <section>Implementation Details</section>
+        </sections>
+        <sections>
+            <label>Routing Detaljer</label>
+            <section>Routing Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Navn på abonnement</nameFieldLabel>
+    <webLinks>
+        <label><!-- DeepClone --></label>
+        <name>fferpcore__DeepClone</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Export --></label>
+        <name>fferpcore__Export</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ExportList --></label>
+        <name>fferpcore__ExportList</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SubscriptionActivateLinkControl --></label>
+        <name>fferpcore__SubscriptionActivateLinkControl</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,65 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "bfcb1a93-5f91-4310-b18d-26878f7b1696",
+  "label" : "Vendor Invoice Detail",
+  "regions" : [ {
+    "id" : "93f8a176-dec9-4216-ae10-f419170cb105",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "370af68a-474b-4614-ba29-455d5a36f122",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "tab1Type" : "details",
+        "tab2Type" : "none",
+        "tab3Type" : "related",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "ef32d2de-0f83-4daa-9449-2c0acdbf3095",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ab5b4b3a-a20a-4de9-9039-05308100fb2c",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "2084b014-fb85-45ee-ae84-2a94ed42ea78",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "eb52acf4-364c-488b-8f49-b882618b2167",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "bd015ec5-ffde-42b8-9a67-3da3e0ea2359",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-aKg"
+}

@@ -1,0 +1,58 @@
+<apex:page sidebar="false" showheader="false" controller="SiebelServiceRequestUIController" action="{!init}">
+<script>
+function openNotesWindow(srNumber) {
+    var myWindow = window.open("/apex/SiebelServiceRequests?srNumber="+srNumber,"MsgWindow","width=975,height=500");
+    return false;
+}
+</script>
+
+<apex:form >   
+<apex:pageblock rendered="{!!showNotes}">
+  <div align="right" draggable="false" >
+    <apex:pageBlockButtons location="top" >
+        &nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp; &nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp; &nbsp;
+        &nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;	&nbsp;
+        <apex:commandButton value="Export SRs"  action="{!exportSRToExcel}" style="background-color: #DCDCDC;background-image:none;;font-family: Arial;" />
+    </apex:pageBlockButtons></div>
+<apex:pageblocktable value="{!srs}" var="sr">
+<apex:column headervalue="SR Number">
+<apex:outputlink value="/{!sr.srNumber}" onclick="return openNotesWindow('{!sr.srNumber}')">{!sr.srNumber}</apex:outputlink>
+</apex:column>
+<apex:column headervalue="Severity" value="{!sr.priority}"/>
+<apex:column headervalue="Status" value="{!sr.status}"/>
+<apex:column headervalue="Subject" value="{!sr.abstractX}"/>
+<apex:column headervalue="Contact Name" value="{!sr.contactFullName}"/>
+<apex:column headervalue="Date Updated" value="{!sr.updated}"/>
+<apex:column headervalue="QSFT Last Activity" value="{!sr.qsftLastActivityUpdate}"/>
+<apex:column headervalue="Open Date" value="{!sr.openedDate}"/>
+<apex:column headervalue="Age" value="{!sr.qsftAge}"/>
+<apex:column headervalue="Owner">
+<apex:outputpanel >
+<apex:outputText value="{!sr.ownerFirstName}"/>&nbsp;
+<apex:outputText value="{!sr.ownerLastName}"/>
+</apex:outputpanel>
+</apex:column>
+</apex:pageblocktable>
+    
+</apex:pageblock>
+
+<apex:sectionheader rendered="{!showNotes}" title="Service Request Notes" subtitle="SR {!$CurrentPage.parameters.srNumber}"/>
+<apex:pageblock rendered="{!showNotes}">
+<apex:pageblocktable value="{!notes}" var="n">
+<apex:column headervalue="Comments" value="{!n.comments}" style="vertical-align: top"/>
+<apex:column headervalue="Description" value="{!n.description}" style="vertical-align: top"/>
+<apex:column headervalue="Type" value="{!n.noteType}" style="vertical-align: top"/>
+<apex:column headervalue="Status" value="{!n.status}" style="vertical-align: top"/>
+<apex:column headervalue="Start" value="{!n.openedDate}" style="vertical-align: top"/>
+<apex:column headervalue="End" value="{!n.noteEnd}" style="vertical-align: top"/>
+<apex:column headervalue="Due" value="{!n.due}" style="vertical-align: top"/>
+<apex:column headervalue="Owner" value="{!n.owner}" style="vertical-align: top"/>
+<apex:column headervalue="Contact Email" value="{!n.contactEmail}" style="vertical-align: top"/>
+<apex:column headervalue="Subject" value="{!n.abstractX}" style="vertical-align: top"/>
+<apex:column headervalue="To" value="{!n.to}" style="vertical-align: top"/>
+<apex:column headervalue="From" value="{!n.noteFrom}" style="vertical-align: top"/>
+<apex:column headervalue="Public" value="{!n.isPublic}" style="vertical-align: top"/>
+</apex:pageblocktable>
+</apex:pageblock>
+</apex:form>
+</apex:page>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Current_Quarter</fullName>
+    <columns>NAME</columns>
+    <columns>Retail_Price_List__c</columns>
+    <columns>Effective_Start_Date__c</columns>
+    <columns>Effective_End_Date__c</columns>
+    <columns>Product__c</columns>
+    <columns>Retail_Price__c</columns>
+    <columns>WACCRED_WDR_WDISTI__c</columns>
+    <columns>WACCRED_WODR_WDISTI__c</columns>
+    <columns>WOACCRED_WDR_WDISTI__c</columns>
+    <columns>WOACCRED_WODR_WDISTI__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Effective_Start_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>Effective_End_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>Current Quarter</label>
+</ListView>

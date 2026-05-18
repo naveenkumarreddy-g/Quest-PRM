@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Only_1_Team_for_Agents</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+$Profile.Name &lt;&gt; &quot;System Administrator&quot;,
+Member__r.Number_of_Team_Memberships__c &gt;= 1,
+ISPICKVAL(Member__r.Role__c,&quot;Agent&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Member__c</errorDisplayField>
+    <errorMessage>This Agent already belongs to a team. Only Team Leads and Support Managers and Support VIPs can belong to more than one team</errorMessage>
+</ValidationRule>

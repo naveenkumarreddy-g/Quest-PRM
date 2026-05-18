@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Type_Close_Case</fullName>
+    <active>true</active>
+    <description>Type must be filled out in order to move case to Resolution Proposed or Closed with Record Type of Licensing or Support Admin</description>
+    <errorConditionFormula>AND(
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+ISPICKVAL(Type, &quot;&quot;),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Duplicate Case&quot;)),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Testing&quot;)),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Spam&quot;)),
+OR(
+RecordType.DeveloperName = &quot;SCP_Licensing&quot;,
+RecordType.DeveloperName = &quot;SCP_Support_Admin&quot;
+),
+OR(
+ISPICKVAL(Status, &quot;Closed&quot;),
+ISPICKVAL(Status, &quot;Resolution Proposed&quot;)
+)
+)</errorConditionFormula>
+    <errorDisplayField>Type</errorDisplayField>
+    <errorMessage>Type must be filled out in order to move case to Resolution Proposed or Closed</errorMessage>
+</ValidationRule>

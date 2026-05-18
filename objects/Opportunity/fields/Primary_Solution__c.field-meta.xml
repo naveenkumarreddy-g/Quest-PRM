@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Solution__c</fullName>
+    <label>Primary Solution</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Backup &amp; Recovery</fullName>
+                <default>false</default>
+                <label>Backup &amp; Recovery</label>
+            </value>
+            <value>
+                <fullName>Disaster Recovery</fullName>
+                <default>false</default>
+                <label>Disaster Recovery</label>
+            </value>
+            <value>
+                <fullName>KACE Cloud/SaaS</fullName>
+                <default>false</default>
+                <label>KACE Cloud/SaaS</label>
+            </value>
+            <value>
+                <fullName>KACE Deployment/Image Management</fullName>
+                <default>false</default>
+                <label>KACE Deployment/Image Management</label>
+            </value>
+            <value>
+                <fullName>KACE Desktop Authority</fullName>
+                <default>false</default>
+                <label>KACE Desktop Authority</label>
+            </value>
+            <value>
+                <fullName>KACE Systems Management</fullName>
+                <default>false</default>
+                <label>KACE Systems Management</label>
+            </value>
+            <value>
+                <fullName>VROOM</fullName>
+                <default>false</default>
+                <label>VROOM</label>
+            </value>
+            <value>
+                <fullName>PBBA</fullName>
+                <default>false</default>
+                <label>PBBA</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

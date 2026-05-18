@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EMEA_OM_Cases_In_progress_Queue</fullName>
+    <booleanFilter>1 AND 2</booleanFilter>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CaseOwner__c</columns>
+    <columns>Quote__c</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>Order_Value__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.LAST_UPDATE_DATE_ONLY</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>Notes__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed - Abandoned,Closed - Duplicate,Auto Ordered,Deleted,Omitted,Closed - Send Response,Closed - Completed,Closed - Canceled,Booked</value>
+    </filters>
+    <filters>
+        <field>CaseOwner__c</field>
+        <operation>contains</operation>
+        <value>Gacsi,Castillo Ramirez,Fola O&apos;Brien,Nikoletta Toth,Navarro,McTaggart</value>
+    </filters>
+    <label>EMEA OM Quest Cases in Progress Queue</label>
+</ListView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_ForcedErrorInTestClass__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Should be used only in test classes to force error handling code in classes to be executed. Must be used with the System.Test.isRunningTest(). For example, if (triggertoggle.QSI_ForcedErrorInTestClass__c &amp;&amp; System.Test.isRunningTest()) {some code....}</description>
+    <inlineHelpText>Leave unchecked. Should be used only in test classes to force error handling code in classes to be executed. Must be used with the System.Test.isRunningTest(). For example, if (triggertoggle.QSI_ForcedErrorInTestClass__c &amp;&amp; System.Test.isRunningTest()) {some code....}</inlineHelpText>
+    <label>Forced Error In Test Class</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_Business_Unit__c</fullName>
+    <description>Stores each business unit contained within the contracts subscriptions</description>
+    <label>Has Business Unit</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Business_Unit</valueSetName>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

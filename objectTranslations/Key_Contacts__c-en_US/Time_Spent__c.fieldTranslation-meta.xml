@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Brief = We have met
+
+Multiple = We have had solid conversations with this person.
+
+In-Depth = Those solid conversations occur on a regular basis -->
+    </help>
+    <label><!-- Time Spent --></label>
+    <name>Time_Spent__c</name>
+    <picklistValues>
+        <masterLabel>Brief Contact</masterLabel>
+        <translation><!-- Brief Contact --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>In-depth Contacts</masterLabel>
+        <translation><!-- In-depth Contacts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Multiple Contacts</masterLabel>
+        <translation><!-- Multiple Contacts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>No Contact</masterLabel>
+        <translation><!-- No Contact --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

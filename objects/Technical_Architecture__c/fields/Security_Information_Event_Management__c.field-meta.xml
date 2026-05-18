@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Security_Information_Event_Management__c</fullName>
+    <label>Security Information Event Management</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>HP (Arcsight)</fullName>
+                <default>false</default>
+                <label>HP (Arcsight)</label>
+            </value>
+            <value>
+                <fullName>IBM (Q1 Lab)</fullName>
+                <default>false</default>
+                <label>IBM (Q1 Lab)</label>
+            </value>
+            <value>
+                <fullName>McAfee (Nitro Security)</fullName>
+                <default>false</default>
+                <label>McAfee (Nitro Security)</label>
+            </value>
+            <value>
+                <fullName>Attachmate (Net IQ, Novell)</fullName>
+                <default>false</default>
+                <label>Attachmate (Net IQ, Novell)</label>
+            </value>
+            <value>
+                <fullName>RSA</fullName>
+                <default>false</default>
+                <label>RSA</label>
+            </value>
+            <value>
+                <fullName>LogRhythm</fullName>
+                <default>false</default>
+                <label>LogRhythm</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Home_Phone_Length</fullName>
+    <active>true</active>
+    <description>Max field length to match Siebel</description>
+    <errorConditionFormula>LEN(  HomePhone ) &gt; 40 &amp;&amp; NOT($Profile.Name = &apos;Quest Integration Only&apos;)</errorConditionFormula>
+    <errorDisplayField>HomePhone</errorDisplayField>
+    <errorMessage>Home Phone field can not exceed 40 characters.</errorMessage>
+</ValidationRule>

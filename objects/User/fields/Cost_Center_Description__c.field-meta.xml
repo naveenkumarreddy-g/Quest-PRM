@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cost_Center_Description__c</fullName>
+    <description>Field populated by IS Ops integration.</description>
+    <label>Cost Center Description</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Accounts Payable</fullName>
+                <default>false</default>
+                <label>Accounts Payable</label>
+            </value>
+            <value>
+                <fullName>Accounts Receivable</fullName>
+                <default>false</default>
+                <label>Accounts Receivable</label>
+            </value>
+            <value>
+                <fullName>Admin</fullName>
+                <default>false</default>
+                <label>Admin</label>
+            </value>
+            <value>
+                <fullName>Admin-Sales</fullName>
+                <default>false</default>
+                <label>Admin-Sales</label>
+            </value>
+            <value>
+                <fullName>Admin-Sales-Public Sector</fullName>
+                <default>false</default>
+                <label>Admin-Sales-Public Sector</label>
+            </value>
+            <value>
+                <fullName>All Products Single Quarterback</fullName>
+                <default>false</default>
+                <label>All Products Single Quarterback</label>
+            </value>
+            <value>
+                <fullName>Analyst/Public Relations</fullName>
+                <default>false</default>
+                <label>Analyst/Public Relations</label>
+            </value>
+            <value>
+                <fullName>APJ Field Ops</fullName>
+                <default>false</default>
+                <label>APJ Field Ops</label>
+            </value>
+            <value>
+                <fullName>Awareness</fullName>
+                <default>false</default>
+                <label>Awareness</label>
+            </value>
+            <value>
+                <fullName>BP - Software</fullName>
+                <default>false</default>
+                <label>BP - Software</label>
+            </value>
+            <value>
+                <fullName>BU Management/Admin</fullName>
+                <default>false</default>
+                <label>BU Management/Admin</label>
+            </value>
+            <value>
+                <fullName>BU Product Management</fullName>
+                <default>false</default>
+                <label>BU Product Management</label>
+            </value>
+            <value>
+                <fullName>Business Value Consulting</fullName>
+                <default>false</default>
+                <label>Business Value Consulting</label>
+            </value>
+            <value>
+                <fullName>Channel Marketing</fullName>
+                <default>false</default>
+                <label>Channel Marketing</label>
+            </value>
+            <value>
+                <fullName>Channels - Affiliate</fullName>
+                <default>false</default>
+                <label>Channels - Affiliate</label>
+            </value>
+            <value>
+                <fullName>Channels/Alliances</fullName>
+                <default>false</default>
+                <label>Channels/Alliances</label>
+            </value>
+            <value>
+                <fullName>Channels/Alliances-Public Sector</fullName>
+                <default>false</default>
+                <label>Channels/Alliances-Public Sector</label>
+            </value>
+            <value>
+                <fullName>Consulting Services</fullName>
+                <default>false</default>
+                <label>Consulting Services</label>
+            </value>
+            <value>
+                <fullName>Consulting Services - Non-Software</fullName>
+                <default>false</default>
+                <label>Consulting Services - Non-Software</label>
+            </value>
+            <value>
+                <fullName>Consulting Services - Public Sector</fullName>
+                <default>false</default>
+                <label>Consulting Services - Public Sector</label>
+            </value>
+            <value>
+                <fullName>Consulting Services - R&amp;D</fullName>
+                <default>false</default>
+                <label>Consulting Services - R&amp;D</label>
+            </value>
+            <value>
+                <fullName>Content Marketing</fullName>
+                <default>false</default>
+                <label>Content Marketing</label>
+            </value>
+            <value>
+                <fullName>Corporate Accounting</fullName>
+                <default>false</default>
+                <label>Corporate Accounting</label>
+            </value>
+            <value>
+                <fullName>Corporate Development</fullName>
+                <default>false</default>
+                <label>Corporate Development</label>
+            </value>
+            <value>
+                <fullName>Cost of License</fullName>
+                <default>false</default>
+                <label>Cost of License</label>
+            </value>
+            <value>
+                <fullName>Deal Desk Programs</fullName>
+                <default>false</default>
+                <label>Deal Desk Programs</label>
+            </value>
+            <value>
+                <fullName>Dell Acquisition</fullName>
+                <default>false</default>
+                <label>Dell Acquisition</label>
+            </value>
+            <value>
+                <fullName>Digital Marketing Services</fullName>
+                <default>false</default>
+                <label>Digital Marketing Services</label>
+            </value>
+            <value>
+                <fullName>eCommerce</fullName>
+                <default>false</default>
+                <label>eCommerce</label>
+            </value>
+            <value>
+                <fullName>Facilities Overhead</fullName>
+                <default>false</default>
+                <label>Facilities Overhead</label>
+            </value>
+            <value>
+                <fullName>Facilities/Corporate Services</fullName>
+                <default>false</default>
+                <label>Facilities/Corporate Services</label>
+            </value>
+            <value>
+                <fullName>Field Finance</fullName>
+                <default>false</default>
+                <label>Field Finance</label>
+            </value>
+            <value>
+                <fullName>Field Sales - Affiliate</fullName>
+                <default>false</default>
+                <label>Field Sales - Affiliate</label>
+            </value>
+            <value>
+                <fullName>Finance</fullName>
+                <default>false</default>
+                <label>Finance</label>
+            </value>
+            <value>
+                <fullName>Finance - Acquisitions</fullName>
+                <default>false</default>
+                <label>Finance - Acquisitions</label>
+            </value>
+            <value>
+                <fullName>General Accounting</fullName>
+                <default>false</default>
+                <label>General Accounting</label>
+            </value>
+            <value>
+                <fullName>Global Accounts</fullName>
+                <default>false</default>
+                <label>Global Accounts</label>
+            </value>
+            <value>
+                <fullName>HR</fullName>
+                <default>false</default>
+                <label>HR</label>
+            </value>
+            <value>
+                <fullName>HRS - Americas RHR</fullName>
+                <default>false</default>
+                <label>HRS - Americas RHR</label>
+            </value>
+            <value>
+                <fullName>HRS - APJ</fullName>
+                <default>false</default>
+                <label>HRS - APJ</label>
+            </value>
+            <value>
+                <fullName>HRS - BAT</fullName>
+                <default>false</default>
+                <label>HRS - BAT</label>
+            </value>
+            <value>
+                <fullName>HRS - EMEA RHR</fullName>
+                <default>false</default>
+                <label>HRS - EMEA RHR</label>
+            </value>
+            <value>
+                <fullName>HRS - HR Ops</fullName>
+                <default>false</default>
+                <label>HRS - HR Ops</label>
+            </value>
+            <value>
+                <fullName>Inside Sales (SL)</fullName>
+                <default>false</default>
+                <label>Inside Sales (SL)</label>
+            </value>
+            <value>
+                <fullName>Inside Sales - Team  C</fullName>
+                <default>false</default>
+                <label>Inside Sales - Team  C</label>
+            </value>
+            <value>
+                <fullName>Inside Sales Rep</fullName>
+                <default>false</default>
+                <label>Inside Sales Rep</label>
+            </value>
+            <value>
+                <fullName>Inside Sales-Public Sector</fullName>
+                <default>false</default>
+                <label>Inside Sales-Public Sector</label>
+            </value>
+            <value>
+                <fullName>Inside Sales-Public Sector - Federal</fullName>
+                <default>false</default>
+                <label>Inside Sales-Public Sector - Federal</label>
+            </value>
+            <value>
+                <fullName>Inside/Telesales</fullName>
+                <default>false</default>
+                <label>Inside/Telesales</label>
+            </value>
+            <value>
+                <fullName>IS Applications</fullName>
+                <default>false</default>
+                <label>IS Applications</label>
+            </value>
+            <value>
+                <fullName>IS General Applications</fullName>
+                <default>false</default>
+                <label>IS General Applications</label>
+            </value>
+            <value>
+                <fullName>IS Infrastructure</fullName>
+                <default>false</default>
+                <label>IS Infrastructure</label>
+            </value>
+            <value>
+                <fullName>IS Operations</fullName>
+                <default>false</default>
+                <label>IS Operations</label>
+            </value>
+            <value>
+                <fullName>Lead Generation/Sales Associates</fullName>
+                <default>false</default>
+                <label>Lead Generation/Sales Associates</label>
+            </value>
+            <value>
+                <fullName>Legal</fullName>
+                <default>false</default>
+                <label>Legal</label>
+            </value>
+            <value>
+                <fullName>Legal - Contracts</fullName>
+                <default>false</default>
+                <label>Legal - Contracts</label>
+            </value>
+            <value>
+                <fullName>License Administration</fullName>
+                <default>false</default>
+                <label>License Administration</label>
+            </value>
+            <value>
+                <fullName>License Compliance</fullName>
+                <default>false</default>
+                <label>License Compliance</label>
+            </value>
+            <value>
+                <fullName>Management Inside Sales - Team  C</fullName>
+                <default>false</default>
+                <label>Management Inside Sales - Team  C</label>
+            </value>
+            <value>
+                <fullName>Management Inside Sales - Team A</fullName>
+                <default>false</default>
+                <label>Management Inside Sales - Team A</label>
+            </value>
+            <value>
+                <fullName>Management-Public Sector</fullName>
+                <default>false</default>
+                <label>Management-Public Sector</label>
+            </value>
+            <value>
+                <fullName>Management-Public Sector-Fed</fullName>
+                <default>false</default>
+                <label>Management-Public Sector-Fed</label>
+            </value>
+            <value>
+                <fullName>Management-Sales</fullName>
+                <default>false</default>
+                <label>Management-Sales</label>
+            </value>
+            <value>
+                <fullName>Marketing Operations</fullName>
+                <default>false</default>
+                <label>Marketing Operations</label>
+            </value>
+            <value>
+                <fullName>Marketing Overhead</fullName>
+                <default>false</default>
+                <label>Marketing Overhead</label>
+            </value>
+            <value>
+                <fullName>Named/Key Accts</fullName>
+                <default>false</default>
+                <label>Named/Key Accts</label>
+            </value>
+            <value>
+                <fullName>Named/Key Accts-Public Sector - Fed</fullName>
+                <default>false</default>
+                <label>Named/Key Accts-Public Sector - Fed</label>
+            </value>
+            <value>
+                <fullName>Officer</fullName>
+                <default>false</default>
+                <label>Officer</label>
+            </value>
+            <value>
+                <fullName>Online Marketing</fullName>
+                <default>false</default>
+                <label>Online Marketing</label>
+            </value>
+            <value>
+                <fullName>Operational Accounting</fullName>
+                <default>false</default>
+                <label>Operational Accounting</label>
+            </value>
+            <value>
+                <fullName>Payroll</fullName>
+                <default>false</default>
+                <label>Payroll</label>
+            </value>
+            <value>
+                <fullName>Premier Support</fullName>
+                <default>false</default>
+                <label>Premier Support</label>
+            </value>
+            <value>
+                <fullName>Presales</fullName>
+                <default>false</default>
+                <label>Presales</label>
+            </value>
+            <value>
+                <fullName>Presales-Affiliate</fullName>
+                <default>false</default>
+                <label>Presales-Affiliate</label>
+            </value>
+            <value>
+                <fullName>Presales-Channels</fullName>
+                <default>false</default>
+                <label>Presales-Channels</label>
+            </value>
+            <value>
+                <fullName>Presales-Channels Team B</fullName>
+                <default>false</default>
+                <label>Presales-Channels Team B</label>
+            </value>
+            <value>
+                <fullName>Presales-Public Sector</fullName>
+                <default>false</default>
+                <label>Presales-Public Sector</label>
+            </value>
+            <value>
+                <fullName>Procurement</fullName>
+                <default>false</default>
+                <label>Procurement</label>
+            </value>
+            <value>
+                <fullName>Product Marketing</fullName>
+                <default>false</default>
+                <label>Product Marketing</label>
+            </value>
+            <value>
+                <fullName>Products and Pricing Team</fullName>
+                <default>false</default>
+                <label>Products and Pricing Team</label>
+            </value>
+            <value>
+                <fullName>Project Accounting</fullName>
+                <default>false</default>
+                <label>Project Accounting</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - CTO</fullName>
+                <default>false</default>
+                <label>R&amp;D - CTO</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Development</fullName>
+                <default>false</default>
+                <label>R&amp;D - Development</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Development - Hardware</fullName>
+                <default>false</default>
+                <label>R&amp;D - Development - Hardware</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Management</fullName>
+                <default>false</default>
+                <label>R&amp;D - Management</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - MIS</fullName>
+                <default>false</default>
+                <label>R&amp;D - MIS</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Ops Engineering</fullName>
+                <default>false</default>
+                <label>R&amp;D - Ops Engineering</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Product Management</fullName>
+                <default>false</default>
+                <label>R&amp;D - Product Management</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Project Management</fullName>
+                <default>false</default>
+                <label>R&amp;D - Project Management</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - QA</fullName>
+                <default>false</default>
+                <label>R&amp;D - QA</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Security Investment Project</fullName>
+                <default>false</default>
+                <label>R&amp;D - Security Investment Project</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Support</fullName>
+                <default>false</default>
+                <label>R&amp;D - Support</label>
+            </value>
+            <value>
+                <fullName>R&amp;D - Tech Writers/Documentation</fullName>
+                <default>false</default>
+                <label>R&amp;D - Tech Writers/Documentation</label>
+            </value>
+            <value>
+                <fullName>Regional Demand Gen</fullName>
+                <default>false</default>
+                <label>Regional Demand Gen</label>
+            </value>
+            <value>
+                <fullName>Renewal Operations</fullName>
+                <default>false</default>
+                <label>Renewal Operations</label>
+            </value>
+            <value>
+                <fullName>Revenue Recognition</fullName>
+                <default>false</default>
+                <label>Revenue Recognition</label>
+            </value>
+            <value>
+                <fullName>Sales BU Evangelist</fullName>
+                <default>false</default>
+                <label>Sales BU Evangelist</label>
+            </value>
+            <value>
+                <fullName>Sales Contracts</fullName>
+                <default>false</default>
+                <label>Sales Contracts</label>
+            </value>
+            <value>
+                <fullName>Sales Operations</fullName>
+                <default>false</default>
+                <label>Sales Operations</label>
+            </value>
+            <value>
+                <fullName>Sales Support</fullName>
+                <default>false</default>
+                <label>Sales Support</label>
+            </value>
+            <value>
+                <fullName>Sales Team A</fullName>
+                <default>false</default>
+                <label>Sales Team A</label>
+            </value>
+            <value>
+                <fullName>Sales Team B</fullName>
+                <default>false</default>
+                <label>Sales Team B</label>
+            </value>
+            <value>
+                <fullName>Sales Training</fullName>
+                <default>false</default>
+                <label>Sales Training</label>
+            </value>
+            <value>
+                <fullName>Search &amp; Media</fullName>
+                <default>false</default>
+                <label>Search &amp; Media</label>
+            </value>
+            <value>
+                <fullName>Support</fullName>
+                <default>false</default>
+                <label>Support</label>
+            </value>
+            <value>
+                <fullName>Support - Customer Success</fullName>
+                <default>false</default>
+                <label>Support - Customer Success</label>
+            </value>
+            <value>
+                <fullName>Support Administration</fullName>
+                <default>false</default>
+                <label>Support Administration</label>
+            </value>
+            <value>
+                <fullName>Support Release Mgmt</fullName>
+                <default>false</default>
+                <label>Support Release Mgmt</label>
+            </value>
+            <value>
+                <fullName>Support Renewal Billing</fullName>
+                <default>false</default>
+                <label>Support Renewal Billing</label>
+            </value>
+            <value>
+                <fullName>TA - Americas</fullName>
+                <default>false</default>
+                <label>TA - Americas</label>
+            </value>
+            <value>
+                <fullName>TA - EMEA</fullName>
+                <default>false</default>
+                <label>TA - EMEA</label>
+            </value>
+            <value>
+                <fullName>Tax</fullName>
+                <default>false</default>
+                <label>Tax</label>
+            </value>
+            <value>
+                <fullName>Tech Support Operations</fullName>
+                <default>false</default>
+                <label>Tech Support Operations</label>
+            </value>
+            <value>
+                <fullName>Tech Support Training Services</fullName>
+                <default>false</default>
+                <label>Tech Support Training Services</label>
+            </value>
+            <value>
+                <fullName>Technical Support Vendor</fullName>
+                <default>false</default>
+                <label>Technical Support Vendor</label>
+            </value>
+            <value>
+                <fullName>Technical Training</fullName>
+                <default>false</default>
+                <label>Technical Training</label>
+            </value>
+            <value>
+                <fullName>Territory Sales</fullName>
+                <default>false</default>
+                <label>Territory Sales</label>
+            </value>
+            <value>
+                <fullName>Territory Sales-Public Sector - Fed</fullName>
+                <default>false</default>
+                <label>Territory Sales-Public Sector - Fed</label>
+            </value>
+            <value>
+                <fullName>Training Services</fullName>
+                <default>false</default>
+                <label>Training Services</label>
+            </value>
+            <value>
+                <fullName>Treasury &amp; Risk Management</fullName>
+                <default>false</default>
+                <label>Treasury &amp; Risk Management</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

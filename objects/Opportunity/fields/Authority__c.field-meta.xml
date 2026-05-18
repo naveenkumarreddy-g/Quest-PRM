@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Authority__c</fullName>
+    <label>Authority (Wt. = 5)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0 - One way discussions w/ Champion</fullName>
+                <default>false</default>
+                <label>0 - One way discussions w/ Champion</label>
+            </value>
+            <value>
+                <fullName>1 - Champion and $DM person known but $DM has not yet agreed to sales process</fullName>
+                <default>false</default>
+                <label>1 - Champion and $DM person known but $DM has not yet agreed to sales process</label>
+            </value>
+            <value>
+                <fullName>2 - Sales process agreed by Champion/$DM</fullName>
+                <default>false</default>
+                <label>2 - Sales process agreed by Champion/$DM</label>
+            </value>
+            <value>
+                <fullName>3 - Most parties known/accessible but timing/process unclear</fullName>
+                <default>false</default>
+                <label>3 - Most parties known/accessible but timing/process unclear</label>
+            </value>
+            <value>
+                <fullName>4 - Requirements to be proven, most parties known/accessible, relationships good, process/timing generally understood</fullName>
+                <default>false</default>
+                <label>4 - Requirements to be proven, most parties known/accessible, relationships good, process/timing generally understood</label>
+            </value>
+            <value>
+                <fullName>5 - Requirements met and proven, all parties known/accessible, relationships excellent, process/timing known and agreed to</fullName>
+                <default>false</default>
+                <label>5 - Requirements met and proven, all parties known/accessible, relationships excellent, process/timing known and agreed to</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

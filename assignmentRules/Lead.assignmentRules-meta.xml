@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignmentRule>
+        <fullName>Quest PRM Onboarding Lead Assignment</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <assignedTo>Quest_PRM_Onboarding_Queue</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.Registration_Type__c</field>
+                <operation>equals</operation>
+                <value>Net New,Domain Found,Contact Found</value>
+            </criteriaItems>
+        </ruleEntry>
+    </assignmentRule>
+    <assignmentRule>
+        <fullName>webtoleadassignment</fullName>
+        <active>false</active>
+        <ruleEntry>
+            <assignedTo>PartnerRegEMEA2787141</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND (2 OR 3 OR 4 OR 5 OR 6)</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Partner Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>,Afghanistan,Albania,Andorra,Angola,Anguilla,Armenia,Azerbaijan,Bahrain,Belarus,Benin,Bosnia and Herzegovina,Botswana,British Indian Ocean Territory,Bulgaria,Burkina Faso,Burundi,Cameroon,Cape Verde,Central African Republic,Chad,Comoros</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Congo,Cote d&apos;Ivoire,Croatia,Cyprus,Czech Republic,Democratic Republic of Congo,Djibouti,Egypt,Equatorial Guinea,Eritrea,Ethiopia,French Guiana,Gabon,Gambia,Georgia,Ghana,Gibraltar,Greece,Guernsey,Guinea,Guinea-Bissau,Holy See (Vatican City Sta</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Hungary,Iceland,Iraq,Ireland,Israel,Italy,Jordan,Kazakhstan,Kenya,Kuwait,Kyrgyzstan,Lebanon,Lesotho,Liberia,Libyan Arab Jamahiriya,Macedonia,Madagascar,Malawi,Mali,Malta,Mauritania,Mayotte,&quot;Moldova, Republic of&quot;,Montenegro,Mozambique,Namibi</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Oman,&quot;Palestinian Territory,Occupied&quot;,Poland,Portugal,Qatar,Romania,Russian Federation,Rwanda,Saint Helena,San Marino,Sao Tome and Principe,Saudi Arabia,Senegal,Serbia,Seychelles,Sierra Leone,Slovakia,Slovenia,Somalia,South Africa,South Sud</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Swaziland,Tajikistan,&quot;Tanzania, United Republic of&quot;,Togo,Turkey,Turkmenistan,Uganda,Ukraine,United Arab Emirates,United Kingdom,Uzbekistan,Western Sahara,Yemen,Zambia,Zimbabwe</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Partner_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>PartnerRegEMEA1DACH787141</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Partner Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Algeria,Austria,Belgium,Denmark,Estonia,Faroe Islands,Finland,France,Germany,Greenland,Jersey,Latvia,Liechtenstein,Lithuania,Luxembourg,Mauritius,Monaco,M,occo,Netherlands,N,way,Reunion,Saint Pierre and Miquelon,Svalbard and Jan Mayen Islan</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Switzerland,Tunisia</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Partner_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>PartnerRegLATM787141</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND (2 OR 3 OR 4)</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Partner Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Antigua and Barbuda,Argentina,Aruba,Bahamas,Barbados,Belize,Bermuda,Bolivia,&quot;Bonaire, Sint Eustatius &amp; Saba&quot;,Brazil,Cayman Islands,Chile,Colombia,Costa Rica,Curacao,Dominica,Dominican Republic,Ecuador,El Salvador</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Falkland Islands (Malvinas),Grenada,Guadeloupe,Guatemala,Guyana,Haiti,Honduras,Jamaica,Martinique,Mexico,Montserrat,Nicaragua,Panama,Paraguay,Peru,Puerto Rico,Saint Kitts and Nevis,Saint Lucia</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Saint Vincent &amp; the Grenadines,Sint Maarten,Suriname,Trinidad and Tobago,Turks and Caicos Islands,Uruguay,Venezuela,Virgin Islands,British,&quot;Virgin Islands, U.S.&quot;</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Partner_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>PartnerRegNAM787141</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Partner Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>American Samoa,Canada,United States,US Minor Outlying Islands</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Partner_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>PartnerRegAPJ787141</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND (2 OR 3 OR 4)</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Partner Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Australia,Bangladesh,Bhutan,Brunei Darussalam,Cambodia,China,Christmas Island,Cocos (Keeling) Islands,Cook Islands,Fiji,French Polynesia,Guam,Hong Kong,India,Indonesia,Japan,Kiribati,&quot;Korea, Republic of&quot;,Lao People&apos;s Democratic Republ</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Maldives,Marshall Islands,&quot;Micronesia,Federated States of&quot;,Mongolia,Myanmar,Nauru,Nepal,New Caledonia,New Zealand,Niue,Norfolk Island,Northern Mariana Islands,Pakistan,Palau,Papua New Guinea,Philippines,Pitcairn Islands,Samoa,Singapore</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Sri Lanka,Taiwan,Thailand,Timor-Leste,Tokelau,Tonga,Tuvalu,Vanuatu,Viet Nam,Wallis and Futuna Islands,Macau,Solomon Islands,Malaysia</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Partner_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_EMEA_EM</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND (2 OR 3 OR 4 OR 5 OR 6 OR 7)</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Afghanistan,Albania,Angola,Armenia,Azerbaijan,Bahrain,Belarus,Benin,Bosnia And Herzegovina,Botswana,British Indian Ocean Territory,British Ocean Territory,Bulgaria,Burkina Faso,Burkino,Burundi,Cameroon,Cape Verde,Central African Rep.</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Central African Republic,Chad,Comoros,Congo,Cote D&apos;ivoire,Cote d&apos;Ivoire,Croatia,Cyprus,Czech Republic,Democratic Republic Of Congo,Djibouti,Egypt,Equatorial Guinea,Eritrea,Estonia,Ethiopia,Finland,Gabon,Gambia,Georgia,Ghana,Gibraltar</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Greece,Guinea,Guinea-Bissau,Hungary,Iceland,Iraq,Israel,Ivory Coast,Jordan,Kazakhstan,Kenya,Kuwait,Kyrgyzstan,Latvia,Lebanon,Lesotho,Liberia,Libya,Libyan Arab Jamahiriya,Lithuania</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Macedonia,Madagascar,Malawi,Mali,Malta,Mauritania,Mauritius,Mayotte,Moldova,&quot;Moldova, Republic Of&quot;,Montenegro,Mozambique,Namibia,Niger,Nigeria,Oman,Palestine,&quot;Palestinian Territory,occupied&quot;,Poland,Portugal</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Qatar,Romania,Russia,Russian Federation,Rwanda,Saint Helena,Sao Tome And Principe,Saudi Arabia,Senegal,Serbia,Serbia &amp; Montenegro,Seychelles,Sierra Leone,Slovakia,Slovenia,Somalia,South Africa,South Sudan,Swaziland,Tajikistan</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Tajikstan,Tanzania,&quot;Tanzania, United Republic Of&quot;,The Gambia,Togo,Turkey,Turkmenistan,Uganda,Ukraine,United Arab Emirates,Uzbekistan,Western Sahara,Yemen,Zambia,Zimbabwe,Bosnia and Herzogovina,Cape-Verde</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_EMEA_EM</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country_Name__c</field>
+                <operation>equals</operation>
+                <value>Cote d&apos;Ivoire</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_EMEA_NCS</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+            <criteriaItems>
+                <field>Lead.Lead_Source_del__c</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Algeria,Andorra,Austria,Belgium,Denmark,Faroe Islands,France,Germany,Greenland,Guernsey,Holy See (Vatican City State),Holy See (Vatican)</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Ireland,Italy,Jersey,Liechtenstein,Luxembourg,Monaco,Morocco,Netherlands,Norway,Reunion,San Marino,Spain,Svalbard and Jan Mayen Islands,Sweden,Switzerland,Tunisia,United Kingdom</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_APJ_ANZ</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Australia,New Zealand,Christmas Island,Cocos (Keeling) Islands,Cook Islands,Fiji,French Polynesia,Guam,Kiribati,Marshall Islands,&quot;Micronesia,Federated States of&quot;,Nauru,New Caledonia,Niue,Norfolk Island,Northern Mariana Islands,Palau,Papua New Guinea</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Pitcairn Islands,Samoa,Timor-Leste,Tokelau,Tonga,Tuvalu,Vanuatu,Wallis and Futuna Islands</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_APJ_CHINA</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND 2</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Taiwan,Hong Kong,China,Macau,Mongolia</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_APJ_INDIA</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>India,Pakistan,Bangladesh,Sri Lanka,Bhutan,Maldives,Nepal</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_APJ_JAPAN</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Japan</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_APJ_SEA</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Singapore,Malaysia,Thailand,Philippines,Indonesia,Brunei Darussalam,Myanmar,Lao People&apos;s Democratic Republ,Cambodia,Viet Nam</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_APJ_KOREA</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>&quot;Korea, Republic of&quot;</value>
+            </criteriaItems>
+            <template>Partner_Management/New_Deal_Registration_Notification</template>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Deal_Reg_LATM</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND (2 OR 3 OR 4)</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Antigua and Barbuda,Argentina,Aruba,Bahamas,Barbados,Belize,Bermuda,Bolivia,&quot;Bonaire, Sint Eustatius &amp; Saba&quot;,Brazil,Cayman Islands,Chile,Colombia,Costa Rica,Curacao,Dominica,Dominican Republic,Ecuador,El Salvador</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Falkland Islands (Malvinas),Grenada,Guadeloupe,Guatemala,Guyana,Haiti,Honduras,Jamaica,Martinique,Mexico,Montserrat,Nicaragua,Panama,Paraguay,Peru,Puerto Rico,Saint Kitts and Nevis,Saint Lucia</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Country</field>
+                <operation>equals</operation>
+                <value>Saint Vincent &amp; the Grenadines,Sint Maarten,Suriname,Trinidad and Tobago,Turks and Caicos Islands,Uruguay,Venezuela,Virgin Islands,British,&quot;Virgin Islands, U.S.&quot;</value>
+            </criteriaItems>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>ReassignLeads</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.Status</field>
+                <operation>equals</operation>
+                <value>Reassign</value>
+            </criteriaItems>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>DealRegLeads</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Deal Registration</value>
+            </criteriaItems>
+        </ruleEntry>
+        <ruleEntry>
+            <assignedTo>Unassigned_Queue</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>notEqual</operation>
+                <value>Deal Registration,Partner Registration</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.SF_18_Digit_Id__c</field>
+                <operation>equals</operation>
+                <value>INACTIVE_RULE</value>
+            </criteriaItems>
+        </ruleEntry>
+        <ruleEntry>
+            <booleanFilter>1 or 2</booleanFilter>
+            <criteriaItems>
+                <field>Lead.Last_Integrated_By__c</field>
+                <operation>equals</operation>
+                <value>Cognism,Zoominfo</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Linkedin Sales Navigator</value>
+            </criteriaItems>
+        </ruleEntry>
+    </assignmentRule>
+</AssignmentRules>

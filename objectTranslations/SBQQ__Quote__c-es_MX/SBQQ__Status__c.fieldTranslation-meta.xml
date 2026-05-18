@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Estado que indica el punto en el que se encuentra el presupuesto en su ciclo de vida.</help>
+    <label><!-- Status --></label>
+    <name>SBQQ__Status__c</name>
+    <picklistValues>
+        <masterLabel>1- Waiting Mgmt Approval</masterLabel>
+        <translation><!-- 1- Waiting Mgmt Approval --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>10 - Held By OM</masterLabel>
+        <translation><!-- 10 - Held By OM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>2 - Approved by Mgmt</masterLabel>
+        <translation><!-- 2 - Approved by Mgmt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>3 - Sent to Customer</masterLabel>
+        <translation><!-- 3 - Sent to Customer --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>4 - Received from Customer</masterLabel>
+        <translation><!-- 4 - Received from Customer --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>5 - Pending Order Creation</masterLabel>
+        <translation><!-- 5 - Pending Order Creation --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>6 - Created Order</masterLabel>
+        <translation><!-- 6 - Created Order --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>7 - Cancelled</masterLabel>
+        <translation><!-- 7 - Cancelled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>8 - Closed Lost</masterLabel>
+        <translation><!-- 8 - Closed Lost --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>9 - Under OM Review</masterLabel>
+        <translation><!-- 9 - Under OM Review --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Draft</masterLabel>
+        <translation>Borrador</translation>
+    </picklistValues>
+</CustomFieldTranslation>

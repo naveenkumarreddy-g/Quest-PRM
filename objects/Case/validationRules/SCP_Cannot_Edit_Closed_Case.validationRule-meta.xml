@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Cannot_Edit_Closed_Case</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$Permission.Is_SCP_Super_User = FALSE,
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+$Profile.Name &lt;&gt; &quot;System Administrator&quot;,
+
+OR(
+RecordType.DeveloperName = &quot;SCP_Licensing&quot;,
+RecordType.DeveloperName = &quot;SCP_Technical_Support&quot;,
+RecordType.DeveloperName = &quot;SCP_Support_Admin&quot;,
+RecordType.DeveloperName = &quot;SCP_External_Vulnerability&quot;,
+RecordType.DeveloperName = &quot;SCP_Generic_Support&quot;
+),
+
+PRIORVALUE(IsClosed) = True,
+ISPICKVAL(Status, &quot;Closed&quot;),
+
+NOT(ISCHANGED(SCP_Entitlement_Last_Checked__c)),
+NOT(ISCHANGED(SCP_SLA_Status__c)),
+NOT(ISCHANGED(IsEscalated)),
+NOT(ISCHANGED(Support_Product_Version__c)),
+NOT(ISCHANGED(Support_Sub_Product__c)),
+NOT(ISCHANGED(Support_Sub_Product_Module__c)),
+NOT(ISCHANGED(SCP_Root_Cause__c)),
+NOT(ISCHANGED(Resolution__c)),
+
+OR(
+OR(
+ISPICKVAL(PRIORVALUE(SCP_SubStatus__c), &quot;Resolved&quot;),
+AND(
+ISCHANGED(SCP_SubStatus__c),
+NOT(ISPICKVAL(SCP_SubStatus__c, &quot;Resolved&quot;))
+)
+),
+OR(
+ISPICKVAL(PRIORVALUE(SCP_SubStatus__c), &quot;Customer Closed&quot;),
+AND(
+ISCHANGED(SCP_SubStatus__c),
+NOT(ISPICKVAL(SCP_SubStatus__c, &quot;Customer Closed&quot;))
+)
+)
+),
+
+OR(
+NOT(ISCHANGED(OwnerId)),
+AND(
+ISCHANGED(OwnerId),
+Owner:User.Full_Name__c &lt;&gt; &quot;Quest Integration&quot;
+)
+)
+)</errorConditionFormula>
+    <errorMessage>Case cannot be edited when closed, change the status to an open status to edit the case.</errorMessage>
+</ValidationRule>

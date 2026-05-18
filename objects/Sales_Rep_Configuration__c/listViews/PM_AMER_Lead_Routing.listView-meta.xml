@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PM_AMER_Lead_Routing</fullName>
+    <columns>Sales_Rep__c</columns>
+    <columns>NAME</columns>
+    <columns>Sales_Rep_Name__c</columns>
+    <columns>Assignment_Object__c</columns>
+    <columns>MQL_Type__c</columns>
+    <columns>Rep_Status__c</columns>
+    <columns>Rollup_Business_Units__c</columns>
+    <columns>Territory__c</columns>
+    <columns>Rollup_Products_Primary__c</columns>
+    <columns>Comp_Type__c</columns>
+    <columns>Deal_Registration__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Territory__c</field>
+        <operation>contains</operation>
+        <value>PM-AMER-</value>
+    </filters>
+    <filters>
+        <field>Assignment_Object__c</field>
+        <operation>includes</operation>
+        <value>Lead</value>
+    </filters>
+    <filters>
+        <field>MQL_Type__c</field>
+        <operation>notEqual</operation>
+        <value>Renewals</value>
+    </filters>
+    <label>PM-AMER Lead Routing</label>
+</ListView>

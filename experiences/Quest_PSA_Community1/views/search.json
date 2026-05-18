@@ -1,0 +1,48 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "41b72a02-65c3-44f9-b7d5-84bd6b17903d",
+  "label" : "Search",
+  "regions" : [ {
+    "id" : "1b102aa3-c8fd-4af9-8624-06bf7d6e6f8c",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "scopes" : [ {
+          "isPublic" : false,
+          "name" : "pse__Proj__c"
+        }, {
+          "isPublic" : false,
+          "name" : "ExpenseReport"
+        }, {
+          "isPublic" : false,
+          "name" : "pse__Timecard_Header__c"
+        }, {
+          "isPublic" : false,
+          "name" : "pse__Billing_Event__c"
+        } ],
+        "searchResultFiltering" : true,
+        "searchTerm" : "{!term}",
+        "showTopResults" : true
+      },
+      "componentName" : "forceCommunity:search",
+      "id" : "db927193-553c-4dc2-96c3-a6126126cf40",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e1cdf91e-dccb-47c7-8810-8e6d601a1d19",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "0bd13dcd-ecb4-4667-9725-43ceb5130f22",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "global-search"
+}

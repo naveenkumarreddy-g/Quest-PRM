@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nominating_Rep_required_on_record_update</fullName>
+    <active>true</active>
+    <errorConditionFormula>Nominating_Rep__c = &apos;&apos;&amp;&amp; NOT(ISNEW())</errorConditionFormula>
+    <errorMessage>Nominating Rep cannot be null</errorMessage>
+</ValidationRule>

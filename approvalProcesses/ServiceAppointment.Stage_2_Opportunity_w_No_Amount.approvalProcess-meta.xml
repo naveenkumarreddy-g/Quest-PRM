@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+        <field>CreatedDate</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>true</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <type>userHierarchyField</type>
+            </approver>
+        </assignedApprover>
+        <label>Step 1</label>
+        <name>Step_1</name>
+    </approvalStep>
+    <description>Related opportunity is in stage 2 and has a zero amount.</description>
+    <emailTemplate>FSL_OLD_Email_Templates/Service_Appointment_Approval_Required_Approver_Notification</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND (
+NOT(ISBLANK( Assigned_Resource__c )),
+ISPICKVAL( Work_Order__r.Opportunity__r.StageName , &apos;02 - Business Qualification&apos;),
+NOT( ISPICKVAL( Work_Order__r.B_U__c , &apos;DP&apos; )),
+NOT( ISPICKVAL( Work_Order__r.B_U__c, &apos;MPM&apos; ) &amp;&amp; ISPICKVAL( Work_Order__r.Region__c, &apos;NAM&apos;)),
+OR (
+Work_Order__r.Opportunity__r.Amount = 0,
+ISBLANK(Work_Order__r.Opportunity__r.Amount)
+)
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>FSL_Service_Appointment_Approved_Requestor_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>FSL_Service_Appointment_Approved_Resource_Notification</name>
+            <type>Alert</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>FSL_Service_Appointment_Rejected_Requestor_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>FSL_Service_Appointment_Rejected_Resource_Notification</name>
+            <type>Alert</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Stage 2 Opportunity w/ No Amount</label>
+    <nextAutomatedApprover>
+        <useApproverFieldOfRecordOwner>false</useApproverFieldOfRecordOwner>
+        <userHierarchyField>Manager</userHierarchyField>
+    </nextAutomatedApprover>
+    <processOrder>8</processOrder>
+    <recallActions>
+        <action>
+            <name>FSL_Service_Appointment_Approval_Recalled_Requestor_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>FSL_Service_Appointment_Approval_Recalled_Resource_Notification</name>
+            <type>Alert</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

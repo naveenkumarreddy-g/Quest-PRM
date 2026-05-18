@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>מגבלת / שיעור הוצאות</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>מגבלת / שיעור הוצאות</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>מגבלות / שיעורי הוצאה</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>מגבלות / שיעורי הוצאה</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Expense Limit / Rate Layout</layout>
+        <sections>
+            <label>תחול</label>
+            <section>Applicability</section>
+        </sections>
+        <sections>
+            <label>קישורים מותאמים אישית</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>סיכום</label>
+            <section>Summary</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>שם מגבלת / שיעור הוצאה</nameFieldLabel>
+    <sharingReasons>
+        <label><!-- PSE Member Share --></label>
+        <name>pse__PSE_Member_Share</name>
+    </sharingReasons>
+    <sharingReasons>
+        <label><!-- PSE PM Share --></label>
+        <name>pse__PSE_PM_Share</name>
+    </sharingReasons>
+    <validationRules>
+        <errorMessage><!-- Expense Limit / Rate must not reference more than one of the following: Project, Region, Practice, Group. --></errorMessage>
+        <name>pse__Limit_Rate_May_Not_Have_Multiple_Targets</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- A project, region, practice, or group must be set. --></errorMessage>
+        <name>pse__Must_have_project_or_RPG_set</name>
+    </validationRules>
+</CustomObjectTranslation>

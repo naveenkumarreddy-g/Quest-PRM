@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Federal_Accounts</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Local_Account_Name__c</columns>
+    <columns>ACCOUNT.SITE</columns>
+    <columns>ACCOUNT.PHONE1</columns>
+    <columns>ACCOUNT.TYPE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACCOUNT.CREATED_DATE</columns>
+    <columns>Zip_Postal_Code__c</columns>
+    <columns>Legacy_AccountId__c</columns>
+    <columns>Legacy_Source__c</columns>
+    <columns>Assignment_Area_Code__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Federal_Account__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Interfaced</value>
+    </filters>
+    <label>Federal Accounts</label>
+    <language>en_US</language>
+</ListView>

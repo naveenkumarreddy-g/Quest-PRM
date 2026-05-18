@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Article_Number__c</fullName>
+    <description>Service Cloud Project:  The external article number to prevent duplicate numbers between legacy system and salesforce</description>
+    <externalId>false</externalId>
+    <formula>TEXT(VALUE(ArticleNumber) + 4000000)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>External Article Number</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

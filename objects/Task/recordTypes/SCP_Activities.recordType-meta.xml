@@ -1,0 +1,1062 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Activities</fullName>
+    <active>true</active>
+    <description>Service Cloud Project: SCP record type used for Log a Call and Public Comments</description>
+    <label>SCP Activities</label>
+    <picklistValues>
+        <picklist>Call_Result_Lead_Contact__c</picklist>
+        <values>
+            <fullName>Contact</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Correct Contact</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disconnected number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Left Voicemail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Answer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Interested</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wrong number</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>DLTTYPE__c</picklist>
+        <values>
+            <fullName>Federal ibot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SLED ibot</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Domain_Assignment_Result__c</picklist>
+        <values>
+            <fullName>Domain Geo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Geo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Named</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Skip</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Try Domain Geo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Try Geo</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lead_Source__c</picklist>
+        <values>
+            <fullName>Accept</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - Seminar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - User Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - Webcast</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Calculator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaigns</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chat - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chat - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chat - Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chat - Offline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Competitor Alert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cross-sell</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DSG Lead Sharing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Registration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Sales Play</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Done</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Admin Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Analyst Report</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Beta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Case Study</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Evaluator Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Feature Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Freeware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Freeware %28Login not required%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Infographic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Infographic Ungated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Installation Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Misc Documentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Data Sheet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Overview</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Quick Start Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - System Requirements</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Technical Brief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Technical Brief Ungated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - User Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - What%27s New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Whitepaper</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Whitepaper Ungated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - eBook</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - eBook Ungated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - eLit Pack</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intent Alert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Linkedin Sales Navigator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Call List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Misc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opportunity Created</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner - Deal Alert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Registration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prescriptive Guidance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promotion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reassign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reject</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewal - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Assessment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - More Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Quote</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Return to Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Road Show - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Road Show - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDR Outbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Prospecting List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Beta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Conference Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Road Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Seminar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Training</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - User Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Virtual Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Webcast</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Webcast Archive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup-Promo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support %E2%80%93 Hard Fail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support - Resolved Ticket</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support generated lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SupportLink Download</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Survey - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Swap Conv Team - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tele-qualified - External</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemarketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemarketing Leads</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party Email Promotion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show - Request for Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade - Fail%2FDoes Not Own</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virtual Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virtual Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webcast - Results</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>White Papers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>eStore Purchase</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Legacy_Source__c</picklist>
+        <values>
+            <fullName>ApexSQL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AppAssure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BakBone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BiTKOO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BinaryTree</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeBASE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Metalogix</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OneLogin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PacketTrap Networks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PartnerZone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quadrotech</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SVG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ScriptLogic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>StatSoft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voelcker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vKernel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MQL_Type__c</picklist>
+        <values>
+            <fullName>Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner End User</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Qualification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Rep</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product__c</picklist>
+        <values>
+            <fullName>Foglight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Stat</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason__c</picklist>
+        <values>
+            <fullName>3x No Contact %E2%80%93 keep in DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Has No Intention To Renew</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Area Code</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attempting Contact</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bad Contact Data</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cleanup - no attempted contact</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Company Was Sold or Merged or Out of Business</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact made%3A working</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact via Partner-keep in DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Country</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Oppty %E2%80%93 keep in DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Named Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Needed SupportLink-keep in DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Neutral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Feedback Provided</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Quest potential</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Rep or Partner-keep in DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Commercial Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Named Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Public Sector Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Ready to Buy - keep in DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opportunity Created</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Owns Product %E2%80%93 keep in DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Research - keep in DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Postal Code</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Interest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product was too difficult</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product was too expensive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Sector Federal Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Sector SLED Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Satisfied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Somewhat satisfied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>State</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Student - keep in student DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unsatisfied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Using alternative solution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valid Email Only %E2%80%93 autorespond</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Very satisfied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SCP_Resolution__c</picklist>
+        <values>
+            <fullName>Agent Coaching</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other %28See Comments%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Mgmt Feedback</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web Content %2F Documentation update</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SCP_Root_Cause__c</picklist>
+        <values>
+            <fullName>Agent Communication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agent Resolution Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agent Response Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agent Solution Quality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Agent Technical Knowledge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Documentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Lifecycle %28EOL%2C Obsolescence%2C PM%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Quality</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Accept</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deferred</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Started</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Oppty Created</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reassign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reject</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting on someone else</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Started</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Subject</picklist>
+        <values>
+            <fullName>Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connect %26 Sell</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Used</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Care</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>ESG Attended Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License Key</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pricing%2FPurchase</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewal Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SECALLBACK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Send Letter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Send Quote</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Swap%2FUpgrade%2FVersion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tech Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trial Key</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Call - Inbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call - Outbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notes - Portal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Comment</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>vsa__Phase__c</picklist>
+        <values>
+            <fullName>Phase 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phase 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phase 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phase 4</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>vsa__Section__c</picklist>
+        <values>
+            <fullName>valueselling-principle-account-actionplan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>valueselling-principle-account-powermap</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>valueselling-principle-account-ratehealthofaccount</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

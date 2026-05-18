@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RestrictionRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <description>Only authorized users (Technical Support Managers, Team Leads and designated PSO Managers) should be able to see and open Survey Followup Tasks (Task record type SCP_Survey_Followup).</description>
+    <enforcementType>Restrict</enforcementType>
+    <masterLabel>Restrict SCP_Survey_Followup Task</masterLabel>
+    <recordFilter>RecordType.DeveloperName=&apos;Account_Action_Plan, Customer_Care, Default_Task_Record_Type, Deprecate, General_Task_LinkedIn, LinkedIn_Call, InMail, Message, Product_Demo, Quest_Lead_Response_Task, Reference_Used, SCP_Activities, PointDrive_Presentation_Created, PointDrive_Presentation_Viewed&apos;</recordFilter>
+    <targetEntity>Task</targetEntity>
+    <userCriteria>$Permission.CanViewSurveyFollowUpTasks=false</userCriteria>
+    <version>1</version>
+</RestrictionRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ESA_Merge_To_Account_cannot_be_blank</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND 
+( 
+RecordType.Id =&apos;01214000001Ft54&apos;, 
+NOT(ISBLANK(Sales_Case__c)), 
+ISPICKVAL( Status, &quot;Submit&quot;), 
+ISPICKVAL( Reason, &quot;ESA Merge&quot;), 
+
+
+ISBLANK(External_sytem_account_merge_to_del__c) 
+)</errorConditionFormula>
+    <errorMessage>The ESA merge to Account name cannot be blank.</errorMessage>
+</ValidationRule>

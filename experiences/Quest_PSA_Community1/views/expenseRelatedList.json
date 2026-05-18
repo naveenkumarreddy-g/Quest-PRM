@@ -1,0 +1,39 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "345f20e7-3a5f-4c59-8a24-6e2812fa9dd3",
+  "label" : "Expense Related List",
+  "regions" : [ {
+    "id" : "142521c3-d196-406f-a0ad-cf65bdeb10e9",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "f4f51895-ee76-4a4e-b6a5-b13eedc1220c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "72f84ee0-5f77-4ecd-9c43-209e4bc6999b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "b1551710-5ff5-47a8-9853-2c80092c4e3c",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-aIC"
+}

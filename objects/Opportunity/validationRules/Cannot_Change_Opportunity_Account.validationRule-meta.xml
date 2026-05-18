@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Change_Opportunity_Account</fullName>
+    <active>true</active>
+    <description>Q2C2 - per xinguo we don&apos;t want to allow user to change oppty account</description>
+    <errorConditionFormula>NOT( ISBLANK( PRIORVALUE( AccountId ))) &amp;&amp; 
+ISCHANGED( AccountId ) &amp;&amp;
+NOT($Profile.Name = &apos;Quest Integration Only&apos; || $Profile.Name = &apos;System Administrator&apos; || $Profile.Name = &apos;Business Sys Admin&apos; ||  $Profile.Name = &apos;Quest Sales Ops Admin&apos; || CONTAINS($CustomMetadata.SB_Constant__mdt.ASSET_MANAGEMENT_OPP_UPDATE_USERS.Value__c , MID($User.Id, 0, 15)) ) &amp;&amp; NOT(Cross_Account_CoTerm__c)</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>You cannot change the Account on an existing Opportunity.</errorMessage>
+</ValidationRule>

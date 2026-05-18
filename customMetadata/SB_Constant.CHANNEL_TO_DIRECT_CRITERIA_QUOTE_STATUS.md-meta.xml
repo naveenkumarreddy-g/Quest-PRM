@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>CHANNEL_TO_DIRECT_CRITERIA_QUOTE_STATUS</label>
+    <protected>false</protected>
+    <values>
+        <field>Module_Name__c</field>
+        <value xsi:type="xsd:string">AUTO RENEWAL</value>
+    </values>
+    <values>
+        <field>Value__c</field>
+        <value xsi:type="xsd:string">SBQQ__Opportunity2__r.StageName NOT IN (&apos;07 - Won &amp; Submitted&apos;, &apos;08 - Closed-Won&apos;, &apos;Closed Lost&apos;)  
+AND SBQQ__Status__c in (&apos;Draft&apos;,  &apos;1- Waiting Mgmt Approval&apos;,  &apos;2 - Approved by Mgmt&apos;, &apos;3 - Sent to Customer&apos;, &apos;1 - Waiting Mgmt Approval&apos;)</value>
+    </values>
+</CustomMetadata>

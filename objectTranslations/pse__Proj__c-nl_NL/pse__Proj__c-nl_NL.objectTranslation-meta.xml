@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Project</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Projecten</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Delivery Tracker Field set --></label>
+        <name>Delivery_Tracker_Field_set</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Create Project From Opp And Temp Project Columns Custom --></label>
+        <name>FFXCreateProjFromOppAndTempColumnsCustom</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- QSI Create Project from Template --></label>
+        <name>QSI_Create_Project_from_Template</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assign Multiple Projects to Resource Filter Options --></label>
+        <name>pse__AssignMultiProjectFilterOptions</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assign Multiple Projects to Resource Search Columns --></label>
+        <name>pse__AssignMultiProjectSearchColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assign Resource Project Information Section FieldSet --></label>
+        <name>pse__AssignResourceProjectInfoSectionFieldSet</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Create Project From Template Alt Copy Project Fields --></label>
+        <name>pse__CreateProjFromTempAltCopyProjectFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Create Project From Opp And Template Project Columns --></label>
+        <name>pse__CreateProjectFromOppAndTempProjColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Project Information Fields On RR from PTA --></label>
+        <name>pse__OnRRFromPTAProjectInfoFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Project Detail Fields on RR From Template Field Set --></label>
+        <name>pse__ProjectDetailOnRRFromTemplateFieldSet</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Project Fields For Rate Card Set --></label>
+        <name>pse__Project_Fields_For_Rate_Card_Set</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Project Planner Columns --></label>
+        <name>pse__Project_Planner_Columns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Project Planner Enabled Filters --></label>
+        <name>pse__Project_Planner_Enabled_Filters</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Tooltip Fields for Project Planner --></label>
+        <name>pse__Project_Tooltip_Field_Set</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Select Project Template Field Set --></label>
+        <name>pse__SelectProjectTemplateFieldSet</name>
+    </fieldSets>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Community Project Layout</layout>
+        <sections>
+            <label><!-- Project Attributes --></label>
+            <section>Project Attributes</section>
+        </sections>
+        <sections>
+            <label><!-- Project Status --></label>
+            <section>Project Status</section>
+        </sections>
+        <sections>
+            <label><!-- Quest Customer Information --></label>
+            <section>Quest Customer Information</section>
+        </sections>
+        <sections>
+            <label><!-- Survey Contacts --></label>
+            <section>Survey Contacts</section>
+        </sections>
+        <sections>
+            <label><!-- Time Actuals --></label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>FFX PSA PSR Project Layout</layout>
+        <sections>
+            <label><!-- Acceptance &amp; Closure --></label>
+            <section>Acceptance &amp; Closure</section>
+        </sections>
+        <sections>
+            <label><!-- Backlog --></label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label><!-- Billing Eligible Records --></label>
+            <section>Billing Eligible Records</section>
+        </sections>
+        <sections>
+            <label><!-- Project Attributes --></label>
+            <section>Project Attributes</section>
+        </sections>
+        <sections>
+            <label><!-- Project Status --></label>
+            <section>Project Status</section>
+        </sections>
+        <sections>
+            <label><!-- Project Tracking --></label>
+            <section>Project Tracking</section>
+        </sections>
+        <sections>
+            <label><!-- Quest Customer Information --></label>
+            <section>Quest Customer Information</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Actuals --></label>
+            <section>Revenue Actuals</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Forecasting --></label>
+            <section>Revenue Forecasting</section>
+        </sections>
+        <sections>
+            <label><!-- Survey Contacts --></label>
+            <section>Survey Contacts</section>
+        </sections>
+        <sections>
+            <label><!-- Time Actuals --></label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>FFX PSA Project Detail Layout</layout>
+        <sections>
+            <label><!-- Backlog --></label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label><!-- Billing Eligible Records --></label>
+            <section>Billing Eligible Records</section>
+        </sections>
+        <sections>
+            <label><!-- Estimated Cost and Revenue Summary --></label>
+            <section>Estimated Cost and Revenue Summary</section>
+        </sections>
+        <sections>
+            <label><!-- Project Attributes --></label>
+            <section>Project Attributes</section>
+        </sections>
+        <sections>
+            <label><!-- Project Status --></label>
+            <section>Project Status</section>
+        </sections>
+        <sections>
+            <label><!-- Project Tracking --></label>
+            <section>Project Tracking</section>
+        </sections>
+        <sections>
+            <label><!-- Quest Customer Information --></label>
+            <section>Quest Customer Information</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Actuals --></label>
+            <section>Revenue Actuals</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Forecasting --></label>
+            <section>Revenue Forecasting</section>
+        </sections>
+        <sections>
+            <label><!-- Time Actuals --></label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>PSA External Project Layout</layout>
+        <sections>
+            <label><!-- Acceptance &amp; Closure --></label>
+            <section>Acceptance &amp; Closure</section>
+        </sections>
+        <sections>
+            <label><!-- Backlog --></label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label><!-- Billing Eligible Records --></label>
+            <section>Billing Eligible Records</section>
+        </sections>
+        <sections>
+            <label><!-- Project Attributes --></label>
+            <section>Project Attributes</section>
+        </sections>
+        <sections>
+            <label><!-- Project Status --></label>
+            <section>Project Status</section>
+        </sections>
+        <sections>
+            <label><!-- Project Tracking --></label>
+            <section>Project Tracking</section>
+        </sections>
+        <sections>
+            <label><!-- Quest Customer Information --></label>
+            <section>Quest Customer Information</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Actuals --></label>
+            <section>Revenue Actuals</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Forecasting --></label>
+            <section>Revenue Forecasting</section>
+        </sections>
+        <sections>
+            <label><!-- Time Actuals --></label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Project Detail Layout</layout>
+        <sections>
+            <label>Backlog</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>Aangepaste links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Geschatte kosten- en omzet overzicht</label>
+            <section>Estimated Cost and Revenue Summary</section>
+        </sections>
+        <sections>
+            <label>financials</label>
+            <section>Financials</section>
+        </sections>
+        <sections>
+            <label>uren</label>
+            <section>Hours</section>
+        </sections>
+        <sections>
+            <label>Informatie</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Project Attributen</label>
+            <section>Project Attributes</section>
+        </sections>
+        <sections>
+            <label>Project status</label>
+            <section>Project Status</section>
+        </sections>
+        <sections>
+            <label><!-- Project Tracking --></label>
+            <section>Project Tracking</section>
+        </sections>
+        <sections>
+            <label>Projectvariantie</label>
+            <section>Project Variance</section>
+        </sections>
+        <sections>
+            <label>Omzet prognose</label>
+            <section>Revenue Forecast</section>
+        </sections>
+        <sections>
+            <label>Systeem informatie</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Project Layout</layout>
+        <sections>
+            <label>Gerealiseerde resultaten</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>Backlog</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>Records die in aanmerking komend voor facturering</label>
+            <section>Billing Eligible Records</section>
+        </sections>
+        <sections>
+            <label>Kosten en opbrengstenoverzicht</label>
+            <section>Cost and Revenue Summary</section>
+        </sections>
+        <sections>
+            <label>Aangepaste links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informatie</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Project Attributen</label>
+            <section>Project Attributes</section>
+        </sections>
+        <sections>
+            <label>Projecthiërarchie</label>
+            <section>Project Hierarchy</section>
+        </sections>
+        <sections>
+            <label>Project Monitor</label>
+            <section>Project Monitor</section>
+        </sections>
+        <sections>
+            <label>Project status</label>
+            <section>Project Status</section>
+        </sections>
+        <sections>
+            <label>Projectvariantie</label>
+            <section>Project Variance</section>
+        </sections>
+        <sections>
+            <label>Omzet prognose</label>
+            <section>Revenue Forecast</section>
+        </sections>
+        <sections>
+            <label>Geselecteerde tijdsperiode</label>
+            <section>Selected Time Period</section>
+        </sections>
+        <sections>
+            <label>Systeem informatie</label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label>Taakinformatie</label>
+            <section>Task Information</section>
+        </sections>
+        <sections>
+            <label>Test</label>
+            <section>Test</section>
+        </sections>
+        <sections>
+            <label>Tijd Actuals</label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Project Naam</nameFieldLabel>
+    <quickActions>
+        <label><!-- Cloud Attachments --></label>
+        <name>Cloud_Attachments</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Version (deprecated) --></label>
+        <name>pse__CreateProjectVersion</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- Estimate --></label>
+        <name>pse__Estimate</name>
+    </recordTypes>
+    <sharingReasons>
+        <label><!-- PSE Member Share --></label>
+        <name>pse__PSE_Member_Share</name>
+    </sharingReasons>
+    <sharingReasons>
+        <label><!-- PSE PM Share --></label>
+        <name>pse__PSE_PM_Share</name>
+    </sharingReasons>
+    <validationRules>
+        <errorMessage><!-- Only the PM assigned to the Project can change the Stage from In Progress to Initiating. --></errorMessage>
+        <name>Only_PM_Can_Change_Stage_To_In_Progress</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Project Manager field is required when Project Stage is other than Planned ,Cancelled and Project Type is Customer Project. --></errorMessage>
+        <name>Project_Manager_Required_on_Project</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Region and Practice are required, and cannot be Global, for customer projects. --></errorMessage>
+        <name>Region_Practice_Required_Not_Global</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Resource Manager is required on Customer Type Projects and Project Templates. --></errorMessage>
+        <name>Resource_Manager_Required_on_Project</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Survey Contact is required when changing Stage to Operations Review. --></errorMessage>
+        <name>Survey_Contact_Required_for_Op_Review</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invalid value in the Alert Threshold field. You must enter a whole number between 1 and 100. --></errorMessage>
+        <name>pse__Alert_Threshold_must_be_in_1_to_100</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You can only mark projects as Time Credited if they are non-billable. --></errorMessage>
+        <name>pse__Billable_Projects_may_not_be_Credited</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You can only mark projects as Time Excluded if they are non-billable. --></errorMessage>
+        <name>pse__Billable_Projects_may_not_be_Excluded</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Projects may not be marked as &quot;Time Excluded&quot; if they are also marked as &quot;Time Credited&quot;. --></errorMessage>
+        <name>pse__Credited_Projects_may_not_be_Excluded</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Rate Card Percentage Discount must be between 0 and 100. --></errorMessage>
+        <name>pse__Discount_Rates_Must_Be_Between_0_to_100</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- A Project&apos;s Currency field value may not be updated once set. --></errorMessage>
+        <name>pse__Project_Currency_is_Constant</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot associate the rate card set with the project. They must both use the same currency. --></errorMessage>
+        <name>pse__Project_Rate_Card_Set_Currency_Mismatch</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The project start date must be on or before the project end date. --></errorMessage>
+        <name>pse__Start_Date_must_be_before_End_Date</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- FFX_Project_Status_Report_HTML --></label>
+        <name>FFX_Project_Status_Report_HTML</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- FFX_Project_Status_Report_PDF --></label>
+        <name>FFX_Project_Status_Report_PDF</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- FFX_Status_Report --></label>
+        <name>FFX_Status_Report</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Project_Status_Report_PDF_dev13 --></label>
+        <name>Project_Status_Report_PDF_dev13</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Project_Status_Report_PDF_dev5 --></label>
+        <name>Project_Status_Report_PDF_dev5</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Apply_Rate_Card_Discount --></label>
+        <name>pse__Apply_Rate_Card_Discount</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Copy_From_Template --></label>
+        <name>pse__Copy_From_Template</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Change_Request --></label>
+        <name>pse__Create_Change_Request</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Project --></label>
+        <name>pse__Create_Project</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Project_From_Template --></label>
+        <name>pse__Create_Project_From_Template</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Project_Version --></label>
+        <name>pse__Create_Project_Version</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Gantt --></label>
+        <name>pse__Gantt</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Manage_Project_Tasks --></label>
+        <name>pse__Manage_Project_Tasks</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Manage_Resource_Replacement --></label>
+        <name>pse__Manage_Resource_Replacement</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Project_Billing --></label>
+        <name>pse__Project_Billing</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Project_Gantt --></label>
+        <name>pse__Project_Gantt</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Project_Planner --></label>
+        <name>pse__Project_Planner</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Project_Planner_Group --></label>
+        <name>pse__Project_Planner_Group</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Project_Planner_Practice --></label>
+        <name>pse__Project_Planner_Practice</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Project_Planner_Region --></label>
+        <name>pse__Project_Planner_Region</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Run_Revenue_Forecast --></label>
+        <name>pse__Run_Revenue_Forecast</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Share_Project --></label>
+        <name>pse__Share_Project</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- View_Unfilled_Resource_Requests --></label>
+        <name>pse__View_Unfilled_Resource_Requests</name>
+    </webLinks>
+</CustomObjectTranslation>

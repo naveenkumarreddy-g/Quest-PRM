@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Universe_During_Event_Followup</fullName>
+    <columns>LEAD.COMPANY</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>Country_Name__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Asset_Code__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACTION_CADENCE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Asset_Code__c</field>
+        <operation>contains</operation>
+        <value>DataUniverse</value>
+    </filters>
+    <label>Data Universe During Event Followup</label>
+    <sharedTo>
+        <role>QST_ISM_AMER_BDR_REP</role>
+    </sharedTo>
+</ListView>

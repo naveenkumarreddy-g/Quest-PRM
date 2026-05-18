@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cell_Color__c</fullName>
+    <description>maps the background color of the partner level cell</description>
+    <label>Cell Color</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Partner_Level__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>#e26c0a</fullName>
+                <default>false</default>
+                <label>dark_orange</label>
+            </value>
+            <value>
+                <fullName>#34859b</fullName>
+                <default>false</default>
+                <label>dark_blue</label>
+            </value>
+            <value>
+                <fullName>#308265</fullName>
+                <default>false</default>
+                <label>dark_green</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Platinum</controllingFieldValue>
+            <controllingFieldValue>Silver</controllingFieldValue>
+            <controllingFieldValue>Gold</controllingFieldValue>
+            <valueName>#34859b</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>All Partners No Accreditation</controllingFieldValue>
+            <valueName>#e26c0a</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

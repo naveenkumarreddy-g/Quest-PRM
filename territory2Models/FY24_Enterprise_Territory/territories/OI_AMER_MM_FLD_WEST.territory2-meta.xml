@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2 xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <accountAccessLevel>Edit</accountAccessLevel>
+    <caseAccessLevel>Read</caseAccessLevel>
+    <contactAccessLevel>Edit</contactAccessLevel>
+    <customFields>
+        <name>SF_18_Digit_Id__c</name>
+        <value xsi:type="xsd:string">0MI6R000000Tn6vWAC</value>
+    </customFields>
+    <name>OI-AMER-MM-FLD-WEST</name>
+    <objectAccessLevels>
+        <accessLevel>Transfer</accessLevel>
+        <objectType>Lead</objectType>
+    </objectAccessLevels>
+    <opportunityAccessLevel>Read</opportunityAccessLevel>
+    <parentTerritory>OI_AMER_MM_FLD</parentTerritory>
+    <ruleAssociations>
+        <inherited>false</inherited>
+        <ruleName>OI_AMER_MM_FLD_WEST_Accounts</ruleName>
+    </ruleAssociations>
+    <territory2Type>OI_MIDMARKET</territory2Type>
+</Territory2>

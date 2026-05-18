@@ -1,0 +1,49 @@
+<aura:component>
+
+    <aura:attribute name="columns" type="Object" access="global" />
+    <aura:attribute name="data" type="Object" access="global" />
+
+    <aura:method name="getOverrideData" action="{!c.getOverrideData}" />
+    <aura:method name="commitValues" action="{!c.commitValues}" />
+    <aura:method name="clearOverrides" action="{!c.clearOverrides}" />
+
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+        <thead>
+            <tr class="slds-line-height_reset">
+            
+                <aura:iteration items="{!v.columns}" var="column">
+
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="{!column.label}">{!column.label}</div>
+                    </th>
+
+                </aura:iteration>
+
+            </tr>
+
+        </thead>
+        <tbody>            
+            <aura:iteration items="{!v.data}" var="row">
+
+                <tr class="slds-hint-parent">
+
+                    <aura:iteration items="{!v.columns}" var="column">
+
+                        <td data-label="{!column.fieldName}" id="{!'o-'+row.recordId}">
+                            <aura:if isTrue="{!column.fieldName == 'totalPriceOverride'}">
+                                <c:QuoteLineOverrideGridCell aura:id="edit-cell" row="{!row}" column="{!column}" key="fieldName"/>
+                            </aura:if>
+                            <aura:if isTrue="{!column.fieldName != 'totalPriceOverride'}">
+                                <c:QuoteLineOverrideGridCell row="{!row}" column="{!column}" key="fieldName"/>
+                            </aura:if>
+                        </td>
+
+                    </aura:iteration>
+
+                </tr>
+    
+            </aura:iteration>
+        </tbody>
+    </table>
+
+</aura:component>

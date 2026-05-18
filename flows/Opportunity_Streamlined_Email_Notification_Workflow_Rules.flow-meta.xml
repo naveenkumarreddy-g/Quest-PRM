@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Email Notification to the Opportunity Owner</description>
+        <name>Lead_Conversion_Notification</name>
+        <label>Opportunity.Lead_Conversion_Notification</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <actionName>Opportunity.Lead_Conversion_Notification</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>PSA_Notification_Ops_to_create_Customer_Project</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Lead_Conversion_Notification</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <description>Sends an Email Notification to &quot;Group: Quest PMO Operations PSA&quot;</description>
+        <name>QSI_EM_to_Ops_to_create_Customer_Project</name>
+        <label>Opportunity.QSI_EM_to_Ops_to_create_Customer_Project</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <actionName>Opportunity.QSI_EM_to_Ops_to_create_Customer_Project</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.QSI_EM_to_Ops_to_create_Customer_Project</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Ensuring Valid Record Inputs for Desired Positive Outcomes</description>
+        <name>Opportunity_Email_Alert_Notification</name>
+        <label>Opportunity Email Alert Notification</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>PSA_Notification_Ops_to_create_Customer_Project</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Send_an_Email_Notification_to_Opportunity_Owner</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.rvpe__IsDealRegistration__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Created_from_Lead__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Lead_Conversion_Notification</targetReference>
+            </connector>
+            <label>Send an Email Notification to Opportunity Owner</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Ensuring Valid Record Inputs for Desired Positive Outcomes</description>
+        <name>PSA_Notification_Ops_to_create_Customer_Project</name>
+        <label>PSA Notification Ops to create Customer Project</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Stage_Booked_IsServicesProductLine_is_True</name>
+            <conditionLogic>1 AND 2 AND 3  AND (4 OR 5 OR 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>08 - Closed-Won</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.QSI_IsServicesProductLine__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product_Business_Units2__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Identity and Security Management</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.QSI_IsServicesProductLine__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product_Business_Units2__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>QSI_EM_to_Ops_to_create_Customer_Project</targetReference>
+            </connector>
+            <label>Is Stage Booked &amp; IsServicesProductLine is True</label>
+        </rules>
+    </decisions>
+    <description>This flow included with following workflows into single streamlined process for the Email Notifications.
+
+Lead Conversion Notification: Whenever an Opportunity is Created checks for &quot;Created_from_Lead__c&quot; and &quot;rvpe__IsDealRegistration__c&quot; and sends the Email Alert to the &quot;Opportunity Owner&quot;
+
+PSA Notification to Ops to create Customer Project: Whenever an Opportunity is Created/Updated checks whether Stage Name is changed checks for &quot;Stage Name&quot; equals &quot;08 - Closed-Won&quot; and &quot;IsServicesProductLine&quot; equals &quot;True&quot;</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Check If this is new record or not</description>
+        <name>IsNewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Opportunity - Streamlined Email Notification Workflow Rules {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity - Streamlined Email Notification Workflow Rules</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Opportunity_Email_Alert_Notification</targetReference>
+        </connector>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

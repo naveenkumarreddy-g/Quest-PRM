@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <email>oneidentity.pso.backoffice@oneidentity.com</email>
+    <name>QSI OI PMO Operations</name>
+    <queueMembers>
+        <users>
+            <user>88395@quest.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>pse__Vendor_Invoice__c</sobjectType>
+    </queueSobject>
+</Queue>

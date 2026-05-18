@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Need__c</fullName>
+    <label>Need (Wt. = 8)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0 - General interest</fullName>
+                <default>false</default>
+                <label>0 - General interest</label>
+            </value>
+            <value>
+                <fullName>1 - Needs identified</fullName>
+                <default>false</default>
+                <label>1 - Needs identified</label>
+            </value>
+            <value>
+                <fullName>2 - Prospect actively looking for a solution</fullName>
+                <default>false</default>
+                <label>2 - Prospect actively looking for a solution</label>
+            </value>
+            <value>
+                <fullName>3 - Specific project to address active problem and management agrees problem must be solved</fullName>
+                <default>false</default>
+                <label>3 - Specific project to address active problem and management agrees problem must be solved</label>
+            </value>
+            <value>
+                <fullName>4 - Pending POC/Tech Eval should be able to meet prospect requirements</fullName>
+                <default>false</default>
+                <label>4 - Pending POC/Tech Eval should be able to meet prospect requirements</label>
+            </value>
+            <value>
+                <fullName>5 - Successful POC/Tech Eval met all prospect requirements</fullName>
+                <default>false</default>
+                <label>5 - Successful POC/Tech Eval met all prospect requirements</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

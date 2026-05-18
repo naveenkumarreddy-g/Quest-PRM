@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_VoiceCalls</fullName>
+    <columns>RelatedRecord</columns>
+    <columns>Recipient</columns>
+    <columns>Name</columns>
+    <columns>CallType</columns>
+    <columns>ToPhoneNumber</columns>
+    <columns>FromPhoneNumber</columns>
+    <columns>CallResolution</columns>
+    <columns>CallDurationInSeconds</columns>
+    <columns>CallStartDateTime</columns>
+    <columns>CallEndDateTime</columns>
+    <columns>Owner</columns>
+    <columns>QualityScore</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>CreatedDate</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>My Voice Calls</label>
+</ListView>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Root_Cause__c</fullName>
+    <description>Service Cloud Project: Root Cause of resolution of case</description>
+    <label>Root Cause</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>3rd Party</fullName>
+                <default>false</default>
+                <label>3rd Party</label>
+            </value>
+            <value>
+                <fullName>Customer Closed</fullName>
+                <default>false</default>
+                <label>Customer Closed</label>
+            </value>
+            <value>
+                <fullName>Customer Configuration</fullName>
+                <default>false</default>
+                <label>Customer Configuration</label>
+            </value>
+            <value>
+                <fullName>Customer Environment Config</fullName>
+                <default>false</default>
+                <label>Customer Environment Config</label>
+            </value>
+            <value>
+                <fullName>Customer/Partner Configuration</fullName>
+                <default>false</default>
+                <label>Customer/Partner Configuration</label>
+            </value>
+            <value>
+                <fullName>Customer/Partner Training Reqd</fullName>
+                <default>false</default>
+                <label>Customer/Partner Training Reqd</label>
+            </value>
+            <value>
+                <fullName>Duplicate Case</fullName>
+                <default>false</default>
+                <label>Duplicate Case</label>
+            </value>
+            <value>
+                <fullName>Enhancement Request</fullName>
+                <default>false</default>
+                <label>Enhancement Request</label>
+            </value>
+            <value>
+                <fullName>Hardware</fullName>
+                <default>false</default>
+                <label>Hardware</label>
+            </value>
+            <value>
+                <fullName>Incorrect Product Usage</fullName>
+                <default>false</default>
+                <label>Incorrect Product Usage</label>
+            </value>
+            <value>
+                <fullName>Installation</fullName>
+                <default>false</default>
+                <label>Installation</label>
+            </value>
+            <value>
+                <fullName>Licensing</fullName>
+                <default>false</default>
+                <label>Licensing</label>
+            </value>
+            <value>
+                <fullName>Local/Internationalization</fullName>
+                <default>false</default>
+                <label>Local/Internationalization</label>
+            </value>
+            <value>
+                <fullName>Outage</fullName>
+                <default>false</default>
+                <label>Outage</label>
+            </value>
+            <value>
+                <fullName>Partner Certification Required</fullName>
+                <default>false</default>
+                <label>Partner Certification Required</label>
+            </value>
+            <value>
+                <fullName>Prereqs Not Met/Configured</fullName>
+                <default>false</default>
+                <label>Prereqs Not Met/Configured</label>
+            </value>
+            <value>
+                <fullName>Product Defect</fullName>
+                <default>false</default>
+                <label>Product Defect</label>
+            </value>
+            <value>
+                <fullName>PSO Engagement/Warranty Need</fullName>
+                <default>false</default>
+                <label>PSO Engagement/Warranty Need</label>
+            </value>
+            <value>
+                <fullName>Requested Software/Doc</fullName>
+                <default>false</default>
+                <label>Requested Software/Doc</label>
+            </value>
+            <value>
+                <fullName>Root Cause Not Found</fullName>
+                <default>false</default>
+                <label>Root Cause Not Found</label>
+            </value>
+            <value>
+                <fullName>Unsupp. Software/Platform/EOL</fullName>
+                <default>false</default>
+                <label>Unsupp. Software/Platform/EOL</label>
+            </value>
+            <value>
+                <fullName>Upgrade</fullName>
+                <default>false</default>
+                <label>Upgrade</label>
+            </value>
+            <value>
+                <fullName>Vulnerability</fullName>
+                <default>false</default>
+                <label>Vulnerability</label>
+            </value>
+            <value>
+                <fullName>Hard Fail</fullName>
+                <default>false</default>
+                <label>Hard Fail</label>
+            </value>
+            <value>
+                <fullName>Testing</fullName>
+                <default>false</default>
+                <label>Testing</label>
+            </value>
+            <value>
+                <fullName>Spam</fullName>
+                <default>false</default>
+                <label>Spam</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

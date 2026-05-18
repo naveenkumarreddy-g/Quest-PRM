@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACV_Price_Increase__c</fullName>
+    <description>ARR Increase in unit price of renewal quote line. Excludes increase in quantity. Pulled from Quote Line.</description>
+    <formula>SBQQ__QuoteLine__r.ACV_Price_Increase__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>ARR Increase in unit price of renewal quote line. Excludes increase in quantity. Pulled from Quote Line.</inlineHelpText>
+    <label>ACV - Price Increase</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

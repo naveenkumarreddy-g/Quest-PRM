@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>如果使用外部系统来计算开票凭证上的税，则外部税计算的状态。该值可以是“未计算”，“计算”，“完成”或“无效”。</help>
+    <label><!-- External Tax Status --></label>
+    <name>fferpcore__ExternalTaxStatus__c</name>
+    <picklistValues>
+        <masterLabel>Calculated</masterLabel>
+        <translation>已计算</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finalized</masterLabel>
+        <translation>已完成</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Calculated</masterLabel>
+        <translation>未计算</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Voided</masterLabel>
+        <translation>虚空</translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_City_Required_To_Create_Oppty</fullName>
+    <active>true</active>
+    <description>Q2C2 per cindy expand this to street, city and country.  takes the place of street city &amp; country being required via account page layouts.  Can&apos;t do that now that we&apos;re changing to billing address.</description>
+    <errorConditionFormula>AND( 
+OR(Account.BillingCity == &quot;&quot;, Account.BillingStreet == &quot;&quot;, Account.BillingCountry == &quot;&quot;),
+NOT($Profile.Name = &apos;Quest Integration Only&apos; || $Profile.Name = &apos;System Administrator&apos;)
+)</errorConditionFormula>
+    <errorDisplayField>of_Extensions__c</errorDisplayField>
+    <errorMessage>Account Street, City and Country are required to create or update an Opportunity</errorMessage>
+</ValidationRule>

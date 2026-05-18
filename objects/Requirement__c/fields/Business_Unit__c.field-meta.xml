@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Unit__c</fullName>
+    <label>Business Unit</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Global Tech Supt / Support Admin / Support Ops</fullName>
+                <default>false</default>
+                <label>Global Tech Supt / Support Admin / Support Ops</label>
+            </value>
+            <value>
+                <fullName>Licensing Administration</fullName>
+                <default>false</default>
+                <label>Licensing Administration</label>
+            </value>
+            <value>
+                <fullName>CustomerExperience</fullName>
+                <default>false</default>
+                <label>CustomerExperience</label>
+            </value>
+            <value>
+                <fullName>IS Team</fullName>
+                <default>false</default>
+                <label>IS Team</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Support Renewals</fullName>
+                <default>false</default>
+                <label>Support Renewals</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

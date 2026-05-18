@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Triggers when a Knowledge article is created. Updates Author and External Article Number field.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ExternalArticleNumberText</name>
+        <dataType>String</dataType>
+        <expression>TEXT(VALUE({!$Record.ArticleNumber}) + 4000000)</expression>
+    </formulas>
+    <interviewLabel>Knowledge - Article Creator to Author {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCP - Knowledge - Update Author and External Article Number</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Knowledge_Article_Update</name>
+        <label>Knowledge Article Update</label>
+        <locationX>176</locationX>
+        <locationY>335</locationY>
+        <inputAssignments>
+            <field>Author__c</field>
+            <value>
+                <elementReference>$Record.CreatedById</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SCP_External_Article_Number__c</field>
+            <value>
+                <elementReference>ExternalArticleNumberText</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Knowledge_Article_Update</targetReference>
+        </connector>
+        <object>Knowledge__kav</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

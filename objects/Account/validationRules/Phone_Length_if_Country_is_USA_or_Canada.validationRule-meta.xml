@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone_Length_if_Country_is_USA_or_Canada</fullName>
+    <active>true</active>
+    <description>if Country = United States or Canada, then the phone must be at least 10 characters.</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c  &amp;&amp; 
+$Setup.Validation_Rule_Switch__c.Global_Switch__c  &amp;&amp; 
+(
+AND(ISCHANGED(Phone)&amp;&amp; LEN(Phone )  &lt; 10, 
+OR(Country__r.Name == &apos;United States&apos;,Country__r.Name == &apos;Canada&apos;),
+NOT($Profile.Name = &apos;DAPI&apos; || $Profile.Name = &apos;Quest Integration Only&apos; || $User.Alias=&apos;autoproc&apos; || $Profile.Name = &apos;System Administrator&apos; || $User.Alias=&apos;autocln&apos;), 
+NOT(Source_Name__c == &apos;Hierarchy Placeholder&apos;) 
+)
+)</errorConditionFormula>
+    <errorDisplayField>Phone</errorDisplayField>
+    <errorMessage>Phone must be at least 10 characters.</errorMessage>
+</ValidationRule>

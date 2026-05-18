@@ -1,0 +1,65 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "a8e909fb-3906-4cfb-80a4-061a6c039f48",
+  "label" : "Resource Request Detail",
+  "regions" : [ {
+    "id" : "3ff6188a-a3a0-4b3d-8b46-99945d097780",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "e631cb97-1ebc-4c20-9c8a-4b77a5d55e74",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "78302be7-c06c-4d25-b19a-46c6303b7145",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "225c3831-1223-4480-9e64-6101070782a4",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "52bd78f6-b4c4-43b2-94ec-9a61f63795ed",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "c8df27ad-0091-44f4-8f29-d36712f050fe",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5ee3a3a9-3158-47a3-a759-13a478fe3596",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-aJe"
+}

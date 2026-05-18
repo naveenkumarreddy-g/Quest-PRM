@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>State_Required_if_Country_is_USA_or_Can</fullName>
+    <active>false</active>
+    <description>State is a required if Country selected is USA or Canada or Australia or Mexico.</description>
+    <errorConditionFormula>AND(OR( Country__r.Name  == &apos;United States&apos;,Country__r.Name == &apos;Canada&apos;,Country__r.Name == &apos;Australia&apos;,Country__r.Name == &apos;Mexico&apos;), 
+ISBLANK(State__c))</errorConditionFormula>
+    <errorMessage>State is a required if Country selected is one of the following: USA, Canada, Australia, Mexico.</errorMessage>
+</ValidationRule>

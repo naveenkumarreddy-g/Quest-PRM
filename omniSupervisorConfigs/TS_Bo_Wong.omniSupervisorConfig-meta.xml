@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OmniSupervisorConfig xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <isTimelineHidden>false</isTimelineHidden>
+    <masterLabel>TS_Bo Wong</masterLabel>
+    <omniSupervisorConfigAction>
+        <actionName>ChangeSkills</actionName>
+        <actionTab>AllAgents</actionTab>
+        <displayOrder xsi:nil="true"/>
+    </omniSupervisorConfigAction>
+    <omniSupervisorConfigGroup>
+        <group>TS_AgentGroup_ApexSQL</group>
+    </omniSupervisorConfigGroup>
+    <omniSupervisorConfigGroup>
+        <group>TS_AgentGroup_LiteSpeed</group>
+    </omniSupervisorConfigGroup>
+    <omniSupervisorConfigGroup>
+        <group>TS_AgentGroup_Monitoring</group>
+    </omniSupervisorConfigGroup>
+    <omniSupervisorConfigGroup>
+        <group>TS_AgentGroup_Toad</group>
+    </omniSupervisorConfigGroup>
+    <omniSupervisorConfigQueue>
+        <queue>SCP_TSE_Queue</queue>
+    </omniSupervisorConfigQueue>
+    <omniSupervisorConfigSkill>
+        <skill>TS_CaseStatus_CustomerReponseRequested</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_CaseStatus_New</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_CaseStatus_PendingAgentReponse</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_EntitlementRegion_ALL</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_EntitlementRegion_APAC</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_EntitlementRegion_JAPAN</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_PremierEntitlement</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_SupportQueue_ApexSQL</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_SupportQueue_LiteSpeed</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_SupportQueue_Monitoring</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_SupportQueue_Toad</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigUser>
+        <user>64963@quest.com.prmrev</user>
+    </omniSupervisorConfigUser>
+    <skillVisibility>AllSkills</skillVisibility>
+</OmniSupervisorConfig>

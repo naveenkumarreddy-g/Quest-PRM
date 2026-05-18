@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Reference</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Reference</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/a1G/e?ent=CF00N30000009AVZ9
+&amp;CF00N30000009AVZ9={!Contact.Name}
+&amp;CF00N30000009AVZ9_lkid={!Contact.Id}
+&amp;CF00N1O00000BPYNo_lkid={!Contact.AccountId__c}
+&amp;CF00N1O00000BPYNo={!Contact.Account_Name__c}
+&amp;retURL=%2F{!Contact.Id}</url>
+</WebLink>

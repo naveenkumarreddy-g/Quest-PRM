@@ -1,0 +1,285 @@
+{
+  "activeBrandingSetId" : "8f6f93d0-2b01-4baf-bcd8-24eb8d1f6753",
+  "customCSS" : "",
+  "developerName" : "ember",
+  "id" : "e8eb0933-7b8e-4c29-9b6a-2ba9b36b81b4",
+  "label" : "Ember",
+  "layouts" : {
+    "Inner" : "2219e07d-ac97-4859-aff5-7581a158f0c7",
+    "Login" : "dc3319c4-6f59-46cf-82c1-70e99adfec01",
+    "ServiceNotAvailable" : "36203323-01e4-4840-8d0a-df6f66c7b7dc"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "dc3319c4-6f59-46cf-82c1-70e99adfec01",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "57d40ad7-43f8-4a9a-a090-0f6f7722e59d",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "c99c88db-2f33-4cda-8d37-ca75709f56f2",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "45bb20a1-badb-4c5f-96dd-9bba7663b139",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(255, 255, 255, 0.8)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : false
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "2219e07d-ac97-4859-aff5-7581a158f0c7",
+    "label" : "Default",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : {
+          "background" : "background: rgb(20,33,92)",
+          "backgroundOverlayColor" : "rgba(255, 255, 255, 0.3)",
+          "borderBottomColor" : "rgba(0, 15, 89, 0.8)",
+          "borderTopColor" : "rgba(0, 15, 89, 0.8)",
+          "bottomRowHeight" : 5,
+          "bottomRowOverlayColor" : "rgb(255, 255, 255)",
+          "containHeader" : true,
+          "containHeaderWidth" : 1440,
+          "dropdownBackgroundColor" : "rgb(255, 255, 255)",
+          "dropdownBackgroundHoverColor" : "",
+          "dropdownBorderColor" : "rgb(240, 240, 240)",
+          "dropdownTextColor" : "",
+          "dropdownTextHoverColor" : "",
+          "iconLinkColor" : "rgb(255, 255, 255)",
+          "iconLinkHoverColor" : "rgba(255, 255, 255, 0.9)",
+          "iconLinkTextShadowColor" : "rgba(0, 0, 0, 0.5)",
+          "linkActiveBorderColor" : "",
+          "linkColor" : "rgb(24, 24, 24)",
+          "linkHoverColor" : "rgb(24, 24, 24)",
+          "linkTextShadowColor" : "rgba(255, 255, 255, 0.5)",
+          "logoWidth" : 100,
+          "searchPosition" : "right",
+          "searchStyle" : "expanded",
+          "showAppLauncher" : false,
+          "showNotifications" : false,
+          "showProfileMenu" : true,
+          "showSearch" : false,
+          "topRowHeight" : 20
+        },
+        "componentName" : "forceCommunity:themeHeaderStacked",
+        "id" : "b7701e5c-fa31-4f1b-8109-8fbb4afe026d",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "buttonBackgroundColor" : "",
+              "buttonBackgroundHoverColor" : "",
+              "buttonBorderColor" : "rgba(0, 0, 0, 0)",
+              "buttonBorderRadius" : 4,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "",
+              "buttonTextHoverColor" : "",
+              "customizableUserProfileMenuEditor" : "Default_User_Profile_Menu",
+              "menuStyleSettings" : "{\"selectedMenuStyleSetting\":\"iconAndName\",\"selectedIconSetting\":\"userAvatar\",\"includeCompanyName\":false,\"selectedTextOrientationSetting\":\"right\"}"
+            },
+            "componentName" : "forceCommunity:customizableUserProfileMenu",
+            "id" : "b8264d4f-627c-4ed2-8c0e-4cc09a364edb",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "c714c351-2ccc-4a30-9cee-ae7d0fb27e46",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "backgroundColor" : "rgb(255, 255, 255)",
+              "borderColor" : "rgba(0, 15, 89, 0.5)",
+              "borderRadius" : 4,
+              "borderStyle" : "outline",
+              "buttonColor" : "",
+              "buttonHoverColor" : "",
+              "crossObjectTypeaheadApiNames" : "",
+              "iconColor" : "rgba(0, 0, 0, 0.8)",
+              "placeholderText" : "Search...",
+              "placeholderTextColor" : "rgba(0, 0, 0, 0.6)",
+              "showInputFocusOutline" : true,
+              "showSearchButton" : false,
+              "textColor" : "rgba(0, 0, 0, 0.8)",
+              "typeaheadResultMax" : 5,
+              "useTypeahead" : true
+            },
+            "componentName" : "forceCommunity:themeSearch",
+            "id" : "01a56f6f-acf9-469d-a584-410b99cbced1",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "e7f27066-e494-424e-81d2-da30f4c6dab6",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "navAlignment" : "left",
+              "navItemThreshold" : 7,
+              "navigationMenuEditorRefresh" : ""
+            },
+            "componentName" : "forceCommunity:themeNav",
+            "id" : "e26aeb10-14ac-4801-92f2-37d4b3b53ce2",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "112eb649-0ba9-41f3-b68f-26bdad57489f",
+          "regionName" : "nav",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "cartCountType" : "TotalProductCount"
+            },
+            "componentName" : "b2b_buyer_builder:cartBadge",
+            "id" : "9a312f07-f13c-4b72-8528-c89d286055f9",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "6185d86a-f6a2-4251-8284-1f8d48939b6f",
+          "regionName" : "cartIcon",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "42089e88-d44d-4f34-bd05-6d927569a160",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "bgImage" : "background: rgb(241,241,241)",
+          "bgOverlayColor" : "rgba(0, 0, 0, 0.2)",
+          "captionText" : "Caption Content",
+          "captionTextColor" : "rgba(0, 0, 0, 0.8)",
+          "captionTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "contentAlignment" : "center",
+          "contentWidth" : 45,
+          "ctaBtnOneBgColor" : "",
+          "ctaBtnOneBgHoverColor" : "",
+          "ctaBtnOneBorderColor" : "rgba(0, 0, 0, 0)",
+          "ctaBtnOneOpenNewTab" : false,
+          "ctaBtnOneText" : "Primary",
+          "ctaBtnOneTextColor" : "",
+          "ctaBtnOneTextHoverColor" : "",
+          "ctaBtnOneUrl" : "",
+          "ctaBtnRadius" : 4,
+          "ctaBtnTwoBgColor" : "rgba(255, 255, 255, 0)",
+          "ctaBtnTwoBgHoverColor" : "rgba(255, 255, 255, 0.9)",
+          "ctaBtnTwoBorderColor" : "rgba(0, 0, 0, 0.8)",
+          "ctaBtnTwoOpenNewTab" : false,
+          "ctaBtnTwoText" : "Secondary",
+          "ctaBtnTwoTextColor" : "rgba(0, 0, 0, 0.8)",
+          "ctaBtnTwoTextHoverColor" : "rgba(0, 0, 0, 0.8)",
+          "ctaBtnTwoUrl" : "",
+          "ctaShowBtnOne" : true,
+          "ctaShowBtnTwo" : true,
+          "fixedHeroWidth" : true,
+          "heroHeight" : 80,
+          "heroWidth" : 1440,
+          "showCaption" : true,
+          "showSubtitle" : true,
+          "showTitle" : true,
+          "subtitleText" : "Subtitle Content",
+          "subtitleTextColor" : "rgba(0, 0, 0, 0.8)",
+          "subtitleTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "titleText" : "Title Content",
+          "titleTextColor" : "rgba(0, 0, 0, 0.8)",
+          "titleTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "type" : "callToAction"
+        },
+        "componentName" : "forceCommunity:themeHeroStarter",
+        "id" : "d905db9a-2e31-44ef-9422-6ca94b8d1cf8",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "backgroundColor" : "rgb(255, 255, 255)",
+              "borderColor" : "rgba(0, 0, 0, 0.2)",
+              "borderRadius" : 4,
+              "borderStyle" : "outline",
+              "buttonColor" : "",
+              "buttonHoverColor" : "",
+              "crossObjectTypeaheadApiNames" : "",
+              "iconColor" : "rgb(255, 255, 255)",
+              "placeholderText" : "Ask a question...",
+              "placeholderTextColor" : "rgba(0, 0, 0, 0.6)",
+              "publicDropdownBackgroundColor" : "rgb(255, 255, 255)",
+              "publicDropdownBackgroundHoverColor" : "",
+              "publicDropdownBorderColor" : "rgb(240, 240, 240)",
+              "publicDropdownTextColor" : "",
+              "publicDropdownTextHoverColor" : "",
+              "showInputFocusOutline" : true,
+              "showSearchButton" : true,
+              "textColor" : "rgba(0, 0, 0, 0.8)",
+              "typeaheadResultMax" : 6,
+              "useTypeahead" : true
+            },
+            "componentName" : "forceCommunity:themeSearchHero",
+            "id" : "154d5305-64ef-434b-8c4b-114100969ff0",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "f1d757c9-436f-4b84-84ee-94688cbf8df3",
+          "regionName" : "search",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "055d4ee5-1175-4816-83e1-a9ac88726e62",
+      "regionName" : "themeHero",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "richTextValue" : "<div style=\"background-color: #14215C; padding: 0 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; font-family: Arial, sans-serif;\">\n  <span style=\"color: #ffffff; font-size: 14px; font-weight: 500;\">Quest Partner Circle</span>\n  <div style=\"display: flex; gap: 24px; align-items: center;\">\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Privacy</a>\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Terms</a>\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Contact</a>\n  </div>\n  <span style=\"color: #c0c8e0; font-size: 13px;\">© 2026 Quest Software Inc.</span>\n</div>"
+        },
+        "componentName" : "forceCommunity:htmlBlock",
+        "id" : "bd5289f4-7e3a-4089-89ff-fb69faef7ccf",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "61f700e9-792d-4f20-81f0-cd2b0164b711",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "36203323-01e4-4840-8d0a-df6f66c7b7dc",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "64025076-c961-4849-a22a-2002775b7945",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "9a7d8b99-f5b0-4633-9ed8-4d694d6f162a",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

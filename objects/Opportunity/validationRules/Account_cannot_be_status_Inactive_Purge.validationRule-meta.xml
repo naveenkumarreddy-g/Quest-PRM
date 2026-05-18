@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_cannot_be_status_Inactive_Purge</fullName>
+    <active>true</active>
+    <description>Cannot create an opportunity with an account flagged as Inactive Purge</description>
+    <errorConditionFormula>TEXT( Account.Status__c ) = &quot;Inactive Purge&quot;</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>You cannot select an Account with Status = Inactive Purge</errorMessage>
+</ValidationRule>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>수익 예측 설정</value>
+    </caseValues>
+    <layouts>
+        <layout>Revenue Forecast Setup Layout</layout>
+        <sections>
+            <label>맞춤 링크</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>예측 배치 설정</label>
+            <section>Forecast Batch Settings</section>
+        </sections>
+        <sections>
+            <label>예측 버전 배치 설정</label>
+            <section>Forecast Version Batch Settings</section>
+        </sections>
+        <sections>
+            <label>예측 버전 설정</label>
+            <section>Forecast Version Settings</section>
+        </sections>
+        <sections>
+            <label>기회 설정</label>
+            <section>Opportunity Settings</section>
+        </sections>
+        <sections>
+            <label>프로젝트 설정</label>
+            <section>Project Settings</section>
+        </sections>
+        <sections>
+            <label>수익 관리 통합</label>
+            <section>Revenue Management Integration</section>
+        </sections>
+        <sections>
+            <label>설정 세부 사항</label>
+            <section>Setup Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>수익 예측 설정 이름</nameFieldLabel>
+    <quickActions>
+        <label><!-- Schedule Forecast --></label>
+        <name>pse__Schedule_Forecast</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Schedule Version --></label>
+        <name>pse__Schedule_Version</name>
+    </quickActions>
+</CustomObjectTranslation>

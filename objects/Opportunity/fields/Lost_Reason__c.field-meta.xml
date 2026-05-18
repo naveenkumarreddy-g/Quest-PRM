@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lost_Reason__c</fullName>
+    <description>System Automated Loss=Not renewed after 90 days.</description>
+    <label>Lost\Cancelled Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>StageName</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Company Acquired</fullName>
+                <default>false</default>
+                <label>Company Acquired</label>
+            </value>
+            <value>
+                <fullName>Compliance Audit Impact</fullName>
+                <default>false</default>
+                <label>Compliance Audit Impact</label>
+            </value>
+            <value>
+                <fullName>Duplicate Opportunity</fullName>
+                <default>false</default>
+                <label>Duplicate Opportunity</label>
+            </value>
+            <value>
+                <fullName>Lack of Champion</fullName>
+                <default>false</default>
+                <label>Lack of Champion</label>
+            </value>
+            <value>
+                <fullName>Low Adoption</fullName>
+                <default>false</default>
+                <label>Low Adoption</label>
+            </value>
+            <value>
+                <fullName>Low Priority / Timing / Budget</fullName>
+                <default>false</default>
+                <label>Low Priority / Timing / Budget</label>
+            </value>
+            <value>
+                <fullName>Price</fullName>
+                <default>false</default>
+                <label>Price</label>
+            </value>
+            <value>
+                <fullName>Product / Functionality</fullName>
+                <default>false</default>
+                <label>Product / Functionality</label>
+            </value>
+            <value>
+                <fullName>Service / Support Issues</fullName>
+                <default>false</default>
+                <label>Service / Support Issues</label>
+            </value>
+            <value>
+                <fullName>Unqualified</fullName>
+                <default>false</default>
+                <label>Unqualified</label>
+            </value>
+            <value>
+                <fullName>Unresponsive</fullName>
+                <default>false</default>
+                <label>Unresponsive</label>
+            </value>
+            <value>
+                <fullName>Project Complete</fullName>
+                <default>false</default>
+                <label>Project Complete</label>
+            </value>
+            <value>
+                <fullName>Customer Cancellation (One Identity Use Only)</fullName>
+                <default>false</default>
+                <label>Customer Cancellation (One Identity Use Only)</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Company Acquired</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Compliance Audit Impact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Duplicate Opportunity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Lack of Champion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Low Adoption</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Low Priority / Timing / Budget</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Price</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Product / Functionality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Service / Support Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <valueName>Unqualified</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Unresponsive</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Project Complete</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Customer Cancellation (One Identity Use Only)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed Lost</controllingFieldValue>
+            <controllingFieldValue>Lost &amp; Submitted</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

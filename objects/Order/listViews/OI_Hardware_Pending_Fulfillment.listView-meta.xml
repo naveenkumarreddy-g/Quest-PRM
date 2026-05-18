@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OI_Hardware_Pending_Fulfillment</fullName>
+    <columns>ORDERS.ORDER_NUMBER</columns>
+    <columns>CONTRACT.CONTRACT_NUMBER</columns>
+    <columns>SALES.ACCOUNT.NAME</columns>
+    <columns>ORDERS.EFFECTIVE_DATE</columns>
+    <columns>ORDERS.TOTAL_AMOUNT</columns>
+    <columns>ORDERS.STATUS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ORDERS.STATUS</field>
+        <operation>equals</operation>
+        <value>Ready for Fulfillment,Fulfillment in Progress,Fulfillment Completed,Activated</value>
+    </filters>
+    <filters>
+        <field>Hardware_Fulfillment_Required__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Hardware_Fulfillment_Completed__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>OI Hardware Pending Fulfillment</label>
+</ListView>

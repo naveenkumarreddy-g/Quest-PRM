@@ -1,0 +1,176 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <!-- LDW LMR-181 - need a simple form to display eloqua-fed fields that impact assignment.   Namely the Eloqua Matched
+      Contact Id, Eloqua Num of Employees and Eloqua Sales Volume -->
+    
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="leadFields" type="Object" />
+    <aura:attribute name="contactFields" type="Object" />
+    <aura:attribute name="recordError" type="String" description="An error message bound to force:recordData"/>
+    
+    <force:recordData aura:id="leadLoader"
+                      recordId="{!v.recordId}"
+                      targetError="{!v.recordError}"
+                      targetFields="{!v.leadFields}"
+                      fields="Eloqua_Matched_Contact__c, 
+                              Eloqua_Matched_Contact__r.AccountId,
+                              Eloqua_Employee_Range__c,
+                              Eloqua_Sales_Range__c,
+                              Domain_Assignment_Result__c, 
+                              Domain_Assignment_Match__c"
+                      mode="VIEW"/>
+    
+    <aura:attribute name="hasContact"  type="boolean" default="{!not(empty(v.leadFields.Eloqua_Matched_Contact__c))}" />
+    <aura:attribute name="hasDomain"   type="boolean" default="{!not(empty(v.leadFields.Domain_Assignment_Match__c))}" />
+    <aura:attribute name="isNamed"     type="boolean" default="{!if(v.leadFields.Domain_Assignment_Result__c == 'Named', true, false)}" />
+    <aura:attribute name="hasEmployee" type="boolean" default="{!not(empty(v.leadFields.Eloqua_Employee_Range__c))}" />
+    <aura:attribute name="hasSales"    type="boolean" default="{!not(empty(v.leadFields.Eloqua_Sales_Range__c))}" />
+    <aura:attribute name="eloquaNote"    type="boolean" default="{!not(empty(v.leadFields.Eloqua_Sales_Range__c))}" />
+    
+    <!-- Load Matched Contact & Account Record -->
+    <aura:if isTrue="{!v.hasContact}">
+        <force:recordData aura:id="contactLoader"
+                          recordId="{!v.leadFields.Eloqua_Matched_Contact__c}"
+                          targetFields="{!v.contactFields}"
+                          fields="Id,Name,AccountId" />
+    </aura:if>
+    
+    <!-- Display a lightning card with details about the record -->
+    <div class="Record Details"> 
+        <lightning:card iconName="standard:account" title="Matched Contact/Account Details" >
+            <div class="slds-p-horizontal--small">
+                
+                <!-- ********************** DOMAIN MATCHED ACCOUNT ********************** -->
+                
+                <aura:if isTrue="{!v.hasDomain}">
+                    <p>Eloqua has provided no additional details to determine Sales Rep or Territory Assignment.</p>
+                    <br />
+                    <p>However, using Domain Matching the Lead has been assigned based on the following 
+                        <aura:if isTrue="{!v.isNamed}">
+                            Named
+                            <aura:set attribute="else">
+                                Geo
+                            </aura:set>
+                        </aura:if>
+                    Account: </p>
+                    <br />
+
+                    <div class="slds-grid slds-wrap">
+                        <!-- First Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Lead">                               
+                                <lightning:outputField fieldName="Domain_Assignment_Match__c"/>
+                            </lightning:recordViewForm>  
+
+                            <lightning:recordViewForm recordId="{!v.leadFields.Domain_Assignment_Match__c}" objectApiName="Account">                               
+                                <lightning:outputField fieldName="BillingAddress"/>
+                                <lightning:outputField fieldName="Account_Segmentation__c"/>
+                            </lightning:recordViewForm>                             
+                        </div>
+                        
+                        <!-- Second Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                             <lightning:recordViewForm recordId="{!v.leadFields.Domain_Assignment_Match__c}" objectApiName="Account">                               
+                                <lightning:outputField fieldName="D_B_Global_Ultimate_Account2__c"/>
+                                <lightning:outputField fieldName="D_B_Global_Ultimate_Employee_Range__c"/>
+                                <lightning:outputField fieldName="D_B_Global_Ultimate_Sales_USD_Range__c"/>
+                            </lightning:recordViewForm> 
+                        </div>
+                    </div>
+
+                </aura:if>
+                
+                <!-- ********************** ELOQUA MATCHED CONTACT ********************** -->
+                <aura:if isTrue="{!v.hasContact}">
+                    <p>The following information was provided by Eloqua, and has been used to determine Sales Rep Assignment and territories appearing on the Territory Assignments tab.</p>
+                    <br/>
+                    
+                    <div class="slds-grid slds-wrap">
+                        <!-- First Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Lead">                               
+                                <lightning:outputField fieldName="Eloqua_Matched_Contact__c"/>
+                            </lightning:recordViewForm>  
+                        </div>
+                        
+                        <!-- Second Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning:recordViewForm recordId="{!v.contactFields.Id}" objectApiName="Contact">                               
+                                <div class="slds-form-element slds-p-left_xx-small">
+                                    <span class="slds-form-element__label">Account Name</span>
+                                    <div class="slds-form-element__control">
+                                        <lightning:outputField fieldName="AccountId" variant="label-hidden" />
+                                    </div>
+                                </div>
+                            </lightning:recordViewForm> 
+                        </div>
+                    </div>
+       
+                    <div class="slds-grid slds-wrap">
+                        <!-- First Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            
+                            <lightning:recordViewForm recordId="{!v.leadFields.Eloqua_Matched_Contact__r.AccountId}" objectApiName="Account">                               
+                                <lightning:outputField fieldName="BillingAddress"/>
+                                <lightning:outputField fieldName="Account_Segmentation__c"/>
+                            </lightning:recordViewForm> 
+                            
+                        </div>
+                        
+                        <!-- Second Column -->
+                        <div class="slds-col slds-size_1-of-2">
+                            
+                            <lightning:recordViewForm recordId="{!v.leadFields.Eloqua_Matched_Contact__r.AccountId}" objectApiName="Account">                               
+                                <lightning:outputField fieldName="D_B_Global_Ultimate_Account2__c"/>
+                                <lightning:outputField fieldName="D_B_Global_Ultimate_Employee_Range__c"/>
+                                <lightning:outputField fieldName="D_B_Global_Ultimate_Sales_USD_Range__c"/>
+                            </lightning:recordViewForm> 
+                            
+                        </div>
+                    </div>
+                    
+                </aura:if>
+                
+                <!-- ********************** GEO ASSIGNMENT ********************** -->
+                
+                <aura:if isTrue="{!not(v.hasContact || v.hasDomain)}">
+                    <aura:if isTrue="{!v.hasEmployee || v.hasSales}">
+                        <p>The following information was provided by Eloqua, and has been used to determine Sales Rep Assignment and territories appearing on the Territory Assignments tab.</p>
+                        <br/>
+                        
+                        <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Lead">                               
+                            <div class="slds-grid slds-wrap">
+                                <!-- First Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <Lightning:outputField fieldName="Eloqua_Sales_Volume__c" />
+                                    <lightning:outputField fieldName="Eloqua_Sales_Range__c"/>
+                                    <lightning:outputField fieldName="Account_Segment__c"/>
+                                </div>
+                                
+                                <!-- Second Column -->
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning:outputField fieldName="Eloqua_Num_of_Employees__c"/>
+                                    <lightning:outputField fieldName="Eloqua_Employee_Range__c"/>
+                                </div>
+                            </div>
+                        </lightning:recordViewForm>  
+                        
+                        <aura:set attribute="else">
+                            <p>Eloqua has provided no additional details to determine Sales Rep or Territory Assignment.</p>
+                        </aura:set>
+                    </aura:if>    
+                </aura:if>
+
+                <br/>
+            </div>          
+            
+        </lightning:card>
+    </div>
+    
+    
+    <!-- Display Lightning Data Service errors, if any -->
+    <aura:if isTrue="{!not(empty(v.recordError))}">
+        <div class="recordError">
+            {!v.recordError}</div>
+    </aura:if>
+    
+</aura:component>

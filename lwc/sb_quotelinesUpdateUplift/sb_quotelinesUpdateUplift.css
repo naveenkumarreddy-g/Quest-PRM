@@ -1,0 +1,134 @@
+.page-wrapper {
+    max-width: 500px;     /* 2) Table max width */
+    margin: 0 auto;       /* 3) Center align on page */
+    border-radius: 6px;
+    background-color: C9C9C9;
+    padding: 20px;
+}
+
+.page-container {
+    width: 100%;
+    min-height: 100vh;
+    background: white;
+
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.content-wrapper {
+    width: 100%;
+    max-width: 850px;
+    background: white;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 4) Center buttons above table */
+.button-row {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 1) Reduce column width */
+.col-small {
+    width: 100px;
+}
+
+/* Narrow the input boxes */
+.narrow-input lightning-input {
+    max-width: 120px;
+}
+
+/* Ensure table does not exceed max width */
+.uplift-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.button-row {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.uplift-card {
+    width: 100%;
+    margin: 0 auto;
+    background: white;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+}
+
+/* Improve input column alignment */
+.input-cell lightning-input {
+    width: 100px;
+}
+
+/* Checkbox centering */
+.checkbox-cell {
+    text-align: left;
+}
+
+/* Button row spacing */
+.button-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+/* Table visual enhancement */
+.uplift-table {
+    border: 2px solid #1B5299; /* blue border but clean syntax */
+    border-radius: 4px;
+}
+
+/* Forces the checkbox to center itself without label padding */
+.checkbox-cell {
+    text-align: center;
+    vertical-align: middle;
+    width: 120px; /* ensures consistent column width */
+}
+
+/* Removes Salesforce’s built-in left padding for checkbox labels */
+.checkbox-wrapper lightning-input {
+    --lwc-spacingLeftXSmall: 0;
+}
+
+/* Makes checkbox exactly centered inside its cell */
+.checkbox-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.table-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(255, 255, 255, 0.65);  /* subtle white glass */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 10;  /* sits above table */
+    border-radius: 4px; /* matches table styling */
+}

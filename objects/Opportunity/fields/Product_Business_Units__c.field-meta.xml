@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Business_Units__c</fullName>
+    <description>Field deprecated, use Product_Business_Units2__c.  Request was to change field from text area to multi-select pick field but we cannot do that easily when it&apos;s used in code.  Cory asked me to create a new field, change all code references to new, then mark old field as do not use.  This field can be deleted after new field moved to prod.</description>
+    <label>Product Business Units (DO NOT USE)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>TextArea</type>
+</CustomField>

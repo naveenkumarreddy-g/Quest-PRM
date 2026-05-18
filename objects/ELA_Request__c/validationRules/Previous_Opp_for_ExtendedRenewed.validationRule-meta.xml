@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Previous_Opp_for_ExtendedRenewed</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(  
+ISBLANK(Previous_Opportunity__c), 
+OR(ELA_Status__c = &apos;Extended&apos;, ELA_Status__c = &apos;Renewed&apos;))</errorConditionFormula>
+    <errorMessage>For Extension or Renewal previous Opportunity is required</errorMessage>
+</ValidationRule>

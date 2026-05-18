@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Присвоение</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Задания</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Присвоение</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Задания</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Присвоение</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Задания</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Присвоение</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Задания</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>false</plural>
+        <value>Присвоение</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>true</plural>
+        <value>Задания</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Prepositional</caseType>
+        <plural>false</plural>
+        <value>Присвоение</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Prepositional</caseType>
+        <plural>true</plural>
+        <value>Задания</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- QSI Milestone --></label>
+        <name>QSI_Milestone</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Time Entry Field Set --></label>
+        <name>Time_Entry_Field_Set</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assign Resource To Project Custom Fields --></label>
+        <name>pse__AssignResAssignmentInfoSecFieldSet</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assignment Columns for Multiple Assignment Creation UI --></label>
+        <name>pse__AssignmentColumnsforMultipleAssignmentUI</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assignment Custom Lookup Column --></label>
+        <name>pse__Assignment_Custom_Lookup_Column</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assignment Tooltip Field Set --></label>
+        <name>pse__Assignment_Tooltip_Field_Set</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Create Project From Template Alt Copy Assignment Fields --></label>
+        <name>pse__CreateProjFromTempAltCopyAssignmentField</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Create Project from Template Assignments Columns --></label>
+        <name>pse__CreateProjFromTemplateAssignmentColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- LinkMethodologyAssignmentColumns --></label>
+        <name>pse__LinkMethodologyAssignmentColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Link Milestone Assignment Columns --></label>
+        <name>pse__LinkMilestoneAssignmentColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- LinkPhaseAssignmentColumns --></label>
+        <name>pse__LinkPhaseAssignmentColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- MassReassignAssignmentColumns --></label>
+        <name>pse__MassReassignAssignmentColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- SelfAssignmentUIAssignmentFields --></label>
+        <name>pse__SelfAssignmentUIAssignmentFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Unfilled Resource Requests Assignment Columns --></label>
+        <name>pse__UnfilledRRAssignmentGridFieldSet</name>
+    </fieldSets>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Assignment Layout</layout>
+        <sections>
+            <label>Атрибуты присвоения</label>
+            <section>Assignment Attributes</section>
+        </sections>
+        <sections>
+            <label>Итоги назначений</label>
+            <section>Assignment Totals</section>
+        </sections>
+        <sections>
+            <label>Пользовательские ссылки</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Данные разработчика</label>
+            <section>Developer Data</section>
+        </sections>
+        <sections>
+            <label>Информация</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Переопределить регион / практику / группу</label>
+            <section>Override Region/Practice/Group</section>
+        </sections>
+        <sections>
+            <label>Информация о ставках</label>
+            <section>Rate Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Assignment Partner Layout</layout>
+        <sections>
+            <label>Атрибуты присвоения</label>
+            <section>Assignment Attributes</section>
+        </sections>
+        <sections>
+            <label>Итоги назначений</label>
+            <section>Assignment Totals</section>
+        </sections>
+        <sections>
+            <label>Пользовательские ссылки</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Данные разработчика</label>
+            <section>Developer Data</section>
+        </sections>
+        <sections>
+            <label>Информация</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Информация о ставках</label>
+            <section>Rate Information</section>
+        </sections>
+        <sections>
+            <label>Системная информация</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Community Assignment Layout</layout>
+        <sections>
+            <label><!-- Assignment Attributes --></label>
+            <section>Assignment Attributes</section>
+        </sections>
+        <sections>
+            <label><!-- Assignment Totals --></label>
+            <section>Assignment Totals</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Developer Data --></label>
+            <section>Developer Data</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Rate Information --></label>
+            <section>Rate Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>FFX PSA Assignment Layout</layout>
+        <sections>
+            <label><!-- Assignment Attributes --></label>
+            <section>Assignment Attributes</section>
+        </sections>
+        <sections>
+            <label><!-- Assignment Totals --></label>
+            <section>Assignment Totals</section>
+        </sections>
+        <sections>
+            <label><!-- Developer Data --></label>
+            <section>Developer Data</section>
+        </sections>
+        <sections>
+            <label><!-- Rate Information --></label>
+            <section>Rate Information</section>
+        </sections>
+        <sections>
+            <label><!-- Rev Rec --></label>
+            <section>Rev Rec</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Название задания</nameFieldLabel>
+    <quickActions>
+        <label><!-- Zero Schedule --></label>
+        <name>pse__ZeroSchedule</name>
+    </quickActions>
+    <sharingReasons>
+        <label><!-- PSE Member Share --></label>
+        <name>pse__PSE_Member_Share</name>
+    </sharingReasons>
+    <sharingReasons>
+        <label><!-- PSE PM Share --></label>
+        <name>pse__PSE_PM_Share</name>
+    </sharingReasons>
+    <validationRules>
+        <errorMessage><!-- Generic Resources cannot be assigned on Assignments --></errorMessage>
+        <name>Generic_Resource_cannot_be_assigned</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Total planned hours on all assignments cannot exceed the quantity on the associated order lines on the product milestone --></errorMessage>
+        <name>Planned_Hours_Cannot_Exceed_Order_Qty</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Product Milestone required --></errorMessage>
+        <name>Product_Milestone_Reqd_when_RR_is_blank</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Product Milestone required for customer projects --></errorMessage>
+        <name>Product_Milestone_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- An Assignment&apos;s Currency field value may not be updated once set. --></errorMessage>
+        <name>pse__Assignment_Currency_is_Constant</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- An Assignment may only be marked &apos;Is Billable&apos; if it is for a Billable Project. --></errorMessage>
+        <name>pse__Assignment_May_Not_Be_Billable</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- An Assignment&apos;s Project field value may not be blank and may not be updated once set. --></errorMessage>
+        <name>pse__Assignment_Project_is_Constant</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- An Assignment&apos;s Resource field value can not be changed. --></errorMessage>
+        <name>pse__Assignment_Resource_is_Constant</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- An Assignment&apos;s Resource field value may not be blank. --></errorMessage>
+        <name>pse__Assignment_Resource_is_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Assignment requires a Bill Rate. --></errorMessage>
+        <name>pse__Bill_Rate_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Assignments may only be marked as &quot;Time Credited&quot; if they are Non-Billable. --></errorMessage>
+        <name>pse__Billable_Assignments_may_not_be_Credited</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Assignments may only be marked as &quot;Time Excluded&quot; if they are Non-Billable. --></errorMessage>
+        <name>pse__Billable_Assignments_may_not_be_Excluded</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Assignments may not be marked as &quot;Time Excluded&quot; if they are also marked as &quot;Time Credited&quot;. --></errorMessage>
+        <name>pse__Credited_Assignments_may_not_be_Excluded</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- At most one of the two override checkboxes may be set for which currency to hold Resource Cost Rates constant in - Resource or Project.  If neither is checked, the default config is used. --></errorMessage>
+        <name>pse__Max_One_Default_Resource_Cost_Currency</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Assignments marked non-billable may not have a bill rate greater than zero. --></errorMessage>
+        <name>pse__Non_Billable_Bill_Rate_must_be_Zero</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot switch the schedule record once set. --></errorMessage>
+        <name>pse__cannot_switch_schedule_records</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You must select an active resource. --></errorMessage>
+        <name>pse__select_resource</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Assign_Multiple_Milestones_to_Assignments --></label>
+        <name>pse__Assign_Multiple_Milestones_to_Assignments</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Assign_Multiple_Projects --></label>
+        <name>pse__Assign_Multiple_Projects</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Assign_Multiple_Resources --></label>
+        <name>pse__Assign_Multiple_Resources</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Assign_Resource --></label>
+        <name>pse__Assign_Resource</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Close_Assignment --></label>
+        <name>pse__Close_Assignment</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Close_Assignments --></label>
+        <name>pse__Close_Assignments</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Edit_Schedule --></label>
+        <name>pse__Edit_Schedule</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Link_To_Methodologies --></label>
+        <name>pse__Link_To_Methodologies</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Link_To_Phases --></label>
+        <name>pse__Link_To_Phases</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Link_to_Milestones --></label>
+        <name>pse__Link_to_Milestones</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Reschedule_Assignments --></label>
+        <name>pse__Reschedule_Assignments</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Zero_Schedule --></label>
+        <name>pse__Zero_Schedule</name>
+    </webLinks>
+</CustomObjectTranslation>

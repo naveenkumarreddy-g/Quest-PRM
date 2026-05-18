@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_Product_Group__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to custom hierarchy table</description>
+    <inlineHelpText>Integration: CI</inlineHelpText>
+    <label>Quest Product Group</label>
+    <referenceTo>Product_Hierarchy__c</referenceTo>
+    <relationshipLabel>Non-Core Line Item</relationshipLabel>
+    <relationshipName>Non_Core_Line_Item</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

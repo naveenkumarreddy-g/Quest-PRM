@@ -1,0 +1,178 @@
+<apex:page standardController="SBQQ__Quote__c" extensions="QuestSendeSignatureController">
+ <!--   <apex:stylesheet value="{!$Resource.GKgd}" /> -->
+<style>
+	.sbPageTitleg {
+  padding: 24px 24px 16px;
+  color: #54698d;
+  background: #f4f6f9;
+  border-bottom: 1px solid #d0d0d0;
+  font-size: 18px;
+  transition: padding 0.25s ease-in;
+          white-space: nowrap;
+  display: block;
+}
+    .sbtextg {
+  height: 30px;
+  border: 1px solid #D8DDE6;
+  border-radius: 3px;
+  padding: 0 5px;
+  font-size: 14px;
+}
+    
+    
+.sbBtn,
+.btn.sbBtn {
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #0070d2;
+  cursor: pointer;
+  border: 1px solid #d8dde6;
+  border-radius: 4px;
+  font-weight: 400;
+  font-size: 14px;
+  margin: 0;
+  vertical-align: middle;
+  text-align: center;
+  height: 36px;
+}
+.sbBtn:focus {
+  outline-offset: -2px;
+  outline-width: 2px;
+}
+.sbBtn:hover {
+  background: #f4f6f9;
+}
+.sbBtn.sbPrimaryAction {
+  background-color: #0070d2;
+  border: 1px solid #0070d2;
+  color: #ffffff;
+}
+.sbBtn.sbPrimaryAction:hover {
+  background-color: #005fb2;
+}
+.sbBtn.sbEnabled {
+  background-color: #0070d2;
+  border-color: #0070d2;
+  color: #ffffff;
+}
+.sbBtn.sbEnabled:hover {
+  background-color: #005fb2;
+}
+.sbButtons,
+.sbPageButtons {
+  text-align: center;
+  background: #f4f6f9;
+  padding: 7px 0 7px;
+  display: inline-block;
+}    
+</style>
+<apex:form >
+    <apex:pageBlock id="pg">
+        
+      <!--   <br/>  <br/><br/>
+       <apex:image url="/resource/1551010932000/GKGenDocLogo" width="100" height="100"/>&nbsp;&nbsp;&nbsp;-->
+        <b><apex:outputText styleClass="sbPageTitleg" value="Quote Document Generation & eSignature" /> </b><br/><br/>
+        <apex:pageMessages id="showmsg"></apex:pageMessages>
+            <div class="sbBody">
+                 <apex:pageBlockSection rendered="{!batchStatusBool}">
+            <apex:actionStatus id="act" startText="Checking..."  >
+                     <apex:facet name="start">
+                <apex:outputPanel >
+                    <img src="/img/loading32.gif" width="25" height="25" />
+                    <apex:outputLabel value="Loading..."/>
+                </apex:outputPanel>            
+            </apex:facet>
+        </apex:actionStatus>
+            <!-- <h1>
+                <b> Document Generation Process is {!batchStatus}</b>
+            </h1> -->
+            <apex:actionPoller interval="5" action="{!checkBatchStatus}" enabled="{!pollerBool}" reRender="pg,showmsg,incrmentDateModal" status="act"/>
+                </apex:pageBlockSection><br/><br/>
+                <apex:outputLabel styleClass="sbtextg">Selected Template Name</apex:outputLabel>
+                 &nbsp; &nbsp; :  &nbsp;&nbsp; <apex:inputText styleClass="sbtextg" id="templatename" value="{!templateName}" disabled="true" /><br/><br/>
+                 <apex:outputLabel styleClass="sbtextg">Select the Language</apex:outputLabel>
+                 &nbsp;&nbsp; &nbsp;   &nbsp;&nbsp; &nbsp; &nbsp; :  &nbsp;&nbsp; 
+                <apex:selectList styleClass="sbtextg" value="{!selectedLanguage}" size="1" multiselect="false" required="true" disabled="{!genbtnShow = true}">
+                    <apex:selectOptions value="{!langValues}"/>
+            	<!--	<apex:selectOption itemValue="en_US" itemLabel="English - United States"/>
+                    <apex:selectOption itemValue="Federal" itemLabel="English - Federal Quote"/>
+                    <apex:selectOption itemValue="en_CA" itemLabel="English - Canadian"/>
+                    <apex:selectOption itemValue="en_HK" itemLabel="English - China PRC"/>
+                    <apex:selectOption itemValue="en_SG" itemLabel="English - Japan"/>
+                    <apex:selectOption itemValue="en_MY" itemLabel="English - Other APJ"/>
+                    <apex:selectOption itemValue="en_GB" itemLabel="EMEA English"/>
+                    <apex:selectOption itemValue="fr" itemLabel="EMEA French"/>
+                    <apex:selectOption itemValue="de" itemLabel="EMEA German"/>
+                    <apex:selectOption itemValue="it" itemLabel="EMEA Italian"/>
+                    <apex:selectOption itemValue="es" itemLabel="EMEA Spanish"/>
+                    <apex:selectOption itemValue="zh_CN" itemLabel="Chinese - PRC"/>
+                    <apex:selectOption itemValue="fr_CA" itemLabel="French - Canadian"/>
+                    <apex:selectOption itemValue="ja" itemLabel="Japanese - Japan"/>                    
+                    <apex:selectOption itemValue="pt_PT" itemLabel="Portuguese - Brazil"/>
+                    <apex:selectOption itemValue="es_MX" itemLabel="Spanish - Mexico"/> -->
+        		</apex:selectList> <br/><br/>
+                    
+        </div>
+                <div id="qq" class="sb">
+        <apex:commandButton styleClass="sbBtn" value="Send to eSignature" action="{!genAndSend}" disabled="{!genbtnShow = true}" /> 
+                    &nbsp;&nbsp; <apex:commandButton styleClass="sbBtn" value="Cancel" onclick="cancelled()" disabled="{!previewStatus = true}"/> 
+        <apex:pageBlockSection rendered="{!previewStatus = true}">
+            <apex:commandButton styleClass="sbBtn" value="Show" onclick="openIcrementDateModal()" oncomplete="refresh" /><br/>
+         <!--   <apex:commandButton styleClass="sbBtn" value="Send to eSignature" action="{!genAndSend}" /><br/> -->
+            <h6><b>                <apex:outputLink target="_self" value="/{!agreeId}">Click here to view Generated Agreement</apex:outputLink></b></h6><br/>
+        </apex:pageBlockSection><br/><br/>
+            
+       
+        
+        </div>
+    </apex:pageBlock>
+    
+    
+    <script type="text/javascript">
+    var dateModal;
+    function openIcrementDateModal() {
+        dateModal = new SimpleDialog("SD"+Dialogs.getNextId(), false);
+        dateModal.setTitle("Preview Document");
+        dateModal.createDialog();
+        dateModal.setWidth(1200);
+        
+        dateModal.importContentNode(document.getElementById("{!$Component.incrmentDateModal}"));
+        dateModal.show();
+    }
+            function HideNClose(){                
+                    dateModal.hide();
+                    goBacktoAgreement();
+                }
+            function gotoAgreement(){
+                goBacktoAgreement();
+                }
+                function cancelled(){
+                goBacktoQuote();
+                }
+
+</script>
+<apex:outputPanel style="display:none">
+
+    <apex:outputPanel id="incrmentDateModal" layout="block">
+                    <object
+        data="/servlet/servlet.FileDownload?file={!docId}"
+        width="100%"
+        style="height: 500px; border: 1px solid grey;" 
+        type="application/pdf"
+        />
+            <!--         <b>Reason </b>
+                    <apex:inputText id="reason" value="{!txtReason}" onchange="callreason(this.value)" style="width:100%" /><br/><br/>
+                    <b>Comments </b>
+                    <apex:inputText id="comment" value="{!textComment}" onchange="callcomment(this.value)"  style="width:100%" /><br/><br/>
+                    <apex:commandButton value="OK" onclick="checkreason()" />
+                    <apex:commandButton value="Cancel" onclick="dateModal.hide()" />    -->
+               <center>     <apex:commandButton value="Close" onclick="HideNClose()" />
+        </center>
+    </apex:outputPanel>
+</apex:outputPanel>
+    <apex:actionFunction name="goBacktoAgreement" action="{!goBacktoAgreement}" reRender="msg" />
+    <apex:actionFunction name="goBacktoQuote" action="{!goBacktoQuote}" reRender="msg" />
+   <!--   <apex:actionFunction name="HideAndClose" action="{!HideAndClose}" reRender="msg"/> -->
+                         
+</apex:form>
+</apex:page>

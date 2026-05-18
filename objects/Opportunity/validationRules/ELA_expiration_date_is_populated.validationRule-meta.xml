@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ELA_expiration_date_is_populated</fullName>
+    <active>true</active>
+    <description>If the ELA expiration date is populated the ELA deal flag needs to be checked</description>
+    <errorConditionFormula>AND(
+$User.ProfileId &lt;&gt; &quot;00e30000001bAPj&quot;, /*Integration User*/ 
+
+AND 
+( 
+NOT(ISBLANK(ELA_Expiration_Date__c)), 
+NOT( ELA_Deal__c ) 
+)
+)</errorConditionFormula>
+    <errorDisplayField>ELA_Deal__c</errorDisplayField>
+    <errorMessage>If the ELA expiration date is populated, the ELA deal flag should be checked</errorMessage>
+</ValidationRule>

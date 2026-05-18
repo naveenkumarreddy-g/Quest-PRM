@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>ELA Request</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>ELA Requests</value>
+    </caseValues>
+    <layouts>
+        <layout>ELA Request Page Layout</layout>
+        <sections>
+            <label><!-- Audit Information --></label>
+            <section>Audit Information</section>
+        </sections>
+        <sections>
+            <label><!-- Coverage Area --></label>
+            <section>Coverage Area</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- End of ELA Options --></label>
+            <section>End of ELA Options</section>
+        </sections>
+        <sections>
+            <label><!-- Financial Information --></label>
+            <section>Financial Information</section>
+        </sections>
+        <sections>
+            <label><!-- For Deal Desk Only --></label>
+            <section>For Deal Desk Only</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- PSO Information --></label>
+            <section>PSO Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Submit for Approval --></label>
+        <name>Submit_for_Approval</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Task --></label>
+        <name>Task_lightning</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- ELA Request --></label>
+        <name>ELA_Request</name>
+    </recordTypes>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- Only Deal Desk users can modify an approved ELA Request record. --></errorMessage>
+        <name>Cannot_edit_approved_record</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- When selecting Coverage Area as &quot;Global&quot; percentage between Regions must be equal to 100% --></errorMessage>
+        <name>Coverage_Area_equals_to_100</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- For Extension or Renewal previous Opportunity is required --></errorMessage>
+        <name>Previous_Opp_for_ExtendedRenewed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Target Cost must be more than 200,000 for a new business ELA request --></errorMessage>
+        <name>Target_cost_validation</name>
+    </validationRules>
+</CustomObjectTranslation>

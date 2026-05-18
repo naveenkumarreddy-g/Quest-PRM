@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Zone de compétence ou de certification</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Zones de compétence ou de certification</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Skill / Certification Zone Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de la zone de compétence ou de certi</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- The Skill Zone must specify either a Region or a Practice or a Group for which it applies (but no more than one). --></errorMessage>
+        <name>pse__Skill_Must_be_for_Exactly_One_Zone_RPG</name>
+    </validationRules>
+</CustomObjectTranslation>

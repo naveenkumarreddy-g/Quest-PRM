@@ -1,0 +1,138 @@
+<apex:page standardController="SBQQ__Quote__c" extensions="WebQuoteEmailController" lightningStyleSheets="true" cache="false" docType="html-5.0">
+
+    <style type="text/css">
+        ul.msg-success{
+            background-color: #04844b !important;
+        }
+        ul.msg-success::before {
+            -webkit-mask-image: url(/apexpages/slds/latest/assets/icons/utility/success.svg);
+        }
+    </style>
+
+    <script src="{!URLFOR($Resource.JQuery3, 'js/jquery.js')}"/>
+    
+    <script type="text/javascript">
+        var j$ = jQuery.noConflict();
+       
+        j$(document).ready(function(){
+            j$('#selector .slds-visual-picker').click(function(){
+                var rdio = j$(this).find('input');
+                if (!rdio.is(':disabled')) {
+                    rdio.prop('checked', true); 
+                    j$('.selectedOption').val(rdio.val());
+                }
+            });
+        });    
+
+        function activate() {
+            if (j$('.selectedOption').val() == '' || j$('.selectedOption').val() == null)
+                return false;
+
+            return true;
+        }
+    </script>
+
+    
+
+    <apex:slds />
+
+
+    <apex:sectionHeader title="Web Quote" subtitle="{!quote.Name}"/>
+    <apex:outputPanel >
+        <apex:form >
+            
+            <apex:outputPanel rendered="{!hasError==true}" layout="none">
+
+                <apex:pageBlock id="error">
+
+                    <apex:messages styleClass="{!msgClass}"/><br/>
+
+                    <apex:commandButton value="Back" action="{!goBack}"/>
+                </apex:pageBlock>
+
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!hasError==false}" layout="none">
+    
+                <apex:outputPanel rendered="{!state=='form'}" layout="none">
+
+                    <apex:pageBlock id="page" title="Activate Web Quote">
+
+                        <fieldset id="selector" class="slds-form-element">
+                          <legend class="slds-form-element__legend slds-form-element__label">Select an option</legend>
+                          <div class="slds-form-element__control">
+                            
+                            <apex:repeat value="{!options}" var="option" id="theRepeat">
+                                <div class="slds-visual-picker slds-visual-picker_vertical" style="display: inline-flex; margin-right:10px;" >
+
+                                    <apex:outputPanel rendered="{!option.enabled==true}" layout="none">
+                                        <input type="radio" id="activate-option-{!option.value}" value="{!option.value}" name="options" /> 
+                                    </apex:outputPanel>
+                                    
+                                    <apex:outputPanel rendered="{!option.enabled==false}" layout="none">
+                                        <input type="radio" id="activate-option-{!option.value}" value="{!option.value}" disabled="" name="options" /> 
+                                    </apex:outputPanel>
+
+                                    <label for="{!option.value}">
+                                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                            <span>
+                                                <span class="slds-text-heading_medium slds-m-bottom_x-small">{!option.name}</span>
+                                                <span class="slds-text-title">{!option.description}</span>
+                                            </span>
+                                        </span>
+                                    </label>
+
+                                </div>
+
+                            </apex:repeat>
+                            <apex:inputHidden value="{!selected}" id="selectedOption" html-class="selectedOption"/>
+                            
+                            <apex:outputPanel rendered="{!isWeb}" layout="none">                    
+                                <hr/>
+        
+                                <fieldset id="selector" class="slds-form-element">
+                                    <legend class="slds-form-element__legend slds-form-element__label">Link</legend>
+                                    <div class="slds-form-element__control">
+                                        <apex:input id="theTextInput" value="{!weburl}" styleClass="slds-input" html-readonly="" style="background:rgb(255, 255, 255);"/>
+                                    </div>    
+                                </fieldset>
+                            </apex:outputPanel>
+                            
+                            
+                          </div>
+                        </fieldset>
+
+                        
+                        <apex:pageBlockButtons >
+                            <apex:commandButton value="Activate" action="{!activate}" onclick="return activate();"/>
+                            <apex:commandButton value="Cancel" action="{!goBack}"/>
+                        </apex:pageBlockButtons>
+
+                    
+                    </apex:pageBlock>
+
+                </apex:outputPanel>
+
+                <apex:outputPanel rendered="{!state=='manual'}" layout="none">
+                        
+                    <apex:pageBlock id="copy" title="Copy Web Quote Link">
+                        <fieldset id="selector" class="slds-form-element">
+                            <legend class="slds-form-element__legend slds-form-element__label">Link</legend>
+                            <div class="slds-form-element__control">
+                                <apex:input id="theTextInput" value="{!weburl}" styleClass="slds-input" html-readonly="" style="background:rgb(255, 255, 255);"/>
+                            </div>    
+                        </fieldset>
+
+                        <apex:pageBlockButtons >
+                            <apex:commandButton value="Back" action="{!goBack}"/>
+                        </apex:pageBlockButtons>
+                    </apex:pageBlock>   
+        
+
+                </apex:outputPanel>
+
+            </apex:outputPanel>
+
+        </apex:form>
+        
+    </apex:outputPanel>
+</apex:page>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>대금 청구 문서 개별 항목</value>
+    </caseValues>
+    <layouts>
+        <layout>Billing Document Line Item Layout</layout>
+        <sections>
+            <label>분석 정보</label>
+            <section>Analysis Information</section>
+        </sections>
+        <sections>
+            <label>맞춤 링크</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>배송 주소 정보</label>
+            <section>Shipping Address Information</section>
+        </sections>
+        <sections>
+            <label>세금 분석</label>
+            <section>Tax Breakdown</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>문서 라인</nameFieldLabel>
+</CustomObjectTranslation>

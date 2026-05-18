@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Differentiate between a formal audit and compliance assist, giving us the ability to report on the split. It will also improve our historical data long term.</description>
+    <environments>Default</environments>
+    <interviewLabel>Compliance Audit - Compliance Assist Workflow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Compliance Audit - Compliance Assist Workflow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>update the Audit Type field to &quot;Compliance Assist&quot; if the Project Phase field is ever set to &quot;Compliance Assist&quot;</description>
+        <name>Update_Compliance_Audit_Field</name>
+        <label>Update Compliance Audit Field</label>
+        <locationX>176</locationX>
+        <locationY>311</locationY>
+        <inputAssignments>
+            <field>Audit_Type__c</field>
+            <value>
+                <stringValue>Compliance Assist</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Compliance_Audit_Field</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Project_Phase__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Compliance Assist</stringValue>
+            </value>
+        </filters>
+        <object>Compliance__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

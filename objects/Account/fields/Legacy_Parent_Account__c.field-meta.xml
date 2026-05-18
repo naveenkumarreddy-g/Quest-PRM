@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Legacy_Parent_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Preserving the old parent account before the new D&amp;B implementation &amp; hierarchy reset</description>
+    <label>Legacy Parent Account</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Legacy Child Accounts</relationshipLabel>
+    <relationshipName>LegacyChildAccounts</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

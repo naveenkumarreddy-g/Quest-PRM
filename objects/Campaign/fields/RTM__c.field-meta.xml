@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RTM__c</fullName>
+    <label>RTM</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Direct</fullName>
+                <default>false</default>
+                <label>Direct</label>
+            </value>
+            <value>
+                <fullName>Channel</fullName>
+                <default>false</default>
+                <label>Channel</label>
+            </value>
+            <value>
+                <fullName>Renewals</fullName>
+                <default>false</default>
+                <label>Renewals</label>
+            </value>
+            <value>
+                <fullName>eCommerce</fullName>
+                <default>false</default>
+                <label>eCommerce</label>
+            </value>
+            <value>
+                <fullName>CSES</fullName>
+                <default>false</default>
+                <label>CSES</label>
+            </value>
+            <value>
+                <fullName>Channel Marketing To</fullName>
+                <default>false</default>
+                <label>Channel Marketing To</label>
+            </value>
+            <value>
+                <fullName>Channel Marketing Through</fullName>
+                <default>false</default>
+                <label>Channel Marketing Through</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,77 @@
+/* ─────────────────────────────────────────────
+   qst_welcomeBanner  –  Component Styles
+   ───────────────────────────────────────────── */
+
+/* Outer shell — matches the design spec exactly */
+.main-container{
+    display: flex;
+justify-content: center;
+}
+.banner-wrapper {
+    /* Layout spec */
+    width: 1280px;
+    max-width: 100%;                      /* responsive safety */
+    gap: 24px;
+    transform: rotate(0deg);
+    opacity: 1;
+
+    /* Padding spec */
+    padding-top: 32px;
+    padding-right: 80px;
+    padding-bottom: 32px;
+    padding-left: 32px;
+
+    /* Banner visual spec */
+    background: #14215C;
+    border: 4px solid #FB4F14;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Inner content stack */
+.banner-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ── Heading ── */
+.banner-heading {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-style: normal;          /* Bold via font-weight */
+    font-size: 24px;
+    line-height: 100%;           /* 24px */
+    letter-spacing: 0%;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+/* ── Tier badge  (Build · Sell Partner pill) ── */
+.tier-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 14px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 100px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFFFFF;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+/* ── Renewal date text ── */
+.renewal-text {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0;
+}

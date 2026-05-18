@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Stage__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( OR(RecordTypeId =  &apos;01230000000v9NO&apos; , RecordTypeId= &apos;01230000000v9NQ&apos;),
+CASE( StageName , &quot;01 - Prospect&quot;, IMAGE(&quot;/resource/1302615587000/Prospect&quot;, &quot;Prospects&quot;), 
+&quot;02 - Business Qualification&quot;, IMAGE(&quot;/resource/1302615587000/BusinessQual&quot;, &quot;Business Qualification&quot;),
+&quot;03 - Technical Qualification&quot;, IMAGE(&quot;/resource/1302615587000/TechnicalQual&quot;, &quot;Technical Qualification&quot;),
+&quot;04 - Evaluation&quot;, IMAGE(&quot;/resource/1302615587000/Evaluate&quot;, &quot;Evaluation&quot;),
+&quot;05 - Negotiation&quot;, IMAGE(&quot;/resource/1302615587000/Negotiate&quot;, &quot;Negotiation&quot;),
+&quot;06 - Approval&quot;, IMAGE(&quot;/resource/1302615587000/Approval&quot;, &quot;Approval&quot;),
+&quot;07 - Closed Won&quot;, IMAGE(&quot;/resource/1302615587000/ClosedWon&quot;, &quot;Closed Won&quot;),
+&quot;09 - Closed Lost&quot;, IMAGE(&quot;/resource/1302615587000/ClosedLost&quot;, &quot;Closed Lost&quot;),
+ &quot;&quot;),
+CASE( StageName , &quot;01 - Prospect&quot;, IMAGE(&quot;/resource/1302615587000/ShortCycleProspect&quot;, &quot;Prospects&quot;), 
+&quot;05 - Negotiation&quot;, IMAGE(&quot;/resource/1302615587000/ShortCycleNegotiate&quot;, &quot;Negotiation&quot;),
+&quot;06 - Approval&quot;, IMAGE(&quot;/resource/1302615587000/ShortCycleApproval&quot;, &quot;Approval&quot;),
+&quot;07 - Closed Won&quot;, IMAGE(&quot;/resource/1302615587000/ShortCycleClosedWon&quot;, &quot;Closed Won&quot;),
+&quot;09 - Closed Lost&quot;, IMAGE(&quot;/resource/1302615587000/ShortCycleClosedLost&quot;, &quot;Closed Lost&quot;),
+ &quot;&quot;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Sales Stage</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

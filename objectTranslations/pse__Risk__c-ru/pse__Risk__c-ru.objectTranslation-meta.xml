@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Риск</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Риски</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Риск</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Риски</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Риск</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Риски</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Риск</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Риски</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>false</plural>
+        <value>Риск</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>true</plural>
+        <value>Риски</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Prepositional</caseType>
+        <plural>false</plural>
+        <value>Риск</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Prepositional</caseType>
+        <plural>true</plural>
+        <value>Риски</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Risk Layout</layout>
+        <sections>
+            <label>Аудит</label>
+            <section>Audit</section>
+        </sections>
+        <sections>
+            <label>Пользовательские ссылки</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Деталь</label>
+            <section>Detail</section>
+        </sections>
+        <sections>
+            <label>Положение дел</label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Номер риска</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Closed date must be blank if status is set to Open --></errorMessage>
+        <name>pse__Clear_closed_date_with_open_status</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Closed date for the risk must be after the date it was raised. --></errorMessage>
+        <name>pse__Closed_date_greater_than_created_date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Closed date can not be blank if status set to closed. --></errorMessage>
+        <name>pse__Closed_date_mandatory_with_closed_status</name>
+    </validationRules>
+</CustomObjectTranslation>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Discount_Category__c</fullName>
+    <label>Discount Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Base Discount</fullName>
+                <default>false</default>
+                <label>Base Discount</label>
+            </value>
+            <value>
+                <fullName>Specialization Discount</fullName>
+                <default>false</default>
+                <label>Specialization Discount</label>
+            </value>
+            <value>
+                <fullName>Deal Reg – Net New Customer</fullName>
+                <default>false</default>
+                <label>Deal Reg – Net New Customer</label>
+            </value>
+            <value>
+                <fullName>Deal Reg – New Opportunity</fullName>
+                <default>false</default>
+                <label>Deal Reg – New Opportunity</label>
+            </value>
+            <value>
+                <fullName>Distributor</fullName>
+                <default>false</default>
+                <label>Distributor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

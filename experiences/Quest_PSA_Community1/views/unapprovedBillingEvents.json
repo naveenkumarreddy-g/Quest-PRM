@@ -1,0 +1,75 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "1b8a6410-d569-4fd4-9dd9-fd3aad4974b8",
+  "label" : "Unapproved Billing Events",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "392a679b-f928-497b-ae6b-7087edbdbe02",
+          "columns" : [ {
+            "UUID" : "995575e2-2ce0-41de-95c7-fd28721ec81c",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "392a679b-f928-497b-ae6b-7087edbdbe02",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "allowReassign" : false,
+            "fieldSetApiName" : "",
+            "gridHeight" : 400,
+            "requestChunkSize" : 400,
+            "sObjectApiName" : "pse__Billing_Event__c",
+            "title" : ""
+          },
+          "componentName" : "pse:ma_massApproval",
+          "id" : "cc39831d-8796-4084-abe3-b387ae003b1b",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "995575e2-2ce0-41de-95c7-fd28721ec81c",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "12d2759f-472a-4e34-807c-2fd82c784ab4",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Unapproved Billing Events"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "7d98892f-13bd-4df8-903d-686af026b7a6",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f4b618f6-b0d3-43ed-91c3-4fc6efc421ae",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-unapproved-billing-events"
+}

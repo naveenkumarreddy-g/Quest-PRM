@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Mindtickle_Asset_Hub_Widget</name>
+    </customPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.DSR_Analytics_Link__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.DSR_Visitor_Link__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>MindTickle Base Permission</label>
+</PermissionSet>

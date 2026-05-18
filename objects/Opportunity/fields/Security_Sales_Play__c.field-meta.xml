@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Security_Sales_Play__c</fullName>
+    <description>created for Bill Evans to help identify IAM/SNWL opptys that were sourced from a sales play</description>
+    <inlineHelpText>This option categorizes your opportunity within one of the Identity or SonicWALL sales plays</inlineHelpText>
+    <label>Security Sales Play</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>IAM: Greenfield</fullName>
+                <default>false</default>
+                <label>IAM: Greenfield</label>
+            </value>
+            <value>
+                <fullName>IAM: Complement</fullName>
+                <default>false</default>
+                <label>IAM: Complement</label>
+            </value>
+            <value>
+                <fullName>IAM: AD / IAM</fullName>
+                <default>false</default>
+                <label>IAM: AD / IAM</label>
+            </value>
+            <value>
+                <fullName>IAM: ABCs of Security</fullName>
+                <default>false</default>
+                <label>IAM: ABCs of Security</label>
+            </value>
+            <value>
+                <fullName>IAM: Privileged Management</fullName>
+                <default>false</default>
+                <label>IAM: Privileged Management</label>
+            </value>
+            <value>
+                <fullName>SNWL: Retail Dist. Network</fullName>
+                <default>false</default>
+                <label>SNWL: Retail Dist. Network</label>
+            </value>
+            <value>
+                <fullName>SNWL: Higher Ed Core Firewall</fullName>
+                <default>false</default>
+                <label>SNWL: Higher Ed Core Firewall</label>
+            </value>
+            <value>
+                <fullName>SNWL: K12 Main Campus Firewall</fullName>
+                <default>false</default>
+                <label>SNWL: K12 Main Campus Firewall</label>
+            </value>
+            <value>
+                <fullName>SNWL: Government Dist. Network</fullName>
+                <default>false</default>
+                <label>SNWL: Government Dist. Network</label>
+            </value>
+            <value>
+                <fullName>SNWL: Healthcare Core Firewall</fullName>
+                <default>false</default>
+                <label>SNWL: Healthcare Core Firewall</label>
+            </value>
+            <value>
+                <fullName>SNWL: SMB Gateway Firewall</fullName>
+                <default>false</default>
+                <label>SNWL: SMB Gateway Firewall</label>
+            </value>
+            <value>
+                <fullName>SNWL: SMB Remote Access Gateway</fullName>
+                <default>false</default>
+                <label>SNWL: SMB Remote Access Gateway</label>
+            </value>
+            <value>
+                <fullName>SNWL: SMB Email Security</fullName>
+                <default>false</default>
+                <label>SNWL: SMB Email Security</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

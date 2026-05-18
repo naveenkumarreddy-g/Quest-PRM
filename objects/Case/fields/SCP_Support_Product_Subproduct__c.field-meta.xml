@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Support_Product_Subproduct__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Service Cloud Project:  Subproduct the case is related to</description>
+    <label>Subproduct (DEPRECATAED)</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Support_Product_Attribute__c.Support_Product__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.SCP_Support_Product__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Support_Product_Attribute__c.Type__c</field>
+            <operation>equals</operation>
+            <value>SUBPRODUCT</value>
+        </filterItems>
+        <filterItems>
+            <field>Support_Product_Attribute__c.Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Support_Product_Attribute__c</referenceTo>
+    <relationshipLabel>Cases (Subproduct)</relationshipLabel>
+    <relationshipName>Support_Product_Subproducts</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

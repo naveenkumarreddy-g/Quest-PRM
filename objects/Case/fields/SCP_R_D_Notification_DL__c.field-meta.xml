@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_R_D_Notification_DL__c</fullName>
+    <description>Service Cloud Project: formula field displaying Subproduct&apos;s DL value if populated and if not shows Support Products DL value.</description>
+    <externalId>false</externalId>
+    <formula>CASE( Support_Sub_Product__r.RND_Queue_Distribution_List__c,
+&quot;&quot;, SCP_Support_Product__r.R_D_Notification_DL__c,
+ Support_Sub_Product__r.RND_Queue_Distribution_List__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>R&amp;D Notification DL</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

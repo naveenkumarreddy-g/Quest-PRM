@@ -1,0 +1,134 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "85f5bb15-b9bd-4be1-81a7-591a24eecd96",
+  "label" : "Deal Registration",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "92eff8cd-82f6-4483-88ad-27d2a90a9304",
+          "columns" : [ {
+            "UUID" : "45962cb2-efcc-42c3-a19e-8341548e4de7",
+            "columnKey" : "col1",
+            "columnName" : "Deal Registration Flow Column",
+            "columnWidth" : "12",
+            "seedComponents" : [ {
+              "attributes" : {
+                "flowArguments" : "",
+                "flowName" : "prm_slack_flows__DealRegistration",
+                "sfdc:identifier" : "forceCommunity_dealRegistrationFlow"
+              },
+              "fqn" : "forceCommunity:flowCommunity"
+            } ]
+          } ]
+        },
+        "sectionHeight" : 32
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "92eff8cd-82f6-4483-88ad-27d2a90a9304",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:qst_dealRegistration",
+          "id" : "042967ec-e329-464e-a725-71a217f655b8",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "45962cb2-efcc-42c3-a19e-8341548e4de7",
+        "regionLabel" : "Deal Registration Flow Column",
+        "regionName" : "col1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "e687a1ef-5f4d-44bd-9fbf-0ea43cca4277",
+          "columns" : [ {
+            "UUID" : "6f428e9b-7343-4658-a8da-26ac6a07a8ba",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "e687a1ef-5f4d-44bd-9fbf-0ea43cca4277",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "enableInlineEdit" : true,
+            "filterName" : "My_Lead_List",
+            "layout" : "STANDARD",
+            "pageSize" : 25,
+            "scope" : "vsa__X360_Profile_Builder__c",
+            "showActionBar" : true,
+            "showChartsPanel" : true,
+            "showDisplay" : "showall",
+            "showFilterPanel" : true,
+            "showImageIcon" : true,
+            "showManualRefreshButton" : true,
+            "showObjectName" : true,
+            "showPinnedList" : true,
+            "showSearchBar" : true
+          },
+          "componentName" : "forceCommunity:objectHome",
+          "id" : "bef3a514-829c-4920-87f8-b88958f7fd30",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "enableInlineEdit" : true,
+            "filterName" : "My_Lead_List",
+            "layout" : "FULL",
+            "pageSize" : 25,
+            "scope" : "Lead",
+            "showActionBar" : true,
+            "showChartsPanel" : true,
+            "showDisplay" : "showall",
+            "showFilterPanel" : true,
+            "showImageIcon" : true,
+            "showManualRefreshButton" : true,
+            "showObjectName" : true,
+            "showPinnedList" : true,
+            "showSearchBar" : true
+          },
+          "componentName" : "forceCommunity:objectHome",
+          "id" : "2d5feeaa-5704-4c32-b6de-f8fef81a98d8",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "6f428e9b-7343-4658-a8da-26ac6a07a8ba",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "def2431f-d36e-4404-a383-9ce9fdbc3bfd",
+    "regionName" : "content",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "deal-registration-flow"
+}

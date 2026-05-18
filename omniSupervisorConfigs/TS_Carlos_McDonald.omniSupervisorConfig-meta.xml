@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OmniSupervisorConfig xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <isTimelineHidden>false</isTimelineHidden>
+    <masterLabel>TS_Carlos McDonald</masterLabel>
+    <omniSupervisorConfigAction>
+        <actionName>ChangeSkills</actionName>
+        <actionTab>AllAgents</actionTab>
+        <displayOrder xsi:nil="true"/>
+    </omniSupervisorConfigAction>
+    <omniSupervisorConfigGroup>
+        <group>TS_AgentGroup_KACE_SDA</group>
+    </omniSupervisorConfigGroup>
+    <omniSupervisorConfigGroup>
+        <group>TS_AgentGroup_KACE_SMA</group>
+    </omniSupervisorConfigGroup>
+    <omniSupervisorConfigQueue>
+        <queue>SCP_TSE_Queue</queue>
+    </omniSupervisorConfigQueue>
+    <omniSupervisorConfigSkill>
+        <skill>TS_CaseStatus_CustomerReponseRequested</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_CaseStatus_New</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_CaseStatus_PendingAgentReponse</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_EntitlementRegion_ALL</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_EntitlementRegion_AMER</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_PremierEntitlement</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_SupportQueue_KACE_SDA</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigSkill>
+        <skill>TS_SupportQueue_KACE_SMA</skill>
+    </omniSupervisorConfigSkill>
+    <omniSupervisorConfigUser>
+        <user>88198@quest.com.prmrev</user>
+    </omniSupervisorConfigUser>
+    <skillVisibility>AllSkills</skillVisibility>
+</OmniSupervisorConfig>

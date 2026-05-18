@@ -1,0 +1,153 @@
+<aura:component implements="force:appHostable,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:availableForFlowScreens,lightning:isUrlAddressable" access="global" controller="SBSmartyAddressStandardization">
+	<aura:attribute name="recordId" type="String" />
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="CalledFromFlow" type="Boolean" default="false" />
+    <aura:attribute name="street" type="String" default=""/>
+    <aura:attribute name="city" type="String" default=""/>
+    <aura:attribute name="state" type="String" default=""/>
+    <aura:attribute name="zipcode" type="String" default=""/>
+    <aura:attribute name="country" type="String" default=""/>
+    
+    <aura:attribute name="smartyStreet" type="String" default=""/>
+    <aura:attribute name="smartyCity" type="String" default=""/>
+    <aura:attribute name="smartyState" type="String" default=""/>
+    <aura:attribute name="smartyZipcode" type="String" default=""/>
+    <aura:attribute name="smartyCountry" type="String" default=""/>
+    <aura:attribute name="smartyAddressCalled" type="Boolean" default="false"/>
+    <aura:attribute name="validationStatus" type="String" default=""/>
+    
+    <aura:attribute name="selectAll" type="Boolean" default="false"/>
+    <aura:attribute name="streetSelect" type="Boolean" default="false"/>
+    <aura:attribute name="citySelect" type="Boolean" default="false"/>
+    <aura:attribute name="stateSelect" type="Boolean" default="false"/>
+    <aura:attribute name="zipcodeSelect" type="Boolean" default="false"/>
+    <aura:attribute name="countrySelect" type="Boolean" default="false"/>
+    <aura:attribute name="streetReadonly" type="Boolean" default="false"/>
+    <aura:attribute name="cityReadonly" type="Boolean" default="false"/>
+    <aura:attribute name="stateReadonly" type="Boolean" default="false"/>
+    <aura:attribute name="zipcodeReadonly" type="Boolean" default="false"/>
+    <aura:attribute name="countryReadonly" type="Boolean" default="false"/>
+    <aura:attribute name="OptionSelected" type="string" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+  
+    <div style="position: relative;display: flex; flex-direction: column;">
+    	<aura:if isTrue="{!v.showSpinner}">
+            <lightning:spinner variant="brand" size="large"/>
+        </aura:if>
+        <h1 style="font-weight: 500; font-size: 1.5rem; text-align: center;">Validate Address</h1>
+        <div style="flex: 1; overflow-y: auto; padding: 20px 0px;">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered" aria-label="Example table of Opportunities with vertical borders">
+              <thead>
+                <tr class="slds-line-height_reset">
+                  <th class="" scope="col">
+                    <div class="slds-truncate" title=""></div>
+                  </th>
+                  <th class="" scope="col">
+                    <div class="slds-truncate" title="Original">Original</div>
+                  </th>
+                  <th class="" scope="col">
+                    <div class="slds-truncate" title="Validated">Validated</div>
+                  </th>
+                  <th class="" scope="col">
+                    <div class="slds-truncate" title="Select All">
+                    	<lightning:input type="checkbox" checked="{!v.selectAll}" onchange="{! c.handleCheckboxChange }" label="" name="selectAll" />  
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="slds-hint-parent">
+                  <th data-label="" scope="row" class="{! if(v.streetReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="Street" style="font-weight: bold;">Street</div>
+                  </th>
+                  <td data-label="Original" class="{! if(v.streetReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.street}">{!v.street}</div>
+                  </td>
+                  <td data-label="Validated" class="{! if(v.streetReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.smartyStreet}">{!v.smartyStreet}</div>
+                  </td>
+                  <td data-label="Select" class="{! if(v.streetReadonly, 'green-color', '') }" >
+                    <div class="slds-truncate" title="Select">
+                    	<lightning:input type="checkbox" disabled="{!v.streetReadonly}" checked="{!v.streetSelect}" onchange="{! c.handleCheckboxChange }" label="" name="streetSelect" />    
+                    </div>
+                  </td>
+                </tr>
+                <tr class="slds-hint-parent">
+                  <th data-label="" scope="row" class="{! if(v.cityReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="City" style="font-weight: bold;">City</div>
+                  </th>
+                  <td data-label="Original" class="{! if(v.cityReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.city}">{!v.city}</div>
+                  </td>
+                  <td data-label="Validated" class="{! if(v.cityReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.smartyCity}">{!v.smartyCity}</div>
+                  </td>
+                  <td data-label="Select" class="{! if(v.cityReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="Select">
+                    	<lightning:input type="checkbox" disabled="{!v.cityReadonly}" checked="{!v.citySelect}" onchange="{! c.handleCheckboxChange }" label="" name="citySelect" />    
+                    </div>
+                  </td>
+                </tr>
+                <tr class="slds-hint-parent">
+                  <th data-label="" scope="row" class="{! if(v.stateReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="State" style="font-weight: bold;">State</div>
+                  </th>
+                  <td data-label="Original" class="{! if(v.stateReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.state}">{!v.state}</div>
+                  </td>
+                  <td data-label="Validated" class="{! if(v.stateReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.smartyState}">{!v.smartyState}</div>
+                  </td>
+                  <td data-label="Select" class="{! if(v.stateReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="Select">
+                    	<lightning:input type="checkbox" disabled="{!v.stateReadonly}" checked="{!v.stateSelect}" onchange="{! c.handleCheckboxChange }" label="" name="stateSelect" />    
+                    </div>
+                  </td>
+                </tr>
+                <tr class="slds-hint-parent">
+                  <th data-label="" scope="row" class="{! if(v.countryReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="Country" style="font-weight: bold;">Country</div>
+                  </th>
+                  <td data-label="Original" class="{! if(v.countryReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.country}">{!v.country}</div>
+                  </td>
+                  <td data-label="Validated" class="{! if(v.countryReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.smartyCountry}">{!v.smartyCountry}</div>
+                  </td>
+                  <td data-label="Select" class="{! if(v.countryReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="Select">
+                    	<lightning:input type="checkbox" disabled="{!v.countryReadonly}" checked="{!v.countrySelect}" onchange="{! c.handleCheckboxChange }" label="" name="countrySelect" />    
+                    </div>
+                  </td>
+                </tr>
+                <tr class="slds-hint-parent">
+                  <th data-label="" scope="row" class="{! if(v.zipcodeReadonly, 'green-color', '') }">
+                      <div class="slds-truncate" title="Zip/Postal Code" style="font-weight: bold;">Zip/Postal Code</div>
+                  </th>
+                  <td data-label="Original" class="{! if(v.zipcodeReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.zipcode}">{!v.zipcode}</div>
+                  </td>
+                  <td data-label="Validated" class="{! if(v.zipcodeReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="{!v.smartyZipcode}">{!v.smartyZipcode}</div>
+                  </td>
+                  <td data-label="Select" class="{! if(v.zipcodeReadonly, 'green-color', '') }">
+                    <div class="slds-truncate" title="Select">
+                    	<lightning:input type="checkbox" disabled="{!v.zipcodeReadonly}" checked="{!v.zipcodeSelect}" onchange="{! c.handleCheckboxChange }" label="" name="zipcodeSelect" />    
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="display: flex; align-items: center; justify-content: flex-end; margin-top: 40px; margin-right: 10px;">
+             <aura:if isTrue="{!(v.CalledFromFlow)}">   
+                  <lightning:button variant="brand" label="Update selections" title="Update selections" onclick="{! c.onSaveAndCloseClick }" />
+             <aura:set attribute="else">
+  		 		<lightning:button variant="brand-outline" label="Cancel" title="Cancel" onclick="{! c.onKeepOriginalAndClose }" />
+                <lightning:button variant="brand" label="Update selections" title="Update selections" onclick="{! c.onSaveAndCloseClick }" />
+  			</aura:set>
+            </aura:if>
+              
+          </div>
+        </div>
+    </div>
+</aura:component>

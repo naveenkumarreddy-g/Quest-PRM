@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Job_Step__c</fullName>
+    <label>Job Step</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Step 1: Channel to Direct Quote Conversion</fullName>
+                <default>false</default>
+                <label>Step 1: Channel to Direct Quote Conversion</label>
+            </value>
+            <value>
+                <fullName>Step 2: Converted Quote Pricing Updates</fullName>
+                <default>false</default>
+                <label>Step 2: Converted Quote Pricing Updates</label>
+            </value>
+            <value>
+                <fullName>Step 3: Auto Renewal Order Creation</fullName>
+                <default>false</default>
+                <label>Step 3: Auto Renewal Order Creation</label>
+            </value>
+            <value>
+                <fullName>Step 4: Auto Renewal Order Updates (Oracle Order Type)</fullName>
+                <default>false</default>
+                <label>Step 4: Auto Renewal Order Updates (Oracle Order Type)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

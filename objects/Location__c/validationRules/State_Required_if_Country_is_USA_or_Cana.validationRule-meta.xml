@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>State_Required_if_Country_is_USA_or_Cana</fullName>
+    <active>true</active>
+    <description>State is a required if Country selected is one of the following: USA, Canada, Australia, Mexico.  NOTE:  copied from account object.</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c &amp;&amp;
+$Setup.Validation_Rule_Switch__c.Global_Switch__c &amp;&amp;
+(
+AND(OR(Country__r.Name == &apos;United States&apos;,Country__r.Name == &apos;Canada&apos;,Country__r.Name == &apos;Australia&apos;,Country__r.Name == &apos;Mexico&apos;),
+	ISBLANK(State_Province__c),
+	NOT($Profile.Name = &apos;System Administrator&apos; || $Profile.Name = &apos;Quest Integration Only&apos; || $User.Alias=&apos;autoproc&apos; || $Profile.Name = &apos;DAPI&apos; || $User.Alias=&apos;autocln&apos;)
+	)
+)</errorConditionFormula>
+    <errorMessage>State is a required if Country selected is one of the following: USA, Canada, Australia, Mexico. If you have a value in the State field, please verify that it matches the standard State Name or State Code.</errorMessage>
+</ValidationRule>

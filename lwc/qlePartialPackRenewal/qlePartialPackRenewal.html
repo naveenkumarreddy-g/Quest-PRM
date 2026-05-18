@@ -1,0 +1,66 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <template if:false={invalidLine}>
+        <lightning-card class="asset-card">
+            <h2 slot="title">
+                <lightning-icon icon-name="standard:calibration" class="header-icon" size="small"></lightning-icon>
+                Partial Pack Renewal - Select Components
+            </h2>
+            <div slot="actions">
+                <template if:true={showActions}>
+                    <lightning-button label='Renew Selected' icon-name="utility:rotate" icon-position="left" onclick={renew} class="card-header-btn"></lightning-button>
+                </template>
+            </div>
+
+            <div class="card-content slds-card__body slds-card__body_inner">
+
+                <template if:true={loaded}>
+                    
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title slds-theme_shade">
+                        <span class="line-title slds-truncate slds-p-horizontal_small" title="Section Title">{line.SBQQ__ProductCode__c} ({line.Name})</span>
+                        </h3>
+                        <div aria-hidden="false" class="line-desc slds-section__content">
+                            {line.SBQQ__Description__c} <br/>
+                            {line.Quote_Line_Type__c}
+                        </div>
+                    </div>
+
+                </template>
+
+                <template if:true={showComponents}>
+
+                    <div class="components slds-col slds-grid slds-grid_vertical slds-nowrap">
+                        <div class="slds-scrollable slds-grow">
+                            <div class="slds-scrollable_none">
+                                <lightning-datatable 
+                                    data={data}
+                                    columns={columns}
+                                    key-field="Id">
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                    </div>
+
+                </template>
+
+            </div>
+        </lightning-card>
+    </template>
+    <template if:true={invalidLine}>
+        <lightning-card class="asset-card">
+            <div class="slds-card__body slds-card__body_inner">
+                Partial pack renewal not compatible with this line
+            </div>
+        </lightning-card>
+    </template>
+
+    <template if:true={loading}>      
+        <div class="spinner-container">
+            <div class="spinner">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </div>
+    </template>
+
+</template>

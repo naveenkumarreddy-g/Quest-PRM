@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <email>orders@quest.com</email>
+    <name>AMER Sales Support</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>Case_OE_Team_Can_Work_Federal_Orders</publicGroup>
+            <publicGroup>Case_OE_Team_Can_Work_NON_Federal_Orders</publicGroup>
+        </publicGroups>
+        <users>
+            <user>92923@quest.com</user>
+            <user>62296@quest.com</user>
+            <user>85103@quest.com</user>
+            <user>88143@quest.com</user>
+            <user>60230@quest.com</user>
+            <user>60225@quest.com</user>
+            <user>68232@quest.com</user>
+            <user>71942@quest.com</user>
+            <user>68826@quest.com</user>
+            <user>67777@quest.com</user>
+            <user>61134@quest.com</user>
+            <user>81357@quest.com</user>
+            <user>57586@quest.com</user>
+            <user>62815@quest.com</user>
+            <user>74205@quest.com</user>
+            <user>67827@quest.com</user>
+            <user>60299@quest.com</user>
+            <user>61416@quest.com</user>
+            <user>88376@quest.com</user>
+            <user>68168@quest.com</user>
+            <user>9660@quest.com</user>
+            <user>68264@quest.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

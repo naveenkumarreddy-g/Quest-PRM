@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Copy_Rule__c</fullName>
+    <label>Price Copy Rule</label>
+    <referenceTo>Price_Copy_Rule__c</referenceTo>
+    <relationshipLabel>Price Copy Entries</relationshipLabel>
+    <relationshipName>Price_Copy_Entries</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

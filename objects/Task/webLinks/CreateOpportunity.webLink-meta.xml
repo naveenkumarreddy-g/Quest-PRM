@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CreateOpportunity</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Create Opportunity</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/apex.js&quot;)} 
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;; 
+
+var id = &apos;{!Task.Id}&apos;; 
+
+var chkflag = sforce.apex.execute(&quot;LeadForContactTask&quot;,&quot;chkOptyCreation&quot;,{id:id}); 
+
+
+if(chkflag == &apos;True&apos;) 
+{ 
+
+window.location=&quot;../006/e?retURL=%2F{!NULLVALUE(Contact.Id, Account.Id)}&amp;accid={!Account.Id}&amp;conid={!Contact.Id} &amp;opp6={!Contact.LeadSource}&amp;lookupcmpgn=1&amp;opp3={! $User.FirstName}+{! $User.LastName}&quot;+encodeURIComponent(&apos;{!Account.Name}&apos;) + &quot;&amp;opp9={!(IF(Month(TODAY())=6,(DATE(YEAR(TODAY()),12,31)), 
+IF(Month(TODAY())&lt;6,(DATE(YEAR(TODAY()),MONTH(TODAY())+7,1)-1), 
+(DATE(YEAR(TODAY()) + 1, MONTH(TODAY()) - 5,1)-1)))) }&amp;00N30000006bFgM={!Task.Id}&quot; 
+} 
+else 
+{ 
+alert(&apos;An Opportunity has already been created for this Lead for Contact. Please click on the Response link to find the Related Opportunity.(Salesforce Oppty ID: &apos;+chkflag + &apos;)&apos;); 
+}</url>
+</WebLink>

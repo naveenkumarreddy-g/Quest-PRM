@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Werk Evenement</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Werk Evenementen</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Work Event Layout</layout>
+        <sections>
+            <label>Aangepaste koppelingen</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Naam werkgebeurtenis</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- End date and time must be after the start date and time. --></errorMessage>
+        <name>pse__End_Time_Must_Not_Precede_Start_Time</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Event duration must be greater than zero. --></errorMessage>
+        <name>pse__Event_Duration_Must_Be_Greater_Than_Zero</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Event duration must not exceed 24 hours. --></errorMessage>
+        <name>pse__Event_Must_Not_Exceed_A_Day_In_Length</name>
+    </validationRules>
+</CustomObjectTranslation>

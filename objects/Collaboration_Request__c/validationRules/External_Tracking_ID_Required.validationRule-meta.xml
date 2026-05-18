@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Tracking_ID_Required</fullName>
+    <active>true</active>
+    <description>If CR is of type Known Issue or resolution</description>
+    <errorConditionFormula>AND(
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+ISPICKVAL( Type__c ,&quot;Known Issue&quot;),
+ISBLANK( External_Tracking_ID__c )
+)</errorConditionFormula>
+    <errorMessage>External Tracking Id is required for any known issue requests</errorMessage>
+</ValidationRule>

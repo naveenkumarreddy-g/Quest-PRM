@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Competitor_Count__c</fullName>
+    <description>To fire the validation rule &quot;Competitor_is_required_for_opty_lost&quot; based on the #of Competitors</description>
+    <label>Competitor Count</label>
+    <summaryForeignKey>Competitor__c.Opportunity__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

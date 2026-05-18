@@ -1,0 +1,81 @@
+<apex:page standardController="Purchase_Order__c" extensions="POReviewMatchedOpty" lightningstylesheets="true" sidebar="true" showHeader="false">
+<style>
+.custom1{
+  font-family: Arial,Helvetica,sans-serif;
+  color: #222;
+  background-color: #52AEC9
+}
+.custom3 {
+
+    background-color: #DCDCDC
+}
+</style>
+<apex:form styleClass="custom1">
+
+<apex:pageBlock title="Purchase Order" tabStyle="Purchase_Order__c" id="oLabel">
+    <apex:pageBlockSection title="{!Purchase_Order__c.Name}" collapsible="false" columns="2" >
+    <apex:outputField value="{!Purchase_Order__c.Partner__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.Transaction_Id__c}"/>
+
+
+
+ <!--   <apex:outputField value="{!Purchase_Order__c.CurrencyIsoCode}"/>-->
+
+
+
+    <apex:outputField value="{!Purchase_Order__c.PO_Date__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.PO_Number__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.Price_Book__c}"/>
+   <!-- <apex:outputField value="{!Purchase_Order__c.PO_Region__c}"/>-->
+
+
+
+
+    <apex:outputField value="{!Purchase_Order__c.Opportunity__c}"/>
+ </apex:pageBlockSection>
+</apex:pageBlock>
+
+<apex:pageBlock title="Matched Opportunities" id="oLabel1" >
+<apex:outputPanel rendered="{!OptyList.size == 0}">
+<b> NO MATCHED OPPORTUNITY FOUND.</b>
+</apex:outputPanel>
+<apex:outputPanel rendered="{!OptyList.size != 0}">
+<apex:pageblockTable value="{!OptyList}" var="Opty">
+<apex:column headerValue="Select" colspan="1">
+<input type="radio" name="Opp"  />
+<apex:actionSupport event="onclick" action="{!SelectOpty}" ReRender="oLabel2" >
+<apex:param assignTo="{!OptyId}" name="OpId" value="{!Opty.Matched_Opportunity__c}"/>
+<apex:param assignTo="{!MatchId}" name="MatchId" value="{!Opty.Id}"/>
+</apex:actionSupport>
+</apex:column>
+<apex:column value="{!Opty.Matched_Opportunity__c}" headerValue="Matched Opportunity"/>
+<apex:column value="{!Opty.Stage__c}" headerValue="Sales Stage"/>
+<apex:column value="{!Opty.Opportunity_Type__c}" headerValue="Opportunity Type"/>
+
+
+
+<apex:column value="{!Opty.Oppty_Amount__c}" headerValue="Opportunity Amount"/>
+<apex:column value="{!Opty.Account__c}" headerValue="Account"/>
+<apex:column value="{!Opty.Account_Site__c}" headerValue="Site"/>
+<apex:column value="{!Opty.Account_Country__c}" headerValue="Country"/>
+<apex:column value="{!Opty.Partner_Name__c}" headerValue="Distributor"/>
+<apex:column value="{!Opty.Primary_Partner__c}" headerValue="Prmary Partner"/>
+<apex:column value="{!Opty.Deal_Reg_Id__c}" headerValue="Deal Reg #"/>
+
+
+
+<apex:column value="{!Opty.Purchase_Order__c}" headerValue="PO Number"/>
+</apex:pageblockTable>
+</apex:outputPanel>
+</apex:pageBlock>
+<apex:pageBlock >
+<div align="center" draggable="false" class="custom3" >
+<apex:commandButton id="ContBtn1" value="Previous" action="{!Previous}" />
+<apex:commandButton id="ContBtn0" value="Save & Continue" action="{!saveAndContinueOpty}" />
+
+<apex:commandButton id="CancelBtn" value="Cancel" action="{!Cancel}" immediate="true" />
+</div>
+
+</apex:pageBlock>
+</apex:form> 
+</apex:page>

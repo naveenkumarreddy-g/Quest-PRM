@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>At_Risk_Reason_is_required_when_At_risk</fullName>
+    <active>true</active>
+    <description>Q2C2</description>
+    <errorConditionFormula>At_Risk__c &amp;&amp;
+ (ISBLANK( At_Risk_Reason__c ) ||  ISNULL(At_Risk_Reason__c ) )</errorConditionFormula>
+    <errorDisplayField>At_Risk_Reason__c</errorDisplayField>
+    <errorMessage>At Risk Reason is required when At Risk flag is checked</errorMessage>
+</ValidationRule>

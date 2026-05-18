@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Send_Internal_Email</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Send Internal Email</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/email/author/emailauthor.jsp?retURL=/{!Case.Id}&amp;p3_lkid={!Case.Id}&amp;rtype=003&amp;p26=internal-customerexperience@quest.com&amp;rtype=003&apos;&amp;p5=&amp;p6={!Case.E2CP__Case_Thread_Id__c}</url>
+</WebLink>

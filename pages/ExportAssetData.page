@@ -1,0 +1,49 @@
+<apex:page Controller="AssetSearchController"  contentType="application/vnd.ms-excel#AssetSearchResults_{!now()}.xls" cache="true" >
+    
+    <apex:pageBlock title="Asset Details" id="noRec" rendered="{! IF( exportList == null || exportList.size ==0 , true, false)}" >
+  <apex:outputPanel >
+    <h1>No Records Found for the search query </h1>
+</apex:outputPanel>
+  </apex:pageBlock>
+
+  
+  <apex:pageBlock title="Asset Details" id="details" rendered="{! IF( exportList != null && exportList.size >0, true, false)}" >
+   <apex:pageBlockTable value="{!exportList}" var="a">  
+   <apex:column headerValue="Account Name">
+    <apex:outputLink target="_blank" value="/{!a.Account.id}">{!a.Account.Name}</apex:outputLink> 
+   </apex:column>  
+   <apex:column value="{!a.Account.site}" headerValue="Account Location"/>       
+       <apex:column value="{!a.Account.Siebel_Row_Id__c}" headerValue="Siebel Account Row Id"/>
+   <apex:column headerValue="Contact Name">
+    <apex:outputLink target="_blank" value="/{!a.Contact.id}">{!a.Contact.Name}</apex:outputLink> 
+   </apex:column>
+   <apex:column headerValue="Parent Account Name">
+    <apex:outputLink target="_blank" value="/{!a.Account.parentid}">{!a.Account.parent.Name}</apex:outputLink> 
+   </apex:column>
+   <apex:column value="{!a.Account.parent.site}" headerValue="Parent Account Location"/>    
+    <apex:column headerValue="Asset Number">
+        <apex:outputLink target="_blank" value="/{!a.id}">{!a.Name}</apex:outputLink> 
+   </apex:column>
+       <apex:column value="{!a.Quantity}" headerValue="QTY"/> 
+       <apex:column value="{!a.Maint_Start_Date__c}" headerValue="Maint. Start Date"/>
+       <apex:column value="{!a.Maint_Curr_Start_Date__c}" headerValue="Maint. Curr. Start Date"/>
+       <apex:column value="{!a.Maint_End_Date__c}" headerValue="Maint. End Date"/> 
+    <apex:column value="{!a.SFDC_Order__c}" headerValue="Original SFDC Order #"/> 
+    <apex:column value="{!a.PO__c}" headerValue="PO #"/>    
+    <apex:column value="{!a.Oracle_Order__c}" headerValue="Oracle Order #"/>  
+  <apex:column value="{!a.Siebel_Order_Number__c}" headerValue="Siebel Order #"/>   
+  <apex:column value="{!a.Oracle_Invoice_Number__c}" headerValue="Invoice #"/> 
+              <apex:column headerValue="ELA"  > 
+           <apex:outputText value="{! IF((a.QSFT_ELA_Product_Flag__c),'Y','N')}" />
+       </apex:column>
+  <apex:column value="{!a.Product2.Name}" headerValue="Product Name"/>      
+  <apex:column value="{!a.Product_Description__c}" headerValue="Product Description"/>       
+  <apex:column value="{!a.Business_Unit__c}" headerValue="Product Business Unit"/>     
+  <apex:column value="{!a.Quest_Product_Group__c}" headerValue="Quest Product Group"/>     
+  <apex:column value="{!a.Segment__c}" headerValue="Segment"/>     
+  <apex:column value="{!a.Solution_Area__c}" headerValue="Product Solution Area"/>            
+  <apex:column value="{!a.Quest_Product_Family__c}" headerValue="Quest Product Family"/>       
+  <apex:column value="{!a.Quest_Product_Interest__c}" headerValue="Quest Product Interest"/>
+   </apex:pageBlockTable>
+     </apex:pageBlock>
+</apex:page>

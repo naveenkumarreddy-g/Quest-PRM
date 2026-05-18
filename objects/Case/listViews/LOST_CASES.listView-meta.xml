@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LOST_CASES</fullName>
+    <columns>SCP_SLA_Commit_To__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>SCP_US_Federal__c</columns>
+    <columns>SCP_Support_Product_Name__c</columns>
+    <columns>SCP_Entitlement_Region__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>SCP_SLA_Status_Image_Formula__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.SCP_External_Vulnerability,Case.SCP_Generic_Support,Case.SCP_Licensing,Case.SCP_Support_Admin,Case.SCP_Technical_Support</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>equals</operation>
+        <value>Quest Case Admin</value>
+    </filters>
+    <label>LOST CASES</label>
+    <sharedTo>
+        <group>SCP_Super_User_Group</group>
+    </sharedTo>
+</ListView>

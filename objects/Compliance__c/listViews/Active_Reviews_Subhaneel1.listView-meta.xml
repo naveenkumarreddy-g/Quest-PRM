@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Reviews_Subhaneel1</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Project_Phase__c</columns>
+    <columns>Assigned_Auditor__c</columns>
+    <columns>Compliance_Audit_Findings_Total__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>Fiscal_Close_Year__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Compliance_Manager__c</field>
+        <operation>contains</operation>
+        <value>subha</value>
+    </filters>
+    <filters>
+        <field>Project_Phase__c</field>
+        <operation>notContain</operation>
+        <value>Rejected,Moratorium</value>
+    </filters>
+    <label>Active Reviews - Subhaneel</label>
+</ListView>

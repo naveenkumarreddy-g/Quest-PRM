@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>REPORTING_Quarter_Created__c</fullName>
+    <description>HIDDEN FIELD -- Created for Sales Ops Case Reporting</description>
+    <externalId>false</externalId>
+    <formula>IF( REPORTING_Month_Calc_Created__c =1,&quot;Q4&quot;, 
+IF( REPORTING_Month_Calc_Created__c =2,&quot;Q1&quot;, 
+IF( REPORTING_Month_Calc_Created__c =3,&quot;Q1&quot;, 
+IF( REPORTING_Month_Calc_Created__c =4,&quot;Q1&quot;, 
+IF( REPORTING_Month_Calc_Created__c =5,&quot;Q2&quot;, 
+IF( REPORTING_Month_Calc_Created__c =6,&quot;Q2&quot;, 
+IF( REPORTING_Month_Calc_Created__c =7,&quot;Q2&quot;, 
+IF( REPORTING_Month_Calc_Created__c =8,&quot;Q3&quot;, 
+IF( REPORTING_Month_Calc_Created__c =9,&quot;Q3&quot;, 
+IF( REPORTING_Month_Calc_Created__c =10,&quot;Q3&quot;, 
+IF( REPORTING_Month_Calc_Created__c =11,&quot;Q4&quot;, 
+IF( REPORTING_Month_Calc_Created__c =12,&quot;Q4&quot;,&quot;&quot;))))))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>REPORTING Quarter Created</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

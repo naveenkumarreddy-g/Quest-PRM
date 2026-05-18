@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Notify_when_Competitor_is_Added_to_Opportunity</fullName>
+        <description>Notify when Competitor is Added to Opportunity</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>QuestCompetitiveIntelligenceStakehold</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Competitor_on_Opportunity_Notification</template>
+    </alerts>
+</Workflow>

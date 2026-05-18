@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>TSE Queue</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>SCP_TSE_Group</publicGroup>
+        </publicGroups>
+        <users>
+            <user>91222@quest.com</user>
+            <user>techsupport.qa@quest.com.uat</user>
+            <user>technicalproductspecialist.qa@quest.com.uat</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>SCP_Technical_Support</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Collaboration_Request__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>Collaboration Request</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Status__c</fieldNames>
+        <fieldNames>Waiting_On__c</fieldNames>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Select the Team, person or group this request is waiting on&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Waiting on Other</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

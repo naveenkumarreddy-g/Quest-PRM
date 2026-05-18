@@ -1,0 +1,35 @@
+<apex:page tabStyle="Opportunity" controller="CreateNonCoreOppItems">
+  <apex:sectionheader title="Products" subtitle="Create Non-Core Opprtunity Line Items"/>
+  <apex:form >
+    <apex:pageBlock mode="edit">
+       <apex:pageMessages />
+        <apex:pageBlockButtons location="top">
+         <apex:commandButton value="Create Non-Core" action="{!save}"/>
+         <apex:commandButton value="Cancel" action="{!cancel}"/>
+        </apex:pageBlockButtons>
+        <apex:pageBlockTable value="{!nonCoreLineItems}" var="ncItems" >
+             <apex:column headerValue="Product">
+                <apex:outputField value="{!ncItems.Product__c}" />
+             </apex:column>
+             <apex:column headerValue="Core Amount">
+                <apex:inputField value="{!ncItems.UnitPrice__c}" />
+             </apex:column>
+            <!-- <apex:column headerValue="Quantity">
+                <apex:inputField value="{!ncItems.Quantity__c}" />
+             </apex:column>
+             <apex:column headerValue="Line Description ">
+                <apex:outputField value="{!ncItems.Description__c}" />
+             </apex:column> -->
+             <apex:column headerValue="Non-Core Rep">
+                <apex:inputField value="{!ncItems.Non_Core_Rep__c}" />
+             </apex:column>
+             <apex:column headerValue="Non-Core Amount">
+                <apex:inputField value="{!ncItems.Non_Core_Amount__c}" />
+             </apex:column>
+            <!--  <apex:column headerValue="Non-Core">
+                <apex:inputField value="{!ncItems.Non_Core__c}"/>
+             </apex:column>-->
+          </apex:pageBlockTable>
+       </apex:pageBlock>
+  </apex:form>
+</apex:page>

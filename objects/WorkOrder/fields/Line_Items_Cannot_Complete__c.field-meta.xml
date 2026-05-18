@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Line_Items_Cannot_Complete__c</fullName>
+    <label>Line Items Cannot Complete</label>
+    <summaryFilterItems>
+        <field>WorkOrderLineItem.StatusCategory</field>
+        <operation>equals</operation>
+        <value>Cannot Complete</value>
+    </summaryFilterItems>
+    <summaryForeignKey>WorkOrderLineItem.WorkOrderId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

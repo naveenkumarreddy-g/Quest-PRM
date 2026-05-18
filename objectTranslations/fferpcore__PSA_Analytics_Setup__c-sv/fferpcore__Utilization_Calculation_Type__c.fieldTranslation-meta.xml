@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Om Utilization Setup väljs skapas datauppsättningen Utilization Results. Om Utilization Calculation väljs skapas data i datauppsättningen Capacity and Utilization. Om Båda beräkningstyperna (för migreringsändamål) väljs skapas datauppsättningarna Användningsresultat, Användningssammanfattning/Detaljer och Utnyttjande. För information om instrumentpaneler och appar som kan skapas från dessa datauppsättningar, se Business Analytics Hjälp.</help>
+    <label><!-- Utilization Calculation Type --></label>
+    <name>fferpcore__Utilization_Calculation_Type__c</name>
+    <picklistValues>
+        <masterLabel>Both Calculation Types (for migration purposes)</masterLabel>
+        <translation>Båda beräkningstyperna (för migreringsändamål)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Calculation</masterLabel>
+        <translation>Utnyttjandeberäkning</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Setup</masterLabel>
+        <translation>Användningsinställning</translation>
+    </picklistValues>
+</CustomFieldTranslation>

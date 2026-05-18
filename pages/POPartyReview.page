@@ -1,0 +1,117 @@
+<apex:page standardController="Purchase_Order__c" extensions="POPartyReviewController" lightningstylesheets="true" sidebar="true" showHeader="false">
+<style>
+.custom1{
+  font-family: Arial,Helvetica,sans-serif;
+  color: #222;
+  background-color: #52AEC9
+}
+.custom3 {
+    background-color:  #DCDCDC
+}
+</style>
+
+<apex:form styleClass="custom1">
+
+<apex:pageBlock title="Purchase Order" tabStyle="Purchase_Order__c">
+    <apex:pageBlockSection title="{!Purchase_Order__c.Name}" collapsible="false" columns="2" >
+    <apex:outputField value="{!Purchase_Order__c.Partner__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.Transaction_Id__c}"/>
+
+
+ <!--   <apex:outputField value="{!Purchase_Order__c.CurrencyIsoCode}"/>-->
+
+
+    <apex:outputField value="{!Purchase_Order__c.PO_Date__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.PO_Number__c}"/>
+    <apex:outputField value="{!Purchase_Order__c.Price_Book__c}"/>
+   <!-- <apex:outputField value="{!Purchase_Order__c.PO_Region__c}"/>-->
+
+
+
+
+ </apex:pageBlockSection>
+</apex:pageBlock>
+<apex:pageBlock title="PO Party" >
+<apex:pageblockTable value="{!POParty}" var="Prty">
+<apex:column headerValue="Review" colspan="1">
+<input type="radio" name="group1" />
+<apex:actionSupport event="onclick" action="{!GetMatchedParty}" ReRender="oLabel, oLabel1" >
+<apex:param assignTo="{!POPartyId}" name="POPartyId" value="{!Prty.id}"/>
+</apex:actionSupport>
+</apex:column>
+<apex:column value="{!Prty.PO_Party_Type__c}" headerValue="Party Type"/>
+<apex:column value="{!Prty.Account_Name__c}" headerValue="Account"/>
+<apex:column value="{!Prty.Complete_Address__c}" headerValue="Address" />
+
+<apex:column value="{!Prty.Contact_Name__c}" headerValue="Contact Name"/>
+<apex:column value="{!Prty.Contact_Email__c}" headerValue="Email"/>
+<apex:column value="{!Prty.Account_Status__c}" headerValue="Account Status"/>
+<apex:column value="{!Prty.Matched_Account__c}" headerValue="Matched Account"/>
+<apex:column value="{!Prty.Contact_Status__c}" headerValue="Contact Status"/>
+<apex:column value="{!Prty.Matched_Contact__c}" headerValue="Matched Contact"/>
+</apex:pageblockTable>
+</apex:pageBlock>
+
+
+<apex:pageBlock title="Matched Accounts"  id="oLabel">
+<apex:outputPanel rendered="{!MatchedAccnts.size == 0}">
+<b> NO MATCHED ACCOUNT FOUND.</b>
+</apex:outputPanel>
+<apex:outputPanel rendered="{!MatchedAccnts.size != 0}">
+<apex:pageblockTable value="{!MatchedAccnts}" var="Accnts">
+<apex:column headerValue="Select" colspan="1">
+<input type="radio" name="Act"  />      
+<apex:actionSupport event="onclick" action="{!GetMatchedParty}" ReRender="oLabel1" >
+<apex:param assignTo="{!MatchedAccntId}" name="AccntId" value="{!Accnts.Matched_Account__c}"/>
+<apex:param assignTo="{!MatchedAccRec}" name="RecId" value="{!Accnts.Id}"/>
+</apex:actionSupport>
+</apex:column>
+<apex:column value="{!Accnts.Matched_Party_Type__c}" headerValue="Party Type"/>
+<apex:column value="{!Accnts.Matched_Account__c}" headerValue="Account"/>
+<apex:column value="{!Accnts.Account_Type__c}" headerValue="Type"/>
+<apex:column value="{!Accnts.Account_Site__c}" headerValue="Site"/>
+<apex:column value="{!Accnts.Account_Country__c}" headerValue="Country"/>
+<apex:column value="{!Accnts.Account_Region__c}" headerValue="Region"/>
+<apex:column value="{!Accnts.Match_Percent__c}" headerValue="Match%"/>
+<apex:column value="{!Accnts.Parent_PO_Party__c}" headerValue="Parent Party"/>
+</apex:pageblockTable>
+</apex:outputPanel>
+</apex:pageBlock>
+
+<apex:pageBlock title="Matched Contacts"  id="oLabel1">
+<apex:outputPanel rendered="{!MatchedConts.size == 0}">
+<b> NO MATCHED CONTACT FOUND.</b>
+</apex:outputPanel>
+<apex:outputPanel rendered="{!MatchedConts.size != 0}">
+<apex:pageblockTable value="{!MatchedConts}" var="Conts">
+<apex:column headerValue="Select" colspan="1">
+<input type="radio" name="Con"  />
+<apex:actionSupport event="onclick" action="{!GetMatchedParty}" ReRender="oLabel2" >
+<apex:param assignTo="{!MatchedContId}" name="ContId" value="{!Conts.Matched_Contact__c}"/>
+<apex:param assignTo="{!MatchedConRec}" name="MatchId" value="{!Conts.Id}"/>
+</apex:actionSupport>
+</apex:column>
+<apex:column value="{!Conts.Matched_Party_Type__c}" headerValue="Party Type"/>
+<apex:column value="{!Conts.Matched_Contact__c}" headerValue="Contact"/>
+<apex:column value="{!Conts.Contact_Email__c}" headerValue="Email"/>
+<apex:column value="{!Conts.Related_Account__c}" headerValue="Related Account"/>
+<apex:column value="{!Conts.Account_Site__c}" headerValue="Account Site"/>
+<apex:column value="{!Conts.County__c}" headerValue="Account State"/>
+<apex:column value="{!Conts.Country__c}" headerValue="Account Country"/>
+<apex:column value="{!Conts.Parent_PO_Party__c}" headerValue="Parent Party"/>
+<apex:column value="{!Conts.Match_Percent__c}" headerValue="Match%"/>
+</apex:pageblockTable>
+</apex:outputPanel>
+</apex:pageBlock>
+<apex:pageBlock >
+    <div align="center" draggable="false" class="custom3 " width="100%" >
+ <apex:commandButton id="PrevBtn" value="Previous" action="{!Previous}"  />
+
+<apex:commandButton id="SaveBtn" value="Save" action="{!saveSelection}"  />
+
+<apex:commandButton id="ContBtn" value="Continue" action="{!saveAndReturn}" />
+<apex:commandButton id="CancelBtn" value="Cancel" action="{!Cancel}" immediate="true" />
+    </div>
+</apex:pageBlock>
+</apex:form> 
+</apex:page>

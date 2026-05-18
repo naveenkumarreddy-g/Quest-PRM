@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Est_Total_Hrs__c</fullName>
+    <description>Estimated hours for completion of item.</description>
+    <externalId>false</externalId>
+    <formula>IF ( 
+         BSA_Resource_Allocation__c &gt; 0  &amp;&amp; Dev_Resource_Allocation__c &gt; 0 ,
+           (BSA_LOE_Hrs__c  / BSA_Resource_Allocation__c) + (Dev_LOE_Hrs__c / Dev_Resource_Allocation__c),
+null)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Estimated hours for completion of item, based on DEV/BSA LOE and allocation.</inlineHelpText>
+    <label>Est. Total Hrs</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Relationship_Owner_Name__c</fullName>
+    <externalId>false</externalId>
+    <formula>Relationship_Owner_1__r.User__r.FirstName &amp; &quot; &quot; &amp;  Relationship_Owner_1__r.User__r.LastName</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Identify the name of the individual on your account team who will be responsible for maintaining/improving the relationship with this person.</inlineHelpText>
+    <label>Relationship Owner Name</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

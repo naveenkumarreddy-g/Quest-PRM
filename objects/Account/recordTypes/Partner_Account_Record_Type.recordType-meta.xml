@@ -1,0 +1,3109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Account_Record_Type</fullName>
+    <active>true</active>
+    <label>Partner Account Record Type</label>
+    <picklistValues>
+        <picklist>AccountSource</picklist>
+        <values>
+            <fullName>Attend - Virtual Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Registration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intent Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing List Upload No SLA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - ISV Inquiry</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Account_Segment__c</picklist>
+        <values>
+            <fullName>Global</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Named Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US Federal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Account_Segmentation_Override__c</picklist>
+        <values>
+            <fullName>Commercial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enterprise</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strategic</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Acquisition_Competencies__c</picklist>
+        <values>
+            <fullName>Cloud Services%26Solutions-Cloud Builder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cloud Services%26Solutions-Cloud Enabler</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cloud Services%26Solutions-Cloud Provider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Protection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desktop Virtualization Solutions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General On Boarding EM EMEA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmnt-Application%26DataIntegration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmnt-Biz Inteligence%26DataAnalytics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Mgmnt - Database Mgmnt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Networking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Onboarding - LA English</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Onboarding - LA Portuguese</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Onboarding - LA Spanish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Preferred Partner EM EMEA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Premier Partner EM EMEA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Server</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solutions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Storage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Systems Mgmnt - Client Mgmnt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Systems Mgmnt - Performance Monitoring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Systems Mgmnt - Virtualization and Cloud</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Systems Mgmnt - Windows Server Mgmnt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology Partner</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Acquisition_Source__c</picklist>
+        <values>
+            <fullName>Compellent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Force 10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SonicWall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sub-4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wyse</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>At_Risk_Reason__c</picklist>
+        <values>
+            <fullName>Lack of Usage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moving to Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSO Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pricing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Defects</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Enhancements</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support Issues</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Company_Type__c</picklist>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Global System Integrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government Systems Integrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industry Alliance Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Large Account Reseller</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Managed Service Provider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>National Regional VAR or SI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Original Equipment Manufacturer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Services-only Partner</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Creation_Source__c</picklist>
+        <values>
+            <fullName>B2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Channel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SFDC</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Web</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Profile__c</picklist>
+        <values>
+            <fullName>Credit holds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit pre-approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Good Credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Region specific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard customer %28default%29</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>DOZISF__ZoomInfo_Enrich_Status__c</picklist>
+        <values>
+            <fullName>Enriched</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No-Match</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>D_B_Domestic_Ultimate_Employee_Override__c</picklist>
+        <values>
+            <fullName>1%2C001-2%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1-49</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15%2C000 and more</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2C001-2%2C499</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2C500-3%2C999</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>200-1%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4%2C000-4%2C999</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5%2C000-8%2C999</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50-199</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9%2C000-14%2C999</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>D_B_Domestic_Ultimate_Sales_USD_Override__c</picklist>
+        <values>
+            <fullName>0 - 500%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2C000%2C000%2C001 - 5%2C000%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%2C000%2C000%2C001 %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5%2C000%2C000%2C001 - 10%2C000%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>500%2C000%2C001 - 750%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>750%2C000%2C001 - 1%2C000%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>D_B_Global_Ultimate_Employee_Override__c</picklist>
+        <values>
+            <fullName>1%2C001-2%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1-49</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15%2C000 and more</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2C001-2%2C499</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2C500-3%2C999</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>200-1%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4%2C000-4%2C999</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5%2C000-8%2C999</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50-199</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9%2C000-14%2C999</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>D_B_Global_Ultimate_Sales_USD_Override__c</picklist>
+        <values>
+            <fullName>0 - 500%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2C000%2C000%2C001 - 5%2C000%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%2C000%2C000%2C001 %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5%2C000%2C000%2C001 - 10%2C000%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>500%2C000%2C001 - 750%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>750%2C000%2C001 - 1%2C000%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Distributor__c</picklist>
+        <values>
+            <fullName>Arrow ECS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Arrow ECS - Canada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Arrow%2FImmix Group %28Public Sector Only%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Available to AMER region only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lifeboat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TechData</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TechData - Canada</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Hierarchy_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Needs Approval</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry</picklist>
+        <values>
+            <fullName>Automotive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation %26 Logistics</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry_DB__c</picklist>
+        <values>
+            <fullName>Agriculture%2C Forestry %26 Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Architecture %26 Engineering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automotive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Defense %26 Aerospace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy %26 Utilities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance %26 Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Holding Companies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality %26 Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media %26 Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Profit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation %26 Logistics</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry_Override__c</picklist>
+        <values>
+            <fullName>Agriculture%2C Forestry %26 Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Architecture %26 Engineering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automotive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Defense %26 Aerospace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy %26 Utilities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance %26 Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Holding Companies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality %26 Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media %26 Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Profit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation %26 Logistics</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry_Vertical_Main_Category__c</picklist>
+        <values>
+            <fullName>01 - Agricultural Productions - Crops</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>02 - Agricultural Production - Livestock</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>07 - Agricultural Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>08 - Forestry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>09 - Fishing%2C Hunting and Trapping</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 - Metal Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12 - Bituminous Coal and Lignite Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>13 - Oil and Gas Extraction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>14 - Mining and Quarrying of Nonmetallic Minerals%2C except Fuels</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15 - Building Construction General Contractors and Operative Builders</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>16 - Heavy Construction other than Building Construction Contractors</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>17 - Construction Special Trade Contractors</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20 - Food and Kindred Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>21 - Tobacco Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>22 - Textile Mill Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>23 - Apparel and other Finished Products made from Fabrics and Similar Materials</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>24 - Lumber and Wood Products%2C except Furniture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25 - Furniture and Fixtures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>26 - Paper and Allied Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>27 - Printing%2C Publishing%2C and Allied Industries</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>28 - Chemicals and Allied Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>29 - Petroleum Refining and Related Industries</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 - Rubber and Miscellaneous Plastics Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>31 - Leather and Leather Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>32 - Stone%2C Clay%2C Glass%2C and Concrete Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>33 - Primary  Metal Industries</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>34 - Fabricated Metal Products%2C except Machinery and Transportation Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>35 - Industrial and Commercial Machinery and Computer Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>36 - Electronic and other Electrical Equipment and Components%2C except Computer Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>37 - Transportation Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>38 - Measuring%2C Analyzing%2C and Controlling Instruments%3B Photographic%2C Medical and Optical Goods%3B Watches and Clocks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>39 - Miscellaneous Manufacturing Industries</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40 - Railroad Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>41 - Local and Suburban Transit and Interurban Highway Passenger Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>42 - Motor Freight Transportation and Warehousing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>43 - United States Postal Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>44 - Water Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>45 - Transportation by Air</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>46 - Pipelines%2C except Natural Gas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>47 - Transportation Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>48 - Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>49 - Electric%2C Gas and Sanitary Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50 - Wholesale Trade - Durable Goods</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>51 - Wholesale Trade - NonDurable Goods</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>52 - Building Materials%2C Hardware%2C Garden Supply%2C and Mobile Home Dealers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>53 - General Merchandise Stores</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>54 - Food Stores</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>55 - Automotive Dealersand Gasoline Service Stations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>56 - Apparel and Accessory Stores</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>57 - Home Furniture%2C Furnishings%2C and Equipment Stores</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>58 - Eating and Drinking Places</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>59 - Miscellaneous Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60 - Depository Institutions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>61 - Non-Depository Credit Institutions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>62 - Security and Commodity Brokers%2C Dealers%2C Exchanges%2C and Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>63 - Insurance Carriers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>64 - Insurance Agents%2C Brokers%2C and Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>65 - Real Estate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>67 - Holding and other Investment Offices</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>70 - Hotels%2C Rooming Houses%2C Camps and other Lodging Places</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>72 - Personal Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>73 - Business Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>75 - Automotive Repair%2C Services%2C and Parking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>76 - Miscellaneous Repair Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>78 - Motion Pictures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>79 - Amusement and Recreation Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>80 - Health Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>81 - Legal Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>82 - Educational Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>83 - Social Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>84 - Museums%2C Art Galleries%2C and Botanical and Zoological Gardens</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>86 - Membership Organizations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>87- Engineering%2C Accounting%2C Research%2C Management%2C and Related Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>88 - Private Households</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>89 - Miscellaneous Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>91 - Executive%2C Legislative%2C and General Government%2C except Finance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>92 - Justice%2C Public Order%2C and Safety</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>93 - Public Finance%2C Taxation%2C and Monetary Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>94 - Administration of Human Resource Programs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>95 - Administration of Environmental Quality and Housing Programs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>96 - Administration of Economic Programs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>97 - National Security and International Affairs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>99 - Nonclassifiable Establishments</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry_Vertical_Override__c</picklist>
+        <values>
+            <fullName>Agriculture%2C Forestry %26 Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Architecture %26 Engineering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automotive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Defense %26 Aerospace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy %26 Utilities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance %26 Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Holding Companies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality %26 Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media %26 Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Profit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation %26 Logistics</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry__c</picklist>
+        <values>
+            <fullName>Agriculture%2C Forestry %26 Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Architecture %26 Engineering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automotive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Defense %26 Aerospace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy %26 Utilities</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance %26 Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Holding Companies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality %26 Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media %26 Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Profit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation %26 Logistics</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lead_Account_Type__c</picklist>
+        <values>
+            <fullName>College%2FUniversity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commercial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulting Organization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Federal%2FCentral Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government Contractor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solution Provider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>State%2FLocal Government</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Legacy_Source__c</picklist>
+        <values>
+            <fullName>ApexSQL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AppAssure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BakBone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bakbone Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BalaBit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BinaryTree</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeBASE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KOA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Metalogix</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OneLogin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PacketTrap Networks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PartnerZone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quadrotech</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SVG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ScriptLogic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SonicWall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>StatSoft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voelcker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vKernel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Litmos__Active__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Litmos__CustomerPriority__c</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Litmos__SLA__c</picklist>
+        <values>
+            <fullName>Bronze</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platinum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silver</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Litmos__UpsellOpportunity__c</picklist>
+        <values>
+            <fullName>Maybe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MSP_Partner__c</picklist>
+        <values>
+            <fullName>Data Protection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Endpoint Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hosted Desktop</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identity and Access Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Performance Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SonicWALL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Windows Server Management</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Merge_Decision__c</picklist>
+        <values>
+            <fullName>Inactivate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Merge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Survivor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>NS_Partner_Tier__c</picklist>
+        <values>
+            <fullName>DMR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DMR Gold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DMR Platinum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NSP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platinum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Preferred</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Premier</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silver</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ownership</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Level__c</picklist>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Global Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gold %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platinum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platinum %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silver</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silver %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Diamond</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Korea</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Skills_Assessment__c</picklist>
+        <values>
+            <fullName>DP%3A1st Level Technical SW support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DP%3AContract Negotiation%2FClosure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DP%3ACustomer Proposal Presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DP%3AGenerate Leads%2FCustomer presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DP%3APOC%2FPilot Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DP%3APartner Acquisition%2FEnablement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DP%3ASolution Design%2FImplementation Concept</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DP%3ASolution Implementation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DP%3ATechnical Qualification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3A1st Level Technical SW support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3AContract Negotiation%2FClosure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3ACustomer Proposal Presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3AGenerate Leads%2FCustomer presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3APOC%2FPilot Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3APartner Acquisition%2FEnablement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3ASolution Design%2FIMPL Concept</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3ASolution Implementation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Id %26 Sec Mgmt%3ATechnical Qualification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%3A1st Level Technical SW support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%3ACustomer Proposal Presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%3AGenerate Leads%2FCustomer presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%3APOC%2FPilot Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%3APartner Acquisition%2FEnablement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%3ATechnical Qualification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%C2%A0%3AContract Negotiation%2FClosure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%C2%A0%3ASolution Design%2FImplementation Concept</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Info Mgmt%C2%A0%3ASolution Implementation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3A1st Level Technical SW support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3AContract Negotiation%2FClosure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3ACustomer Proposal Presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3AGenerate Leads%2FCustomer presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3APOC%2FPilot Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3APartner Acquisition%2FEnablement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3ASolution Design%2FImplementation Concept</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3ASolution Implementation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM%3ATechnical Qualification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A 1st Level Technical SW support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A Contract Negotiation%2FClosure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A Customer Proposal Presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A Generate Leads%2FCustomer presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A POC%2FPilot Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A Partner Acquisition%2FEnablement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A Solution Design%2FImplementation Concept</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A Solution Implementation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UEM%3A Technical Qualification</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Authorized</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deauthorized</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Evaluation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prospect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Sub_Type__c</picklist>
+        <values>
+            <fullName>Managed Services Providers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US Federal Resellers</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Tier__c</picklist>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Global Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gold %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platinum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platinum %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silver</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silver %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Diamond</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Korea</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Type__c</picklist>
+        <values>
+            <fullName>Consultant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GSI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MSP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reseller</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solution Provider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strategic Account</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Terms__c</picklist>
+        <values>
+            <fullName>0%2F30-Jan-14</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0m ramp 12m ARS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0m ramp 36m ARS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0mth ramp 12m</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2F10NET30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2F30NET45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1%2F60NET60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 Mthly Pmts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 of 3rd Mth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10m rmp 12m ARS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10mth ramp 12m</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12 Mthly Pmts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>120%2F210%2F300%2F390</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12mth ramp 12m</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15 of 3rd Mth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15 of 4th Mth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15close End M2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15close End M2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15close End M3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15close End M3B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1st of M4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1st of M5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%25 10 Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%25 Net 15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2F10NET30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%2F15NET30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20close 10 M3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20close 10ofM3B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20close End M2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20close End M2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20close End M3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20close End M3B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25th of M2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>29th of M1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>29th of M2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2F120%2F210%2F300</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2F120%2F480</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2F365%2F730</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2F395%2F760</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2F60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2F60%2F90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30%2F90%2F180%2F270</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3m ramp 12m ARS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3mth ramp 12m</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 Mthly Pmts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 of 4th Mth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5m ramp 12m ARS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5mth ramp 12m</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5mth ramp 36m</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60%2F365%2F730</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7%2F30-1%2F2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9%2F2 Annu 5yr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90%2F180%2F270%2F360</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90%2F360%2F720</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CUS TERM 4INS A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DFS Net 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DFS Net 45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DFS Net 60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Due on receipt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EXCHANGE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End of 3rd Mth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End of 4th Mth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End of Nxt Mth</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IMMEDIATE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mth12m delay30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mth12m delay60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mth12m delay90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mth30m delay30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mth6m delay30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 15</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 150</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 180</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 270</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 30%2F365%2F730</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 35</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 365</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 42</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 55</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 60%2F425</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 65</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 70</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 75</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 85</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net 95</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net30%2F1125%2F1490</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net30%2FAnnu 3yr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net30%2FAnnu 5yr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net30%2FAnnu 7yr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net60%2F1155%2F1520</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PP%2FCC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PP%2FCK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PP%2FWT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prepaid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr12m delay120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr12m delay150</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr18m delay90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr24m delay90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr24mdelay120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr27m delay90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr30m delay120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr36 54%2F96%2F126</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr36m delay120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr36m delay150</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr36m delay210</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr36m delay90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr48m delay135</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr48m delay3m</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr48m delay455</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr48m delay90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr54m delay90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr60m D120n45</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr60m D120n45B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr60m delay120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr60m delay90</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qtr6m delay120</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TSI PYMT</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>QSI_Pay_Currency__c</picklist>
+        <values>
+            <fullName>AED</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AUD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BRL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CAD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CNY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EUR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GBP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>INR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MXN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NOK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SEK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SGD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>USD</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>QSI_Vendor_Type__c</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PSO</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Quest_CSM_Tier__c</picklist>
+        <values>
+            <fullName>Migration Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Tier</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tier 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tier 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tier 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unassigned</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rating</picklist>
+        <values>
+            <fullName>Cold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warm</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Region__c</picklist>
+        <values>
+            <fullName>APJ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMEA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LATAM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NAM</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SBQQ__TaxExempt__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sales_Channel__c</picklist>
+        <values>
+            <fullName>Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reseller</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Services__c</picklist>
+        <values>
+            <fullName>Active Directory Pro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active Roles</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ActiveRoles Server</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Archive Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Archive Shuttle Operator Readiness</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asset Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeAuditor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeBASE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cloud Solutions Pro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coexistence Manager for Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DR Series Systems</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desktop Authority</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Pro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for Virtual Enterprise</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for Virtualization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for Virtualization Enterprise</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GroupWise Migrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identity Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>InTrust</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Asset Management Implementation for AMA or SMA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE SDA Advanced Implementation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE SDA Core Implementation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE SMA Implementation - excludes Service Desk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE SMA Service Desk Implementation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Systems Management Appliance %28SMA%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Managed Service Partner Specialization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Migration Manager for AD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Migration Manager for Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Migration Manager for Office 365</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Migrator for Notes to Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetVault</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notes Integration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notes Migrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Demand Migration for Active Directory</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Demand Migration for Domain Move</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Demand Migration for M365</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Demand Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Identity %26 Access Management %28OneLogin%29 - Implementation Professional</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Identity %26 Access Management %28OneLogin%29 - Technical Specialist</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity Safeguard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Power 365</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Privilege Account Manager %28TPAM%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rapid Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recovery Manager for AD Forest Edition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SharePlex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Data Intelligence Suite Implementation Professional Certification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>syslog-ng</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Solution_Area__c</picklist>
+        <values>
+            <fullName>Data Protection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Database Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Database Replication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Endpoint Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management - Database Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management - Database Replication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management - Performance Monitoring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Metalogix</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Microsoft Platform Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Active Directory Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Identity %26 Access Management %28OneLogin%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Identity Governance %26 Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Identity as a Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Log Management %28syslog-ng%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Privileged Access Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Performance Monitoring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platform Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unified Endpoint Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Data Intelligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Data Modeler</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Evolve</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Solutions__c</picklist>
+        <values>
+            <fullName>Data Protection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management - Database Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management - Database Replication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management - Performance Monitoring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Microsoft Platform Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Active Directory Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Identity %26 Access Management %28OneLogin%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Identity Governance %26 Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Log Management %28syslog-ng%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity - Privileged Access Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Data Intelligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Data Modeler</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Evolve</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Specializations__c</picklist>
+        <values>
+            <fullName>Development Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enterprise Integrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MSP Advantage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MSSP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PREP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SWARM Authorized</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VTN - Venture Tech Network</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inactive Purge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interfaced</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Review</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>User_Organization__c</picklist>
+        <values>
+            <fullName>1287 - Mexico</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>161 - Ireland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>462 - Brazil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>464 - PSI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>548 - China</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>84 - United States</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>95 - Canada</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>fferpcore__SalesTaxStatus__c</picklist>
+        <values>
+            <fullName>Exempt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exempt for Qualifying Products</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Taxable</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>fferpcore__TaxCountryCode__c</picklist>
+        <values>
+            <fullName>BE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CZ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>El</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UK</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>fferpcore__VatStatus__c</picklist>
+        <values>
+            <fullName>EC Non-registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EC Registered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Export</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Home</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>pse__Services_Billing_Time_Period_Type__c</picklist>
+        <values>
+            <fullName>Month</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quarter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Week</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Year</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

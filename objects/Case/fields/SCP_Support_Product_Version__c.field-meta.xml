@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Support_Product_Version__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Service Cloud Project: The support product version the case is related to.
+This field is now deprecated</description>
+    <label>Version (DEPRECATED)</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 AND 2 AND 3 AND (4 OR (5 AND 6) OR (7 AND 8))</booleanFilter>
+        <filterItems>
+            <field>Support_Product_Attribute__c.Support_Product__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.SCP_Support_Product__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Support_Product_Attribute__c.Type__c</field>
+            <operation>equals</operation>
+            <value>VERSION</value>
+        </filterItems>
+        <filterItems>
+            <field>Support_Product_Attribute__c.Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Support Admin, Generic Support, External Vulnerability</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Technical Support</value>
+        </filterItems>
+        <filterItems>
+            <field>Support_Product_Attribute__c.Commercial__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Licensing</value>
+        </filterItems>
+        <filterItems>
+            <field>Support_Product_Attribute__c.Licensing__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <infoMessage>Active Support Product Versions</infoMessage>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Support_Product_Attribute__c</referenceTo>
+    <relationshipLabel>Cases</relationshipLabel>
+    <relationshipName>Cases</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

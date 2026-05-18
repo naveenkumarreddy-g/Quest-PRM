@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>ENTITLEMENT_PROV_EVENT_JOB_CRITERIA1</label>
+    <protected>false</protected>
+    <values>
+        <field>Module_Name__c</field>
+        <value xsi:type="xsd:string">PROVISIONING_MODULE</value>
+    </values>
+    <values>
+        <field>Value__c</field>
+        <value xsi:type="xsd:string">(((Quote_Type__c != &apos;Amendment&apos; OR Process_Date__c = null) AND EffectiveDate &lt;= :todayDate AND EffectiveDate &gt;= :minDate) OR (Quote_Type__c = &apos;Amendment&apos; AND Process_Date__c &lt;= :todayDate AND Process_Date__c &gt;= :minDate))</value>
+    </values>
+</CustomMetadata>

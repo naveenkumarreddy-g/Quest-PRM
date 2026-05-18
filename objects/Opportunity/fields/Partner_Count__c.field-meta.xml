@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Count__c</fullName>
+    <description>To fire the validation rule &quot;Closed_Opportunities_can_not_be_changed&quot; based on the # of Partners on booked deals.</description>
+    <label>Partner Count</label>
+    <summaryForeignKey>Opportunity_Partners__c.Opportunity__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

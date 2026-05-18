@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_Pending_corrected_PO_true</name>
+        <label>Is Pending corrected PO true</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Pending_Data_Quality</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_corrected_PO</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Corrected_PO__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Corrected_PO__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Corrected_Pending_since</targetReference>
+            </connector>
+            <label>Is Pending corrected PO?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_Acct_or_Partner_Info</name>
+        <label>Pending Acct or Partner Info?</label>
+        <locationX>182</locationX>
+        <locationY>2123</locationY>
+        <defaultConnector>
+            <targetReference>Pending_OM_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_acct_or_Partner_Info</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Account_or_Partner_Information__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Account_or_Partner_Information__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Pending_Account_or_Partner_Info</targetReference>
+            </connector>
+            <label>Is Pending acct or Partner Info?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_AR_Response</name>
+        <label>Pending AR Response?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Is_Pending_corrected_PO_true</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_AR_Response</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_AR_Response__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_AR_Response__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_AR_response_Pending_Since_Date</targetReference>
+            </connector>
+            <label>Is Pending AR Response</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_Data_Quality</name>
+        <label>Pending Data Quality?</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Pending_P_P_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_Data_Quality</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Data_Quality__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Data_Quality__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Data_Quality_Pending_since</targetReference>
+            </connector>
+            <label>Is Pending Data Quality?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_OM_Unchecked</name>
+        <label>Pending OM Unchecked?</label>
+        <locationX>182</locationX>
+        <locationY>2423</locationY>
+        <defaultConnector>
+            <targetReference>Pending_Product_Info</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_OM</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_OM__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_OM__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Pending_OM</targetReference>
+            </connector>
+            <label>Is Pending OM</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_P_P_Approval</name>
+        <label>Pending P&amp;P Approval?</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>Pending_PAF</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_P_P_Approval</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_P_P_Approval__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_P_P_Approval__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_P_P_Approval_Total_days_and_Approval_Pending_Since</targetReference>
+            </connector>
+            <label>Is Pending P&amp;P Approval?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_PAF</name>
+        <label>Pending PAF?</label>
+        <locationX>182</locationX>
+        <locationY>1523</locationY>
+        <defaultConnector>
+            <targetReference>Pending_Partner_Response</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_PAF</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_PAF__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_PAF__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Pending_PAF</targetReference>
+            </connector>
+            <label>Is Pending PAF?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_Partner_Response</name>
+        <label>Pending Partner Response?</label>
+        <locationX>182</locationX>
+        <locationY>1823</locationY>
+        <defaultConnector>
+            <targetReference>Pending_Acct_or_Partner_Info</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_Partner_Response</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Partner_Response__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Partner_Response__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Pending_Partner_Response</targetReference>
+            </connector>
+            <label>Is Pending Partner Response?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_Product_Info</name>
+        <label>Pending Product Info?</label>
+        <locationX>182</locationX>
+        <locationY>2723</locationY>
+        <defaultConnector>
+            <targetReference>Pending_Return_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_Product_Info</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Product_Information__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Product_Information__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Product_Info</targetReference>
+            </connector>
+            <label>Is Pending Product Info?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pending_Return_Approval</name>
+        <label>Pending Return Approval?</label>
+        <locationX>182</locationX>
+        <locationY>3023</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Pending_Return_Approval</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Return_Approval__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Return_Approval__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Return_Approval_Pending_Since</targetReference>
+            </connector>
+            <label>Is Pending Return Approval?</label>
+        </rules>
+    </decisions>
+    <description>The following flow contains the below flows consolidated -
+
+Email-to-Case AR Response Pending Checked
+Email-to-Case Corrected PO Pending Checked
+Email-to-Case Other Queue Mgmt Team Item Pending Checked
+Email-to-Case P&amp;P Approval Pending Unchecked 1
+Email-to-Case PAF Pending Unchecked 1
+Email-to-Case Partner Response Pending Unchecked
+Email-to-Case Pending Acct or Partner Info Unchecked
+Email-to-Case Pending OM Unchecked
+Email-to-Case Pending Product Info Unchecked
+Email-to-Case Pending Return Approval Checked</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Email_to_Case_AR_Response_Pending_SinceFormula</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <formulas>
+        <name>isNewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>IsPendingARResponse</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Record.Pending_AR_Response__c}= True</expression>
+    </formulas>
+    <interviewLabel>Case - Streamlined Field Update Flow (Group A) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Streamlined Field Update Flow (Group A)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_AR_response_Pending_Since_Date</name>
+        <label>Update AR response Pending Since Date</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Is_Pending_corrected_PO_true</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AR_Response_Pending_Since__c</field>
+            <value>
+                <elementReference>Email_to_Case_AR_Response_Pending_SinceFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Corrected_Pending_since</name>
+        <label>Update Corrected Pending since</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>Pending_Data_Quality</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Corrected_PO_Pending_Since__c</field>
+            <value>
+                <elementReference>Email_to_Case_AR_Response_Pending_SinceFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Data_Quality_Pending_since</name>
+        <label>Update Data Quality Pending since</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Pending_P_P_Approval</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Data_Quality_Pending_Since__c</field>
+            <value>
+                <elementReference>Email_to_Case_AR_Response_Pending_SinceFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_P_P_Approval_Total_days_and_Approval_Pending_Since</name>
+        <label>Update P&amp;P Approval Total days and Approval  Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <connector>
+            <targetReference>Pending_PAF</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>P_P_Approval_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>P_P_Approval_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.P_P_Approval_Total_Days_Current__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Pending_Account_or_Partner_Info</name>
+        <label>Update Pending Account or Partner Info</label>
+        <locationX>50</locationX>
+        <locationY>2231</locationY>
+        <connector>
+            <targetReference>Pending_OM_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Account_or_Partner_Info_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Account_or_Partner_Info_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Account_or_Partner_Info_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Pending_OM</name>
+        <label>Update Pending OM</label>
+        <locationX>50</locationX>
+        <locationY>2531</locationY>
+        <connector>
+            <targetReference>Pending_Product_Info</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>OM_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OM_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.OM_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Pending_PAF</name>
+        <label>Update Pending PAF</label>
+        <locationX>50</locationX>
+        <locationY>1631</locationY>
+        <connector>
+            <targetReference>Pending_Partner_Response</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>PAF_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PAF_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.PAF_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Pending_Partner_Response</name>
+        <label>Update Pending Partner Response</label>
+        <locationX>50</locationX>
+        <locationY>1931</locationY>
+        <connector>
+            <targetReference>Pending_Acct_or_Partner_Info</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Partner_Response_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Partner_Response_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Partner_Response_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Product_Info</name>
+        <label>Update Product Info</label>
+        <locationX>50</locationX>
+        <locationY>2831</locationY>
+        <connector>
+            <targetReference>Pending_Return_Approval</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Product_Information_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Product_Information_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Product_Information_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Return_Approval_Pending_Since</name>
+        <label>Update Return Approval Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>3131</locationY>
+        <inputAssignments>
+            <field>Return_Approval_Pending_Since__c</field>
+            <value>
+                <elementReference>Email_to_Case_AR_Response_Pending_SinceFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Pending_AR_Response</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

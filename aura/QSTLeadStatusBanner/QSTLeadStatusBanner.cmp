@@ -1,0 +1,10 @@
+<aura:component implements="flexipage:availableForAllPageTypes">
+    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+        
+
+        <lightning:icon iconName="utility:info" alternativeText="Error!" variant="inverse" title="Error" size="x-small" />
+
+        <h2>Lead is in EDQ Qualification while system is searching for account. A case is created with EDQ team and they will Qualify the Lead before you can convert it.</h2>
+        
+    </div>
+</aura:component>

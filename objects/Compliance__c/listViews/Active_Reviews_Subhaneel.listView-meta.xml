@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Reviews_Subhaneel</fullName>
+    <booleanFilter>(1 OR 5) AND 2 AND 3 AND 4</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Project_Phase__c</columns>
+    <columns>Assigned_Auditor__c</columns>
+    <columns>Compliance_Audit_Findings_Total__c</columns>
+    <columns>Forecast_Call__c</columns>
+    <columns>Fiscal_Close_Date__c</columns>
+    <columns>Comments_Next_Steps__c</columns>
+    <columns>Nomination_Notes__c</columns>
+    <columns>Nominating_Rep__c</columns>
+    <columns>Opportunity__c</columns>
+    <columns>Opportunity_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Compliance_Manager__c</field>
+        <operation>contains</operation>
+        <value>subhaneel</value>
+    </filters>
+    <filters>
+        <field>Account__c</field>
+        <operation>notContain</operation>
+        <value>Test Account,Orphan</value>
+    </filters>
+    <filters>
+        <field>Project_Phase__c</field>
+        <operation>notContain</operation>
+        <value>Nominated,Completed,Deferred,Rejected,Moratorium</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Compliance__c.Compliance_Audit</value>
+    </filters>
+    <filters>
+        <field>Compliance_Manager__c</field>
+        <operation>equals</operation>
+        <value>megan mentink</value>
+    </filters>
+    <label>Active Reviews - Subhaneel</label>
+</ListView>

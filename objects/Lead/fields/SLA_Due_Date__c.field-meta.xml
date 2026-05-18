@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_Due_Date__c</fullName>
+    <formula>IF (ISPICKVAL(LeadSource, &quot;Marketing Call List&quot;),
+NULL,
+CASE(TEXT(Status),
+  &apos;New&apos;, IF(AND(NOT(ISPICKVAL(LeadSource, &quot;Sales Prospecting List&quot;)), 
+		NOT(ISPICKVAL(LeadSource, &quot;Marketing List Upload No SLA&quot;))),
+	    IF(Organization__c = &quot;DPESM&quot;  || Organization__c = &quot;IM&quot;,
+		 CASE(WEEKDAY(DATEVALUE(MQL_Date2__c)),
+		    5, MQL_Date2__c + 7 + 4, /* Thursday --&gt; Monday */
+		    6, MQL_Date2__c + 7 + 4, /* Friday --&gt; Tuesday */
+		    7, MQL_Date2__c + 7 + 3, /* Saturday --&gt; Tuesday */
+		    MQL_Date2__c + 7 + 2),   /* Else */
+		 CASE(WEEKDAY(DATEVALUE(MQL_Date2__c)),
+		    5, MQL_Date2__c + 2 + 2, /* Thursday --&gt; Monday */
+		    6, MQL_Date2__c + 2 + 2, /* Friday --&gt; Tuesday */
+		    7, MQL_Date2__c + 2 + 1, /* Saturday --&gt; Tuesday */
+		    MQL_Date2__c + 2)   /* Else */
+		),
+	 NULL),				
+  &apos;SAL&apos;, CASE(TEXT(Reason__c), 
+	    &apos;Attempting Contact&apos;, MQL_Date2__c + 10,
+	    &apos;Contact made: working&apos;, MQL_Date2__c + 25,
+	    NULL),
+  NULL)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>SLA Due Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>DateTime</type>
+</CustomField>

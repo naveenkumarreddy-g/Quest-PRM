@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ESA_Sales_Case_Matrix</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND 
+( 
+RecordType.Id =&apos;01214000001Ft54&apos;, 
+ISPICKVAL (Status,&quot;Submit&quot;), 
+ISPICKVAL (Reason, &quot;ESA Merge&quot;), 
+OR 
+( 
+AND 
+( 
+ESA_Merge_From_Partner_Type__c =&quot;Reseller&quot;, 
+ESA_Merge_To_Partner_Type__c =&quot;Customer&quot; 
+), 
+AND 
+( 
+ESA_Merge_From_Partner_Type__c =&quot;Distributor&quot;, 
+ESA_Merge_To_Partner_Type__c =&quot;Customer&quot; 
+) 
+) 
+)</errorConditionFormula>
+    <errorMessage>Cannot merge Accounts where merge from type = &apos;Reseller&apos; and merge to =&apos;Customer&apos; or merge from type =&apos;Distributor&apos; and merge to =&apos;Customer&apos;</errorMessage>
+</ValidationRule>

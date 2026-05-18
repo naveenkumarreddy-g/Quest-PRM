@@ -1,0 +1,97 @@
+<aura:component controller="QuoteLineOverrideController" implements="lightning:isUrlAddressable">
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler event="lightning:tabClosed" action="{! c.onTabClosed }"/> 
+    
+    <lightning:workspaceAPI aura:id="workspace"/>
+
+    
+    <aura:attribute name="tabId" type="String" access="global"/>
+    <aura:attribute name="parentTabId" type="String" access="global"/>
+    <aura:attribute name="quoteId" type="String" access="global"/>
+    
+    <aura:attribute name="quoteData" type="Object" access="global" />
+    <aura:attribute name="quoteLineData" type="Object" access="global" />
+    <aura:attribute name="overrideData" type="Object" access="global" />
+    <aura:attribute name="quoteNumber" type="String" access="global" default="Q-0000000"/>
+    <aura:attribute name="currencyCode" type="String" access="global" default="USD"/>
+    <aura:attribute name="quoteTotal" type="String" access="global" default="0.00"/>
+    <aura:attribute name="quoteType" type="String" access="global"/>
+
+
+    <aura:attribute name="editorColumns" type="List"/>
+    <aura:attribute name="editorData" type="Object"/>
+    <aura:attribute name="editorExpandedRows" type="List"/>
+
+    <aura:attribute name="isLoading" type="Boolean" default="false"/>
+
+
+    <div id="quoteLineOverrideEditor">
+        <div class="editor-wrapper">
+
+            <div class="editor-container">
+
+                <div class="app-header">
+                    <div class="slds-page-header slds-page-header_record-home">
+                        <div class="slds-page-header__row">
+                            <div class="slds-page-header__col-title">
+                                <div class="slds-media">
+                                <div class="slds-media__figure">
+                                        <lightning:icon iconName="action:quote" size="small" alternativeText="Quote Overrided" title="Quote Override" />
+                                </div>
+                                <div class="slds-media__body">
+                                    <div class="slds-page-header__name">
+                                    <div class="slds-page-header__name-title">
+                                        <h1>
+                                        <span>{! v.quoteNumber } | Override Quote Pricing</span>
+                                        <span class="slds-page-header__title slds-truncate" title="Total">Total: {!v.currencyCode}&nbsp;{!v.quoteTotal}</span>
+                                        </h1>
+                                    </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                            <div class="slds-page-header__col-actions">
+                               
+                                <div class="slds-page-header__control">
+                                    <lightning:buttonGroup>
+                                        <lightning:button label="Cancel" onclick="{!c.cancel}"/>
+                                        <lightning:buttonIcon iconName="utility:loop"  alternativeText="Clear Overrides" title="Clear Overrides" onclick="{!c.clearOverrides}"/>
+                                        <lightning:button label="Save" onclick="{!c.save}"/>
+                                        <lightning:button label="Save &amp; Continue" onclick="{!c.savec}"/>
+                                    </lightning:buttonGroup>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="app-line-editor-container">
+                    <div class="app-line-editor">
+                   
+                        <c:QuoteLineOverrideGrid 
+                                aura:id="line-editor"
+                                columns="{! v.editorColumns }"
+                                data="{! v.editorData }"
+                            />
+                    </div>
+                    
+                </div>
+
+                
+            </div>
+
+            <aura:if isTrue="{!v.isLoading}">
+                <div class="spinner-container">
+                    <div class="spinner">
+                        <lightning:spinner alternativeText="Loading" size="medium" />
+                    </div>
+                </div>
+            </aura:if>
+
+        </div>
+      
+    </div>
+
+</aura:component>

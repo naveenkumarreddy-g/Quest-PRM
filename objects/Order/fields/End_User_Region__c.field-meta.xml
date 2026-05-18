@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_User_Region__c</fullName>
+    <complianceGroup>PII</complianceGroup>
+    <description>GK: Q2C: As soon as a PSO order is created, based on end user account&apos;s region system should send a notification.</description>
+    <externalId>false</externalId>
+    <formula>End_User_Account__r.Global_Geographic_Region__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>End User Region</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

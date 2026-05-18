@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issue__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Used to specify a related Issue.</description>
+    <label>Related Issue Id</label>
+    <referenceTo>Issue__c</referenceTo>
+    <relationshipLabel>Related Issue Id</relationshipLabel>
+    <relationshipName>Issues</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

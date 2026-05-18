@@ -1,0 +1,114 @@
+<apex:page standardController="Sales_Rep_Configuration__c" extensions="SalesRepConfigController" cache="false" sidebar="false" showHeader="false">
+	<script>
+	function SaveUpdates(){
+			if(err == 'false') {
+				var rep='{!Sales_Rep_Configuration__c.Sales_Rep_Name__c}';
+				var repid='{!Sales_Rep_Configuration__c.id}';
+				window.top.close(); 
+				window.opener.location.href="/apex/SalesRepConfig_VF?salesrep="+rep+"&id="+repid;
+				window.reload();
+			}
+    }
+
+	</script>
+
+	<apex:form >
+		<apex:outputPanel id="errorPanel">
+			<apex:pageMessages id="criteriaError" rendered="{!criteriaError}"/>
+			<script>
+			err = '{!criteriaError}';
+			</script>
+			
+		</apex:outputPanel>
+
+		<apex:pageBlock tabStyle="contact">
+			<apex:pageBlockButtons location="top">
+					<apex:commandButton value="Submit" action="{!Submit}" oncomplete="SaveUpdates();" rerender="errorPanel"/>
+			</apex:pageBlockButtons>
+						
+			<apex:pageBlockSection title="Assigned Product Interests" collapsible="false" rendered="{!proddisplay}" id="pI">
+				<apex:pageBlockTable value="{!pwlist}" var="item">
+					<apex:column headerValue="Action">
+							<apex:inputCheckbox id="ProdEdit" value="{!item.selected}"/>
+					</apex:column>
+					<apex:column headerValue="Product Interest" value="{!item.prodint}"/> 
+					<apex:column headerValue="Primary">
+							<apex:inputCheckbox id="PIEdit" value="{!item.piselected}" disabled="{!IF(item.piselected==false,true,false)}"/>
+								<!--    <apex:actionSupport event="Onclick" action="{!SelectedProductInterests}" reRender="PI"/>-->
+					</apex:column> 
+				</apex:pageBlockTable>
+			</apex:pageBlockSection>
+			<apex:pageBlockSection title="Primary Flag" rendered="false">
+					<apex:pageBlockTable value="{!primarmap}" var="item">
+							<apex:column headerValue="UserName" value="{!primarmap[item]}"/>
+					</apex:pageBlockTable>
+			</apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Select Comp Type"  collapsible="false" rendered="{!compdisplay}" >
+                <apex:pageBlockTable value="{!comptypelist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Comp Type" value="{!item.ctype}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Select Deal Registration"  collapsible="false" rendered="{!dealregdisplay}" >
+                <apex:pageBlockTable value="{!dealreglist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Deal Registration" value="{!item.dealreg}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Select Routing Type"  collapsible="false" rendered="{!mqldisplay}" >
+                <apex:pageBlockTable value="{!mtypelist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Routing Type" value="{!item.mtype}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Select Assignment Object"  collapsible="false" rendered="{!assigndisplay}" >
+                <apex:pageBlockTable value="{!assignlist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Assignment Object" value="{!item.aotype}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+            <apex:pageBlockSection title="Select Queue Owner for Leads"  collapsible="false" rendered="{!queuedisplay}" >
+                <apex:pageBlockTable value="{!queuelist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Queue" value="{!item.queueName}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="Select Territory"  collapsible="false" rendered="{!terrdisplay}" >
+                <apex:pageBlockTable value="{!terrlist}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Territory" value="{!item.terr}" style="white-space: nowrap;"/>
+                    <apex:column headerValue="Model" value="{!item.model}" style="white-space: nowrap;"/>
+                    <apex:column headerValue="Model State" value="{!item.state}" style="white-space: nowrap;"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+			<apex:pageBlockSection title="Select Assigned Products"  collapsible="false" rendered="{!proddisplay2}" >
+                <apex:pageBlockTable value="{!prodlist2}" var="item">
+                    <apex:column headerValue="Action">
+                        <apex:inputCheckbox value="{!item.selected}"/>
+                    </apex:column>
+                    <apex:column headerValue="Product" value="{!item.prodName}"/>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+
+		</apex:pageBlock>
+	</apex:form>
+</apex:page>

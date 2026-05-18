@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Muestra el estado del evento.</help>
+    <label><!-- Status --></label>
+    <name>fferpcore__Status__c</name>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation>Pendiente</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Error)</masterLabel>
+        <translation>Procesado (error)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Skipped)</masterLabel>
+        <translation>Procesado (omitido)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Success)</masterLabel>
+        <translation>Procesado (éxito)</translation>
+    </picklistValues>
+</CustomFieldTranslation>

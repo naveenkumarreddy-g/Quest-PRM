@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Address__c</fullName>
+    <externalId>false</externalId>
+    <formula>if(LEN(Contact__r.MailingStreet )&gt;0, Contact__r.MailingStreet &amp; &quot; &quot; , &quot;&quot; ) &amp; BR() &amp; 
+if(LEN( Contact__r.MailingCity )&gt;0, Contact__r.MailingCity &amp; &quot;, &quot; , &quot;&quot; )&amp; 
+if(LEN(Contact__r.MailingState)&gt;0, Contact__r.MailingState&amp; &quot; &quot; , &quot;&quot; )&amp; 
+if(LEN(Contact__r.MailingPostalCode)&gt;0, Contact__r.MailingPostalCode,&quot;&quot;) &amp; BR() &amp; 
+If(LEN(Contact__r.MailingCountry) &gt;0, Contact__r.MailingCountry,&quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Contact Address</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

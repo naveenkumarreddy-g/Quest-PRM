@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Hierarchies</fullName>
+    <columns>NAME</columns>
+    <columns>Product_Group__c</columns>
+    <columns>Business_Unit__c</columns>
+    <columns>Solution_Area__c</columns>
+    <columns>Level2__c</columns>
+    <columns>Level3__c</columns>
+    <columns>GL_CODE__c</columns>
+    <columns>Assignment_Sales_Team__c</columns>
+    <columns>InActive__c</columns>
+    <columns>Segment__c</columns>
+    <columns>Business_Unit_Code__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>InActive__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Business_Unit__c</field>
+        <operation>equals</operation>
+        <value>Platform Management</value>
+    </filters>
+    <label>Active Hierarchies</label>
+</ListView>

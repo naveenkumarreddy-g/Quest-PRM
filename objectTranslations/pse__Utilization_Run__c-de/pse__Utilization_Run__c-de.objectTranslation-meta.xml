@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Nutzungslauf</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Nutzungsläufe</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Nutzungslauf</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Nutzungsläufe</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Nutzungslauf</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Nutzungsläufe</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Nutzungslauf</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Nutzungsläufe</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Utilization Run Calculation Layout</layout>
+        <sections>
+            <label>Daten ändern</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>Benutzerdefinierte Links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Benachrichtigungseinstellungen</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>Verarbeitungsdaten</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Schwellenwerte</label>
+            <section>Threshold Values</section>
+        </sections>
+        <sections>
+            <label>Ausführungsdaten der Auslastung</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Deletion Layout</layout>
+        <sections>
+            <label>Benutzerdefinierte Links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Benachrichtigungseinstellungen</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>Verarbeitungsdaten</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Ausführungsdaten der Auslastung</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Layout</layout>
+        <sections>
+            <label>Termine ändern</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>Prozessdaten</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Nutzungsdaten</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Name des Nutzungslaufs</nameFieldLabel>
+    <recordTypes>
+        <description><!-- A Utilization calculation run. --></description>
+        <label><!-- Calculation --></label>
+        <name>pse__Calculation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Utilization deletion run. --></description>
+        <label><!-- Deletion --></label>
+        <name>pse__Deletion</name>
+    </recordTypes>
+</CustomObjectTranslation>

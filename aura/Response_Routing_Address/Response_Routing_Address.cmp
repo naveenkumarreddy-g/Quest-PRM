@@ -1,0 +1,113 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    
+    <!-- LDW CRMEHMT-706 - need a simple form to display response contact account's domestic ultimate DY&B company address -->
+    
+    <aura:attribute name="recordId" type="Id"/>
+    <aura:attribute name="record" type="Object" description="The record object to be displayed"/>
+    <aura:attribute name="simpleRecord" type="Object" description="A simplified view record object to be displayed"/>
+    <aura:attribute name="recordError" type="String" description="An error message bound to force:recordData"/>
+    
+    <force:recordData aura:id="record"
+                      recordId="{!v.recordId}"
+                      targetError="{!v.recordError}"
+                      targetRecord="{!v.record}"
+                      targetFields="{!v.simpleRecord}"
+                      fields="Contact__r.Account.D_B_Domestic_Ultimate_Account__c,
+                              Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__BusinessName__c, 
+                              Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__DUNSNumber__c, 
+                              Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryStreetAddress__c, 
+                              Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryCityName__c, 
+                              Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryStateProvinceName__c, 
+                              Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryCountryName__c, 
+                              Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryPostalCode__c,
+                              Contact__r.Account.D_B_Domestic_Ultimate_Sales_USD_Override__c,
+                              Contact__r.Account.D_B_Domestic_Ultimate_Sales_USD_Range__c,
+                              Contact__r.Account.D_B_Domestic_Ultimate_Employee_Override__c,
+                              Contact__r.Account.D_B_Domestic_Ultimate_Employee_Range__c,
+                              Contact__r.Account.D_B_Global_Ultimate_Account__c,
+                              Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__BusinessName__c, 
+                              Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__DUNSNumber__c, 
+                              Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryStreetAddress__c, 
+                              Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryCityName__c, 
+                              Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryStateProvinceName__c, 
+                              Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryCountryName__c, 
+                              Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryPostalCode__c,
+                              Contact__r.Account.D_B_Global_Ultimate_Sales_USD_Override__c,
+                              Contact__r.Account.D_B_Global_Ultimate_Sales_USD_Range__c,
+                              Contact__r.Account.D_B_Global_Ultimate_Employee_Override__c,
+                              Contact__r.Account.D_B_Global_Ultimate_Employee_Range__c"
+                      mode="VIEW"/>
+    
+    <!-- Display a lightning card with details about the record -->
+    <div class="Record Details"> 
+        <lightning:card iconName="standard:account" title="Account's Domestic Ultimate Parent" >
+            <div class="slds-p-horizontal--small">
+                <p class="slds-text-heading--small">
+                    <p><a onclick="{!c.handleClick}">{!v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__BusinessName__c}</a></p>
+                </p>
+                <aura:if isTrue="{!not(empty(v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__BusinessName__c))}">
+                    <br />
+                    <lightning:formattedAddress
+                                                street="{!v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryStreetAddress__c}"
+                                                city="{!v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryCityName__c}"
+                                                country="{!v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryCountryName__c}"
+                                                province="{!v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryStateProvinceName__c}"
+                                                postalCode="{!v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Account__r.DNBoptimizer__PrimaryPostalCode__c}"
+                                                disabled="true"
+                                                />
+                    <br />
+                    
+                    Employees Total (Range):&nbsp;&nbsp;{!v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Employee_Range__c}&nbsp;
+                    <aura:if isTrue="{!not(empty(v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Employee_Override__c))}">
+                        (override, not actual)
+                    </aura:if>
+                    <br />
+                    Sales Volume USD (Range):&nbsp;&nbsp;{!v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Sales_USD_Range__c}&nbsp;
+                    <aura:if isTrue="{!not(empty(v.simpleRecord.Contact__r.Account.D_B_Domestic_Ultimate_Sales_USD_Override__c))}">
+                        (override, not actual)
+                    </aura:if>
+                    <br />
+                </aura:if>
+            </div>
+        </lightning:card>
+
+        <lightning:card iconName="standard:account" title="Account's Global Ultimate Parent" >
+            <div class="slds-p-horizontal--small">
+                <p class="slds-text-heading--small">
+                    <p><a onclick="{!c.handleClickGlobal}">{!v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__BusinessName__c}</a></p>
+                </p>
+                <aura:if isTrue="{!not(empty(v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__BusinessName__c))}">
+                    <br />
+                    <lightning:formattedAddress
+                                                street="{!v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryStreetAddress__c}"
+                                                city="{!v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryCityName__c}"
+                                                country="{!v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryCountryName__c}"
+                                                province="{!v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryStateProvinceName__c}"
+                                                postalCode="{!v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Account__r.DNBoptimizer__PrimaryPostalCode__c}"
+                                                disabled="true"
+                                                />
+                    <br />
+                    
+                    Employees Total (Range):&nbsp;&nbsp;{!v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Employee_Range__c}&nbsp;
+                    <aura:if isTrue="{!not(empty(v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Employee_Override__c))}">
+                        (override, not actual)
+                    </aura:if>
+                    <br />
+                    Sales Volume USD (Range):&nbsp;&nbsp;{!v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Sales_USD_Range__c}&nbsp;
+                    <aura:if isTrue="{!not(empty(v.simpleRecord.Contact__r.Account.D_B_Global_Ultimate_Sales_USD_Override__c))}">
+                        (override, not actual)
+                    </aura:if>
+                    <br />
+                </aura:if>
+            </div>
+        </lightning:card>
+            </div>
+    
+    
+    <!-- Display Lightning Data Service errors, if any -->
+    <aura:if isTrue="{!not(empty(v.recordError))}">
+        <div class="recordError">
+            {!v.recordError}</div>
+    </aura:if>
+    
+</aura:component>

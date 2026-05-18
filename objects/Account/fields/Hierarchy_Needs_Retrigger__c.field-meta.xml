@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hierarchy_Needs_Retrigger__c</fullName>
+    <description>If the account has a parent based on DUNS link, and that parent DUNS from D&amp;B isn&apos;t our parent&apos;s DUNS, and the account isn&apos;t an approved hierarchy, then it needs to be reprocessed</description>
+    <formula>ParentId != null &amp;&amp;
+Hierarchy_Has_D_B_Parent__c &amp;&amp;  
+(( NOT( ISBLANK( D_B_Parent_DUNS__c)) &amp;&amp; D_B_Parent_DUNS__c &lt;&gt; Parent.DNBConnect__matchedDuns__c ) ||
+ ( NOT( ISBLANK( D_B_HQ_DUNS__c)) &amp;&amp; D_B_HQ_DUNS__c &lt;&gt; Parent.DNBConnect__matchedDuns__c ) ) &amp;&amp;
+TEXT( Hierarchy_Status__c ) &lt;&gt; &quot;Approved&quot;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Hierarchy Needs Retrigger</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

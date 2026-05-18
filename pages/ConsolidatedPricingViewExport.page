@@ -1,0 +1,12 @@
+<apex:page standardController="Product2" extensions="ConsolidatedPricingView_Controller" contentType="application/octet-stream#{!'ConsolidatedPricing_' + productRecord.ProductCode}.csv" cache="true" showHeader="false" sidebar="false" standardStylesheets="false">
+    
+    <apex:repeat value="{!ConsolidatedPricesList}" var="consolidatedPrice">
+        Part Number, Product Description, Pricebook, Currency, Price
+        <apex:repeat value="{!consolidatedPrice.Entries}" var="e"> 
+            "{!e.pbe.Product2.ProductCode}", "{!e.pbe.Product2.Description}", "{!e.pbe.Pricebook2.Name}", "{!consolidatedPrice.CurrencyIso}", "{!e.total}"
+        </apex:repeat>
+        "{!productRecord.ProductCode}","", "{!consolidatedPrice.Entries[0].pbe.Pricebook2.Name}", "{!consolidatedPrice.CurrencyIso}" Pack Total, "{!consolidatedPrice.Total}"
+        ,
+    </apex:repeat>
+    
+</apex:page>

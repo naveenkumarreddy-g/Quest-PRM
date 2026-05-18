@@ -1,0 +1,65 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "b8f3b4a1-89d1-4e7e-a4be-ecd69e31a14f",
+  "label" : "Billing Event Detail",
+  "regions" : [ {
+    "id" : "8d5cf6b3-beab-4d38-add4-dfec99ec3d99",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "a8ca98be-aab0-4cc7-8f02-d975a0261b5f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "c556c81b-fe47-4817-8e81-08265f2b9948",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c4849e75-2357-4eee-aac1-b91c4d173eb7",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "a9d101d3-0a90-4239-bb04-27c4d67bdf96",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "7c1e67c0-2f87-4055-a279-8247673661f6",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0842220d-506d-4197-84b2-61406433d9f0",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-aHo"
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Language__c</fullName>
+    <label>Language</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>English (en)</fullName>
+                <default>false</default>
+                <label>English (en)</label>
+            </value>
+            <value>
+                <fullName>Portuguese (Brazil) (pt-BR)</fullName>
+                <default>false</default>
+                <label>Portuguese (Brazil) (pt-BR)</label>
+            </value>
+            <value>
+                <fullName>French (France) (fr-FR)</fullName>
+                <default>false</default>
+                <label>French (France) (fr-FR)</label>
+            </value>
+            <value>
+                <fullName>German (Germany) (de-DE)</fullName>
+                <default>false</default>
+                <label>German (Germany) (de-DE)</label>
+            </value>
+            <value>
+                <fullName>Japanese (Japan) (jp-JP)</fullName>
+                <default>false</default>
+                <label>Japanese (Japan) (jp-JP)</label>
+            </value>
+            <value>
+                <fullName>Spanish (Mexico) (es-MX)</fullName>
+                <default>false</default>
+                <label>Spanish (Mexico) (es-MX)</label>
+            </value>
+            <value>
+                <fullName>Chinese (People&apos;s Republic of China) (zh-CN)</fullName>
+                <default>false</default>
+                <label>Chinese (People&apos;s Republic of China) (zh-CN)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

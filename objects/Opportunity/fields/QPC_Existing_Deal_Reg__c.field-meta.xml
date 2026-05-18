@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QPC_Existing_Deal_Reg__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates an existing Deal Reg when true. Updated once for all existing records in order to catch as a criteria to send existing Deal Regs into the time-based flow of Deal Reg Extension process.</description>
+    <label>QPC Existing Deal Reg</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

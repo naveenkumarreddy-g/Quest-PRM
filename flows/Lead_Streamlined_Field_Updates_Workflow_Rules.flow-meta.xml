@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>check_if_Reassign_Queue_is_Retrieved</name>
+        <label>check if Reassign Queue is Retrieved</label>
+        <locationX>182</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Manual_Consent_Workflow</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Retrieved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_Reassign_Leads_Queue</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Lead_to_Queue</targetReference>
+            </connector>
+            <label>Retrieved</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Manual_Consent_Workflow</name>
+        <label>Manual Consent Workflow</label>
+        <locationX>336</locationX>
+        <locationY>887</locationY>
+        <defaultConnector>
+            <targetReference>Update_Account_Type_Workflow</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Met_Criteria</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ManualConsent</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_related_fields</targetReference>
+            </connector>
+            <label>Met Criteria</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Reassign_Status_Workflow</name>
+        <label>Reassign Status Workflow</label>
+        <locationX>336</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Manual_Consent_Workflow</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Reassign_Status_flow</name>
+            <conditionLogic>1 AND ( 2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reassign</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>get_Reassign_Leads_Queue</targetReference>
+            </connector>
+            <label>Reassign Status flow</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Account_Type_Workflow</name>
+        <label>Update Account Type Workflow</label>
+        <locationX>336</locationX>
+        <locationY>1187</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Set_Default_Account_Type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account_Type_2__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Default Lead Record Type</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Account_Type_to_Commercial</targetReference>
+            </connector>
+            <label>Set Default Account Type</label>
+        </rules>
+    </decisions>
+    <description>The following flow is implemented for the rule below
+Manual Consent
+Reassign Lead 
+Set Default Account Type</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ManualConsent</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( 
+ISCHANGED({!$Record.Email_Opt_In__c}), 
+{!$Record.Email_Opt_In__c} = true, 
+{!$Profile.Name} &lt;&gt; &apos;DAPI&apos;, /*DAPI*/ 
+{!$Profile.Name} &lt;&gt; &apos;Marketing Admin&apos; /*Eloqua User*/ 
+)</expression>
+    </formulas>
+    <formulas>
+        <name>NewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>RejectStatusWorkflow</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT({!$Profile.Name} == &apos;Quest Partner Ops&apos;)&amp;&amp;  NOT({!$Profile.Name} == &apos;Quest Sales Ops Admin&apos;) &amp;&amp; NOT({!$Profile.Name} == &apos;System Administrator&apos;) &amp;&amp; NOT({!$Profile.Name} == &apos;Business Sys Admin&apos;) &amp;&amp; ISCHANGED({!$Record.Status}) &amp;&amp; Text(PRIORVALUE({!$Record.Status}))==&quot;Reject&quot;</expression>
+    </formulas>
+    <formulas>
+        <name>TodayDate</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <interviewLabel>Lead - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Streamlined Field Updates Workflow Rules</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>get_Reassign_Leads_Queue</name>
+        <label>get Reassign Leads Queue</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_if_Reassign_Queue_is_Retrieved</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Reassign Leads</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Assign_Lead_to_Queue</name>
+        <label>Assign Lead to Queue</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <connector>
+            <targetReference>Manual_Consent_Workflow</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>get_Reassign_Leads_Queue.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Account_Type_to_Commercial</name>
+        <label>Update Account Type to Commercial</label>
+        <locationX>204</locationX>
+        <locationY>1295</locationY>
+        <inputAssignments>
+            <field>Account_Type_2__c</field>
+            <value>
+                <stringValue>Commercial</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_related_fields</name>
+        <label>Update related fields</label>
+        <locationX>204</locationX>
+        <locationY>995</locationY>
+        <connector>
+            <targetReference>Update_Account_Type_Workflow</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Manual_Consent_By__c</field>
+            <value>
+                <elementReference>$User.Full_Name__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Opt_In_Date__c</field>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Opt_In_Method__c</field>
+            <value>
+                <stringValue>Rep Initiated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Reassign_Status_Workflow</targetReference>
+        </connector>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

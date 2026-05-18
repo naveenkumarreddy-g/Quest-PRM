@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Search_View1</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5</booleanFilter>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Territory2.SF_18_Digit_Id__c</columns>
+    <columns>License_Amount_USD__c</columns>
+    <columns>Maintenance_Amount__c</columns>
+    <columns>ELA_Expiration_Date__c</columns>
+    <columns>ELA_Deal__c</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>BU_Codes__c</columns>
+    <columns>Created_by_Manager__c</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>CORE.USERS.FULL_NAME</columns>
+    <columns>NEXT_ACTIVITY_DATETIME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>notContain</operation>
+        <value>booked</value>
+    </filters>
+    <filters>
+        <field>Compliance_Audit__c</field>
+        <operation>notContain</operation>
+        <value>cmp</value>
+    </filters>
+    <filters>
+        <field>License_Amount_USD__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.NAME</field>
+        <operation>notContain</operation>
+        <value>fed-,fed_</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.NAME</field>
+        <operation>contains</operation>
+        <value>shell,tcs</value>
+    </filters>
+    <label>Search View</label>
+</ListView>

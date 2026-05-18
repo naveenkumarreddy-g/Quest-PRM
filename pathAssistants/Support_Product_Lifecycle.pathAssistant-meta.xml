@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Support_Product__c</entityName>
+    <fieldName>Stage__c</fieldName>
+    <masterLabel>Support Product Lifecycle</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>End_of_Life__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product no longer supported by License or Customer Service teams&lt;/span&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product no longer visible in case forms&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product documentation, downloads and knowledge articles removed from websites and are no longer searchable&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>End of Life</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>End_of_Support_Date__c</fieldNames>
+        <fieldNames>End_of_Life_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;No RD development support - No new features, security patches or bug fix&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;No Technical Support available&lt;/span&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product not visible in Technical Support case forms&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;License and Customer Service support only&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Knowledgebase and product documentation still searchable and available on web portals, but are not actively updated&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>End of Support</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Portfolio__c</fieldNames>
+        <fieldNames>Type__c</fieldNames>
+        <fieldNames>Latest_Version__c</fieldNames>
+        <fieldNames>General_Availability_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product is released to customers (General Availability)&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product content (Documentation, Downloads, knowledge articles etc.) are visible and searchable in web portals to all customers&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;RD is actively developing the product which includes new feature releases and bug fix&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Full Support</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Limited_Support_Date__c</fieldNames>
+        <fieldNames>End_of_Support_Date__c</fieldNames>
+        <fieldNames>End_of_Life_Date__c</fieldNames>
+        <fieldNames>Continued_Support__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product is no longer actively sold except for exception cases e.g. Continued Support&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product supported by Technical Support, License and Support Admin teams as &amp;quot;Best Effort&amp;quot;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 10pt;&quot;&gt;Product development is in Sustain mode - No new features. Patches and bug fix for security issues only&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Limited Support</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Support_Queue__c</fieldNames>
+        <fieldNames>SCP_Support_Notification_DL__c</fieldNames>
+        <fieldNames>R_D_Queue__c</fieldNames>
+        <fieldNames>R_D_Notification_DL__c</fieldNames>
+        <info>&lt;p&gt;Product is not yet released and is in either Beta or pre-GA release.&lt;/p&gt;&lt;p&gt;In this phase&lt;/p&gt;&lt;ul&gt;&lt;li&gt;The product is visible in Salesforce&lt;ul&gt;&lt;li&gt;Allow knowledge content and internal cases to be associated with the product&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;Files and product documentation can be uploaded ready for release but are not visible or searchable from web portals except for logged in Quest employees&lt;/li&gt;&lt;li&gt;Product and knowledge content are Not visible in Support Portal and not searchable&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Pre-Release</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

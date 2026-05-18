@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Open access to Metalogix fields on the Opportunity (TM1 Territory, AdminUpdate) and Account (AdminUpdate).
+
+Plan to remove on 2/1/2019</description>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Account.AdminUpdate__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.AdminUpdate__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Opportunity.TM1_Territory_Value__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Metalogix Territory Fields</label>
+    <license>Salesforce</license>
+</PermissionSet>

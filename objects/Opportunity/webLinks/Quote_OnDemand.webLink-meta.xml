@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_OnDemand</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Quote OnDemand</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/apex.js&quot;)}
+
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;;
+var result = sforce.connection.query(&quot;Select Role, OpportunityId, Id From OpportunityPartner where OpportunityId =&apos;{!Opportunity.Id}&apos;&quot;);
+var records = result.getArray(&quot;records&quot;);
+var flag = true;
+if(&apos;{!Opportunity.StageName}&apos;==&apos;08 - Booked&apos;){
+flag = false;
+alert(&quot;A Quote cannot be created once the Sales Stage is 08 - Booked.&quot;);
+}
+else if(&apos;{!Opportunity.Competitor_Status__c}&apos;==&apos;&apos;){
+flag = false;
+alert(&quot;Competitor Status is required before creating a Quote.&quot;);
+}
+else if(&apos;{!Opportunity.Channel_Involvement__c }&apos;==&apos;&apos;){
+flag = false;
+alert(&quot;Channel Status is required before creating a Quote.&quot;);
+}
+else if({!ISBLANK( User.Siebel_UserName__c )}){
+flag = false;
+alert(&quot;Unable to create a Quote at this time as Siebel UserName is not available for current User.&quot;);
+}
+else if(&apos;{!Opportunity.Channel_Involvement__c}&apos; == &apos;No Channel Involved&apos; &amp;&amp; records.length!=0){
+flag = false;
+alert(&quot;Please change Channel Status to Channel Identified OR Remove selected Partner(s)&quot;);
+}
+else if(&apos;{!Opportunity.Channel_Involvement__c}&apos;==&apos;Channel Identified&apos;){
+for(i=0;i&lt;records.length-1;i++){
+if(records[i].Role == &apos;Managed Service Provider&apos;){
+flag = false;
+alert(&quot;As one of Partner has role specified as &apos;Managed Service Provider&apos;,Service Account field on the Opportunity is required.&quot;);
+}
+}
+}
+if(flag){
+//Calling webservice &quot;GenerateQuoteOnDemand&quot;
+var message = sforce.apex.execute(&quot;GenerateQuoteOnDemand&quot;,&quot;createQuoteOnDemand&quot;, {opptyId:&quot;{!Opportunity.Id}&quot;, method:&quot;Quote&quot;});
+
+window.open(&apos;/apex/OpenCreateQuotePopup?id={!Opportunity.Id}&amp;message=&apos;+message,&apos;window1&apos;, &apos;width=400, height=120, left=300, top=300, resizable=no, scrollbars=1&apos;);
+}</url>
+</WebLink>

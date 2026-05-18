@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dell_SFDC_Opty_Link__c</fullName>
+    <description>Link to this Opportunity in Dell SFDC Main Org</description>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&quot;https://na7.salesforce.com/&quot; &amp; Dell_Opty_ID__c, &quot;na7.salesforce.com/&quot; &amp; Dell_Opty_ID__c)</formula>
+    <inlineHelpText>Link to this Opportunity in Dell SFDC Main Org.  Only works if Opty has qualified for and successfully synced to Dell.</inlineHelpText>
+    <label>Dell SFDC Opty Link</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

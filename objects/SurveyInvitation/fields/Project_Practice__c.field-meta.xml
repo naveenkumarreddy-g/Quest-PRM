@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Practice__c</fullName>
+    <description>Adding for completed survey notification templates, flow runs as guest user and I don&apos;t want to give a lot of extra object permissions to that guest profile</description>
+    <externalId>false</externalId>
+    <formula>SourceObject_Project__r.pse__Practice__r.Name</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Project Practice</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

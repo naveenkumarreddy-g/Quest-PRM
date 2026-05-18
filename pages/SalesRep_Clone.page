@@ -1,0 +1,39 @@
+<apex:page standardController="Sales_Rep_Configuration__c" extensions="SalesRepConfigController_Clone">
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="Submit" action="{!submit}" reRender="rerenderScript" status="loadStatus" oncomplete="overRide();" />
+                <apex:commandButton value="Cancel" onclick="closeWindow()"/>
+            </apex:pageBlockButtons>            
+            <!--<apex:actionFunction name="overRideMethod" action="{!overRideSalesRepConfig}"/>-->
+            <apex:pageBlockSection >
+                <apex:inputField value="{!Sales_Rep_Configuration__c.Sales_Rep_Name__c}"/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+    <apex:outputPanel id="rerenderScript">
+        <script>
+            function overRide()
+            {
+                var res = "{!overRideSalesRepFlag}";
+                var error ="{!error}";
+                 if(error=='true')
+                {
+                    alert('User cannot be blank or cannot be cloned for same User');
+                }
+                else
+                {  
+                   newPage ='{!newURL}';
+                   try
+                   {                                         
+                       window.opener.location.href=newPage;
+                   } catch (err) {}
+                   window.top.close();                   
+                }
+            }
+            function closeWindow() {            
+            window.top.close();  
+            }
+        </script>
+    </apex:outputPanel>
+</apex:page>

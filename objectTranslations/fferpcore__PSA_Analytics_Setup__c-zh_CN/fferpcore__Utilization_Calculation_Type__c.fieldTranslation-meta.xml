@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>如果选择了 Utilization Setup，则创建 Utilization Results 数据集。如果选择了利用率计算，则在容量和利用率数据集中创建数据。如果选择了两种计算类型（用于迁移目的），则创建利用率结果、利用率摘要/详细信息和利用率数据集。有关可以从这些数据集创建的仪表板和应用程序的信息，请参阅业务分析帮助。</help>
+    <label><!-- Utilization Calculation Type --></label>
+    <name>fferpcore__Utilization_Calculation_Type__c</name>
+    <picklistValues>
+        <masterLabel>Both Calculation Types (for migration purposes)</masterLabel>
+        <translation>两种计算类型（用于迁移目的）</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Calculation</masterLabel>
+        <translation>利用率计算</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Setup</masterLabel>
+        <translation>利用率设置</translation>
+    </picklistValues>
+</CustomFieldTranslation>

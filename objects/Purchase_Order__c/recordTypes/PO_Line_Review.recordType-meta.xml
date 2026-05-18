@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PO_Line_Review</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Custom_Compact_Layout</compactLayoutAssignment>
+    <label>PO Line Review</label>
+    <picklistValues>
+        <picklist>Business_Unit__c</picklist>
+        <values>
+            <fullName>One Identity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reject_Reason__c</picklist>
+        <values>
+            <fullName>Cancel Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Channel Partner Involved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate Po</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete Shipping Address</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incorrect Order Quantity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incorrect Order Value</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incorrect Part %23 Ordered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insufficient Contact Details</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid Order Quantity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid Postal Code</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid Sku</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing Contact Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing End User Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing End User Name</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing Serial Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Order Does Not Qualify</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Po Split Required</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Acknowledged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Failed Acceptance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Failed Rejection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Review</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Review</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Status__c</picklist>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>

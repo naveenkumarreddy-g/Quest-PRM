@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_change_to_Most_Likely</fullName>
+    <active>false</active>
+    <description>Only those with edit access on the Forecasted Deal checkbox can move an opportunity Most Likely</description>
+    <errorConditionFormula>AND(
+$Permission.Forecast_Category_Most_Likely = FALSE, 
+NOT(OR(
+  $Profile.Name == &apos;DAPI&apos;,
+  $Profile.Name == &apos;IS Administrator&apos;,
+  $Profile.Name == &apos;Quest Integration Only&apos;,
+  $Profile.Name == &apos;System Administrator&apos;,
+  $Profile.Name == &apos;Quest Partner Ops&apos;,
+  $Profile.Name == &apos;Quest Sales Manager&apos;,
+  $Profile.Name == &apos;Quest Sales Ops&apos;,
+  $Profile.Name == &apos;Quest Sales Ops Admin&apos;)
+),
+ISCHANGED(Forecast_Category_Custom__c),
+TEXT(PRIORVALUE(Forecast_Category_Custom__c)) != &apos;Most Likely&apos;,
+TEXT(Forecast_Category_Custom__c) = &apos;Most Likely&apos;
+)</errorConditionFormula>
+    <errorDisplayField>Forecast_Category_Custom__c</errorDisplayField>
+    <errorMessage>You are not allowed to move an opportunity to Most Likely</errorMessage>
+</ValidationRule>

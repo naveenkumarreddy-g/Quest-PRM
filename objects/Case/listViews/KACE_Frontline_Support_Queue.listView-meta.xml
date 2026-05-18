@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KACE_Frontline_Support_Queue</fullName>
+    <booleanFilter>1 AND 2 AND 4 AND (3 OR 5 OR 6)</booleanFilter>
+    <columns>SCP_SLA_Status_Image_Formula__c</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>SCP_Support_Product_Name__c</columns>
+    <columns>SCP_Entitlement_Region__c</columns>
+    <columns>SCP_Entitlement_Level__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>SCP_R_D_CR__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>SCP_Support_Queue__c</field>
+        <operation>equals</operation>
+        <value>KACE SMA</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>equals</operation>
+        <value>TSE Queue,Josue Farrugia,Pablo Solis,Narciso Marin,Eduardo Augustine,Felipe Lozano</value>
+    </filters>
+    <filters>
+        <field>CASES.CASE_NUMBER</field>
+        <operation>notEqual</operation>
+        <value>02871163</value>
+    </filters>
+    <filters>
+        <field>CASES.CASE_NUMBER</field>
+        <operation>equals</operation>
+        <value>02880210,02912672,02916496,02908001,02913579</value>
+    </filters>
+    <filters>
+        <field>CASES.SUBJECT</field>
+        <operation>equals</operation>
+        <value>SMA Potential Security Issue</value>
+    </filters>
+    <label>KACE Frontline Support Queue</label>
+</ListView>

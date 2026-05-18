@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TS_All_Active_Support_Leads</fullName>
+    <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>FULL_NAME</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Product_Group__c</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>LEAD.LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New,SAL,Nurture,Partner,Reassign,EDQ Qualification,EDQ Pending,EDQ Qualified</value>
+    </filters>
+    <filters>
+        <field>Campaign__c</field>
+        <operation>contains</operation>
+        <value>SupportCompliance,SupportLead,SupportRenewal,SupportPSO</value>
+    </filters>
+    <filters>
+        <field>Campaign__c</field>
+        <operation>equals</operation>
+        <value>FY2021_Q3_All_PSO_Support,FY2021_Q4_All_CSM_SupportPSO</value>
+    </filters>
+    <label>TS_All Active Support Leads</label>
+    <sharedTo>
+        <group>SCP_Support_Admin_Group</group>
+        <group>SCP_Support_Managers</group>
+        <group>SCP_TPS_Collaboration_Request_Group</group>
+        <group>SCP_TSE_Group</group>
+    </sharedTo>
+</ListView>

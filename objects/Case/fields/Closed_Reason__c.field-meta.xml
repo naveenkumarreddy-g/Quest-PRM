@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Reason__c</fullName>
+    <description>Case Closed Reason, dependent to Status field</description>
+    <inlineHelpText>Case Closed Reason, dependent to Status field</inlineHelpText>
+    <label>Closed Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No customer reply</fullName>
+                <default>false</default>
+                <label>No customer reply</label>
+            </value>
+            <value>
+                <fullName>SPAM email</fullName>
+                <default>false</default>
+                <label>SPAM email</label>
+            </value>
+            <value>
+                <fullName>Duplicate case</fullName>
+                <default>false</default>
+                <label>Duplicate case</label>
+            </value>
+            <value>
+                <fullName>Undeliverable Email</fullName>
+                <default>false</default>
+                <label>Undeliverable Email</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+            <value>
+                <fullName>Customer No-Show</fullName>
+                <default>false</default>
+                <label>Customer No-Show</label>
+            </value>
+            <value>
+                <fullName>Rescheduled</fullName>
+                <default>false</default>
+                <label>Rescheduled</label>
+            </value>
+            <value>
+                <fullName>Opportunity Lost</fullName>
+                <default>false</default>
+                <label>Opportunity Lost</label>
+            </value>
+            <value>
+                <fullName>Successfully Completed</fullName>
+                <default>false</default>
+                <label>Successfully Completed</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Sales Case Rejected</fullName>
+                <default>false</default>
+                <label>Sales Case Rejected</label>
+            </value>
+            <value>
+                <fullName>Project Deferred</fullName>
+                <default>false</default>
+                <label>Project Deferred</label>
+            </value>
+            <value>
+                <fullName>Tech Win</fullName>
+                <default>false</default>
+                <label>Tech Win</label>
+            </value>
+            <value>
+                <fullName>Tech Loss</fullName>
+                <default>false</default>
+                <label>Tech Loss</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>No Action Required</fullName>
+                <default>false</default>
+                <label>No Action Required</label>
+            </value>
+            <value>
+                <fullName>No Response Received</fullName>
+                <default>false</default>
+                <label>No Response Received</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Closed - Abandoned</controllingFieldValue>
+            <valueName>No customer reply</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed - Abandoned</controllingFieldValue>
+            <valueName>SPAM email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed - Abandoned</controllingFieldValue>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Duplicate case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Cancelled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Customer No-Show</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Rescheduled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Opportunity Lost</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Successfully Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Project Deferred</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Tech Win</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Tech Loss</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>No Action Required</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Closed</controllingFieldValue>
+            <valueName>No Response Received</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

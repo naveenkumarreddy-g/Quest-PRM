@@ -1,0 +1,1340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Approved_Notification</fullName>
+        <description>Approved Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Deal_Reg_Extension_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Channel_Oppty_Booked</fullName>
+        <description>Channel Oppty Booked</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SFDC_Administration/Channel_Oppty_Booked</template>
+    </alerts>
+    <alerts>
+        <fullName>Federal_Govt_Transaction_Opportunity_Notification</fullName>
+        <description>Federal Govt Transaction Opportunity Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>USFED_Field_Ops</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>SFDC_Administration/Federal_Govt_Transaction_Opportunity</template>
+    </alerts>
+    <alerts>
+        <fullName>Lead_Conversion_Notification</fullName>
+        <description>Lead Conversion Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Email_Templates/Lead_Conversion_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>OI_EMEA_Closed_Lost_Oppty_Notification</fullName>
+        <description>OI EMEA Closed Lost Oppty Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>10227@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>68238@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>SFDC_Administration/Closed_Lost_Oppty</template>
+    </alerts>
+    <alerts>
+        <fullName>OI_EM_to_Ops_to_create_Customer_Project</fullName>
+        <ccEmails>OneIdentity.PSO.Backoffice@oneidentity.com</ccEmails>
+        <description>OI_EM to Ops to create Customer Project</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>64026@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>68938@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>74199@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>93988@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>FFX_PSA_Email_Templates/QSI_Create_Customer_Project</template>
+    </alerts>
+    <alerts>
+        <fullName>OI_NAM_Closed_Lost_Oppty_Notification</fullName>
+        <description>OI NAM Closed Lost Oppty Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>10227@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>SFDC_Administration/Closed_Lost_Oppty</template>
+    </alerts>
+    <alerts>
+        <fullName>OI_PSA_Project_No_Longer_AOP</fullName>
+        <ccEmails>OneIdentity.PSO.Backoffice@oneidentity.com</ccEmails>
+        <description>OI PSA Project No Longer AOP</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>64026@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>68938@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>74199@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>93988@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>FFX_PSA_Email_Templates/QSI_PSA_Project_No_Longer_AOP</template>
+    </alerts>
+    <alerts>
+        <fullName>OneLogin_Opportunity_Closed_Lost</fullName>
+        <ccEmails>OPLR@quest.com;sfdcclosedopptys@groups.quest.com</ccEmails>
+        <description>OneLogin Opportunity Closed Lost</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>sfdcclosedopptys@groups.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/OneLogin_Opportunity_Closed_Lost</template>
+    </alerts>
+    <alerts>
+        <fullName>Opportunity_Owner_Change_Notification</fullName>
+        <description>Opportunity Owner Change Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Opportunity_Owner_Change_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Deal_Reg_OnDemand_Email_Alerts</fullName>
+        <description>QPC Deal Reg OnDemand Email Alerts</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Channel Manager</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Deal_Reg_OnDemand_Email_Alert</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Initial_Deal_Reg_Exipration_Notificaton</fullName>
+        <ccEmails>Deal_Registration_Extensions@quest.com</ccEmails>
+        <description>QPC Initial Deal Reg Exipration Notificaton</description>
+        <protected>false</protected>
+        <recipients>
+            <field>RV_Member_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <recipient>Channel Manager</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>DB PERF ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>DB TOOLS ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>DP ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>KACE ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>MPM ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>REMOTE SCAN ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>SHAREPLEX ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>SHAREPLEX/STAT ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>STAT ISR</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Initial_Deal_Reg_Expiration_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Notify_Update_Open_Approved_Deal_Reg</fullName>
+        <description>QPC - Notify Update Open Approved Deal Reg</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>partners@partners.quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Update_Open_Approved_Deal_Reg_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Partner_Notifications_Accept</fullName>
+        <description>QPC Partner Notifications Accept</description>
+        <protected>false</protected>
+        <recipients>
+            <field>RV_Member_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Partner_Notifications_Accept_HTML</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Partner_Notifications_Assigned</fullName>
+        <description>QPC Partner Notifications Assigned</description>
+        <protected>false</protected>
+        <recipients>
+            <field>RV_Member_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Partner_Notifications_Assigned_VSF</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Partner_Notifications_Reject</fullName>
+        <description>QPC Partner Notifications Reject</description>
+        <protected>false</protected>
+        <recipients>
+            <field>RV_Member_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Partner_Notifications_Reject_HTML</template>
+    </alerts>
+    <alerts>
+        <fullName>QPC_Subsequent_Deal_Reg_Expiration_Notification</fullName>
+        <ccEmails>Deal_Registration_Extensions@quest.com</ccEmails>
+        <description>QPC Subsequent Deal Reg Expiration Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <field>RV_Member_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <recipient>Channel Manager</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Subsequent_Deal_Reg_Expiration_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>QSI_EM_to_Ops_to_create_Customer_Project</fullName>
+        <description>QSI_EM to Ops to create Customer Project</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>QSI_Quest_PMO_Operations_PSA</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>FFX_PSA_Email_Templates/QSI_Create_Customer_Project</template>
+    </alerts>
+    <alerts>
+        <fullName>QSI_EM_to_Ops_to_create_project_ahead_of_paper</fullName>
+        <description>QSI_EM to Ops to create project ahead of paper</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Quest_PMO_Operations</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FFX_PSA_Email_Templates/QSI_Create_Project_Ahead_of_Paper</template>
+    </alerts>
+    <alerts>
+        <fullName>QSI_Em_to_Ops_to_create_PS_project</fullName>
+        <description>QSI_Em to Ops to create PS project</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>Quest_PMO_Operations</recipient>
+            <type>group</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FFX_PSA_Email_Templates/QSI_Create_Presales_Project</template>
+    </alerts>
+    <alerts>
+        <fullName>QSI_PSA_Project_No_Longer_AOP</fullName>
+        <ccEmails>psoglobalprojects@quest.com</ccEmails>
+        <description>PSA Project No Longer AOP</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>QSI_Quest_PMO_Operations_PSA</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>FFX_PSA_Email_Templates/QSI_PSA_Project_No_Longer_AOP</template>
+    </alerts>
+    <alerts>
+        <fullName>Rejection_Notification</fullName>
+        <description>Rejection Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Quest_Partner_Circle/QPC_Deal_Reg</template>
+    </alerts>
+    <alerts>
+        <fullName>Renewal_Oppty_Booked</fullName>
+        <description>Renewal Oppty Booked</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>SFDC_Administration/Renewal_Oppty_Booked</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>CBO_Update_Last_Modified_Date</fullName>
+        <field>CBO_Last_Modified_Date__c</field>
+        <formula>now()</formula>
+        <name>CBO Update Last Modified Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_AdminUpdate</fullName>
+        <field>AdminUpdate__c</field>
+        <name>Clear AdminUpdate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_MKT_Contribution</fullName>
+        <description>Clear MKT Contribution</description>
+        <field>MKT_Contribution__c</field>
+        <name>Clear MKT Contribution</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_MKT_Influence</fullName>
+        <description>Clear MKT Influence</description>
+        <field>MKT_Influence_Type__c</field>
+        <name>Clear MKT Influence</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_MKT_Sourced</fullName>
+        <description>Clear MKT Sourced</description>
+        <field>MKT_Sourced_Type__c</field>
+        <name>Clear MKT Sourced</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_Skip_CI</fullName>
+        <field>Skip_CI__c</field>
+        <literalValue>0</literalValue>
+        <name>Clear Skip CI</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Deal_Registration_Approved_By</fullName>
+        <field>Deal_Registration_Approved_By__c</field>
+        <formula>$User.FirstName &amp; &apos; &apos; &amp; $User.LastName</formula>
+        <name>Deal Registration Approved By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Deal_Registration_Approved_Date</fullName>
+        <field>Deal_Registration_Approved_Date__c</field>
+        <formula>NOW()</formula>
+        <name>Deal Registration Approved Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Deal_Registration_Expiration_Date</fullName>
+        <field>Deal_Registration_Expiration_Date__c</field>
+        <formula>NOW()  + 150</formula>
+        <name>Deal Registration Expiration Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Previous_Amount_Update</fullName>
+        <field>Previous_Amount__c</field>
+        <formula>PRIORVALUE( Amount )</formula>
+        <name>Previous Amount Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Previous_Forecast_Category_Update</fullName>
+        <field>Previous_Forecast_Category__c</field>
+        <formula>PRIORVALUE( ForecastCategoryName )</formula>
+        <name>Previous Forecast Category Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Proxy_Oppty</fullName>
+        <field>MKT_Sourced_Type__c</field>
+        <literalValue>Proxy</literalValue>
+        <name>Proxy Oppty</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>QPC_Update_Deal_Registration_Exp_Date</fullName>
+        <description>Field update by the approval process on opportunity. LDW 2/12/21 changed back to 120 days</description>
+        <field>Deal_Registration_Expiration_Date__c</field>
+        <formula>Deal_Registration_Expiration_Date__c + 120</formula>
+        <name>QPC - Update Deal Registration Exp Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>QPC_Update_Deal_Stage</fullName>
+        <field>Deal_Reg_Stage__c</field>
+        <literalValue>0- Closed Cancelled</literalValue>
+        <name>QPC - Update Deal Stage</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>QPC_Update_Number_of_Extensions</fullName>
+        <description>Field updated by the approval process on opportunity.</description>
+        <field>of_Extensions__c</field>
+        <formula>of_Extensions__c + 1</formula>
+        <name>QPC - Update Number of Extensions</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>QPC_Update_Stagename</fullName>
+        <description>Update Stagename in the Opportunity</description>
+        <field>StageName</field>
+        <literalValue>10 - Cancelled</literalValue>
+        <name>QPC_Update_Stagename</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>QPC_Update_lost_cancelled_reason</fullName>
+        <description>Update lost cancelled reason in the Opportunity</description>
+        <field>Lost_Reason__c</field>
+        <literalValue>Unqualified Opportunity</literalValue>
+        <name>QPC - Update lost cancelled reason</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>QPC_Update_to_Approval_Accepted</fullName>
+        <field>Extension_Status__c</field>
+        <formula>&quot;This Deal Reg is approved&quot;</formula>
+        <name>QPC - Update to Approval Accepted</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>QPC_Update_to_Approval_Rejected</fullName>
+        <field>Extension_Status__c</field>
+        <formula>&quot;This Deal Reg is rejected&quot;</formula>
+        <name>QPC - Update to Approval Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>QPC_Update_to_Approval_Submitted</fullName>
+        <field>Extension_Status__c</field>
+        <formula>&quot;This Deal Reg is submitted for approval&quot;</formula>
+        <name>QPC - Update to Approval Submitted</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Rep_Promoted_Oppty</fullName>
+        <field>MKT_Sourced_Type__c</field>
+        <literalValue>Rep Promoted</literalValue>
+        <name>Rep Promoted Oppty</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SFDC_test</fullName>
+        <field>CloseDate</field>
+        <formula>IF(MONTH(TODAY())&lt; 7,DATE(MONTH(TODAY())+7,DAY(TODAY()),YEAR(TODAY())),DATE(MONTH(TODAY())+7,DAY(TODAY()),YEAR(TODAY())+1)
+)</formula>
+        <name>SFDC test</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_BQ_Date</fullName>
+        <field>BQ_Date__c</field>
+        <formula>NOW()</formula>
+        <name>Set BQ Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Close_Date</fullName>
+        <description>DSG440147 - Set the &apos;Close Date&apos; field to the current date.</description>
+        <field>CloseDate</field>
+        <formula>Today()</formula>
+        <name>Set Close Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Close_Date_Plus_7_Months</fullName>
+        <field>CloseDate</field>
+        <formula>IF( ISNULL( Opportunity_Close_date_from_lead__c ) , TODAY(), Opportunity_Close_date_from_lead__c )</formula>
+        <name>Set Close Date Plus 7 Months</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Dell_Involved</fullName>
+        <field>Dell_Involvement__c</field>
+        <literalValue>Not Involved</literalValue>
+        <name>Set Dell Involved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Dell_Order_Mgmt_System_Date</fullName>
+        <description>Set date/time Dell Order Mgmt System field in Opportunity completed</description>
+        <field>Dell_Order_Mgmt_Date2__c</field>
+        <formula>NOW()</formula>
+        <name>Set Dell Order Mgmt System Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Marketing_Contribution_Influenced</fullName>
+        <field>MKT_Contribution__c</field>
+        <literalValue>Influenced</literalValue>
+        <name>Set Marketing Contribution - Influenced</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Marketing_Contribution_Sourced</fullName>
+        <field>MKT_Contribution__c</field>
+        <literalValue>Sourced</literalValue>
+        <name>Set Marketing Contribution - Sourced</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Skip_CI_Flag_False</fullName>
+        <description>Set CastIron_Process_Flag__c = false when record manually updated by a user. QI excluded.</description>
+        <field>Skip_CI__c</field>
+        <literalValue>0</literalValue>
+        <name>Skip CI Flag - False</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>UpdateOpptyAmt</fullName>
+        <field>Opty_Amount__c</field>
+        <formula>Amount</formula>
+        <name>UpdateOpptyAmt</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_SNWL_Deal_Reg_Approved_Date</fullName>
+        <field>Deal_Registration_Approved_Date__c</field>
+        <formula>CreatedDate</formula>
+        <name>Update SNWL Deal Reg Approved Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_SNWL_Deal_Reg_Expiration_Date</fullName>
+        <description>Insert Opportunity Created Date + 90 days into the Deal Registration Expiration Date field</description>
+        <field>Deal_Registration_Expiration_Date__c</field>
+        <formula>CreatedDate + 90</formula>
+        <name>Update SNWL Deal Reg Expiration Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>rvee__AssignedToPartnerModified</fullName>
+        <field>rvpe__PartnerLastModifiedDate__c</field>
+        <name>Assigned to Partner Modified</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>rvee__AssignedToPartnerPending</fullName>
+        <field>rvpe__PartnerOpportunityAcceptance__c</field>
+        <literalValue>Pending</literalValue>
+        <name>Assigned to Partner Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>rvee__AssignedToPartnerTimestamp</fullName>
+        <field>rvpe__DateAssignedToPartner__c</field>
+        <formula>NOW()</formula>
+        <name>Assigned to Partner Timestamp</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>rvee__NotifyRVMemberReset</fullName>
+        <field>rvpe__NotifyRVMember__c</field>
+        <literalValue>0</literalValue>
+        <name>Notify RV Member Reset</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <outboundMessages>
+        <fullName>Deal_Registration_Approved</fullName>
+        <apiVersion>38.0</apiVersion>
+        <endpointUrl>https://partners.quest.com/services/SFDC-DealRegistrationApproved.ashx</endpointUrl>
+        <fields>Id</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>sfdapi@software.dell.com.api</integrationUser>
+        <name>Deal Registration Approved</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>Deal_Registration_Approved_Outbound</fullName>
+        <apiVersion>37.0</apiVersion>
+        <endpointUrl>https://thilabs.com/dellsoftware.rv.stage/services/SFDC-DealRegistrationApproved.ashx</endpointUrl>
+        <fields>Id</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>sfdapi@software.dell.com.api</integrationUser>
+        <name>Deal Registration Approved Outbound</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>Deal_Registration_Denied_Outbound</fullName>
+        <apiVersion>37.0</apiVersion>
+        <endpointUrl>https://thilabs.com/dellsoftware.rv.stage/services/SFDC-DealRegistrationApproved.ashx</endpointUrl>
+        <fields>Id</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>sfdapi@software.dell.com.api</integrationUser>
+        <name>Deal Registration Denied Outbound</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>IS_PSP_BDR_PipelineAmount</fullName>
+        <apiVersion>33.0</apiVersion>
+        <description>For InsideSales.com PowerStandings.</description>
+        <endpointUrl>https://powerstandings.insidesales.com/kpi/bookings</endpointUrl>
+        <fields>Amount</fields>
+        <fields>CreatedById</fields>
+        <fields>Id</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>63165@quest.com</integrationUser>
+        <name>IS_PSP_BDR_PipelineAmount</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>IS_PSP_Expected_Revenue</fullName>
+        <apiVersion>38.0</apiVersion>
+        <endpointUrl>https://powerstandings.insidesales.com/kpi/annual_con_val</endpointUrl>
+        <fields>ExpectedRevenue</fields>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>63165@quest.com</integrationUser>
+        <name>IS_PSP_Expected_Revenue</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>IS_PSP_PipelineAmount</fullName>
+        <apiVersion>33.0</apiVersion>
+        <endpointUrl>https://powerstandings.insidesales.com/kpi/bookings</endpointUrl>
+        <fields>Amount</fields>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>63165@quest.com</integrationUser>
+        <name>IS_PSP_PipelineAmount</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>IS_PSP_QualOppt</fullName>
+        <apiVersion>33.0</apiVersion>
+        <endpointUrl>https://powerstandings.insidesales.com/kpi/apptsset</endpointUrl>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>63165@quest.com</integrationUser>
+        <name>IS_PSP_QualOppt</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>Notify_Partner_Outbound</fullName>
+        <apiVersion>37.0</apiVersion>
+        <endpointUrl>https://partners.quest.com.com/services/SFDC-OpportunityNotifyRVMember.ashx</endpointUrl>
+        <fields>Id</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>sfdapi@software.dell.com.api</integrationUser>
+        <name>Notify Partner Outbound</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>XANT_Opportunity_Created</fullName>
+        <apiVersion>38.0</apiVersion>
+        <description>For Playbooks Leaderboards - Gamification</description>
+        <endpointUrl>https://us3.gamification.insidesales.com/kpms/SFDC/eyJvcmdfaWQiOjE3MDEzMzUxLCJrcG1fdXVpZCI6ImhJS2tkNHhrQlUiLCJhdXRoX2tleSI6IlVEZVh4bzFBaXBWeVJvcHFtc2JEWjhzOElDYTAzdkFxWmN4RGZhYzEiLCJjcm1fdHlwZSI6IlNGREMifQ==</endpointUrl>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>isdc_support@quest.com</integrationUser>
+        <name>XANT Opportunity Created</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <rules>
+        <fullName>CBO Update Last Modified Date</fullName>
+        <actions>
+            <name>CBO_Update_Last_Modified_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <formula>AND(  NOT(ISBLANK(Dell_Referral_Opty_ID__c)),  OR(  ISCHANGED(Total_Service_Revenue__c),  ISCHANGED(Master_Related_Total__c),  ISCHANGED(StageName),  ISCHANGED(CloseDate),  ISCHANGED(Description), ISCHANGED(Auto_Renewed__c), ISCHANGED(ForSNWL_Intgr_fla__c),ISCHANGED(ToupdateCBODate__c),  ISCHANGED(NextStep)))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Channel Oppty Booked</fullName>
+        <actions>
+            <name>Channel_Oppty_Booked</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>08 - Booked</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Channel_Involvement__c</field>
+            <operation>equals</operation>
+            <value>Channel Identified</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Type</field>
+            <operation>notEqual</operation>
+            <value>Maintenance Renewal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Account.Global_Geographic_Region__c</field>
+            <operation>notEqual</operation>
+            <value>APJ</value>
+        </criteriaItems>
+        <description>Notifies the Opportunity Owner when a Channel Identified Opportunity goes into Booked Status
+Channel Status = Channel Identified
+Stage = Booked
+Global Geographic Region  &lt;&gt;  APJ</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Free Product Task Assignment</fullName>
+        <actions>
+            <name>Customer_Accepted_Seed</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>Seed_Product_Heavy_Sales_Follow_Up</name>
+            <type>Task</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.Free_Product_Count__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>08 - Booked</value>
+        </criteriaItems>
+        <description>Assigns task to SR who are working on the Seeding Program (11/2014)</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Lead Conversion Notification</fullName>
+        <actions>
+            <name>Lead_Conversion_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(rvpe__IsDealRegistration__c ,  Created_from_Lead__c )</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Notify Owner of Assignment</fullName>
+        <actions>
+            <name>Opportunity_Owner_Change_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.Notify_Owner_of_Assignment__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <description>Will send a notification to the new Owner when checked (used for re-assignment uploads)</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>OI PSA Notification to Ops to create Customer Project</fullName>
+        <actions>
+            <name>OI_EM_to_Ops_to_create_Customer_Project</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>08 - Closed-Won</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.QSI_IsServicesProductLine__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Product_Business_Units2__c</field>
+            <operation>equals</operation>
+            <value>Identity and Security Management</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Opp%3A IBS Renewal 75 Day Task</fullName>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Renewal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Amount</field>
+            <operation>greaterOrEqual</operation>
+            <value>&quot;USD 4,500&quot;</value>
+        </criteriaItems>
+        <description>Create task for opportunity owner when the opportunity 75 days from the original Close Date</description>
+        <triggerType>onCreateOnly</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>Renewal_75_Day_Task</name>
+                <type>Task</type>
+            </actions>
+            <offsetFromField>Opportunity.CloseDate</offsetFromField>
+            <timeLength>-75</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>Opp%3A IBS Renewal Due Day Task</fullName>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Renewal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Renewal_Expiration_Date__c</field>
+            <operation>equals</operation>
+            <value>THIS WEEK</value>
+        </criteriaItems>
+        <description>Create task for opportunity owner on the original Close Date of the Opportunity</description>
+        <triggerType>onCreateOnly</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>Renewal_Due_Day_Task</name>
+                <type>Task</type>
+            </actions>
+            <offsetFromField>Opportunity.CloseDate</offsetFromField>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>PSA Notification to Ops to create Customer Project</fullName>
+        <actions>
+            <name>QSI_EM_to_Ops_to_create_Customer_Project</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>08 - Booked</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.QSI_IsServicesProductLine__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Product_Business_Units2__c</field>
+            <operation>notEqual</operation>
+            <value>Identity and Security Management</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Previous Amount</fullName>
+        <actions>
+            <name>Previous_Amount_Update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Populates a hidden field on the Opportunity with the previous amount when the Forecast Category equals Commit or Best Case and the Amount is changed.</description>
+        <formula>AND(OR(ISPICKVAL( ForecastCategoryName, &quot;Commit&quot;),ISPICKVAL(ForecastCategoryName,&quot;Best Case&quot;)),ISCHANGED( Amount ))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Previous Forecast Category Update</fullName>
+        <actions>
+            <name>Previous_Forecast_Category_Update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Populates a hidden field when the Forecast Category is changed with the previous value.</description>
+        <formula>ISCHANGED( ForecastCategoryName )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remove AdminUpdate</fullName>
+        <actions>
+            <name>Clear_AdminUpdate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>Temp. For Closedate update for Fiscal Year project. Remove AdminUpdate value if record updated by user other than quest integration.</description>
+        <formula>AND(ISCHANGED( LastModifiedById),  ISCHANGED(LastModifiedDate)  &amp;&amp; $User.ProfileId &lt;&gt; &apos;00e30000001HX7V&apos;  )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Renewal Oppty Booked</fullName>
+        <actions>
+            <name>Renewal_Oppty_Booked</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <booleanFilter>1 AND (2 OR 3)</booleanFilter>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>08 - Booked</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Type</field>
+            <operation>equals</operation>
+            <value>Maintenance Renewal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Type</field>
+            <operation>equals</operation>
+            <value>Maintenance</value>
+        </criteriaItems>
+        <description>Sends email to renewal opportunity owner when its booked</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Renewal Opty</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.OptyFlag__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <description>Channel Renewal Opty - Update Recordtype to Renewal-SIMS</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>SNWL Deal Reg Approved Date</fullName>
+        <actions>
+            <name>Update_SNWL_Deal_Reg_Approved_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.SNWL_Amount__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>Insert Opportunity Created Date as the date in the Deal Registration Approved Date field</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>SNWL Deal Reg Expiration Date</fullName>
+        <actions>
+            <name>Update_SNWL_Deal_Reg_Expiration_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.SNWL_Amount__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>Insert Opportunity Created Date + 90 days into the Deal Registration Expiration Date field</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Set BQ Date</fullName>
+        <actions>
+            <name>Set_BQ_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>02 - Business Qualification</value>
+        </criteriaItems>
+        <description>Set date/time opportunity set to Business Qualification</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Set Close Date</fullName>
+        <actions>
+            <name>Set_Close_Date_Plus_7_Months</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.Created_from_Lead__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Set Close Date if Lost%2FCancelled</fullName>
+        <actions>
+            <name>Set_Close_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>DSG440147 - Update &apos;Close Date&apos; to today&apos;s date when the Opportunity stage is changed to either &quot;09 - Closed Lost&quot;, or &quot;10 - Cancelled&quot;, and stage was not previously set to one of those values. and has not been flagged as Rebilled</description>
+        <formula>AND(   OR(     ISPICKVAL(StageName,&quot;09 - Closed Lost&quot;),     ISPICKVAL(StageName,&quot;10 - Cancelled&quot;)   ),   NOT(     OR(       ISPICKVAL(PRIORVALUE(StageName),&quot;09 - Closed Lost&quot;),       ISPICKVAL(PRIORVALUE(StageName),&quot;10 - Cancelled&quot;)     )   ),   Rebilled__c &lt;&gt; true )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Set Dell Order Mgmt System Date</fullName>
+        <actions>
+            <name>Set_Dell_Order_Mgmt_System_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.Dell_Order_Mgmt_System__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>Set date/time Dell Order Mgmt System opportunity set to True</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>UpdateOpptyAmt</fullName>
+        <actions>
+            <name>UpdateOpptyAmt</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Update custom oppty amount field on opportunity for the deal reg oppty</description>
+        <formula>AND(rvpe__IsDealRegistration__c==TRUE,OR(Opty_Amount__c==0.00,text(Opty_Amount__c)==&quot;&quot;) )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>XANT Opportunity Created</fullName>
+        <actions>
+            <name>XANT_Opportunity_Created</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.Amount</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.CreatedDate</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>For Playbooks Leaderboards - Gamification</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>dell Involvment</fullName>
+        <actions>
+            <name>Set_Dell_Involved</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Opportunity.SF_18_Digit_Id__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>rvee__Assigned to Partner</fullName>
+        <actions>
+            <name>rvee__AssignedToPartnerModified</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>rvee__AssignedToPartnerPending</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>rvee__AssignedToPartnerTimestamp</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>(rvpe__IsDealRegistration__c == false) &amp;&amp; (ISNEW() || ISCHANGED(rvpe__RVMember__c)) &amp;&amp; (rvpe__RVMember__c != null)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>rvee__Deal Registration Approved</fullName>
+        <actions>
+            <name>Deal_Registration_Approved</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>true</active>
+        <formula>(rvpe__IsDealRegistration__c == true)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>rvee__Notify RV Member</fullName>
+        <actions>
+            <name>rvee__NotifyRVMemberReset</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Notify_Partner_Outbound</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>true</active>
+        <formula>(rvpe__NotifyRVMember__c == true)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <tasks>
+        <fullName>Customer_Accepted_Seed</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>a.      Ensure they downloaded &amp; installed the SW (if not, why)
+b.      Ensure they are maximizing the benefit
+c.      Want to provide a Quote, so they understand the benefit of what we are giving
+d.      Should involve a customer visit if possible</description>
+        <dueDateOffset>30</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>Customer Accepted Seed</subject>
+    </tasks>
+    <tasks>
+        <fullName>Deal_Registration_Approved</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>1</dueDateOffset>
+        <notifyAssignee>true</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>Deal Registration Approved</subject>
+    </tasks>
+    <tasks>
+        <fullName>Deal_Registration_Rejected</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>1</dueDateOffset>
+        <notifyAssignee>true</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>Deal Registration Rejected</subject>
+    </tasks>
+    <tasks>
+        <fullName>Renewal_75_Day_Task</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>-75</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <offsetFromField>Opportunity.CloseDate</offsetFromField>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>Renewal 75 Day Task</subject>
+    </tasks>
+    <tasks>
+        <fullName>Renewal_Due_Day_Task</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>-1</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <offsetFromField>Opportunity.CloseDate</offsetFromField>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>Renewal Due Day Task</subject>
+    </tasks>
+    <tasks>
+        <fullName>Seed_Product_Heavy_Sales_Follow_Up</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>a. This follow up should make sure they are enjoying the software/ maximizing benefit
+ b. We should provide a discount and ask them to make a purchase 
+c. More of a Deal focused call</description>
+        <dueDateOffset>90</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>Seed Product - Heavy Sales Follow Up</subject>
+    </tasks>
+</Workflow>

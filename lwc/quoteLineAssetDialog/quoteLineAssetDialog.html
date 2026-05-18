@@ -1,0 +1,34 @@
+<template>
+    
+    <template if:true={visible}>
+
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                
+                <header class="slds-modal__header">
+                    <lightning-button-icon icon-name="utility:close" onclick={close} alternative-text="close" variant="bare-inverse" class="slds-modal__close"></lightning-button-icon>
+                    
+                    <h1 id="id-of-modalheader-h1" class="slds-text-heading_medium">Select Asset</h1>
+                    <p class="slds-m-top_x-small">QuoteLine: {quoteline.Name}</p>
+                </header>
+
+                <div class="slds-modal__content slds-grid slds-nowrap" id="modal-content-id-1">
+
+                    <c-quote-line-asset-selector quote-id={quoteId}
+                        account-id={accountId}
+                        quote-line-id={quoteLineId}
+                        product-id={productId}
+                        onselected={handleSelected}></c-quote-line-asset-selector>
+                </div>
+
+
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" title="Cancel" onclick={close}></lightning-button>
+                    <lightning-button variant="brand" label="OK" title="OK" onclick={ok}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

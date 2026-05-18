@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Book_Exception__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>When an order is created and an exception is detected, this field will be checked. This is used an a validation rule to prevent the auto book field from being checked in this scenario.</description>
+    <label>Auto Book Exception</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

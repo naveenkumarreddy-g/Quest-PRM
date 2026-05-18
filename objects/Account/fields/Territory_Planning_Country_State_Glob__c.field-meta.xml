@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Territory_Planning_Country_State_Glob__c</fullName>
+    <description>If we have an associated Global Ultimate D&amp;B Account, return the Global Ultimate Account&apos;s Primary Address detail else return the Account&apos;s Billing Address detail.  The State is prefixed with the country&apos;s 3-digit ISO code where appropriate.</description>
+    <externalId>false</externalId>
+    <formula>CASE( Territory_Planning_Country_Global__c, &quot;Australia&quot;, &quot;AUS_&quot;, &quot;Canada&quot;, &quot;CAN_&quot;, &quot;China&quot;, &quot;CHN_&quot;, &quot;India&quot;, &quot;IND_&quot;, &quot;United States&quot;, &quot;USA_&quot;, &quot;&quot;)
+&amp;
+IF( Territory_Planning_Country_Global__c = &quot;Canada&quot; &amp;&amp; CONTAINS(LOWER(Territory_Planning_State_Global__c), &quot;yukon&quot;), &quot;Yukon&quot;, Territory_Planning_State_Global__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>If we have an associated Global Ultimate D&amp;B Account, return the Global Ultimate Account&apos;s Primary Address detail else return the Account&apos;s Billing Address detail.  The State is prefixed with the country&apos;s 3-digit ISO code where appropriate.</inlineHelpText>
+    <label>Territory Planning Country State (Glob.)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

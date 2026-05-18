@@ -1,0 +1,39 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "8c1c58da-a9d3-42b2-afd2-f1eee1c60fb9",
+  "label" : "Skill  Certification Related List",
+  "regions" : [ {
+    "id" : "feeb07c0-5c10-4707-b4fe-dc1887ddafa3",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "89742069-3912-42d8-b706-0a9974c2bd33",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "46c356f2-bf2f-4c2a-9ffe-2a09356393dc",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "e1381a90-21aa-4643-a90c-d955c53d9261",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-aK2"
+}

@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campaign</fullName>
+    <active>true</active>
+    <description>Default Campaign RecordType</description>
+    <label>Campaign</label>
+    <picklistValues>
+        <picklist>CBO_Segment__c</picklist>
+        <values>
+            <fullName>CSB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consumer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multiple Segments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relationship Business</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Small Business</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Channel__c</picklist>
+        <values>
+            <fullName>Backlink</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Lead Import</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Website Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>External Online Advertising</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Online Advertising</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Referrer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Online Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Organic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Organic Search</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PPC Search</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Print Advertising</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Prospect List Upload</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Media %2F PR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UNSPECIFIED</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>GTM__c</picklist>
+        <values>
+            <fullName>CBO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Channel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Online</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Program__c</picklist>
+        <values>
+            <fullName>CSES_Programs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Channel_Programs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Common_Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contractor_Headcount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer_Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Infrastructure_Spend</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other_Programs</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RTM__c</picklist>
+        <values>
+            <fullName>CSES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Channel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Channel Marketing Through</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Channel Marketing To</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>eCommerce</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Aborted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Planned</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Executed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moved Out</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Hold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Planning</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Team__c</picklist>
+        <values>
+            <fullName>Advertising</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Marketing APJ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Marketing EMEA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Marketing NAM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Marketing Public Sector</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internet Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MOps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Marketing APJ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Marketing EMEA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Marketing NAM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Search Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UNSPECIFIED</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Backlink</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Lead Import</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Website Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>External Online Advertising</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Online Advertising</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Referrer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Online Events</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Organic Search</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PPC Search</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Print Advertising</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Relations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Prospect List Upload</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Teleprospecting</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

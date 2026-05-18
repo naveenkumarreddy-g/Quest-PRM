@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Solution_Area__c</fullName>
+    <description>Solution Area from Siebel Product Hierarchy sync. Added for DSG279871</description>
+    <label>Solution Area</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Business_Unit__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>Solution_Area</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Identity and Security Management</controllingFieldValue>
+            <valueName>One Identity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Identity and Security Management</controllingFieldValue>
+            <valueName>OneLogin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Management</controllingFieldValue>
+            <valueName>Database Management</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Management</controllingFieldValue>
+            <valueName>Data Intelligence</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Management</controllingFieldValue>
+            <valueName>erwin</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Management</controllingFieldValue>
+            <valueName>Performance Monitoring</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Management</controllingFieldValue>
+            <valueName>Statistica</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Management</controllingFieldValue>
+            <valueName>StatSoft</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NON-DSG</controllingFieldValue>
+            <valueName>EUC - vWorkspace</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Platform Management</controllingFieldValue>
+            <valueName>Management</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Platform Management</controllingFieldValue>
+            <valueName>Migration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Platform Management</controllingFieldValue>
+            <valueName>Security</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Data Protection</controllingFieldValue>
+            <valueName>Data Protection</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unified Endpoint Management</controllingFieldValue>
+            <valueName>Unified Endpoint Management</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

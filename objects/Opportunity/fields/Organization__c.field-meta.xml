@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Organization__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(LEFT( Owner.UserRole.Name,3 ) = &quot;SIM&quot;, &quot;SIM&quot;, 
+IF(LEFT( Owner.UserRole.Name,3 ) = &quot;SWL&quot;, &quot;SWL&quot;, 
+IF(LEFT( Owner.UserRole.Name,3 ) = &quot;STS&quot;, &quot;STS&quot;, 
+IF(LEFT( Owner.UserRole.Name,3 ) = &quot;IAM&quot;, &quot;IAM&quot;,&quot;No Org&quot;))))</formula>
+    <label>Organization</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

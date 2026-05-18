@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>FOR SANDBOX USE ONLY
+Used to quickly give sandbox testers access to SOPS level of CPQ Access</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sandbox CPQ Testing</label>
+    <permissionSets>CPQUser</permissionSets>
+    <permissionSets>Order_Management</permissionSets>
+    <permissionSets>Quote_Admin</permissionSets>
+    <permissionSets>Quote_Management_New</permissionSets>
+    <permissionSets>Quote_User</permissionSets>
+    <permissionSets>echosign_dev1__Adobe_Sign_User</permissionSets>
+    <permissionSets>sbaa__AdvancedApprovalsUser</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

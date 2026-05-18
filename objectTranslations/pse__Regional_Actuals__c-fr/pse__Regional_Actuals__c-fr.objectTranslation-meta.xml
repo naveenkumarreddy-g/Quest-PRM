@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Statistiques réelles régionales</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Statistiques réelles régionales</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Regional Actuals Layout</layout>
+        <sections>
+            <label>Chiffres réels</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>Arriéré</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Information</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Informations système</label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label>Temps réels</label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Région réel pour</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- A Regional Actuals record must have the same currency as its parent Region. --></errorMessage>
+        <name>pse__Regional_Actuals_Currency_Mismatch</name>
+    </validationRules>
+</CustomObjectTranslation>

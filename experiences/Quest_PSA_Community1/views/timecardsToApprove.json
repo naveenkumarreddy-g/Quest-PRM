@@ -1,0 +1,75 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "eae9935a-326a-4fcf-a71d-bf45529e02e8",
+  "label" : "Timecards to Approve",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "cf8be044-97f4-4320-9556-95fe829758eb",
+          "columns" : [ {
+            "UUID" : "8a3f916e-4243-4fa2-aa64-5f2f9720aa8e",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "cf8be044-97f4-4320-9556-95fe829758eb",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "allowReassign" : false,
+            "fieldSetApiName" : "",
+            "gridHeight" : 400,
+            "requestChunkSize" : 400,
+            "sObjectApiName" : "pse__Timecard_Header__c",
+            "title" : ""
+          },
+          "componentName" : "pse:ma_massApproval",
+          "id" : "f72e7dc4-0444-48af-9c1c-1420122c9fa7",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "8a3f916e-4243-4fa2-aa64-5f2f9720aa8e",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "9ec4f299-127e-4912-a113-f30845f88177",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Timecards to Approve"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "ad2220c5-d86e-431d-a6ea-9c9beadfd546",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b36d8446-776b-432c-9ce0-caefa65c2ed8",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-timecards-to-approve"
+}

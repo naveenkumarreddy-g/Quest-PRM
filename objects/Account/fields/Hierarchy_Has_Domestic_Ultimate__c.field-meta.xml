@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hierarchy_Has_Domestic_Ultimate__c</fullName>
+    <description>If D&amp;B Company record is linked and it shows a Domestic Ultimate DUNS Number then flag is true</description>
+    <formula>DNBConnect__D_B_Connect_Company_Profile__c != null &amp;&amp;
+DNBConnect__D_B_Connect_Company_Profile__r.DU_duns__c  != null &amp;&amp;
+DNBConnect__D_B_Connect_Company_Profile__r.DU_duns__c != &apos;&apos;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Hierarchy Has Domestic Ultimate</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

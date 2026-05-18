@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Comp_Type__c</fullName>
+    <description>Add Sales Comp Type per line based on product.
+1. Per Invoice
+2. Lump Sum: Total Contract Value</description>
+    <label>Sales Comp Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Per Invoice</fullName>
+                <default>false</default>
+                <label>Per Invoice</label>
+            </value>
+            <value>
+                <fullName>Lump Sum</fullName>
+                <default>true</default>
+                <label>Lump Sum</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

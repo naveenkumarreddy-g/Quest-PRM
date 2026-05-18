@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AssignLineItems</fullName>
+    <availability>online</availability>
+    <description>Assign product lineitems associated with attached lead.</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Assign LineItems</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/apex.js&quot;)} 
+
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;; 
+
+alert(&apos;Assigning product lineitems. . .&apos;); 
+var message = sforce.apex.execute(&quot;WSProductLineAssignment&quot;,&quot;AssignLineItems&quot;, {leadId:&quot;{!Lead.Id}&quot;}); 
+if(message != &apos;SUCCESS&apos;) 
+{ 
+alert(message); 
+}else{ 
+alert(&apos;Product lineitems have been assigned. Reloading...&apos;); 
+location.reload(); 
+}</url>
+</WebLink>

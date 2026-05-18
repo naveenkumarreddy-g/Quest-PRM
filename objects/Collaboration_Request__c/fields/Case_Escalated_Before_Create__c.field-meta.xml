@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Escalated_Before_Create__c</fullName>
+    <description>If Type = R&amp;D &amp; case escalated date is not null and case escalated date &gt; CR&apos;s created date, true else false.</description>
+    <formula>IF( ISPICKVAL( Type__c , &quot;R&amp;D&quot;) &amp;&amp;
+    NOT( ISNULL( Case__r.Escalated_Date__c )) &amp;&amp; 
+    Case__r.Escalated_Date__c &lt; CreatedDate, 
+True,
+False)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Case Escalated Before Create</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

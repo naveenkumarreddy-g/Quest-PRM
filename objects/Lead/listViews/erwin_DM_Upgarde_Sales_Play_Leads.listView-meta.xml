@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>erwin_DM_Upgarde_Sales_Play_Leads</fullName>
+    <columns>LEAD.COMPANY</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.TITLE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>Country_Name__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Asset_Code__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACTION_CADENCE</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Asset_Code__c</field>
+        <operation>equals</operation>
+        <value>FY2025_Q2_AMER_erwin_DM_Upgrade_SalesPlay_Taft_List</value>
+    </filters>
+    <label>erwin DM Upgrade Sales Play Leads</label>
+    <sharedTo>
+        <roleAndSubordinatesInternal>QST_IM_AMER_INSIDE_MGR</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_INSIDE_REP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_CENTRAL_MGR</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_CENTRAL_REP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_EAST_MGR</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_EAST_REP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_FLD_MGR</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_NAMED_MGR</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_NAMED_REP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_REP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_WEST_MGR</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_WEST_REP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NA_MGR</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

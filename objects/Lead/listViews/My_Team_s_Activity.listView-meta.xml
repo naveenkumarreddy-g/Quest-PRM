@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Team_s_Activity</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.UNREAD</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>ACTION_CADENCE_STATE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>LAST_EVENT_DATE</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>ACTION_CADENCE_ASSIGNEE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Lead_Owner_ID__c</field>
+        <operation>equals</operation>
+        <value>Krystyna Wyzga,Daniel Modisapudi</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New,SAL</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>2/1/2024 12:00 AM</value>
+    </filters>
+    <label>My Team&apos;s Activity</label>
+    <sharedTo>
+        <role>QST_EMEA_TEEAM_ISR_MGR</role>
+    </sharedTo>
+</ListView>

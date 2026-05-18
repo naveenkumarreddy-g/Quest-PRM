@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Manual_Lead_Conversion</name>
+    </customPermissions>
+    <description>Allows users to use the standard lead conversion and bypass EDQ Qualification</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Manual Lead Conversion</label>
+</PermissionSet>

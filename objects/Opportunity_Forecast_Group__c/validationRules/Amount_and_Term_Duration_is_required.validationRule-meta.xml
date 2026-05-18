@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amount_and_Term_Duration_is_required</fullName>
+    <active>true</active>
+    <description>Amount and Subscription Term is required if its SaaS/Subscription SKU.
+CRMEHMT-178</description>
+    <errorConditionFormula>( ISNULL(Amount__c)  ||  ISNULL(Subscription_Term__c) )  &amp;&amp;  (TEXT(Product_Category__c)  = &apos;SAAS Software&apos;  ||  TEXT(Product_Category__c)  = &apos;OnPremise Subscription&apos;)</errorConditionFormula>
+    <errorMessage>Amount and Subscription Term is required for SaaS and Subscription Products.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Jap_Reps_Config</fullName>
+    <columns>Sales_Rep__c</columns>
+    <columns>User_Role__c</columns>
+    <columns>Rep_Manager__c</columns>
+    <columns>Rep_Location__c</columns>
+    <columns>Sales_Rep_Name__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Sales_Rep_Name__c</field>
+        <operation>contains</operation>
+        <value>Hiromi</value>
+    </filters>
+    <label>Active Jap Reps Config</label>
+    <language>en_US</language>
+</ListView>

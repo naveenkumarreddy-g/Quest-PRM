@@ -1,0 +1,16 @@
+<!--
+  @description       : 
+  @author            : Yurii Pinchuk
+  @group             : 
+  @last modified on  : 03-01-2021
+  @last modified by  : Yurii Pinchuk
+  Modifications Log 
+  Ver   Date         Author          Modification
+  1.0   03-01-2021   Yurii Pinchuk   Initial Version
+-->
+<apex:page standardController="Draft_Revenue_Events__c" 
+    recordSetVar="prestages" 
+    extensions="QSI_ConvertPrestageController" 
+    lightningStylesheets="true" 
+    action="{!runConvertToStageBatch}">
+</apex:page>

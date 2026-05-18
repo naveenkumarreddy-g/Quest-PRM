@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>customerservice_oneidentity_com</name>
+        <label>customerservice@oneidentity.com</label>
+        <locationX>578</locationX>
+        <locationY>1055</locationY>
+        <actionName>Case.SCP_Fail_Notification_VF_One_Identity</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Create_Email_Message_Clone_customerservice_oneidentity</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.SCP_Fail_Notification_VF_One_Identity</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>license_oneidentity_com</name>
+        <label>license@oneidentity.com</label>
+        <locationX>1106</locationX>
+        <locationY>1055</locationY>
+        <actionName>Case.SCP_Fail_Notification_VF_License_One_Identity</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Create_Email_Message_Clone_license_oneidentity_com</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.SCP_Fail_Notification_VF_License_One_Identity</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>license_quest_com</name>
+        <label>license@quest.com</label>
+        <locationX>1370</locationX>
+        <locationY>1055</locationY>
+        <actionName>Case.SCP_Fail_Notification_VF_License_Quest</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Create_Email_Message_Clone_license_quest_com</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.SCP_Fail_Notification_VF_License_Quest</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>noreply_quest_com</name>
+        <label>noreply@quest.com</label>
+        <locationX>50</locationX>
+        <locationY>839</locationY>
+        <actionName>Case.SCP_Fail_Notification_VF_noreply_quest_com</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Create_Email_Message_Clone_noereply_quest_com</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.SCP_Fail_Notification_VF_noreply_quest_com</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>support_oneidentity_com</name>
+        <label>support@oneidentity.com</label>
+        <locationX>1634</locationX>
+        <locationY>1055</locationY>
+        <actionName>Case.SCP_Fail_Notification_VF_Support_One_Identity</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Create_Email_Message_Clone_support_oneidentity_com</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.SCP_Fail_Notification_VF_Support_One_Identity</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>support_quest_com</name>
+        <label>support@quest.com</label>
+        <locationX>1898</locationX>
+        <locationY>1055</locationY>
+        <actionName>Case.SCP_Fail_Notification_VF</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Create_Email_Message_Clone_support_quest_com</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.SCP_Fail_Notification_VF</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>supportadmin_quest_com</name>
+        <label>supportadmin@quest.com</label>
+        <locationX>842</locationX>
+        <locationY>1055</locationY>
+        <actionName>Case.SCP_Fail_Notification_VF_Support_Admin</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Create_Email_Message_Clone_supportadmin_quest_com</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.SCP_Fail_Notification_VF_Support_Admin</nameSegment>
+    </actionCalls>
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Case_Owner_is_TSE_Queue</name>
+        <label>Case Owner is TSE Queue</label>
+        <locationX>644</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Created_by_Quest_Integration</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Owned by TSE Queue</defaultConnectorLabel>
+        <rules>
+            <name>Owned_by_TSE_Queue</name>
+            <conditionLogic>1 AND( 2 OR 3 OR 4 OR 5)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Owner:Group.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SCP_TSE_Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Hard_Fail_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hard Fail Contract</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Hard_Fail_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hard Fail No Contract</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Hard_Fail_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hard Fail Trial</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SCP_Hard_Fail_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hard Fail SPP</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_User_Id</targetReference>
+            </connector>
+            <label>Owned by TSE Queue</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Per claudia, the requirement is just origin = phone.  support admin is on the phone relaying to the customer that their maintenance has issues so they don&apos;t need an email stating the same.  and often it&apos;s premature because support admin is figuring out what the status of the customer&apos;s account truly is.  She also stated that entitlement check is only done on technical support cases so I&apos;m not sure why the &quot;other&quot; path is sending out alerts for all support case record types.  according to her if i&apos;m understanding correctly that would be unnecessary configuration.  discussed and i&apos;ll leave it though and put check before, and not limiting it to technical support.</description>
+        <name>Created_by_Quest_Integration</name>
+        <label>Created by?</label>
+        <locationX>644</locationX>
+        <locationY>731</locationY>
+        <defaultConnector>
+            <targetReference>Which_Case_Record_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Other</defaultConnectorLabel>
+        <rules>
+            <name>Quest_Integration</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CreatedBy.Full_Name__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Quest Integration</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>noreply_quest_com</targetReference>
+            </connector>
+            <label>Quest Integration</label>
+        </rules>
+        <rules>
+            <name>Support_Admin_Phone</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Origin</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Phone</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Support Admin (Phone)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>What_is_the_Support_Product_portfolio</name>
+        <label>What is the Support Product portfolio?</label>
+        <locationX>710</locationX>
+        <locationY>947</locationY>
+        <defaultConnector>
+            <targetReference>supportadmin_quest_com</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>One_Identity</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product_Business_Unit__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>One Identity</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>customerservice_oneidentity_com</targetReference>
+            </connector>
+            <label>One Identity</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>What_is_the_Support_Product_portfolio2</name>
+        <label>What is the Support Product portfolio?</label>
+        <locationX>1238</locationX>
+        <locationY>947</locationY>
+        <defaultConnector>
+            <targetReference>license_quest_com</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>One_Identity2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product_Business_Unit__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>One Identity</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>license_oneidentity_com</targetReference>
+            </connector>
+            <label>One Identity</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>What_is_the_Support_Product_portfolio3</name>
+        <label>What is the Support Product portfolio?</label>
+        <locationX>1766</locationX>
+        <locationY>947</locationY>
+        <defaultConnector>
+            <targetReference>support_quest_com</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>One_Identity3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product_Business_Unit__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>One Identity</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>support_oneidentity_com</targetReference>
+            </connector>
+            <label>One Identity</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Which_Case_Record_Type</name>
+        <label>Which Case Record Type?</label>
+        <locationX>1238</locationX>
+        <locationY>839</locationY>
+        <defaultConnector>
+            <targetReference>What_is_the_Support_Product_portfolio3</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Support_Admin</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SCP_Support_Admin</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>What_is_the_Support_Product_portfolio</targetReference>
+            </connector>
+            <label>Support Admin</label>
+        </rules>
+        <rules>
+            <name>Licensing</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SCP_Licensing</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>What_is_the_Support_Product_portfolio2</targetReference>
+            </connector>
+            <label>Licensing</label>
+        </rules>
+    </decisions>
+    <description>When the Hard Fail Type value changes, send email notification to Contact on the case depending on the Hard Fail Type value</description>
+    <environments>Default</environments>
+    <interviewLabel>SCP - Case - Entitlement Hard Fail {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCP - Case - Entitlement Fail</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_User_Id</name>
+        <label>Get User Id</label>
+        <locationX>512</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Case_Owner_to_Quest_Integration</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Quest Integration</stringValue>
+            </value>
+        </filters>
+        <object>User</object>
+        <outputAssignments>
+            <assignToReference>UserId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Case_Owner_to_Quest_Integration</name>
+        <label>Update Case Owner to Quest Integration</label>
+        <locationX>512</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Created_by_Quest_Integration</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>UserId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>518</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Case_Owner_is_TSE_Queue</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>SCP_Hard_Fail_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Soft Fail Contract</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_Hard_Fail_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Hard Fail Contract</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_Hard_Fail_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Hard Fail No Contract</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_Hard_Fail_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Hard Fail SPP</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_Hard_Fail_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Trial</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_Hard_Fail_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Hard Fail Trial</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_Hard_Fail_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Business Critical Exception</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Create_Email_Message_Clone_customerservice_oneidentity</name>
+        <label>Create Email Message Clone - customerservice@oneidentity.com</label>
+        <locationX>578</locationX>
+        <locationY>1163</locationY>
+        <flowName>SCP_Email_Message_Create_Email_Clone</flowName>
+        <inputAssignments>
+            <name>CaseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Body</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Subject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>FromAddress</name>
+            <value>
+                <stringValue>customerservice@oneidentity.com</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>ToAddress</name>
+            <value>
+                <elementReference>$Record.ContactEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Create_Email_Message_Clone_license_oneidentity_com</name>
+        <label>Create Email Message Clone - license@oneidentity.com</label>
+        <locationX>1106</locationX>
+        <locationY>1163</locationY>
+        <flowName>SCP_Email_Message_Create_Email_Clone</flowName>
+        <inputAssignments>
+            <name>CaseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Body</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Subject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>FromAddress</name>
+            <value>
+                <stringValue>license@oneidentity.com</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>ToAddress</name>
+            <value>
+                <elementReference>$Record.ContactEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Create_Email_Message_Clone_license_quest_com</name>
+        <label>Create Email Message Clone - license@quest.com</label>
+        <locationX>1370</locationX>
+        <locationY>1163</locationY>
+        <flowName>SCP_Email_Message_Create_Email_Clone</flowName>
+        <inputAssignments>
+            <name>CaseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Body</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Subject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>FromAddress</name>
+            <value>
+                <stringValue>license@quest.com</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>ToAddress</name>
+            <value>
+                <elementReference>$Record.ContactEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Create_Email_Message_Clone_noereply_quest_com</name>
+        <label>Create Email Message Clone - noereply@quest.com</label>
+        <locationX>50</locationX>
+        <locationY>947</locationY>
+        <flowName>SCP_Email_Message_Create_Email_Clone</flowName>
+        <inputAssignments>
+            <name>CaseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Body</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Subject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>FromAddress</name>
+            <value>
+                <stringValue>noereply@quest.com</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>ToAddress</name>
+            <value>
+                <elementReference>$Record.ContactEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Create_Email_Message_Clone_support_oneidentity_com</name>
+        <label>Create Email Message Clone - support@oneidentity.com</label>
+        <locationX>1634</locationX>
+        <locationY>1163</locationY>
+        <flowName>SCP_Email_Message_Create_Email_Clone</flowName>
+        <inputAssignments>
+            <name>CaseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Body</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Subject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>FromAddress</name>
+            <value>
+                <stringValue>support@oneidentity.com</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>ToAddress</name>
+            <value>
+                <elementReference>$Record.ContactEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Create_Email_Message_Clone_support_quest_com</name>
+        <label>Create Email Message Clone - support@quest.com</label>
+        <locationX>1898</locationX>
+        <locationY>1163</locationY>
+        <flowName>SCP_Email_Message_Create_Email_Clone</flowName>
+        <inputAssignments>
+            <name>CaseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Body</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Subject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>FromAddress</name>
+            <value>
+                <stringValue>support@quest.com</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>ToAddress</name>
+            <value>
+                <elementReference>$Record.ContactEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Create_Email_Message_Clone_supportadmin_quest_com</name>
+        <label>Create Email Message Clone - supportadmin@quest.com</label>
+        <locationX>842</locationX>
+        <locationY>1163</locationY>
+        <flowName>SCP_Email_Message_Create_Email_Clone</flowName>
+        <inputAssignments>
+            <name>CaseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Body</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Email_Subject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>FromAddress</name>
+            <value>
+                <stringValue>supportadmin@quest.com</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>ToAddress</name>
+            <value>
+                <elementReference>$Record.ContactEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <textTemplates>
+        <name>Email_Body</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; font-family: sans-serif; color: rgb(23, 43, 77);&quot;&gt;An automated email message was sent to the customer in the following language:&amp;nbsp;{!$Record.Contact.SCP_Preferred_Language__c}.&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Email_Subject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>{!$Label.SCP_Email_Fail_Notification_Subject}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>HardFailContractBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>We’re sorry but we cannot process your request for support at this time.
+Our records indicate that your Support Maintenance contract for {!$Record.SCP_Support_Product__r.Name} has expired.
+Please contact Support Renewals to renew your support. For your local Support Renewals email address, phone number and local hours of operation, please Contact Support Renewals
+NOTE: If this is a Severity Level 1 issue, please contact support via telephone. For local hours of operation view contact numbers. For an explanation of our Severity Levels see the Global Support Guide
+Thank you,
+One Identity | Quest</text>
+    </textTemplates>
+    <textTemplates>
+        <name>HardFailContractSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Support Maintenance Contract is Expired</text>
+    </textTemplates>
+    <textTemplates>
+        <name>HardFaillSPPSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Support Provided by Partner</text>
+    </textTemplates>
+    <textTemplates>
+        <name>HardFailNoContractBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Thank you for contacting Quest | One Identity
+
+We were unable to find a reference to an open case in your email. To update an open case, please include a reference to your case number in the subject of your email in the following format:
+
+Case Number: 1234567
+
+If you would like to open a new case, you can do so on the Support Portal at
+https://support.quest.com/create-service-request
+
+Please note: If this is a Severity Level 1 issue please contact Software Support via telephone. For local hours of operation and contact numbers view the contact page at
+https://support.quest.com/essentials/contact-technical-support
+
+
+Thank you,
+
+
+Quest | One Identity</text>
+    </textTemplates>
+    <textTemplates>
+        <name>HardFailSPPBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>We are sorry but we cannot process a case for you at this time.
+
+Our records indicate that you purchased {!$Record.SCP_Support_Product__r.Name} through a Support Providing Partner. Please contact your partner for technical assistance.
+
+If you believe you have received this in error, please contact a Support Administrator at supportadmin@quest.com. For local hours of operation and contact numbers view Contact Support.
+
+
+Thank you,
+One Identity | Quest</text>
+    </textTemplates>
+    <textTemplates>
+        <name>SoftFailNoContract</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Support Maintenance Contract is Expired</text>
+    </textTemplates>
+    <textTemplates>
+        <name>SoftFailNoContractBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Your request for {!$Record.SCP_Support_Product__r.Name} will be processed.
+
+The following message is advisory only and will not prevent the processing of your request:
+
+Our records indicate the support maintenance contract for {!$Record.SCP_Support_Product__c} has expired.
+
+Please contact Support Renewals and they can help you to renew your support.
+
+For your local Support Renewals email address, phone number and local hours of operation, please view https://support.quest.com/essentials/contact-support-renewals.
+
+
+NOTE: If this is a Severity Level 1 issue, please contact support via telephone. For local hours of operation and contact numbers view https://support.quest.com/essentials/contact-support-renewals.
+
+For an explanation of our Severity Levels see our Global Support Guide
+
+
+Thank you,
+One Identity | Quest</text>
+    </textTemplates>
+    <variables>
+        <name>UserId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

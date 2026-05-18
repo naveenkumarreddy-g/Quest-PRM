@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Person</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Persons</value>
+    </caseValues>
+    <layouts>
+        <layout>Person Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- A Person record already exists for this user. Please update the existing user or select a different user --></errorMessage>
+        <name>Duplicate_Person</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This user must have a manager associated --></errorMessage>
+        <name>Manager_Required_Unless_VP</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Team Lead must have same Manager as User --></errorMessage>
+        <name>Team_Lead_must_have_same_Manager_as_User</name>
+    </validationRules>
+</CustomObjectTranslation>

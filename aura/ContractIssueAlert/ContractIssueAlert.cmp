@@ -1,0 +1,23 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId">
+
+    <aura:attribute name="record" type="Object"/>
+    <aura:attribute name="contractData" type="Object"/>
+    <aura:attribute name="recordError" type="String"/>
+
+    <force:recordData aura:id="recordLoader"
+      fields="Id,Issues__c,Has_Issues__c"
+      recordId="{!v.recordId}"
+      targetFields="{!v.contractData}"
+      targetError="{!v.recordError}"
+      recordUpdated="{!c.handleRecordUpdated}"
+      />
+
+    <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+        
+
+        <lightning:icon iconName="utility:warning" alternativeText="Warning!" title="Warning!" size="x-small" />
+
+        <h2>This contract has been flagged with validation issues: {!v.contractData.Issues__c}</h2>
+        
+    </div>
+</aura:component>

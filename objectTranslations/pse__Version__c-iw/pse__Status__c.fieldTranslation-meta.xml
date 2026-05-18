@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>סטטוס הגרסה. כאשר הסטטוס הוא עיבוד, הדבר מצביע על כך שתהליכים משנים את הגירסה. כאשר הסטטוס הושלם, נתוני הגרסא קבועים ומוכנים לשימוש בהשוואה.</help>
+    <label><!-- Status --></label>
+    <name>pse__Status__c</name>
+    <picklistValues>
+        <masterLabel>Deleting</masterLabel>
+        <translation>מוחק</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Error</masterLabel>
+        <translation>שגיאה</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>New</masterLabel>
+        <translation>חדש</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processing</masterLabel>
+        <translation>מעבד</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ready</masterLabel>
+        <translation>מוכנים</translation>
+    </picklistValues>
+</CustomFieldTranslation>

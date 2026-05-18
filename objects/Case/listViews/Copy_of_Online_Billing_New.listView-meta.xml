@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_Online_Billing_New</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>FLAGS__CaseFlag__c</columns>
+    <columns>CASES.EMAIL</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New,In Progress,Awaiting Internal Response,Awaiting External Response</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>equals</operation>
+        <value>Duane Williams,Rey Guiterrez,Vanezza Ellis,Tamara Palacios,Abigail Jimenez,Diana Calles,Laura Garcia</value>
+    </filters>
+    <filters>
+        <field>CASES.EMAIL</field>
+        <operation>notEqual</operation>
+        <value>network_accounts@ansmtp.ariba.com,queryinvoice@angloamerican.com</value>
+    </filters>
+    <label>Online Billing In Progress</label>
+</ListView>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Indica se il tipo di problema con cui l’attività di progetto verrà creata come in Jira è un problema standard o un tipo di problema relativo all’attività secondaria. Dopo aver selezionato un valore, è necessario selezionare un tipo di problema Jira.</help>
+    <label><!-- Jira Issue Type Category --></label>
+    <name>pse__Jira_Issue_Type_Category__c</name>
+    <picklistValues>
+        <masterLabel>Standard Issue Type</masterLabel>
+        <translation>Tipo di problema standard</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sub-Task Issue Type</masterLabel>
+        <translation>Tipo di problema relativo all’attività secondaria</translation>
+    </picklistValues>
+</CustomFieldTranslation>

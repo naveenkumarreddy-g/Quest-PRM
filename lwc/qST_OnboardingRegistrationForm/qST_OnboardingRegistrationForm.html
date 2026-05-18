@@ -1,0 +1,379 @@
+<template>
+    <div class="quest-page">
+
+        <div class="back-button-wrapper">
+            <button class="back-btn" onclick={handleBackNavigation}>
+                ← Back
+            </button>
+        </div>
+
+        <h1 class="page-title">Complete your Registration</h1>
+
+        <p class="page-subtitle">
+            Please complete the company, and contact details to submit your application.
+        </p>
+
+        <div class="progress-card">
+            <div class="progress-label">
+                <span>Application Progress</span>
+                <span>{progressText}</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" style={progressStyle}></div>
+            </div>
+        </div>
+
+        <!-- Section 2: Company Information -->
+        <div class={section2Class}>
+            <div class="section-header" onclick={toggleSection2}>
+                <div class={section2DotClass}></div>
+
+                <div class="section-htext">
+                    <span class="section-name">Company Information</span>
+                    <span class="section-meta">Company and business details</span>
+                </div>
+
+                <span class={section2BadgeClass}>{section2StatusText}</span>
+                <span class={section2ChevronClass}>▼</span>
+            </div>
+
+            <template lwc:if={section2Open}>
+                <div class="section-body">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label class="form-label">Company Name <span class="req">*</span></label>
+                            <input class="form-input"
+                                   type="text"
+                                   data-field="companyName"
+                                   value={formData.companyName}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Account Website</label>
+                            <input class="form-input"
+                                   type="url"
+                                   data-field="accountWebsite"
+                                   value={formData.accountWebsite}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Account Phone</label>
+                            <input class="form-input"
+                                   type="tel"
+                                   data-field="accountPhone"
+                                   value={formData.accountPhone}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Account Fax</label>
+                            <input class="form-input"
+                                   type="tel"
+                                   data-field="accountFax"
+                                   value={formData.accountFax}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Annual Revenue</label>
+                            <input class="form-input"
+                                   type="number"
+                                   data-field="annualRevenue"
+                                   value={formData.annualRevenue}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">No. of Employees</label>
+                            <input class="form-input"
+                                   type="number"
+                                   data-field="numberOfEmployees"
+                                   value={formData.numberOfEmployees}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Is Distributor?</label>
+                            <select class="form-select"
+                                    data-field="isDistributor"
+                                    onchange={handleIsDistributorChange}
+                                    value={formData.isDistributor}>
+                                <option value="">-- Select --</option>
+                                <template for:each={yesNoOptions} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <template lwc:if={showPreferredDistributor}>
+                            <div class="form-group">
+                                <label class="form-label">Preferred Distributor</label>
+                                <input class="form-input"
+                                       type="text"
+                                       data-field="preferredDistributor"
+                                       value={formData.preferredDistributor}
+                                       oninput={handleInput} />
+                            </div>
+                        </template>
+
+                        <div class="form-group">
+                            <label class="form-label">Solution Area of Interest <span class="req">*</span></label>
+
+                            <div class="multi-select">
+                                <button type="button"
+                                        class="multi-select-btn"
+                                        onclick={toggleSolutionDropdown}>
+                                    <span>{solutionAreaPlaceholder}</span>
+                                    <span class={solutionChevronClass}>▼</span>
+                                </button>
+
+                                <template lwc:if={solutionDropdownOpen}>
+                                    <div class="multi-select-menu">
+                                        <template for:each={solutionAreaOptions} for:item="opt">
+                                            <label key={opt.value} class="multi-option">
+                                                <input type="checkbox"
+                                                       value={opt.value}
+                                                       checked={opt.checked}
+                                                       onchange={handleSolutionChange} />
+                                                <span>{opt.label}</span>
+                                            </label>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Motion of Interest</label>
+
+                            <div class="multi-select">
+                                <button type="button"
+                                        class="multi-select-btn"
+                                        onclick={toggleMotionDropdown}>
+                                    <span>{motionOfInterestPlaceholder}</span>
+                                    <span class={motionChevronClass}>▼</span>
+                                </button>
+
+                                <template lwc:if={motionDropdownOpen}>
+                                    <div class="multi-select-menu">
+                                        <template for:each={motionOfInterestOptions} for:item="opt">
+                                            <label key={opt.value} class="multi-option">
+                                                <input type="checkbox"
+                                                       value={opt.value}
+                                                       checked={opt.checked}
+                                                       onchange={handleMotionChange} />
+                                                <span>{opt.label}</span>
+                                            </label>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Geo Served</label>
+
+                            <div class="multi-select">
+                                <button type="button"
+                                        class="multi-select-btn"
+                                        onclick={toggleGeoDropdown}>
+                                    <span>{geoServedPlaceholder}</span>
+                                    <span class={geoChevronClass}>▼</span>
+                                </button>
+
+                                <template lwc:if={geoDropdownOpen}>
+                                    <div class="multi-select-menu">
+                                        <template for:each={geoServedOptions} for:item="opt">
+                                            <label key={opt.value} class="multi-option">
+                                                <input type="checkbox"
+                                                       value={opt.value}
+                                                       checked={opt.checked}
+                                                       onchange={handleGeoChange} />
+                                                <span>{opt.label}</span>
+                                            </label>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">How did you hear about us?</label>
+                            <select class="form-select"
+                                    data-field="heardAboutUs"
+                                    onchange={handleInput}
+                                    value={formData.heardAboutUs}>
+                                <option value="">-- Select --</option>
+
+                                <template for:each={heardAboutUsOptions} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Section 3: Contact Information -->
+        <div class={section3Class}>
+            <div class="section-header" onclick={toggleSection3}>
+                <div class={section3DotClass}></div>
+
+                <div class="section-htext">
+                    <span class="section-name">Contact Information</span>
+                    <span class="section-meta">Primary contact details</span>
+                </div>
+
+                <span class={section3BadgeClass}>{section3StatusText}</span>
+                <span class={section3ChevronClass}>▼</span>
+            </div>
+
+            <template lwc:if={section3Open}>
+                <div class="section-body">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label class="form-label">Salutation</label>
+                            <select class="form-select"
+                                    data-field="salutation"
+                                    onchange={handleInput}
+                                    value={formData.salutation}>
+                                <option value="">-- Select --</option>
+
+                                <template for:each={salutationOptions} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">First Name <span class="req">*</span></label>
+                            <input class="form-input"
+                                   type="text"
+                                   data-field="firstName"
+                                   value={formData.firstName}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Last Name <span class="req">*</span></label>
+                            <input class="form-input"
+                                   type="text"
+                                   data-field="lastName"
+                                   value={formData.lastName}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="req">*</span></label>
+                            <input class="form-input readonly-input"
+                                   type="email"
+                                   data-field="email"
+                                   value={formData.email}
+                                   readonly
+                                   disabled />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Job Title</label>
+                            <input class="form-input"
+                                   type="text"
+                                   data-field="jobTitle"
+                                   value={formData.jobTitle}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Country</label>
+                            <select class="form-select"
+                                    data-field="country"
+                                    value={formData.countryId}
+                                    onchange={handleCountryChange}>
+                                <option value="">-- Select Country --</option>
+                                <template for:each={countries} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Street</label>
+                            <input class="form-input"
+                                   type="text"
+                                   data-field="street"
+                                   value={formData.street}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input class="form-input"
+                                   type="text"
+                                   data-field="city"
+                                   value={formData.city}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">State</label>
+                            <select class="form-select"
+                                    data-field="state"
+                                    value={formData.stateId}
+                                    disabled={isStateDisabled}
+                                    onchange={handleStateChange}>
+                                <option value="">-- Select State --</option>
+                                <template for:each={filteredStates} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Postal Code</label>
+                            <input class="form-input"
+                                   type="text"
+                                   data-field="postalCode"
+                                   value={formData.postalCode}
+                                   oninput={handleInput} />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input class="form-input"
+                                   type="tel"
+                                   data-field="phone"
+                                   value={formData.phone}
+                                   oninput={handleInput} />
+                        </div>
+
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="submit-bar">
+            <p class="submit-note">
+                Mandatory fields: Company Name, Solution Area of Interest, First Name, Last Name, and Email.
+            </p>
+
+            <button class="btn-primary"
+                    onclick={handleSubmit}
+                    disabled={isSubmitting}>
+                <template lwc:if={isSubmitting}>
+                    Submitting...
+                </template>
+
+                <template lwc:else>
+                    Submit Application →
+                </template>
+            </button>
+        </div>
+
+    </div>
+</template>

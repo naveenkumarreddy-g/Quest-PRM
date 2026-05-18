@@ -1,0 +1,29 @@
+<apex:page controller="AccountLookUpController" id="thePage" sidebar="false" showHeader="false">
+<apex:form id="theForm"> 
+   <body>
+     <apex:pageBlock id="theBlock">
+        <apex:pageBlockTable value="{!accList}" var="acc">
+            <apex:column headerValue="Account Name">
+                <apex:outputLink value="#" onclick="top.window.opener.lookupPick('thePage:theForm','thePage:theForm:theBlock:theSection:theItem2:Partner_lkid','thePage:theForm:theBlock:theSection:theItem2:Partner','','','{!acc.Name}','null',''),closeWindow()">
+                    {!acc.Name}
+                </apex:outputLink>
+            </apex:column>
+            <apex:column headerValue="Account Site"><apex:outputField value="{!acc.Site}"></apex:outputField></apex:column>
+            /* <apex:column headerValue="Type"><apex:outputField value="{!acc.Sales_Channel__c}"></apex:outputField></apex:column> */
+            <apex:column headerValue="Partner"><apex:outputField value="{!acc.Partner__c}"></apex:outputField></apex:column>
+            <apex:column headerValue="Competitor"><apex:outputField value="{!acc.Competitor__c}"></apex:outputField></apex:column>
+            <apex:column headerValue="Street"><apex:outputField value="{!acc.Street__c}"></apex:outputField></apex:column>
+            <apex:column headerValue="City"><apex:outputField value="{!acc.City__c}"></apex:outputField></apex:column>
+            <apex:column headerValue="State/Province"><apex:outputField value="{!acc.CountryState__c}"></apex:outputField></apex:column>
+            <apex:column headerValue="Country"><apex:outputField value="{!acc.Country__c}"></apex:outputField></apex:column>
+            <apex:column headerValue="SFDC Account ID"><apex:outputField value="{!acc.Id}"></apex:outputField></apex:column>
+       </apex:pageBlockTable>
+     </apex:pageBlock> 
+   </body>
+</apex:form>
+<script>
+function closeWindow(){
+    window.close();
+}
+</script>
+</apex:page>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OI_NAM_BDR_Team_Activity</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.UNREAD</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>ACTION_CADENCE_STATE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>LAST_EVENT_DATE</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>ACTION_CADENCE_ASSIGNEE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Lead_Owner_ID__c</field>
+        <operation>equals</operation>
+        <value>Collin Flagg,Collin Hoffmann,Gabriel Pullen,Hilary Fianko,John Baggott</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New,SAL</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>11/1/2024 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>notEqual</operation>
+        <value>Sales Prospecting List,SDR Outbound,Telemarketing,Telemarketing Leads,Tele-qualified - External,ZoomInfo</value>
+    </filters>
+    <label>OI NAM BDR Team Activity</label>
+</ListView>

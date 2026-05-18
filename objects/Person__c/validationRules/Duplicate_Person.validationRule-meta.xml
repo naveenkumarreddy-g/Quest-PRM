@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Duplicate_Person</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+$Profile.Name &lt;&gt; &quot;System Administrator&quot;,
+ISNEW(),
+Duplicate_Person__c
+)</errorConditionFormula>
+    <errorDisplayField>User__c</errorDisplayField>
+    <errorMessage>A Person record already exists for this user. Please update the existing user or select a different user</errorMessage>
+</ValidationRule>

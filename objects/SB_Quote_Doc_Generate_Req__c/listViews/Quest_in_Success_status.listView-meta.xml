@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_in_Success_status</fullName>
+    <columns>NAME</columns>
+    <columns>Quote__c</columns>
+    <columns>Quote_Document_Id__c</columns>
+    <columns>Language__c</columns>
+    <columns>Doc_Generator_Job_Status__c</columns>
+    <columns>Process_Date__c</columns>
+    <columns>Doc_Generator_Job_Id__c</columns>
+    <columns>Doc_Generator_Job_Message__c</columns>
+    <columns>Email_Sent__c</columns>
+    <columns>Emailed_To__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Doc_Generator_Job_Status__c</field>
+        <operation>equals</operation>
+        <value>SUCCESS</value>
+    </filters>
+    <label>Quest in Success status</label>
+</ListView>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Panier CC</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Paniers CC</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>CC Cart Layout</layout>
+        <sections>
+            <label>Montants</label>
+            <section>Amounts</section>
+        </sections>
+        <sections>
+            <label>Facturation</label>
+            <section>Billing</section>
+        </sections>
+        <sections>
+            <label>Informations sur l’acheteur</label>
+            <section>Buyer Info</section>
+        </sections>
+        <sections>
+            <label>Contact</label>
+            <section>Contact</section>
+        </sections>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Livraison</label>
+            <section>Shipping</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Numéro automatique de panier</nameFieldLabel>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- View_in_Storefront --></label>
+        <name>ccrz__View_in_Storefront</name>
+    </webLinks>
+</CustomObjectTranslation>

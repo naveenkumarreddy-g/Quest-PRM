@@ -1,0 +1,2938 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Account</baseObject>
+    <category>accounts</category>
+    <deployed>true</deployed>
+    <description>Report to pull Accounts with Assets that includes the related Contact&apos;s email address.</description>
+    <join>
+        <outerJoin>false</outerJoin>
+        <relationship>Assets</relationship>
+    </join>
+    <label>Accounts with Assets and Contact Email</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account ID</displayNameOverride>
+            <field>Id</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Account Name</displayNameOverride>
+            <field>Name</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Number</displayNameOverride>
+            <field>AccountNumber</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Owner</displayNameOverride>
+            <field>Owner</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Record Type</displayNameOverride>
+            <field>RecordType</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Site</displayNameOverride>
+            <field>Site</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Source</displayNameOverride>
+            <field>AccountSource</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Annual Revenue</displayNameOverride>
+            <field>AnnualRevenue</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Ad Code</displayNameOverride>
+            <field>Ad_Code__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Approval Date</displayNameOverride>
+            <field>Approval_Date__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Assignment Area Code</displayNameOverride>
+            <field>Assignment_Area_Code__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Main Address</displayNameOverride>
+            <field>BillingAddress</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>City 1</displayNameOverride>
+            <field>BillingCity</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Country 1</displayNameOverride>
+            <field>BillingCountry</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>State/Province 1</displayNameOverride>
+            <field>BillingState</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Street 1</displayNameOverride>
+            <field>BillingStreet</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Zip/Postal Code 1</displayNameOverride>
+            <field>BillingPostalCode</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>City</displayNameOverride>
+            <field>City__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Company Type</displayNameOverride>
+            <field>Company_Type__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>CompanyTypeText</displayNameOverride>
+            <field>CompanyTypeText__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Competitor</displayNameOverride>
+            <field>Competitor__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Country</displayNameOverride>
+            <field>Country__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>country desc</displayNameOverride>
+            <field>country_desc__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>CountryState</displayNameOverride>
+            <field>CountryState__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>CountryStateArea</displayNameOverride>
+            <field>CountryStateArea__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>CountryStateAreaName</displayNameOverride>
+            <field>CountryStateAreaName__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Creation Source</displayNameOverride>
+            <field>Creation_Source__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>DAI Last Updated</displayNameOverride>
+            <field>DAI_Last_Updated__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>DAI Updated By</displayNameOverride>
+            <field>DAI_Updated_By__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Data.com Key</displayNameOverride>
+            <field>Jigsaw</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Dell Affinity Id</displayNameOverride>
+            <field>Dell_Affinity_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Affinity Segment</displayNameOverride>
+            <field>Affinity_Segment__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Description</displayNameOverride>
+            <field>Description</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Industry Vertical Main Category</displayNameOverride>
+            <field>Industry_Vertical_Main_Category__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Ultimate Parent Flag</displayNameOverride>
+            <field>InSituCah__Ultimate_Parent_Flag__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Ultimate Parent</displayNameOverride>
+            <field>InSituCah__Ultimate_Parent__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Total Employees</displayNameOverride>
+            <field>Total_Employees__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B Domestic Ultimate DUNS</displayNameOverride>
+            <field>D_B_Domestic_Ultimate_DUNS__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B Domestic Ultimate Employee Override</displayNameOverride>
+            <field>D_B_Domestic_Ultimate_Employee_Override__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B Domestic Ultimate Employee Range</displayNameOverride>
+            <field>D_B_Domestic_Ultimate_Employee_Range__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B Domestic Ultimate Sales USD Override</displayNameOverride>
+            <field>D_B_Domestic_Ultimate_Sales_USD_Override__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B Domestic Ultimate Sales USD Range</displayNameOverride>
+            <field>D_B_Domestic_Ultimate_Sales_USD_Range__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Employees</displayNameOverride>
+            <field>NumberOfEmployees</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Employees Here</displayNameOverride>
+            <field>NumberOfEmployeesHere__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Exclude from territory assignment rules</displayNameOverride>
+            <field>IsExcludedFromRealign</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Fax</displayNameOverride>
+            <field>Fax</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Global Geographic Region</displayNameOverride>
+            <field>Global_Geographic_Region__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Host Name</displayNameOverride>
+            <field>Host_Name__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Industry</displayNameOverride>
+            <field>Industry</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Industry</displayNameOverride>
+            <field>Industry__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>IsOpenAddressPopup</displayNameOverride>
+            <field>IsOpenAddressPopup__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Activity</displayNameOverride>
+            <field>LastActivityDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>LeadSource</displayNameOverride>
+            <field>LeadSource__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Legacy AccountId</displayNameOverride>
+            <field>Legacy_AccountId__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Legacy Source</displayNameOverride>
+            <field>Legacy_Source__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Local Account Name</displayNameOverride>
+            <field>Local_Account_Name__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Main Contact Info</displayNameOverride>
+            <field>Main_Contact_Info__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Number of Employees</displayNameOverride>
+            <field>Number_of_Employees__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pipeline - PM</displayNameOverride>
+            <field>Pipeline_PM__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Number of Opportunities</displayNameOverride>
+            <field>Number_of_Opportunites__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pipeline - OI</displayNameOverride>
+            <field>Pipeline_OI__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pipeline - UEM</displayNameOverride>
+            <field>Pipeline_UEM__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Oracle Number</displayNameOverride>
+            <field>Oracle_Number__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Ownership</displayNameOverride>
+            <field>Ownership</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Account</displayNameOverride>
+            <field>Parent</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner</displayNameOverride>
+            <field>Partner__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Agreement</displayNameOverride>
+            <field>Partner_Agreement__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Company Parent Name</displayNameOverride>
+            <field>Partner_Company_Parent_Name__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Named Account Reps</displayNameOverride>
+            <field>Named_Account_Reps__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Named Account Teams</displayNameOverride>
+            <field>Named_Account_Teams__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>My Team&apos;s Target Account</displayNameOverride>
+            <field>My_Teams_Target_Account__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>My Target Account</displayNameOverride>
+            <field>My_Target_Account__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Finder</displayNameOverride>
+            <field>Partner_Finder__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Tier</displayNameOverride>
+            <field>Partner_Level__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Status</displayNameOverride>
+            <field>Partner_Status__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Support ID</displayNameOverride>
+            <field>Partner_Support_ID__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Target Account List</displayNameOverride>
+            <field>Target_Account_List__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Type</displayNameOverride>
+            <field>Partner_Type__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Phone</displayNameOverride>
+            <field>Phone</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Group</displayNameOverride>
+            <field>Product_Group__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pipeline - IM</displayNameOverride>
+            <field>Pipeline_IM__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pipeline - DP</displayNameOverride>
+            <field>Pipeline_DP__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pipeline</displayNameOverride>
+            <field>Pipeline__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Interest</displayNameOverride>
+            <field>Product_Interest__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Target Account Manager List</displayNameOverride>
+            <field>Target_Account_Manager_List__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Rating</displayNameOverride>
+            <field>Rating</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Sales Channel</displayNameOverride>
+            <field>Sales_Channel__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Service Account</displayNameOverride>
+            <field>Service_Account__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Sales Region LVL1</displayNameOverride>
+            <field>Sales_Region_LVL1__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>SF 18 Digit Id</displayNameOverride>
+            <field>SF_18_Digit_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>SFDC Account ID</displayNameOverride>
+            <field>SFDC_Account_ID__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Shipping Address</displayNameOverride>
+            <field>ShippingAddress</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Sales Region LVL2</displayNameOverride>
+            <field>Sales_Region_LVL2__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Shipping City</displayNameOverride>
+            <field>ShippingCity</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Shipping Country</displayNameOverride>
+            <field>ShippingCountry</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Shipping State/Province</displayNameOverride>
+            <field>ShippingState</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Shipping Street</displayNameOverride>
+            <field>ShippingStreet</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Shipping Zip/Postal Code</displayNameOverride>
+            <field>ShippingPostalCode</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>SIC Code</displayNameOverride>
+            <field>Sic</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>SIC Description</displayNameOverride>
+            <field>SicDesc</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Siebel Address Row Id</displayNameOverride>
+            <field>Siebel_Address_Row_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Siebel Row Id</displayNameOverride>
+            <field>Siebel_Row_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Accreditation</displayNameOverride>
+            <field>Solution_Area__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Source Name</displayNameOverride>
+            <field>Source_Name__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>State/Province</displayNameOverride>
+            <field>State__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>state/province desc</displayNameOverride>
+            <field>state_province_desc__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Status</displayNameOverride>
+            <field>Status__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Street</displayNameOverride>
+            <field>Street__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Termination Date</displayNameOverride>
+            <field>Termination_Date__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Ticker Symbol</displayNameOverride>
+            <field>TickerSymbol</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>TMRealignmentSequence</displayNameOverride>
+            <field>TMRealignmentSequence__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>TM Realignment Sequence</displayNameOverride>
+            <field>TM_Realignment_Sequence__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Total Cancelled Sales</displayNameOverride>
+            <field>Total_Cancelled_Sales__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Total Sales Lost</displayNameOverride>
+            <field>Total_Sales_Lost__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Contact : Contact ID</displayNameOverride>
+            <field>Owner.Contact.Id</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Total Sales Won</displayNameOverride>
+            <field>Total_Sales_Won__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Type</displayNameOverride>
+            <field>Type</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>User Organization</displayNameOverride>
+            <field>User_Organization__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Website</displayNameOverride>
+            <field>Website</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Zip/Postal Code</displayNameOverride>
+            <field>Zip_Postal_Code__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : About Me</displayNameOverride>
+            <field>Owner.AboutMe</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Account</displayNameOverride>
+            <field>Owner.Account</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Active</displayNameOverride>
+            <field>Owner.IsActive</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Address</displayNameOverride>
+            <field>Owner.Address</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Admin Info Emails</displayNameOverride>
+            <field>Owner.ReceivesAdminInfoEmails</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : AdminUpdate</displayNameOverride>
+            <field>Owner.AdminUpdate__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : AdminUserStatus</displayNameOverride>
+            <field>Owner.AdminUserStatus__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Adobe Sign Allow Sending As Other Users</displayNameOverride>
+            <field>Owner.echosign_dev1__EchoSign_Allow_Delegated_Sending__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Adobe Sign Email Verified</displayNameOverride>
+            <field>Owner.echosign_dev1__EchoSign_Email_Verified__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Alias</displayNameOverride>
+            <field>Owner.Alias</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Allow Forecasting</displayNameOverride>
+            <field>Owner.ForecastEnabled</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Allow Output Format Change</displayNameOverride>
+            <field>Owner.SBQQ__OutputFormatChangeAllowed__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Asssigned_Account_Type</displayNameOverride>
+            <field>Owner.Asssigned_Account_Type__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Business Unit</displayNameOverride>
+            <field>Owner.Business_Unit__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Bypass Validation</displayNameOverride>
+            <field>Owner.Bypass_Validation__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Chatter Adoption Stage</displayNameOverride>
+            <field>Owner.ChatterAdoptionStage</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Chatter Adoption Stage Modified Date</displayNameOverride>
+            <field>Owner.ChatterAdoptionStageModifiedDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Chatter Email Highlights Frequency</displayNameOverride>
+            <field>Owner.DigestFrequency</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : City</displayNameOverride>
+            <field>Owner.City</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Company Name</displayNameOverride>
+            <field>Owner.CompanyName</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Contact</displayNameOverride>
+            <field>Owner.Contact</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Country</displayNameOverride>
+            <field>Owner.Country</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Created By</displayNameOverride>
+            <field>Owner.CreatedBy</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Created Date</displayNameOverride>
+            <field>Owner.CreatedDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Current Status</displayNameOverride>
+            <field>Owner.CurrentStatus</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : De-Activation Extension</displayNameOverride>
+            <field>Owner.De_Activation_Extension__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Default Currency ISO Code</displayNameOverride>
+            <field>Owner.DefaultCurrencyIsoCode</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Default Notification Frequency when Joining Groups</displayNameOverride>
+            <field>Owner.DefaultGroupNotificationFrequency</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Default Product Lookup Tab</displayNameOverride>
+            <field>Owner.SBQQ__DefaultProductLookupTab__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Dell Badge Id</displayNameOverride>
+            <field>Owner.Dell_Badge_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Department</displayNameOverride>
+            <field>Owner.Department</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Division</displayNameOverride>
+            <field>Owner.Division</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : DLT</displayNameOverride>
+            <field>Owner.DLT__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : DSG Company in AD</displayNameOverride>
+            <field>Owner.DSG_Company_in_AD__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Email</displayNameOverride>
+            <field>Owner.Email</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Email Encoding</displayNameOverride>
+            <field>Owner.EmailEncodingKey</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Email Sender Address</displayNameOverride>
+            <field>Owner.SenderEmail</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Email Sender Name</displayNameOverride>
+            <field>Owner.SenderName</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Email Signature</displayNameOverride>
+            <field>Owner.Signature</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Employee Number</displayNameOverride>
+            <field>Owner.EmployeeNumber</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Enable Diagnostic Tool</displayNameOverride>
+            <field>Owner.SBQQ__DiagnosticToolEnabled__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : End of Day</displayNameOverride>
+            <field>Owner.EndDay</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Enter Oppty Amount</displayNameOverride>
+            <field>Owner.Enter_Oppty_Amount__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Extension</displayNameOverride>
+            <field>Owner.Extension</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Failed Login Attempts</displayNameOverride>
+            <field>Owner.NumberOfFailedLogins</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Fax</displayNameOverride>
+            <field>Owner.Fax</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : First Name</displayNameOverride>
+            <field>Owner.FirstName</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : FSL Approver</displayNameOverride>
+            <field>Owner.fsl_approver__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Full Name</displayNameOverride>
+            <field>Owner.Name</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Full Name</displayNameOverride>
+            <field>Owner.Full_Name__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Geocode Accuracy</displayNameOverride>
+            <field>Owner.GeocodeAccuracy</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Global Identity GID</displayNameOverride>
+            <field>Owner.GlobalIdentity</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Has Profile Photo</displayNameOverride>
+            <field>Owner.IsProfilePhotoActive</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Home Phone</displayNameOverride>
+            <field>Owner.uas__Home_Phone__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Individual</displayNameOverride>
+            <field>Owner.Individual</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Info Emails</displayNameOverride>
+            <field>Owner.ReceivesInfoEmails</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Information Currency</displayNameOverride>
+            <field>Owner.CurrencyIsoCode</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Internal Subtype</displayNameOverride>
+            <field>Owner.UserSubtype</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Is Controlled By System</displayNameOverride>
+            <field>Owner.IsSystemControlled</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Language</displayNameOverride>
+            <field>Owner.LanguageLocaleKey</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Last Login</displayNameOverride>
+            <field>Owner.LastLoginDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Last Modified By</displayNameOverride>
+            <field>Owner.LastModifiedBy</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Last Modified Date</displayNameOverride>
+            <field>Owner.LastModifiedDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Last Name</displayNameOverride>
+            <field>Owner.LastName</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Last Password Change or Reset</displayNameOverride>
+            <field>Owner.LastPasswordChangeDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Latitude</displayNameOverride>
+            <field>Owner.Latitude</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Legacy Source</displayNameOverride>
+            <field>Owner.Legacy_Source__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Legacy UserId</displayNameOverride>
+            <field>Owner.Legacy_UserId__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : License Used</displayNameOverride>
+            <field>Owner.License_Used__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Locale</displayNameOverride>
+            <field>Owner.LocaleSidKey</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Logged in User For Reports</displayNameOverride>
+            <field>Owner.Loggedin_User_For_Reports__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Longitude</displayNameOverride>
+            <field>Owner.Longitude</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Manager</displayNameOverride>
+            <field>Owner.Manager</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Manager Badge ID</displayNameOverride>
+            <field>Owner.Manager_Badge_ID__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Managing Director</displayNameOverride>
+            <field>Owner.Managing_Director__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Mobile</displayNameOverride>
+            <field>Owner.MobilePhone</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Nickname</displayNameOverride>
+            <field>Owner.CommunityNickname</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Offline Edition Trial Expiration Date</displayNameOverride>
+            <field>Owner.OfflineTrialExpirationDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Old Employee No</displayNameOverride>
+            <field>Owner.Old_Employee_No__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Phone</displayNameOverride>
+            <field>Owner.Phone</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Primary Territory</displayNameOverride>
+            <field>Owner.Primary_Territory__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Product Sort Preference</displayNameOverride>
+            <field>Owner.SBQQ__ProductSortPreference__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Profile</displayNameOverride>
+            <field>Owner.Profile</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Profile Id</displayNameOverride>
+            <field>Owner.Profile_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Quest Director</displayNameOverride>
+            <field>Owner.Quest_Director__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Quest Director Emp Id</displayNameOverride>
+            <field>Owner.Quest_Director_Emp_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Quest Employee Number</displayNameOverride>
+            <field>Owner.Quest_Employee_Number__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Quest Manager Emp Id</displayNameOverride>
+            <field>Owner.Quest_Manager_Emp_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Quest VP</displayNameOverride>
+            <field>Owner.Quest_VP__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Quest VP Emp Id</displayNameOverride>
+            <field>Owner.Quest_VP_Emp_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Receive Inbound Lead Notification</displayNameOverride>
+            <field>Owner.Receive_Inbound_Lead_Notification__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Region</displayNameOverride>
+            <field>Owner.Region__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : regional_vp</displayNameOverride>
+            <field>Owner.regional_vp__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Reset Product Lookup</displayNameOverride>
+            <field>Owner.SBQQ__ResetProductLookup__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Role</displayNameOverride>
+            <field>Owner.UserRole</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Role</displayNameOverride>
+            <field>Owner.Role__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Role Start Date</displayNameOverride>
+            <field>Owner.Role_Start_Date__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Role Start Days</displayNameOverride>
+            <field>Owner.Role_Start_Days__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Sales Anywhere Trial Expiration Date</displayNameOverride>
+            <field>Owner.OfflinePdaTrialExpirationDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : SAML Federation ID</displayNameOverride>
+            <field>Owner.FederationIdentifier</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : SF 18 Digit Id</displayNameOverride>
+            <field>Owner.SF_18_Digit_Id__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Siebel Quote Location</displayNameOverride>
+            <field>Owner.Siebel_Quote_Location__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Siebel UserName</displayNameOverride>
+            <field>Owner.Siebel_UserName__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Start of Day</displayNameOverride>
+            <field>Owner.StartDay</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : State/Province</displayNameOverride>
+            <field>Owner.State</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Stay-in-Touch Email Note</displayNameOverride>
+            <field>Owner.StayInTouchNote</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Stay-in-Touch Email Signature</displayNameOverride>
+            <field>Owner.StayInTouchSignature</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Stay-in-Touch Email Subject</displayNameOverride>
+            <field>Owner.StayInTouchSubject</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : SteelBrick Flag</displayNameOverride>
+            <field>Owner.SteelBrick_Flag__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Street</displayNameOverride>
+            <field>Owner.Street</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : SU Access Expiration Date</displayNameOverride>
+            <field>Owner.SuAccessExpirationDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : SU Org Admin Expiration Date</displayNameOverride>
+            <field>Owner.SuOrgAdminExpirationDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Sync to Contact</displayNameOverride>
+            <field>Owner.uas__Sync_to_Contact__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Target Num Opportunities</displayNameOverride>
+            <field>Owner.Target_Num_Opportunities__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Target Value Opportunities</displayNameOverride>
+            <field>Owner.Target_Value_Opportunities__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Theme</displayNameOverride>
+            <field>Owner.SBQQ__Theme__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Time Zone</displayNameOverride>
+            <field>Owner.TimeZoneSidKey</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Title</displayNameOverride>
+            <field>Owner.Title</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : User ID</displayNameOverride>
+            <field>Owner.Id</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Username</displayNameOverride>
+            <field>Owner.Username</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : User Type</displayNameOverride>
+            <field>Owner.UserType</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : User Unique</displayNameOverride>
+            <field>Owner.User_Unique__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : User Value</displayNameOverride>
+            <field>Owner.User_Value__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Wireless Trial Expiration Date</displayNameOverride>
+            <field>Owner.WirelessTrialExpirationDate</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Account Owner : Zip/Postal Code</displayNameOverride>
+            <field>Owner.PostalCode</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Country : Global Geographic Region</displayNameOverride>
+            <field>Country__c.Global_Geographic_Region__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Country : Sales Region LVL2</displayNameOverride>
+            <field>Country__c.Sales_Region_LVL2__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Country : Sales Region LVL1</displayNameOverride>
+            <field>Country__c.Sales_Region_LVL1__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Parent Account : Ultimate Parent : Account Name</displayNameOverride>
+            <field>Parent.InSituCah__Ultimate_Parent__c.InSituCah__Account_Name__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Parent Account : Ultimate Parent : Account</displayNameOverride>
+            <field>Parent.InSituCah__Ultimate_Parent__c.InSituCah__Account__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Ultimate Parent : Account</displayNameOverride>
+            <field>InSituCah__Ultimate_Parent__c.InSituCah__Account__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Ultimate Parent : Account Name</displayNameOverride>
+            <field>InSituCah__Ultimate_Parent__c.InSituCah__Account_Name__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Team Member Roles</displayNameOverride>
+            <field>Team_Member_Roles__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Team Member Names</displayNameOverride>
+            <field>Team_Member_Names__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Ultimate Parent : Ultimate Parent Name</displayNameOverride>
+            <field>InSituCah__Ultimate_Parent__c.Name</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Ultimate Parent : Ultimate Parent ID</displayNameOverride>
+            <field>InSituCah__Ultimate_Parent__c.Id</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : Ultimate Parent : Account : Account Name</displayNameOverride>
+            <field>InSituCah__Ultimate_Parent__c.InSituCah__Account__c.Name</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B DUNS Number (New)</displayNameOverride>
+            <field>D_B_DUNS_Number__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B Connect Company Profile</displayNameOverride>
+            <field>DNBConnect__D_B_Connect_Company_Profile__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B Domestic Ultimate Account</displayNameOverride>
+            <field>D_B_Domestic_Ultimate_Account2__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>D&amp;B Global Ultimate Account</displayNameOverride>
+            <field>D_B_Global_Ultimate_Account2__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : D&amp;B Connect Company Profile : Primary Business Name</displayNameOverride>
+            <field>DNBConnect__D_B_Connect_Company_Profile__c.DNBConnect__PrimName__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : D&amp;B Domestic Ultimate Account : Primary Business Name</displayNameOverride>
+            <field>D_B_Domestic_Ultimate_Account2__c.DNBConnect__PrimName__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : D&amp;B Global Ultimate Account : Primary Business Name</displayNameOverride>
+            <field>D_B_Global_Ultimate_Account2__c.DNBConnect__PrimName__c</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account : D&amp;B Connect Company Profile : D&amp;B Connect Company Profile ID</displayNameOverride>
+            <field>DNBConnect__D_B_Connect_Company_Profile__c.Id</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>D_B_Domestic_Ultimate_Account2__c.Name</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>D_B_Global_Ultimate_Account2__c.Name</field>
+            <table>Account</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>qst_prm_Email_Domain__c</field>
+            <table>Account</table>
+        </columns>
+        <masterLabel>Accounts</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Address</displayNameOverride>
+            <field>Account_Address__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account City</displayNameOverride>
+            <field>Account_City__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Country</displayNameOverride>
+            <field>Account_Country__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account County</displayNameOverride>
+            <field>Account_County__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account Postal Code</displayNameOverride>
+            <field>Account_Postal_Code__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Account State</displayNameOverride>
+            <field>Account_State__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset ID</displayNameOverride>
+            <field>Id</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Asset Number</displayNameOverride>
+            <field>Name</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Bill To Account</displayNameOverride>
+            <field>Bill_To_Account__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Email</displayNameOverride>
+            <field>Email__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Comments</displayNameOverride>
+            <field>Comments__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Competitor Asset</displayNameOverride>
+            <field>IsCompetitorProduct</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Contact</displayNameOverride>
+            <field>Contact</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Description</displayNameOverride>
+            <field>Description</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Install Date</displayNameOverride>
+            <field>InstallDate</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>License Number</displayNameOverride>
+            <field>License_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Maint. Curr. Start Date</displayNameOverride>
+            <field>Maint_Curr_Start_Date__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Maint. End Date</displayNameOverride>
+            <field>Maint_End_Date__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Maint. Start Date</displayNameOverride>
+            <field>Maint_Start_Date__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Oracle Invoice Number</displayNameOverride>
+            <field>Oracle_Invoice_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Oracle Order #</displayNameOverride>
+            <field>Oracle_Order__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Entitlement ID</displayNameOverride>
+            <field>Entitlement_ID__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Manufacture Date</displayNameOverride>
+            <field>ManufactureDate</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>External Id</displayNameOverride>
+            <field>ExternalIdentifier</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Credit Product Id</displayNameOverride>
+            <field>SBQQ__CreditProductId__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Option</displayNameOverride>
+            <field>SBQQ__ProductOption__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>TIMS License #</displayNameOverride>
+            <field>TIMS_License__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>TIMS Fulfillment Info</displayNameOverride>
+            <field>TIMS_Fulfillment_Info__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Service Tag</displayNameOverride>
+            <field>Service_Tag__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Renewal Uplift (%)</displayNameOverride>
+            <field>SBQQ__RenewalUpliftRate__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unit Cost</displayNameOverride>
+            <field>SBQQ__UnitCost__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Renewal Base Price</displayNameOverride>
+            <field>Renewal_Base_Price__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Vendor Part Number</displayNameOverride>
+            <field>Vendor_Part_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Unique Identifier</displayNameOverride>
+            <field>Uuid</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>TIMS License Number</displayNameOverride>
+            <field>TIMS_License_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package</displayNameOverride>
+            <field>SBQQ__Bundle__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Skip CI</displayNameOverride>
+            <field>Skip_CI__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Upgrade/Swap From</displayNameOverride>
+            <field>Upgrade_Swap_From__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package Product Code</displayNameOverride>
+            <field>SBQQ__PackageProductCode__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Required By Id</displayNameOverride>
+            <field>SBQQ__RequiredById__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Package Product Description</displayNameOverride>
+            <field>SBQQ__PackageProductDescription__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Virtual Asset</displayNameOverride>
+            <field>SBQQ__VirtualAsset__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Term Discount Schedule</displayNameOverride>
+            <field>SBQQ__TermDiscountSchedule__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Required By Subscription</displayNameOverride>
+            <field>SBQQ__RequiredBySubscription__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Root Asset (CPQ)</displayNameOverride>
+            <field>SBQQ__RootAsset__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Required By Asset</displayNameOverride>
+            <field>SBQQ__RequiredByAsset__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Revised Asset</displayNameOverride>
+            <field>SBQQ__RevisedAsset__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subscription Quote Line</displayNameOverride>
+            <field>SBQQ__SubscriptionQuoteLine__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subscribed Product</displayNameOverride>
+            <field>SBQQ__Subscription__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subscription End Date</displayNameOverride>
+            <field>SBQQ__SubscriptionEndDate__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Status Reason</displayNameOverride>
+            <field>StatusReason</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Segment Index</displayNameOverride>
+            <field>SBQQ__SegmentIndex__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Subscription Start Date</displayNameOverride>
+            <field>SBQQ__SubscriptionStartDate__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Segment Key</displayNameOverride>
+            <field>SBQQ__SegmentKey__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Type</displayNameOverride>
+            <field>Product_Type2__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Root Asset</displayNameOverride>
+            <field>RootAsset</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Asset</displayNameOverride>
+            <field>Parent</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Segment Label</displayNameOverride>
+            <field>SBQQ__SegmentLabel__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Discount</displayNameOverride>
+            <field>SBQQ__PartnerDiscount__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Markup (Amt)</displayNameOverride>
+            <field>SBQQ__MarkupAmount__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Root Id</displayNameOverride>
+            <field>SBQQ__RootId__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Markup (%)</displayNameOverride>
+            <field>SBQQ__MarkupRate__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Associated Serial Number</displayNameOverride>
+            <field>Associated_Serial_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Invoice Line Balance</displayNameOverride>
+            <field>blng__InvoiceLineBalance__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Product</displayNameOverride>
+            <field>SBQQ__RequiredByProduct__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Product Id</displayNameOverride>
+            <field>Order_Product_Id__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Option Discount (%)</displayNameOverride>
+            <field>SBQQ__OptionDiscount__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>PPM Start Date</displayNameOverride>
+            <field>PPM_Start_Date__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Service Tag</displayNameOverride>
+            <field>Parent_Service_Tag__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>PPM Quantity</displayNameOverride>
+            <field>PPM_Quantity__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote</displayNameOverride>
+            <field>Quote__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Regular Price</displayNameOverride>
+            <field>SBQQ__RegularPrice__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Internal Asset</displayNameOverride>
+            <field>IsInternal</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>From Service Cloud</displayNameOverride>
+            <field>SBQQ__FromServiceCloud__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quote Line</displayNameOverride>
+            <field>SBQQ__QuoteLine__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Price Dimension</displayNameOverride>
+            <field>SBQQ__PriceDimension__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Order Product</displayNameOverride>
+            <field>SBQQ__OrderProduct__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Option Level</displayNameOverride>
+            <field>SBQQ__OptionLevel__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Pricing Method</displayNameOverride>
+            <field>SBQQ__PricingMethod__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Number</displayNameOverride>
+            <field>SBQQ__Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Parent Asset</displayNameOverride>
+            <field>Parent_Asset__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Platform</displayNameOverride>
+            <field>Platform__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Price Dimension Name</displayNameOverride>
+            <field>SBQQ__Dimension__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Price</displayNameOverride>
+            <field>Price</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original Quantity</displayNameOverride>
+            <field>SBQQ__BundledQuantity__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>BAK-Version</displayNameOverride>
+            <field>BAK_Version__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Option Type</displayNameOverride>
+            <field>SBQQ__OptionType__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Option Discount (Amt)</displayNameOverride>
+            <field>SBQQ__OptionDiscountAmount__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original Unit Cost</displayNameOverride>
+            <field>SBQQ__OriginalUnitCost__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original SFDC Order #</displayNameOverride>
+            <field>SFDC_Order__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>PO#</displayNameOverride>
+            <field>PO__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Original License Order</displayNameOverride>
+            <field>Original_License_Order__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product</displayNameOverride>
+            <field>Product2</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Bundled</displayNameOverride>
+            <field>SBQQ__Bundled__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Charge Type</displayNameOverride>
+            <field>SBQQ__ChargeType__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Location</displayNameOverride>
+            <field>Location</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Discount Schedule</displayNameOverride>
+            <field>SBQQ__DiscountSchedule__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>List Price</displayNameOverride>
+            <field>SBQQ__ListPrice__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Current Subscription</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Latest Quote Line</displayNameOverride>
+            <field>SBQQ__LatestQuoteLine__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Type</displayNameOverride>
+            <field>SBQQ__BillingType__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Current Entitled Quantity</displayNameOverride>
+            <field>Current__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Entitled Quantity</displayNameOverride>
+            <field>Entitled_Quantity__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Distributor Discount</displayNameOverride>
+            <field>SBQQ__DistributorDiscount__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Component Discounted By Package</displayNameOverride>
+            <field>SBQQ__ComponentDiscountedByPackage__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Billing Frequency</displayNameOverride>
+            <field>SBQQ__BillingFrequency__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>ELA Product</displayNameOverride>
+            <field>QSFT_ELA_Product_Flag__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Description</displayNameOverride>
+            <field>Product_Description__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Pack</displayNameOverride>
+            <field>Product_Pack__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Part Number</displayNameOverride>
+            <field>Product_Part_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Combine Key</displayNameOverride>
+            <field>SBQQ__CombineKey__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product TypeX</displayNameOverride>
+            <field>Product_Type__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Purchase Date</displayNameOverride>
+            <field>PurchaseDate</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Year&apos;s Transaction Discount Rate</displayNameOverride>
+            <field>Transaction_Discount_Rate__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quantity</displayNameOverride>
+            <field>Quantity</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Dynamic Option ID</displayNameOverride>
+            <field>SBQQ__DynamicOptionId__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Discount Schedule Type</displayNameOverride>
+            <field>SBQQ__DiscountScheduleType__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Days to Expiration</displayNameOverride>
+            <field>Days_to_Expiration__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Digital Asset Status</displayNameOverride>
+            <field>DigitalAssetStatus</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Segment</displayNameOverride>
+            <field>Segment__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quest Product Family</displayNameOverride>
+            <field>Quest_Product_Family__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quest Product Group</displayNameOverride>
+            <field>Quest_Product_Group__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Solution Area</displayNameOverride>
+            <field>Solution_Area__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Transaction Currency</displayNameOverride>
+            <field>Transaction_Currency__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Quest Product Interest</displayNameOverride>
+            <field>Quest_Product_Interest__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Year&apos;s Transaction Price</displayNameOverride>
+            <field>Transaction_Price__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Selling Rep</displayNameOverride>
+            <field>Selling_Rep__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Serial Number</displayNameOverride>
+            <field>SerialNumber</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Service Account</displayNameOverride>
+            <field>Service_Account__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>SF 18 Digit Id</displayNameOverride>
+            <field>SF_18_Digit_Id__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Siebel Order Number</displayNameOverride>
+            <field>Siebel_Order_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Siebel Row Id</displayNameOverride>
+            <field>Siebel_Row_Id__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Status</displayNameOverride>
+            <field>Status</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Status Date</displayNameOverride>
+            <field>Status_Date__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Term End Date</displayNameOverride>
+            <field>Term_End_Date__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Term Start Date</displayNameOverride>
+            <field>Term_Start_Date__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>URL</displayNameOverride>
+            <field>URL__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Usage End Date</displayNameOverride>
+            <field>UsageEndDate</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Email</displayNameOverride>
+            <field>Contact.Email</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Contact ID</displayNameOverride>
+            <field>Contact.Id</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Role</displayNameOverride>
+            <field>Contact.Role__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Contact Type</displayNameOverride>
+            <field>Contact.Contact_Type__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Title</displayNameOverride>
+            <field>Contact.Title</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Status</displayNameOverride>
+            <field>Contact.Status__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Business Unit</displayNameOverride>
+            <field>Business_Unit__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Phone</displayNameOverride>
+            <field>Contact.Phone</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Email Opt-in</displayNameOverride>
+            <field>Contact.Email_Opt_in__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Email Opt Out</displayNameOverride>
+            <field>Contact.HasOptedOutOfEmail</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Product : Solution Area</displayNameOverride>
+            <field>Product2.Solution_Area__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Product : Business Unit</displayNameOverride>
+            <field>Product2.Business_Unit__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Product Type and Service Tag</displayNameOverride>
+            <field>ProductType_ServiceTag__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Product : Product Description</displayNameOverride>
+            <field>Product2.Description</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Product : Segment</displayNameOverride>
+            <field>Product2.Segment__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Product : Quest Product Family</displayNameOverride>
+            <field>Product2.Level2_Name__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Product : Quest Product Group</displayNameOverride>
+            <field>Product2.Product_Hierarchy__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Contact Owner</displayNameOverride>
+            <field>Contact.Owner</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contact : Contact Owner : SF 18 Digit Id</displayNameOverride>
+            <field>Contact.Owner.SF_18_Digit_Id__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Order Product : Order : Opportunity</displayNameOverride>
+            <field>SBQQ__OrderProduct__c.Order.Opportunity</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Order Product : Order : Opportunity : Channel Status</displayNameOverride>
+            <field>SBQQ__OrderProduct__c.Order.Opportunity.Channel_Involvement__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Order Product : Order : Opportunity : Opportunity Owner</displayNameOverride>
+            <field>SBQQ__OrderProduct__c.Order.Opportunity.Owner</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Order Product : Order : Opportunity : Quest Primary Partner</displayNameOverride>
+            <field>SBQQ__OrderProduct__c.Order.Opportunity.Primary_Partner__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Original License Order : Opportunity</displayNameOverride>
+            <field>Original_License_Order__c.Opportunity</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Original License Order : Opportunity : Channel Status</displayNameOverride>
+            <field>Original_License_Order__c.Opportunity.Channel_Involvement__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Original License Order : Opportunity : Is Deal Registration</displayNameOverride>
+            <field>Original_License_Order__c.Opportunity.rvpe__IsDealRegistration__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Original License Order : Opportunity : Quest Primary Partner</displayNameOverride>
+            <field>Original_License_Order__c.Opportunity.Primary_Partner__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Opportunity RTM</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.Opportunity_RTM__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Opportunity</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.SBQQ__Opportunity2__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Audit Comments</displayNameOverride>
+            <field>Audit_Comments__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Opportunity : Channel Status</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.SBQQ__Opportunity2__c.Channel_Involvement__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Opportunity : Quest Primary Partner</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.SBQQ__Opportunity2__c.Primary_Partner__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Quote Line : Opportunity RTM</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.SBQQ__QuoteLine__c.Opportunity_RTM__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Quote Line : Opportunity Name</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.SBQQ__QuoteLine__c.Opportunity_Name__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Quote Line : Quote</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.SBQQ__QuoteLine__c.SBQQ__Quote__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Quote Line : Quote : Opportunity : Channel Status</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.SBQQ__QuoteLine__c.SBQQ__Quote__c.SBQQ__Opportunity2__c.Channel_Involvement__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Contract : Partner</displayNameOverride>
+            <field>Contract__c.Partner__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Contract</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.SBQQ__Contract__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Contract : Partner</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.SBQQ__Contract__c.Partner__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Oppty RTM</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.Oppty_RTM__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Opportunity RTM</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.Opportunity_RTM__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Opportunity Lookup (DO NOT USE)</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.Opportunity_Lookup__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Opportunity Lookup (DO NOT USE) : Channel Status</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.Opportunity_Lookup__c.Channel_Involvement__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : CPQ Asset : Quote Line : Quote</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.CPQ_Asset__c.QuoteLine__c.SBQQ__Quote__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Subscription Quote Line : Opportunity RTM</displayNameOverride>
+            <field>SBQQ__SubscriptionQuoteLine__c.Opportunity_RTM__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Bill To Account : Partner Tier</displayNameOverride>
+            <field>Bill_To_Account__c.Partner_Level__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Bill To Account : Partner Type</displayNameOverride>
+            <field>Bill_To_Account__c.Partner_Type__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : End User Contact</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.End_User_Contact__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : End User Contact Email</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.End_User_Contact_Email__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : End User Contact Name</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.End_User_Contact_Name__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Entitlement ID</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.Entitlement_ID__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Entitlement ID : Version Number</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.Entitlement_ID__c.Version_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Entitlement ID : Welcome Email Sent</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.Entitlement_ID__c.Welcome_Email_Sent__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Entitlement ID : Sales Order</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.Entitlement_ID__c.Sales_Order__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Entitlement ID : Fulfillment Status</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.Entitlement_ID__c.Fulfillment_Status__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Current Subscription : Entitlement ID : TIMS License Number</displayNameOverride>
+            <field>SBQQ__CurrentSubscription__c.Entitlement_ID__c.TIMS_License_Number__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Bill To Account</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.Bill_To_Account__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Asset : Quote Line : Quote : Bill To Account Name</displayNameOverride>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.Bill_To_Account_Name__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>End_User_Contact__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>End_User_Contact__c.Email</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>End_User_Contact__c.Phone</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__OrderProduct__c.Total_Amount__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__OrderProduct__c.TotalPrice</field>
+            <table>Account.Assets</table>
+        </columns>
+        <masterLabel>Assets</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Bill_To_Account__c.Name</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Bill_To_Account__c.blng__BillToContact__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Bill_To_Account__c.Bill_to_Customer_Name__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__OrderProduct__c.blng__BillingAccount__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__OrderProduct__c.blng__BillingAccount__c.Street__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__OrderProduct__c.blng__BillingAccount__c.Country__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.Bill_To_Contact__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.Bill_To_Contact_Email__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>SBQQ__QuoteLine__c.SBQQ__Quote__c.SBQQ__BillingCountry__c</field>
+            <table>Account.Assets</table>
+        </columns>
+        <masterLabel>Bill To</masterLabel>
+    </sections>
+</ReportType>

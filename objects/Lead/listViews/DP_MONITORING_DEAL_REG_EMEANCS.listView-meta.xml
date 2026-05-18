@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DP_MONITORING_DEAL_REG_EMEANCS</fullName>
+    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>Country__c</columns>
+    <columns>LEAD.STATE</columns>
+    <filterScope>Queue</filterScope>
+    <label>DP/MONITORING DEAL REG EMEA-NCS</label>
+    <language>en_US</language>
+    <queue>Deal_Reg_EMEA_NCS</queue>
+</ListView>

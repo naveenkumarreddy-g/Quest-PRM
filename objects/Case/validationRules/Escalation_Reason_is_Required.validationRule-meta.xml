@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_Reason_is_Required</fullName>
+    <active>true</active>
+    <description>Escalation reason is required with escalated flag is checked</description>
+    <errorConditionFormula>IsEscalated = true &amp;&amp;  ISBLANK( TEXT( Escalation_Reason__c ))</errorConditionFormula>
+    <errorDisplayField>Escalation_Reason__c</errorDisplayField>
+    <errorMessage>Escalation Reason is required.</errorMessage>
+</ValidationRule>

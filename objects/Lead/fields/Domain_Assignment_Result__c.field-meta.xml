@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Domain_Assignment_Result__c</fullName>
+    <description>For domain matching assignment on a lead, if we don&apos;t find a named account rep we need to send the lead back through assignment for a geo match.  I need to know which pass we&apos;re on..</description>
+    <label>Domain Assignment Result</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Geo</fullName>
+                <default>false</default>
+                <label>Geo</label>
+            </value>
+            <value>
+                <fullName>Named</fullName>
+                <default>false</default>
+                <label>Named</label>
+            </value>
+            <value>
+                <fullName>Skip</fullName>
+                <default>false</default>
+                <label>Skip</label>
+            </value>
+            <value>
+                <fullName>Try Geo</fullName>
+                <default>false</default>
+                <label>Try Geo</label>
+            </value>
+            <value>
+                <fullName>Try Domain Geo</fullName>
+                <default>false</default>
+                <label>Try Domain Geo</label>
+            </value>
+            <value>
+                <fullName>Domain Geo</fullName>
+                <default>false</default>
+                <label>Domain Geo</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

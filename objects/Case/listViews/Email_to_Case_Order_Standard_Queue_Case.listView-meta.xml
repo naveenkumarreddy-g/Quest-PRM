@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_to_Case_Order_Standard_Queue_Case</fullName>
+    <booleanFilter>1</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>Order_Value__c</columns>
+    <columns>To_Address__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.NAME</columns>
+    <columns>CASES.EMAIL</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Opportunity__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed - Abandoned,Closed - Duplicate,Auto Ordered,Deleted,Omitted</value>
+    </filters>
+    <label>AMER Order Management</label>
+    <language>en_US</language>
+    <queue>Email_to_Case_Order_AMER_Orders</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+        <group>Case_OE_Team_Can_Work_Federal_Orders</group>
+        <group>Case_OE_Team_Can_Work_NON_Federal_Orders</group>
+    </sharedTo>
+</ListView>

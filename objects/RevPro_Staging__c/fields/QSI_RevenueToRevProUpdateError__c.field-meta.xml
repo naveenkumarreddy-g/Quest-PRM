@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_RevenueToRevProUpdateError__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This gets checked when there was an error updating the Revenue to RevPro field on the project with the relase amount from this RevPro Staging record. It is useful as selection criteria to find all such records.</description>
+    <inlineHelpText>This gets checked when there was an error updating the Revenue to RevPro field on the project with the relase amount from this RevPro Staging record. It is useful as selection criteria to find all such records.</inlineHelpText>
+    <label>Revenue to RevPro Update Error</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

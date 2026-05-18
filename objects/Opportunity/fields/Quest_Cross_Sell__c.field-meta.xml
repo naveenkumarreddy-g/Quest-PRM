@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_Cross_Sell__c</fullName>
+    <description>Sum of ACV - Cross Sell for ISM, PM, and OID.</description>
+    <formula>ISM_Cross_Sell__c + OID_Cross_Sell__c + PM_Cross_Sell__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Sum of ACV - Cross Sell for ISM, PM, and OID.</inlineHelpText>
+    <label>Quest - Cross Sell</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

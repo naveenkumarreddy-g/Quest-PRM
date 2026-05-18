@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Customer Reference Testimonial</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Customer Reference Testimonials</value>
+    </caseValues>
+    <layouts>
+        <layout>Reference Quotes Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Source type text should be specified when source type is selected as Other. --></errorMessage>
+        <name>Source_Type_Other_Value</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- New_Testimonial --></label>
+        <name>New_Testimonial</name>
+    </webLinks>
+</CustomObjectTranslation>

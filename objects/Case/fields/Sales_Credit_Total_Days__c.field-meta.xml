@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Credit_Total_Days__c</fullName>
+    <description>Hidden in PROD 12/7 - To be deleted 6/1/2018</description>
+    <externalId>false</externalId>
+    <formula>Sales_Credit_Total_Days_Saved__c  +  Sales_Credit_Current_Days__c
+
+/* IF(and(Pending_Sales_Credit__c,(Sales_Credit_Total_Days_Saved__c  +  Sales_Credit_Current_Days__c)&lt;1) , 1, Sales_Credit_Total_Days_Saved__c  +  Sales_Credit_Current_Days__c) */</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>DELETE Sales Credit Total Days</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

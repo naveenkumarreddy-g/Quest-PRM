@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Channel_Involvement__c</fullName>
+    <label>Channel Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Channel Involved</fullName>
+                <default>false</default>
+                <label>No Channel Involved</label>
+            </value>
+            <value>
+                <fullName>Channel Identified</fullName>
+                <default>false</default>
+                <label>Channel Identified</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

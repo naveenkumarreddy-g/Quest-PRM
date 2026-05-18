@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Cannot_Be_Activated</fullName>
+    <active>true</active>
+    <description>To prevent contract activation to support multi contract renewals</description>
+    <errorConditionFormula>TEXT(Status) = &apos;Activated&apos;</errorConditionFormula>
+    <errorMessage>Contract Activation Is Not Supported</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Verified__c</fullName>
+    <externalId>false</externalId>
+    <formula>Case( Req_Review_Status__c ,&quot;Quest Verified&quot;,&quot;Verified&quot;,&quot;Draft&quot;, &quot;Open&quot;,&quot;Reviewing&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Open/Verified</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

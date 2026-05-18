@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DFS_Referral</fullName>
+    <active>true</active>
+    <description>Dell Financial Services Referral</description>
+    <label>DFS Referral</label>
+    <picklistValues>
+        <picklist>Channel_Status__c</picklist>
+        <values>
+            <fullName>Channel Identified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Channel Involved</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Decision_Timeline__c</picklist>
+        <values>
+            <fullName>30-90 days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90 days %2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Less than 30 days</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dell_Oppty_Stage__c</picklist>
+        <values>
+            <fullName>Lost%2C Canceled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Won</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Existing_New_Quest_Customer__c</picklist>
+        <values>
+            <fullName>Existing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Family__c</picklist>
+        <values>
+            <fullName>Client %28laptop%2Fdesktop%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Server</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Storage</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Rejected - Existing Oppty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected - Unqualified</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

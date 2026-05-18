@@ -1,0 +1,72 @@
+<apex:page standardController="Lead" extensions="Checkbox_Class" action="{!validate}" showHeader="true" sidebar="true" tabStyle="Account">
+<apex:form >
+
+<apex:pageMessages id="err" />
+<apex:pageBlock id="pg" title="Matched Accounts and Contacts">
+<apex:outputLabel value="{!ldInfo}" ></apex:outputLabel>
+<apex:pageBlockSection columns="3">
+<apex:pageblockSectionItem >
+<apex:outputPanel ><apex:commandButton value="Convert" action="{!redirectExistingPartner}"/><apex:commandButton value="Cancel" action="{!cancel}"/></apex:outputPanel>
+</apex:pageblockSectionItem>
+</apex:pageBlockSection>
+
+
+<apex:pageBlockSection Title="Lead">
+<apex:pageBlockTable value="{!ldList}" var="a" columnswidth="" cellpadding="4" border="1">
+<apex:column value="{!a.Name}" />
+<apex:column value="{!a.Company}" />
+<apex:column value="{!a.Email}" />
+<apex:column value="{!a.Phone}" />
+<apex:column value="{!a.Street}" />
+<apex:column value="{!a.City}" />
+<apex:column value="{!a.State}" />
+<apex:column value="{!a.PostalCode}" />
+<apex:column value="{!a.Country}" />
+</apex:pageBlockTable>
+</apex:pageBlockSection>
+
+<apex:pageBlockSection Title="Existing Accounts">
+<apex:pageBlockTable value="{!accounts}" var="a" columnswidth="" cellpadding="4" border="1">
+<apex:column >
+<apex:inputCheckbox value="{!a.selected}" id="checkedone">
+<apex:actionSupport event="onclick" action="{!GetSelected}" rerender="Selected_PBS,err,tblCon"/>
+</apex:inputCheckbox></apex:column>
+<apex:column headervalue="Account Name" value="{!a.acc.Name}" />
+<apex:column value="{!a.acc.Phone}" />
+<apex:column value="{!a.acc.Street__c}" />
+<apex:column value="{!a.acc.City__c}" />
+<apex:column value="{!a.acc.State__c}" />
+<apex:column value="{!a.acc.Zip_Postal_Code__c}" />
+<apex:column value="{!a.acc.Country__c}" />
+<apex:column value="{!a.acc.Site}" />
+</apex:pageBlockTable>
+</apex:pageBlockSection>
+
+<apex:pageBlockSection Title="Existing Contacts">
+<apex:pageBlockTable value="{!contacts}" var="a" columnswidth="" id="tblCon" cellpadding="4" border="1">
+<apex:column style="{!IF(a.con.Name==selectCon,'background-color:#ddf2f9;','color:black;')}">
+<apex:inputCheckbox value="{!a.selected}" id="checkedone1">
+<apex:actionSupport event="onclick" action="{!GetSelectedContact}" rerender="Selected_PBS1,err"/>
+</apex:inputCheckbox></apex:column>
+<apex:column headervalue="Contact Name" value="{!a.con.Name}" style="{!IF(a.con.Name==selectCon,'background-color:#ddf2f9;','color:black;')}" />
+<apex:column value="{!a.con.Email}" style="{!IF(a.con.Name==selectCon,'background-color:#ddf2f9;','color:black;')}" />
+</apex:pageBlockTable>
+</apex:pageBlockSection>
+
+<apex:pageBlockSection Title="Selected Account" id="Selected_PBS">
+<apex:pageBlockTable value="{!SelectedAccounts}" var="s" columnswidth="100px" cellpadding="4" border="1">
+<apex:column headervalue="Account Name" value="{!s.Name}" />
+</apex:pageBlockTable>
+</apex:pageBlockSection>
+
+
+<apex:pageBlockSection Title="Selected Contact" id="Selected_PBS1">
+<apex:pageBlockTable value="{!SelectedContacts}" var="s" columnswidth="100px" cellpadding="4" border="1">
+<apex:column headervalue="Contact Name" value="{!s.Name}" />
+</apex:pageBlockTable>
+</apex:pageBlockSection>
+
+</apex:pageBlock>
+
+</apex:form>
+</apex:page>

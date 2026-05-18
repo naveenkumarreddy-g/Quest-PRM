@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Reg_Opportunities1</fullName>
+    <columns>OPPORTUNITY.LEAD_SOURCE</columns>
+    <columns>OPPORTUNITY.CREATED_DATE</columns>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>rvpe__RVAccount__c</columns>
+    <columns>RV_Member_Email__c</columns>
+    <columns>OPPORTUNITY.NEXT_STEP</columns>
+    <columns>Next_Step_Date__c</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>Deal_Reg_Close_Date__c</columns>
+    <columns>Channel_Involvement__c</columns>
+    <columns>Deal_Registration_Approved_By__c</columns>
+    <columns>Deal_Registration_Approved_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>rvpe__IsDealRegistration__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Account_Region__c</field>
+        <operation>equals</operation>
+        <value>APJ</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>8/1/2023 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>equals</operation>
+        <value>01 - Prospect,02 - Business Qualification,03 - Technical Qualification,04 - Evaluation,05 - Negotiation,06 - Approval,01 – Assigned to Partner,02 – Accepted by Partner,03 – Rejected by Partner</value>
+    </filters>
+    <filters>
+        <field>Account_Country__c</field>
+        <operation>equals</operation>
+        <value>Australia</value>
+    </filters>
+    <label>Deal Reg Opportunities Australia</label>
+    <sharedTo>
+        <territory>FY24_Enterprise_Territory.APJ_ANZ</territory>
+    </sharedTo>
+</ListView>

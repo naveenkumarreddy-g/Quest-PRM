@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rv_Member_First_Name__c</fullName>
+    <description>Useage: Cross object merge field only for Email templates.</description>
+    <externalId>false</externalId>
+    <formula>rvpe__RVMember__r.rvpe__FirstName__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Rv Member First Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

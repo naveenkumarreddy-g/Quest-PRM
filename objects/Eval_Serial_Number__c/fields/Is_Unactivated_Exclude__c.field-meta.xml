@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Unactivated_Exclude__c</fullName>
+    <description>Software Products exclude list of Unactivated Status</description>
+    <formula>IF(
+((Eval_Product__r.Product_Code__c == &apos;AutoFocus&apos;)), true, false)</formula>
+    <inlineHelpText>Software Products exclude list of Unactivated Status</inlineHelpText>
+    <label>Is Unactivated Exclude</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

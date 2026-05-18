@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Regional Atual</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Regional Atual</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Regional Actuals Layout</layout>
+        <sections>
+            <label>Atual</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>Backlog</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Em formação</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Informação do sistema</label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label>Hora atual</label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Região atual para</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- A Regional Actuals record must have the same currency as its parent Region. --></errorMessage>
+        <name>pse__Regional_Actuals_Currency_Mismatch</name>
+    </validationRules>
+</CustomObjectTranslation>

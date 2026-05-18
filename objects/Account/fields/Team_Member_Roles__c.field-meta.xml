@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Team_Member_Roles__c</fullName>
+    <description>Needed for territory planning / maps package, to be able to report on accounts that are named vs. those not named.  This is stored in the account team but the reports need to be based on account with each account showing only once.</description>
+    <externalId>false</externalId>
+    <label>Team Member Roles</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

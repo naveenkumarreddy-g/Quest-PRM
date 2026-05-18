@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Create_Edit_Campaing_Records</fullName>
+    <active>true</active>
+    <description>Prevents Campaigns from being created or saved by sales people. Excludes Integration and System Administrator Profiles. CRMEHMT-1755</description>
+    <errorConditionFormula>NOT(OR(
+/*SFDAPI*/
+$Profile.Id = &apos;00ea0000001dlYs&apos;,
+/*Business Sys Admin*/
+$Profile.Id = &apos;00e6R000001JAEG&apos;,
+/*System Administrator*/ 
+$Profile.Id = &apos;00e30000001HX7V&apos;,
+/*Quest Integration Only*/ 
+$Profile.Id = &apos;00e30000001bAPj&apos;  
+))</errorConditionFormula>
+    <errorMessage>Only Marketing can create or modify Campaign records</errorMessage>
+</ValidationRule>

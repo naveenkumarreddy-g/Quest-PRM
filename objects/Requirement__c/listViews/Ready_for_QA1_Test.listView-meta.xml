@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ready_for_QA1_Test</fullName>
+    <columns>NAME</columns>
+    <columns>Title__c</columns>
+    <columns>Review_Status__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Review_Status__c</field>
+        <operation>equals</operation>
+        <value>7-Ready for Test</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Requirement__c.Sales_Requirement</value>
+    </filters>
+    <label>Ready for Test</label>
+</ListView>

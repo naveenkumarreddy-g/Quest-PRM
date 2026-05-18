@@ -1,0 +1,44 @@
+<aura:component >
+    <!--ATTRIBUTES START-->
+    <aura:attribute name="selectedItems" type="List" description="Contains the selected Items"/>
+    <aura:attribute name="populatedItems" type="List" description="Contains the populated Items"/>
+    <aura:attribute name="filterItems" type="List" description="Contains the populated Items"/>
+    <aura:attribute name="isFilter" type="Boolean" default="false" description="Checks if the filter the lookup is required"/>
+    <aura:attribute name="isAutoComplete" type="Boolean" default="false" description="Checks if the autocomplete is required"/>
+    <aura:attribute name="autoCompletePlaceHolder" type="String" default="Search through the price book here..." description="Placeholder for autocomplete field"/>
+    <aura:attribute name="isMultiSelect" type="Boolean" default="false" description="Checks if the MultiSelect option is available"/>
+    <aura:attribute name="isLookUp" type="Boolean" default="false" description="Checks if the current selection is a lookup"/>
+    <aura:attribute name="parentId" type="String" description="Parent Id of the items"/>
+    <aura:attribute name="type" type="String" description="Type to differentiate if more than one multi-select used in the same form"/>
+    <aura:attribute name="actionType" type="String" description="Type of action taken"/>
+    <!--ATTRIBUTES END-->
+    <!--EVENTS START-->
+    <aura:registerEvent name="updateAutoCompleteItems" type="c:SBAutoCompleteUpdateItems"/>
+    <aura:handler name="change" value="{!v.populatedItems}" action="{!c.onItemsChange}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <!--EVENTS END-->
+	<!--BODY START-->
+    <div class="select-wrapper">
+        <div tabindex="0" class="{!v.isMultiSelect?'select-pure__select select-pure__select--multiple':'select-pure__select'}" onclick="{!c.onHandleFocusLookup}" data-type="{!v.type}" data-parent="{!v.parentId}">
+            <span class="select-pure__label">
+                <aura:iteration items="{!v.selectedItems}" var="selectedItem">
+                    <aura:if isTrue="{! not(v.isLookUp)}">
+                        <span class="select-pure__selected-label">{!selectedItem.label}<span class="slds-p-left_xx-small iconContainer" data-id="{!selectedItem.value}" onclick="{!c.onHandleRemoveItem}"><lightning:icon iconName="utility:close" size="x-small" variant="close"/></span></span>     
+                        <aura:set attribute="else">
+                            {!selectedItem.label}
+                        </aura:set>
+                    </aura:if>
+                </aura:iteration>
+            </span>
+            <div class="select-pure__options">
+                <aura:if isTrue="{! or(v.isAutoComplete, v.isFilter)}">
+                    <input class="select-pure__autocomplete" placeholder="{!v.autoCompletePlaceHolder}" data-type="{!v.type}" data-parent="{!v.parentId}" type="text" onkeyup="{!(v.isFilter?c.onHandleFilter:c.onHandleAutoComplete)}" />
+                </aura:if>
+                <aura:iteration items="{!v.filterItems}" var="item">
+                    <div class="{!item.isSelected?'select-pure__option select-pure__option--selected':'select-pure__option'}" data-value="{!item.value}" onclick="{!c.onHandleOptionSelect}">{!item.label}</div>
+                </aura:iteration>
+            </div>
+        </div>
+    </div>
+    <!--BODY END-->
+</aura:component>

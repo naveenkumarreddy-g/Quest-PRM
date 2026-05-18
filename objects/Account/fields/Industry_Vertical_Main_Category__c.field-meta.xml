@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Industry_Vertical_Main_Category__c</fullName>
+    <description>2-digit sic code, maps to Industry</description>
+    <label>Industry Vertical Main Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Industry_DB__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>X2_Digit_SIC_Industry_Values</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Healthcare</controllingFieldValue>
+            <valueName>80 - Health Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Holding Companies</controllingFieldValue>
+            <valueName>67 - Holding and other Investment Offices</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hospitality &amp; Entertainment</controllingFieldValue>
+            <valueName>70 - Hotels, Rooming Houses, Camps and other Lodging Places</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hospitality &amp; Entertainment</controllingFieldValue>
+            <valueName>78 - Motion Pictures</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hospitality &amp; Entertainment</controllingFieldValue>
+            <valueName>79 - Amusement and Recreation Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Hospitality &amp; Entertainment</controllingFieldValue>
+            <valueName>84 - Museums, Art Galleries, and Botanical and Zoological Gardens</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>15 - Building Construction General Contractors and Operative Builders</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>16 - Heavy Construction other than Building Construction Contractors</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>17 - Construction Special Trade Contractors</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>20 - Food and Kindred Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>21 - Tobacco Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>22 - Textile Mill Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>23 - Apparel and other Finished Products made from Fabrics and Similar Materials</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>24 - Lumber and Wood Products, except Furniture</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>25 - Furniture and Fixtures</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>26 - Paper and Allied Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>27 - Printing, Publishing, and Allied Industries</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>28 - Chemicals and Allied Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>30 - Rubber and Miscellaneous Plastics Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>31 - Leather and Leather Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>32 - Stone, Clay, Glass, and Concrete Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>33 - Primary  Metal Industries</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>34 - Fabricated Metal Products, except Machinery and Transportation Equipment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>35 - Industrial and Commercial Machinery and Computer Equipment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>36 - Electronic and other Electrical Equipment and Components, except Computer Equipment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>38 - Measuring, Analyzing, and Controlling Instruments; Photographic, Medical and Optical Goods; Watches and Clocks</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Manufacturing</controllingFieldValue>
+            <valueName>39 - Miscellaneous Manufacturing Industries</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Media &amp; Communications</controllingFieldValue>
+            <valueName>48 - Communications</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>88 - Private Households</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>99 - Nonclassifiable Establishments</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>72 - Personal Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>73 - Business Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>81 - Legal Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>86 - Membership Organizations</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>89 - Miscellaneous Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>50 - Wholesale Trade - Durable Goods</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>51 - Wholesale Trade - NonDurable Goods</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>52 - Building Materials, Hardware, Garden Supply, and Mobile Home Dealers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>53 - General Merchandise Stores</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>54 - Food Stores</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>56 - Apparel and Accessory Stores</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>57 - Home Furniture, Furnishings, and Equipment Stores</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>58 - Eating and Drinking Places</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>59 - Miscellaneous Retail</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>65 - Real Estate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retail</controllingFieldValue>
+            <valueName>76 - Miscellaneous Repair Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>01 - Agricultural Productions - Crops</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>02 - Agricultural Production - Livestock</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>07 - Agricultural Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>08 - Forestry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>09 - Fishing, Hunting and Trapping</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>10 - Metal Mining</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>12 - Bituminous Coal and Lignite Mining</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>13 - Oil and Gas Extraction</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Agriculture, Forestry &amp; Mining</controllingFieldValue>
+            <valueName>14 - Mining and Quarrying of Nonmetallic Minerals, except Fuels</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Architecture &amp; Engineering</controllingFieldValue>
+            <valueName>87- Engineering, Accounting, Research, Management, and Related Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Automotive</controllingFieldValue>
+            <valueName>55 - Automotive Dealersand Gasoline Service Stations</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Automotive</controllingFieldValue>
+            <valueName>75 - Automotive Repair, Services, and Parking</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Education</controllingFieldValue>
+            <valueName>82 - Educational Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Energy &amp; Utilities</controllingFieldValue>
+            <valueName>29 - Petroleum Refining and Related Industries</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Energy &amp; Utilities</controllingFieldValue>
+            <valueName>44 - Water Transportation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Energy &amp; Utilities</controllingFieldValue>
+            <valueName>46 - Pipelines, except Natural Gas</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Energy &amp; Utilities</controllingFieldValue>
+            <valueName>49 - Electric, Gas and Sanitary Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance &amp; Insurance</controllingFieldValue>
+            <valueName>60 - Depository Institutions</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance &amp; Insurance</controllingFieldValue>
+            <valueName>61 - Non-Depository Credit Institutions</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance &amp; Insurance</controllingFieldValue>
+            <valueName>62 - Security and Commodity Brokers, Dealers, Exchanges, and Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance &amp; Insurance</controllingFieldValue>
+            <valueName>63 - Insurance Carriers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Finance &amp; Insurance</controllingFieldValue>
+            <valueName>64 - Insurance Agents, Brokers, and Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>43 - United States Postal Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>83 - Social Services</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>91 - Executive, Legislative, and General Government, except Finance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>92 - Justice, Public Order, and Safety</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>93 - Public Finance, Taxation, and Monetary Policy</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>94 - Administration of Human Resource Programs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>95 - Administration of Environmental Quality and Housing Programs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>96 - Administration of Economic Programs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Government</controllingFieldValue>
+            <valueName>97 - National Security and International Affairs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Transportation &amp; Logistics</controllingFieldValue>
+            <valueName>37 - Transportation Equipment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Transportation &amp; Logistics</controllingFieldValue>
+            <valueName>40 - Railroad Transportation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Transportation &amp; Logistics</controllingFieldValue>
+            <valueName>41 - Local and Suburban Transit and Interurban Highway Passenger Transportation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Transportation &amp; Logistics</controllingFieldValue>
+            <valueName>42 - Motor Freight Transportation and Warehousing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Transportation &amp; Logistics</controllingFieldValue>
+            <valueName>45 - Transportation by Air</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Transportation &amp; Logistics</controllingFieldValue>
+            <valueName>47 - Transportation Services</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

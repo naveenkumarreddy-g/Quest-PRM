@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Relationship_Owner_1__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Identify the name of the individual on your account team who will be responsible for maintaining/improving the relationship with this person.</inlineHelpText>
+    <label>Relationship Owner_1</label>
+    <referenceTo>Plan_Member__c</referenceTo>
+    <relationshipLabel>Key Contacts</relationshipLabel>
+    <relationshipName>Key_Contacts</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

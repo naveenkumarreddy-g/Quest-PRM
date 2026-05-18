@@ -1,0 +1,752 @@
+{
+  "activeBrandingSetId" : "76796962-8e7c-455d-a66c-42b6d75d6b83",
+  "customCSS" : "/* Login Page Styles */\n.comm-page-login-home .salesforceIdentityLoginForm2 .loginButton{\n    background-color: #14215c !important;\n}\n.null{\n    background-color: #f4f6f9 !important;\n}\n\n.comm-drilldown-navigation__bar{\n    padding-left: 20px !important;\n}\n.profile-menuList--iconAndName{\n    color: #fff !important;\n}\n\n.themeHeader .forceCommunityThemeHeaderBase .themeHeaderInner .themeHeaderTopRow .themeHeaderTopRowInner .themeUtils .themeUtilsContainer .themeProfileMenu .siteforceDesignTimeRegion .ui-widget\n.actualNode .action-dropdown-container{\n    display: none !important;\n}\n.themeProfileMenu .ui-widget .action-dropdown-container{\n    display: none !important;\n}\n\n\n.tile-menu .tile-menu-item .tile-menu-item-link{\n    background: linear-gradient(67.03deg, #FFAE62 14.5%, #FB4F14 90.84%);\n\n}\n\n.siteforceDynamicLayout .ui-widget .cb-section .cb-section_row .cb-section_column .siteforceDesignTimeRegion {\n    box-shadow: 5px 5px 25px 0px #0000001A !important;\n    width: 1279px;\n    height: 223px;\n    opacity: 1;\n    border-radius: 8px;\n    padding: 24px;\n}",
+  "developerName" : "prmEnhanced",
+  "id" : "31b6448f-4af1-4894-9f19-1ebdbe86538e",
+  "label" : "Partner Central (Enhanced)",
+  "layouts" : {
+    "Home" : "6372a887-14c4-4183-914e-f1bf2ced734f",
+    "Inner" : "c6acedbe-84f9-488b-bc1b-9bb31305ae32",
+    "Kwbt47dqagVcmjvtPM5FxZXVOBgaJE" : "be16a4b9-6456-42d6-b300-c03d7eaa91a0",
+    "Login" : "1076ed57-80b0-4549-83bb-fffafb19d94f",
+    "ServiceNotAvailable" : "b825b04c-abea-4cea-8258-8e83928568a4"
+  },
+  "type" : "theme",
+  "views" : [ {
+    "componentAttributes" : { },
+    "componentName" : "salesforceIdentity:loginBody2",
+    "id" : "1076ed57-80b0-4549-83bb-fffafb19d94f",
+    "label" : "Login",
+    "regions" : [ {
+      "id" : "22fe2004-7b6e-4f4f-9aba-68f4e3cecb82",
+      "regionName" : "header",
+      "type" : "region"
+    }, {
+      "id" : "bbb28b76-f452-4688-b4f2-1ee73477f9aa",
+      "regionName" : "content",
+      "type" : "region"
+    }, {
+      "id" : "5cf940d2-300b-47eb-b29f-6d8d49b25099",
+      "regionName" : "footer",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : false
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "c6acedbe-84f9-488b-bc1b-9bb31305ae32",
+    "label" : "Default",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : { },
+        "componentName" : "runtime_sales_prm:globalJavaScriptRunner",
+        "id" : "0c56381a-5342-4b6c-9108-66eca3359183",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "background" : "background: rgb(20,33,92)",
+          "backgroundOverlayColor" : "rgba(0, 0, 0, 0)",
+          "borderBottomColor" : "rgba(0, 0, 0, 0)",
+          "borderTopColor" : "rgba(0, 0, 0, 0)",
+          "bottomRowHeight" : "0",
+          "bottomRowOverlayColor" : "rgb(255, 255, 255)",
+          "containHeader" : true,
+          "containHeaderWidth" : "1440",
+          "dropdownBackgroundColor" : "rgb(255, 255, 255)",
+          "dropdownBackgroundHoverColor" : "",
+          "dropdownBorderColor" : "rgb(240, 240, 240)",
+          "dropdownTextColor" : "",
+          "dropdownTextHoverColor" : "",
+          "iconLinkColor" : "rgb(24, 24, 24)",
+          "iconLinkHoverColor" : "rgb(145, 145, 145)",
+          "iconLinkTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "linkActiveBorderColor" : "",
+          "linkColor" : "#747474",
+          "linkHoverColor" : "#747474",
+          "linkTextShadowColor" : "",
+          "logoWidth" : "150",
+          "searchPosition" : "right",
+          "searchStyle" : "expanded",
+          "showAppLauncher" : false,
+          "showNotifications" : false,
+          "showProfileMenu" : true,
+          "showSearch" : false,
+          "topRowHeight" : "5"
+        },
+        "componentName" : "runtime_sales_prm:prmThemeHeader",
+        "id" : "84e6f665-410b-4689-a870-0a10770db94d",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "actions" : "[{\"label\":\"Register a Deal\",\"action\":\"/deal-registration-flow\",\"type\":\"url\"}]"
+            },
+            "componentName" : "runtime_sales_prm:actionDropdownContainer",
+            "id" : "4def3370-11e6-41f0-842e-fcef446de3f1",
+            "renditionMap" : { },
+            "type" : "component"
+          }, {
+            "componentAttributes" : {
+              "accountManagementLabel" : "Account Management",
+              "buttonBackgroundColor" : "",
+              "buttonBackgroundHoverColor" : "",
+              "buttonBorderColor" : "rgba(0, 0, 0, 0)",
+              "buttonBorderRadius" : 4,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "",
+              "buttonTextHoverColor" : "",
+              "communityBuilderLabel" : "Experience Builder",
+              "communitySetupLabel" : "Salesforce Setup",
+              "contactSupportLabel" : "Contact Support",
+              "filterName" : "MyCases",
+              "homeLabel" : "Home",
+              "logoutLabel" : "Logout",
+              "menuStyle" : "iconAndName",
+              "messagesLabel" : "Messages",
+              "myAccountLabel" : "Account Information",
+              "showAccountManagement" : true,
+              "showContactSupport" : false,
+              "showMessages" : false,
+              "showUserSettings" : false,
+              "userSettingsLabel" : "My Settings",
+              "viewProfileLabel" : "Profile"
+            },
+            "componentName" : "forceCommunity:themeProfileMenu",
+            "id" : "4cd0a3c3-a487-4d4c-a867-d195133be3b6",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "22b0f4ac-8b3f-49e8-b41f-d99c149b5e4b",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "maxAutoCompleteResults" : 5,
+              "searchLabel" : "Search...",
+              "searchObjects" : [ {
+                "isPublic" : false,
+                "name" : "Lead"
+              }, {
+                "isPublic" : false,
+                "name" : "Opportunity"
+              }, {
+                "isPublic" : false,
+                "name" : "ContentDocument"
+              }, {
+                "isPublic" : false,
+                "name" : "Case"
+              }, {
+                "isPublic" : false,
+                "name" : "Contact"
+              }, {
+                "isPublic" : false,
+                "name" : "Account"
+              }, {
+                "isPublic" : false,
+                "name" : "Order"
+              } ]
+            },
+            "componentName" : "forceCommunity:globalSearchInput",
+            "id" : "eef6fd47-36b7-48b3-91f9-dfcf519aa545",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "c896bc31-f27b-4a9b-830f-0fea6bb5912c",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "NavigationMenuEditorRefresh" : "Default_Navigation5",
+              "alignment" : "left",
+              "showAppLauncher" : false,
+              "showBackLabel" : false,
+              "showHomeLink" : true
+            },
+            "componentName" : "forceCommunity:multiLevelNavigationWrapper",
+            "id" : "da838efd-e2d6-401b-a22e-f3054e61f4c8",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "b5b7b056-0664-44f5-a26d-e8b214d5d1cd",
+          "regionName" : "nav",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : { },
+        "componentName" : "runtime_sales_prm:navigationTabsetContainer",
+        "id" : "8a66c795-548a-4bd8-b72c-68186f8c35e1",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : { },
+        "componentName" : "runtime_sales_prm:navigateBackButtonContainer",
+        "id" : "4870fdd7-1191-437e-b186-e3ade8c69137",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "7c33fe51-91f6-48df-b076-f0f5285a7450",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "clientVersion" : "WebV1",
+          "hideChatButtonOnLoad" : "Default",
+          "isExpSiteAuthMode" : true,
+          "scrtUrl" : "https://questsoftware--prmrev.sandbox.my.salesforce-scrt.com"
+        },
+        "componentName" : "experience_messaging:embeddedMessaging",
+        "id" : "c35af10c-9631-4277-ac70-f8ef88462f4b",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "richTextValue" : "<div style=\"background-color: #14215C; padding: 0 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; font-family: Arial, sans-serif;\">\n  <span style=\"color: #ffffff; font-size: 14px; font-weight: 500;\">Quest Partner Circle</span>\n  <div style=\"display: flex; gap: 24px; align-items: center;\">\n    <a href=\"https://www.quest.com/legal/privacy.aspx\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Privacy</a>\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Terms</a>\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Contact</a>\n  </div>\n  <span style=\"color: #c0c8e0; font-size: 13px;\">© 2026 Quest Software Inc.</span>\n</div>"
+        },
+        "componentName" : "forceCommunity:htmlBlock",
+        "id" : "3d777a43-1a81-4acd-a2c9-175d38f08a37",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "f309d7c4-1e2a-4a4e-989c-7ebc55e1538f",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1440,
+      "headerBgColor" : "rgba(28, 22, 28, 0.9)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "6372a887-14c4-4183-914e-f1bf2ced734f",
+    "label" : "Home",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : { },
+        "componentName" : "runtime_sales_prm:globalJavaScriptRunner",
+        "id" : "2b525a38-0c6e-41cf-9394-c126a42ef15d",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "background" : "background: rgb(20,33,92)",
+          "backgroundOverlayColor" : "rgba(0, 0, 0, 0)",
+          "borderBottomColor" : "rgba(0, 0, 0, 0)",
+          "borderTopColor" : "rgba(73, 29, 29, 0)",
+          "bottomRowHeight" : "0",
+          "bottomRowOverlayColor" : "rgb(255, 255, 255)",
+          "containHeader" : true,
+          "containHeaderWidth" : "1440",
+          "dropdownBackgroundColor" : "rgb(255, 255, 255)",
+          "dropdownBackgroundHoverColor" : "",
+          "dropdownBorderColor" : "rgb(240, 240, 240)",
+          "dropdownTextColor" : "",
+          "dropdownTextHoverColor" : "",
+          "iconLinkColor" : "rgb(24, 24, 24)",
+          "iconLinkHoverColor" : "rgb(145, 145, 145)",
+          "iconLinkTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "linkActiveBorderColor" : "",
+          "linkColor" : "#747474",
+          "linkHoverColor" : "#747474",
+          "linkTextShadowColor" : "",
+          "logoWidth" : "150",
+          "searchPosition" : "right",
+          "searchStyle" : "expanded",
+          "showAppLauncher" : false,
+          "showNotifications" : false,
+          "showProfileMenu" : true,
+          "showSearch" : false,
+          "topRowHeight" : "5"
+        },
+        "componentName" : "runtime_sales_prm:prmThemeHeader",
+        "id" : "bd337eb5-8cff-473a-b52e-3221e62c39c1",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "actions" : "[{\"label\":\"Register a Deal\",\"action\":\"/deal-registration-flow\",\"type\":\"url\"}]"
+            },
+            "componentName" : "runtime_sales_prm:actionDropdownContainer",
+            "id" : "e0835e52-d806-4a64-a690-8ea94ceea47a",
+            "renditionMap" : { },
+            "type" : "component"
+          }, {
+            "componentAttributes" : {
+              "accountManagementLabel" : "Account Management",
+              "buttonBackgroundColor" : "",
+              "buttonBackgroundHoverColor" : "",
+              "buttonBorderColor" : "rgba(0, 0, 0, 0)",
+              "buttonBorderRadius" : 4,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "rgb(255, 255, 255)",
+              "buttonTextHoverColor" : "",
+              "communityBuilderLabel" : "Experience Builder",
+              "communitySetupLabel" : "Salesforce Setup",
+              "contactSupportLabel" : "Contact Support",
+              "filterName" : "MyCases",
+              "homeLabel" : "Home",
+              "logoutLabel" : "Logout",
+              "menuStyle" : "iconAndName",
+              "messagesLabel" : "Messages",
+              "myAccountLabel" : "Account Information",
+              "showAccountManagement" : true,
+              "showContactSupport" : false,
+              "showMessages" : false,
+              "showUserSettings" : false,
+              "userSettingsLabel" : "My Settings",
+              "viewProfileLabel" : "Profile"
+            },
+            "componentName" : "forceCommunity:themeProfileMenu",
+            "id" : "16c6cf47-04dc-456c-a118-5a54c92d9aed",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "86f08990-3ce3-4315-9f49-49bfe9406011",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "maxAutoCompleteResults" : 5,
+              "searchLabel" : "Search...",
+              "searchObjects" : [ {
+                "isPublic" : false,
+                "name" : "Lead"
+              }, {
+                "isPublic" : false,
+                "name" : "Opportunity"
+              }, {
+                "isPublic" : false,
+                "name" : "ContentDocument"
+              }, {
+                "isPublic" : false,
+                "name" : "Case"
+              }, {
+                "isPublic" : false,
+                "name" : "Contact"
+              }, {
+                "isPublic" : false,
+                "name" : "Account"
+              }, {
+                "isPublic" : false,
+                "name" : "Order"
+              } ]
+            },
+            "componentName" : "forceCommunity:globalSearchInput",
+            "id" : "76cdab71-ec93-4ede-8b19-b3b3c95b2763",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "8b7f0229-f2c9-4afc-ae8c-373b956c7bd5",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "NavigationMenuEditorRefresh" : "",
+              "alignment" : "left",
+              "showAppLauncher" : false,
+              "showBackLabel" : false,
+              "showHomeLink" : true
+            },
+            "componentName" : "forceCommunity:multiLevelNavigationWrapper",
+            "id" : "fb38e3b4-bba1-4e95-ad8c-e6b6ce31a428",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "c2110367-03df-4a47-a84a-1afc77c156bb",
+          "regionName" : "nav",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "a8ca2522-0a48-4a09-b700-4ac478c47176",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "richTextValue" : ""
+        },
+        "componentName" : "forceCommunity:htmlBlock",
+        "id" : "f93bfdf0-8615-45c1-91a6-d808c1b80cf9",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "config" : {
+            "collectionLayoutDefinition" : {
+              "attributes" : {
+                "contentIndicatorSpacing" : "none",
+                "limitItems" : 5,
+                "pauseButtonPlacement" : "left",
+                "progressionPace" : 5,
+                "shouldAutoScroll" : false,
+                "showPauseButton" : true,
+                "showProgressArrows" : true,
+                "showProgressIndicator" : true,
+                "transitionSpeed" : 600,
+                "transitionType" : "slide"
+              },
+              "componentName" : "forceCommunity:dynamicCollectionCarousel"
+            },
+            "dataProviderDefinition" : {
+              "componentName" : "forceCommunity:managedContentCollectionDataProvider"
+            },
+            "itemLayoutDefinition" : {
+              "attributes" : {
+                "additionalLinks" : "{}",
+                "backgroundPosition" : "center center",
+                "backgroundSize" : "cover",
+                "bannerAspectRatio" : "16:9",
+                "bannerHeight" : "485",
+                "bannerSubTitleTextColor" : "#ffffff",
+                "bannerTitleTextColor" : "#ffffff",
+                "callToActionButtonBackgroundColor" : "",
+                "callToActionButtonBackgroundColorHover" : "",
+                "callToActionButtonBorderColor" : "",
+                "callToActionButtonBorderColorHover" : "",
+                "callToActionButtonBorderStyles" : "",
+                "callToActionButtonTextColor" : "",
+                "callToActionButtonTextColorHover" : "",
+                "callToActionLabel" : "View",
+                "componentHoverEffect" : "none",
+                "contentWidth" : 80,
+                "dateFormat" : "none",
+                "datetime" : "",
+                "datetimeFontSize" : "regular",
+                "datetimeTextColor" : "#ffffff",
+                "datetimeTextDecoration" : "",
+                "defaultLinksOverrides" : "",
+                "displayDayOfWeek" : false,
+                "eyebrowFontSize" : "regular",
+                "eyebrowHighlightColor" : "",
+                "eyebrowText" : "",
+                "eyebrowTextColor" : "#ffffff",
+                "eyebrowTextDecoration" : "",
+                "flagAlignment" : "top left",
+                "flagBackgroundColor" : "#ff0000",
+                "flagBorderColor" : "#ffffff",
+                "flagBorderStyles" : "",
+                "flagRotation" : 0,
+                "flagSpacing" : "medium",
+                "flagText" : "",
+                "flagTextColor" : "#ffffff",
+                "flagTextDecoration" : "",
+                "hideTextElementsForVideo" : false,
+                "imageAltText" : "{!CurrentItem.source.url}",
+                "imageUrl" : "{!CurrentItem.source.url}",
+                "metadata1HighlightColor" : "",
+                "metadata1Text" : "",
+                "metadata2HighlightColor" : "",
+                "metadata2Text" : "",
+                "metadataFontSize" : "regular",
+                "metadataTextColor" : "#ffffff",
+                "metadataTextDecoration" : "",
+                "overlayBackgroundColor" : "rgba(0, 0, 0, 0.4)",
+                "showButton" : false,
+                "showCaption" : false,
+                "showDateTime" : false,
+                "showEyebrow" : false,
+                "showEyebrowHighlight" : false,
+                "showFlag" : false,
+                "showMetadata1" : false,
+                "showMetadata1Highlight" : false,
+                "showMetadata2" : false,
+                "showMetadata2Highlight" : false,
+                "showTitle" : false,
+                "showTitleHighlight" : false,
+                "subTitle" : "",
+                "subTitleFontSize" : "regular",
+                "textAlignment" : "center center",
+                "timeFormat" : "none",
+                "timeZoneDisplay" : "short",
+                "timeZoneOptions" : "none",
+                "title" : "",
+                "titleFontSize" : "large",
+                "titleHeadingTag" : "p",
+                "titleHighlightColor" : "",
+                "titleTextDecoration" : "",
+                "useAspectRatio" : false,
+                "videoUrl" : "{!CurrentItem.source.url}"
+              },
+              "componentName" : "forceCommunity:bannerLayout"
+            },
+            "schemaVersion" : "V2.0"
+          }
+        },
+        "componentName" : "forceCommunity:dynamicCollection",
+        "id" : "0c2877da-631e-4fad-8b5b-80d15bebdc13",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "c30d1484-1151-4756-88ff-7ce5e8ab2dc0",
+      "regionName" : "themeHero",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "clientVersion" : "WebV1",
+          "hideChatButtonOnLoad" : "Default",
+          "isExpSiteAuthMode" : true,
+          "scrtUrl" : "https://questsoftware--prmrev.sandbox.my.salesforce-scrt.com"
+        },
+        "componentName" : "experience_messaging:embeddedMessaging",
+        "id" : "f3378f04-4728-41a6-9297-cc94a9e1ad58",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "richTextValue" : "<div style=\"background-color: #14215C; padding: 0 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; font-family: Arial, sans-serif;\">\n  <span style=\"color: #ffffff; font-size: 14px; font-weight: 500;\">Quest Partner Circle</span>\n  <div style=\"display: flex; gap: 24px; align-items: center;\">\n    <a href=\"https://www.quest.com/legal/privacy.aspx\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Privacy</a>\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Terms</a>\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Contact</a>\n  </div>\n  <span style=\"color: #c0c8e0; font-size: 13px;\">© 2026 Quest Software Inc.</span>\n</div>"
+        },
+        "componentName" : "forceCommunity:htmlBlock",
+        "id" : "64c1cc50-109e-4347-8d9b-23961c8290e2",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "ac8505ff-d2e0-47b8-b76e-924b21e421de",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1170,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : true,
+      "showHero" : true
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "b825b04c-abea-4cea-8258-8e83928568a4",
+    "label" : "ServiceNotAvailable",
+    "regions" : [ {
+      "id" : "cf284022-a047-4ba2-83e3-59de47bb8dee",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "id" : "61a83039-de79-4c13-8bd2-f5bbd943ca36",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  }, {
+    "componentAttributes" : {
+      "fixedPageWidth" : 1920,
+      "headerBgColor" : "rgba(0, 0, 0, 0)",
+      "isHeaderPinned" : false,
+      "isHeroUnderHeader" : false,
+      "isPageWidthFixed" : true,
+      "showHeader" : false,
+      "showHero" : false
+    },
+    "componentName" : "siteforce:themeLayoutStarter",
+    "id" : "be16a4b9-6456-42d6-b300-c03d7eaa91a0",
+    "label" : "BlankLayout",
+    "regions" : [ {
+      "components" : [ {
+        "componentAttributes" : { },
+        "componentName" : "runtime_sales_prm:globalJavaScriptRunner",
+        "id" : "d8a52b49-1c5e-4b07-a335-df0eaa34eb4b",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "background" : "background: rgb(20,33,92)",
+          "backgroundOverlayColor" : "rgba(0, 0, 0, 0)",
+          "borderBottomColor" : "rgba(0, 0, 0, 0)",
+          "borderTopColor" : "rgba(0, 0, 0, 0)",
+          "bottomRowHeight" : "0",
+          "bottomRowOverlayColor" : "rgb(255, 255, 255)",
+          "containHeader" : true,
+          "containHeaderWidth" : "1440",
+          "dropdownBackgroundColor" : "rgb(255, 255, 255)",
+          "dropdownBackgroundHoverColor" : "",
+          "dropdownBorderColor" : "rgb(240, 240, 240)",
+          "dropdownTextColor" : "",
+          "dropdownTextHoverColor" : "",
+          "iconLinkColor" : "rgb(24, 24, 24)",
+          "iconLinkHoverColor" : "rgb(145, 145, 145)",
+          "iconLinkTextShadowColor" : "rgba(0, 0, 0, 0)",
+          "linkActiveBorderColor" : "",
+          "linkColor" : "#747474",
+          "linkHoverColor" : "#747474",
+          "linkTextShadowColor" : "",
+          "logoWidth" : "150",
+          "searchPosition" : "right",
+          "searchStyle" : "expanded",
+          "showAppLauncher" : false,
+          "showNotifications" : false,
+          "showProfileMenu" : true,
+          "showSearch" : false,
+          "topRowHeight" : "5"
+        },
+        "componentName" : "runtime_sales_prm:prmThemeHeader",
+        "id" : "fa29844f-48f0-4cf7-82b7-baca777b8759",
+        "regions" : [ {
+          "components" : [ {
+            "componentAttributes" : {
+              "actions" : "[{\"label\":\"Register a Deal\",\"action\":\"/deal-registration-flow\",\"type\":\"url\"}]"
+            },
+            "componentName" : "runtime_sales_prm:actionDropdownContainer",
+            "id" : "7d6fd67f-0887-484b-8e2f-88e89ddecd47",
+            "renditionMap" : { },
+            "type" : "component"
+          }, {
+            "componentAttributes" : {
+              "accountManagementLabel" : "Account Management",
+              "buttonBackgroundColor" : "",
+              "buttonBackgroundHoverColor" : "",
+              "buttonBorderColor" : "rgba(0, 0, 0, 0)",
+              "buttonBorderRadius" : 4,
+              "buttonText" : "Log in",
+              "buttonTextColor" : "",
+              "buttonTextHoverColor" : "",
+              "communityBuilderLabel" : "Experience Builder",
+              "communitySetupLabel" : "Salesforce Setup",
+              "contactSupportLabel" : "Contact Support",
+              "filterName" : "MyCases",
+              "homeLabel" : "Home",
+              "logoutLabel" : "Logout",
+              "menuStyle" : "iconAndName",
+              "messagesLabel" : "Messages",
+              "myAccountLabel" : "Account Information",
+              "showAccountManagement" : true,
+              "showContactSupport" : false,
+              "showMessages" : false,
+              "showUserSettings" : false,
+              "userSettingsLabel" : "My Settings",
+              "viewProfileLabel" : "Profile"
+            },
+            "componentName" : "forceCommunity:themeProfileMenu",
+            "id" : "17d47596-e6e7-4cff-b0e9-7d28226fd48c",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "aa381722-1030-416f-9c4e-f6ed2f8af4e7",
+          "regionName" : "themeHeaderProfileMenu",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "maxAutoCompleteResults" : 5,
+              "searchLabel" : "Search...",
+              "searchObjects" : [ {
+                "isPublic" : false,
+                "name" : "Lead"
+              }, {
+                "isPublic" : false,
+                "name" : "Opportunity"
+              }, {
+                "isPublic" : false,
+                "name" : "ContentDocument"
+              }, {
+                "isPublic" : false,
+                "name" : "Case"
+              }, {
+                "isPublic" : false,
+                "name" : "Contact"
+              }, {
+                "isPublic" : false,
+                "name" : "Account"
+              }, {
+                "isPublic" : false,
+                "name" : "Order"
+              } ]
+            },
+            "componentName" : "forceCommunity:globalSearchInput",
+            "id" : "97d67442-f6b4-4dfa-ba1d-1dbb88292cfe",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "3c1bcb7b-1f9a-48cf-9c7b-9c2a794170b3",
+          "regionName" : "search",
+          "type" : "region"
+        }, {
+          "components" : [ {
+            "componentAttributes" : {
+              "NavigationMenuEditorRefresh" : "Default_Navigation5",
+              "alignment" : "left",
+              "showAppLauncher" : false,
+              "showBackLabel" : false,
+              "showHomeLink" : true
+            },
+            "componentName" : "forceCommunity:multiLevelNavigationWrapper",
+            "id" : "d989b326-c13c-4c35-8e51-de5364713918",
+            "renditionMap" : { },
+            "type" : "component"
+          } ],
+          "id" : "7f86d1f1-9199-4dbb-aaac-7f5e099e1101",
+          "regionName" : "nav",
+          "type" : "region"
+        } ],
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : { },
+        "componentName" : "runtime_sales_prm:navigationTabsetContainer",
+        "id" : "ac0e0df7-6354-4e4c-afdf-3e756c73ed78",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : { },
+        "componentName" : "runtime_sales_prm:navigateBackButtonContainer",
+        "id" : "b88401db-50f5-4f4d-96b6-c7a72e376bae",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "649f3bcd-9661-46a5-8e45-dba38946b33e",
+      "regionName" : "themeHeader",
+      "type" : "region"
+    }, {
+      "components" : [ {
+        "componentAttributes" : {
+          "clientVersion" : "WebV1",
+          "hideChatButtonOnLoad" : "Default",
+          "isExpSiteAuthMode" : true,
+          "scrtUrl" : "https://questsoftware--prmrev.sandbox.my.salesforce-scrt.com"
+        },
+        "componentName" : "experience_messaging:embeddedMessaging",
+        "id" : "802d69da-2234-4aab-8180-0413cf4ce4c6",
+        "renditionMap" : { },
+        "type" : "component"
+      }, {
+        "componentAttributes" : {
+          "richTextValue" : "<div style=\"background-color: #14215C; padding: 0 40px; height: 80px; display: flex; align-items: center; justify-content: space-between; font-family: Arial, sans-serif;\">\n  <span style=\"color: #ffffff; font-size: 14px; font-weight: 500;\">Quest Partner Circle</span>\n  <div style=\"display: flex; gap: 24px; align-items: center;\">\n    <a href=\"https://www.quest.com/legal/privacy.aspx\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Privacy</a>\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Terms</a>\n    <a href=\"#\" style=\"color: #c0c8e0; font-size: 14px; text-decoration: none;\">Contact</a>\n  </div>\n  <span style=\"color: #c0c8e0; font-size: 13px;\">© 2026 Quest Software Inc.</span>\n</div>"
+        },
+        "componentName" : "forceCommunity:htmlBlock",
+        "id" : "c05f0c17-f8e9-4244-b80a-b8e7e01f8529",
+        "renditionMap" : { },
+        "type" : "component"
+      } ],
+      "id" : "10956117-094c-49e9-b8b8-2f1b852a530e",
+      "regionName" : "themeFooter",
+      "type" : "region"
+    }, {
+      "id" : "cb88ec04-7e96-49ec-8af0-4c2dbbf15749",
+      "regionName" : "themeHero",
+      "type" : "region"
+    } ],
+    "type" : "view"
+  } ]
+}

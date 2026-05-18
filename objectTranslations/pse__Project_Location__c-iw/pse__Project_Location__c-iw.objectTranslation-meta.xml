@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>מיקום הפרויקט</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>מיקום הפרויקט</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>מיקומי פרויקטים</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>מיקומי פרויקטים</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Create Project From Template Alt Copy Project Location Fields --></label>
+        <name>pse__CreateProjFromTempAltCopyProjLocFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Create Project from Template Project Locations Columns --></label>
+        <name>pse__CreateProjFromTemplateLocationColumns</name>
+    </fieldSets>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Project Location Layout</layout>
+        <sections>
+            <label>קישורים מותאמים אישית</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>שם מיקום הפרויקט</nameFieldLabel>
+    <sharingReasons>
+        <label><!-- PSE Member Share --></label>
+        <name>pse__PSE_Member_Share</name>
+    </sharingReasons>
+    <sharingReasons>
+        <label><!-- PSE PM Share --></label>
+        <name>pse__PSE_PM_Share</name>
+    </sharingReasons>
+    <validationRules>
+        <errorMessage><!-- End date cannot occur before start date. --></errorMessage>
+        <name>pse__Check_End_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Project is required --></errorMessage>
+        <name>pse__Project_Required</name>
+    </validationRules>
+</CustomObjectTranslation>

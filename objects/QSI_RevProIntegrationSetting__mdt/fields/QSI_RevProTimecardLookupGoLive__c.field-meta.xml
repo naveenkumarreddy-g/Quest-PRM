@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_RevProTimecardLookupGoLive__c</fullName>
+    <description>Go live date for the loading of the RevPro Staging lookup field on the timecard records.  Timecard records with create dates prior to this date and time will be ignored.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Go live date for the loading of the RevPro Staging lookup field on the timecard records.  Timecard records with create dates prior to this date and time will be ignored.</inlineHelpText>
+    <label>RevPro Timecard Lookup Go-Live</label>
+    <required>true</required>
+    <type>DateTime</type>
+</CustomField>

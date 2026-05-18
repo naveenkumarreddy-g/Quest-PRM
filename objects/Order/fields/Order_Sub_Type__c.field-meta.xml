@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Sub_Type__c</fullName>
+    <description>Twin field from Quote</description>
+    <label>Order Sub Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SHO</fullName>
+                <default>false</default>
+                <label>SHO</label>
+            </value>
+            <value>
+                <fullName>SAAS Only</fullName>
+                <default>false</default>
+                <label>SAAS Only</label>
+            </value>
+            <value>
+                <fullName>Subscription Only</fullName>
+                <default>false</default>
+                <label>Subscription Only</label>
+            </value>
+            <value>
+                <fullName>License</fullName>
+                <default>false</default>
+                <label>License</label>
+            </value>
+            <value>
+                <fullName>Professional Service</fullName>
+                <default>false</default>
+                <label>Professional Service</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

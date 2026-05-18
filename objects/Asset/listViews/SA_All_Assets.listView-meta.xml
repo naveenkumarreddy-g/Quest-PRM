@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SA_All_Assets</fullName>
+    <columns>Quest_Product_Interest__c</columns>
+    <columns>Product_Description__c</columns>
+    <columns>Maint_End_Date__c</columns>
+    <columns>ASSET.STATUS</columns>
+    <columns>ASSET.ASSET_LEVEL</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Account_Country__c</columns>
+    <columns>Account_City__c</columns>
+    <columns>ASSET.NAME</columns>
+    <columns>ASSET.SERIAL_NUMBER</columns>
+    <columns>Service_Tag__c</columns>
+    <columns>Maint_Start_Date__c</columns>
+    <columns>Email__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>SA_All Assets</label>
+    <sharedTo>
+        <group>SCP_Licensing_Group</group>
+        <group>SCP_Support_Admin_Group</group>
+        <group>SCP_Support_Managers</group>
+        <group>SCP_TSE_Group</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FSL_NAM_MPM_Sharepoint</fullName>
+    <columns>SUBJECT</columns>
+    <columns>ALL_DAY</columns>
+    <columns>START_DATE_TIME</columns>
+    <columns>END_DATE_TIME</columns>
+    <columns>WHO_NAME</columns>
+    <columns>WHAT_NAME</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Service_Territory__c</field>
+        <operation>startsWith</operation>
+        <value>NAM - MPM - Sharepoint</value>
+    </filters>
+    <label>FSL NAM MPM Sharepoint</label>
+    <sharedTo></sharedTo>
+</ListView>

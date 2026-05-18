@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Lead_Assignment_Alert</name>
+        <label>Lead.Lead_Assignment_Alert</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <actionName>Lead.Lead_Assignment_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Postal_Prefix_Update_Criteria</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Lead.Lead_Assignment_Alert</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_New_Record_Or_Owner_Changed</name>
+        <label>Is New Record Or Owner Changed</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Postal_Prefix_Update_Criteria</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>New_OwnerChanged</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NewRecordOrOwnerChanged</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Lead_Assignment_Alert</targetReference>
+            </connector>
+            <label>New/OwnerChanged</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Reassign Lead and Task to New Lead Owner/Task Owner: If Marketing Lead with a Task, and Lead Owner and Task Owner are same and Task Status is New, then when Lead is reassigned and Lead Owner is changed, automatically reassign Task to same person as new Lead Owner and Task&apos;s Last Modified By with username of the person updating the Lead (this is needed for Shark Tank and any Lead which is reassigned to different BDR to follow-up due to bottleneck/vacations, Ollie Stairmand)  OOTB functionality doesn&apos;t work when it&apos;s a queue owner.</description>
+        <name>Lead_Owner_Change_Updates_Tasks_Queues</name>
+        <label>Lead Owner Change Updates Tasks - Queues</label>
+        <locationX>182</locationX>
+        <locationY>1523</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Tasks2</name>
+            <conditionLogic>(1 OR 5) AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Marketing_Lead_Record_Type</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.OwnerId</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>oldOwnerWasQueue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>newOwnerIsQueue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Trial</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Quest_Lead_Response_Tasks2</targetReference>
+            </connector>
+            <label>Update Tasks</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Nuture, Reject, Oppty Created updates quest lead response tasks for the lead owner to the same status.</description>
+        <name>Lead_Status_Change</name>
+        <label>Lead Status Change Updates Tasks</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>Lead_Owner_Change_Updates_Tasks_Queues</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Tasks</name>
+            <conditionLogic>1 AND (2 OR 3 or 4) AND (5 OR 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Nurture</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reject</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Converted</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Marketing_Lead_Record_Type</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Trial</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Quest_Lead_Response_Tasks</targetReference>
+            </connector>
+            <label>Update Tasks</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Postal_Prefix_Update_Criteria</name>
+        <label>Postal Prefix Update Criteria</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>RejectStatusWorkflow</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Criteria_Met</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.PostalCode</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Country_Name__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Postal_Prefix</targetReference>
+            </connector>
+            <label>Criteria Met</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Reject Status Workflow</description>
+        <name>RejectStatusWorkflow</name>
+        <label>Reject Status Workflow</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Lead_Status_Change</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>RejectStatus</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ValidateRejectStatus</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_status_to_Reject</targetReference>
+            </connector>
+            <label>Reject Status</label>
+        </rules>
+    </decisions>
+    <description>This flow included with following workflows into single streamlined process.
+
+Lead Assignment Notification
+Check Reject Status
+Update Postal Prefix</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>newOwnerIsQueue</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( LEFT( {!$Record.OwnerId}, 3) = &quot;00G&quot;, TRUE, FALSE)</expression>
+    </formulas>
+    <formulas>
+        <name>NewRecordOrOwnerChanged</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!$Record.Lead_Owner_ID__r.Receive_Inbound_Lead_Notification__c} = True,  NOT(ISPICKVAL({!$Record.LeadSource}, &quot;Sales Prospecting List&quot;)), ISPICKVAL( {!$Record.Lead_Owner_ID__r.UserType}, &quot;Standard&quot;), OR(ISNEW(), ISCHANGED({!$Record.Lead_Owner_ID__c})))</expression>
+    </formulas>
+    <formulas>
+        <name>oldOwnerWasQueue</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( LEFT( {!$Record__Prior.OwnerId}, 3) = &quot;00G&quot;, TRUE, FALSE)</expression>
+    </formulas>
+    <formulas>
+        <name>PostalPrefix</name>
+        <dataType>String</dataType>
+        <expression>IF( $Record.Country_Name__c = &apos;France&apos;, LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.Country_Name__c = &apos;Germany&apos;, LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.Country_Name__c = &apos;Sweden&apos;, LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( AND($Record.Country_Name__c = &apos;United Kingdom&apos;, OR( BEGINS($Record.Zip_Postal_Code__c, &apos;EC&apos;), BEGINS($Record.Zip_Postal_Code__c, &apos;WC&apos;) ) ), LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( $Record.Country_Name__c = &apos;United Kingdom&apos;, LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.Country_Name__c = &apos;Brazil&apos;, LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( $Record.Country_Name__c = &apos;Belgium&apos;, LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.Country_Name__c = &apos;Italy&apos;, LEFT( $Record.Zip_Postal_Code__c , 2) , 
+&apos;&apos;) ) ) ) ) ) ) )</expression>
+    </formulas>
+    <formulas>
+        <name>taskNewStatus</name>
+        <dataType>String</dataType>
+        <expression>IF( ISPICKVAL({!$Record.Status} , &quot;Converted&quot;), &quot;Oppty Created&quot;, TEXT({!$Record.Status}) )</expression>
+    </formulas>
+    <formulas>
+        <name>ValidateRejectStatus</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT({!$Profile.Name} == &apos;Quest Partner Ops&apos;)&amp;&amp;  NOT({!$Profile.Name} == &apos;Quest Sales Ops Admin&apos;) &amp;&amp; NOT({!$Profile.Name} == &apos;System Administrator&apos;) &amp;&amp; NOT({!$Profile.Name} == &apos;Business Sys Admin&apos;) &amp;&amp; ISCHANGED({!$Record.Status}) &amp;&amp; Text(PRIORVALUE({!$Record.Status}))==&quot;Reject&quot;</expression>
+    </formulas>
+    <interviewLabel>Lead - Streamlined Assignment Notification and Field Update Workflow Rules {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Streamlined Assignment Notification and Field Update Workflow Rules</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_status_to_Reject</name>
+        <label>Set status to Reject</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Lead_Status_Change</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Reject</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Postal_Prefix</name>
+        <label>Update Postal Prefix</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>RejectStatusWorkflow</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Postal_Prefix__c</field>
+            <value>
+                <elementReference>PostalPrefix</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Autoclose Task for Nurture / Reject / Oppty Created (Converted) : if Marketing Lead with Lead Status is New has a Task with Task Owner same as the Lead Owner and Task Status is New, when Lead&apos;s Lead Status is updated from New to &lt;new value&gt;  then automatically update Task Status from New to &lt;new value&gt;, and Task Last Modified By with username of the person updating the Lead</description>
+        <name>Update_Quest_Lead_Response_Tasks</name>
+        <label>Update Quest Lead Response Tasks</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <connector>
+            <targetReference>Lead_Owner_Change_Updates_Tasks_Queues</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 or 4) and 3</filterLogic>
+        <filters>
+            <field>OwnerId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_RecordType_DeveloperName__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Quest_Lead_Response_Task</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <elementReference>taskNewStatus</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Tasks</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Quest_Lead_Response_Tasks2</name>
+        <label>Update Quest Lead Response Tasks</label>
+        <locationX>50</locationX>
+        <locationY>1631</locationY>
+        <filterLogic>1 AND 2 AND (3 OR 4)</filterLogic>
+        <filters>
+            <field>OwnerId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record__Prior.OwnerId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_RecordType_DeveloperName__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Quest_Lead_Response_Task</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>In Progress</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Tasks</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_New_Record_Or_Owner_Changed</targetReference>
+        </connector>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

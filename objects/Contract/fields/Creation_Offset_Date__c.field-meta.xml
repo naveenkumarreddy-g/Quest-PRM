@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Creation_Offset_Date__c</fullName>
+    <businessStatus>DeprecateCandidate</businessStatus>
+    <description>Used in timed process builders to trigger updated in minutes
+
+NOW() - X*(1/24/60)
+
+Sub X with the number of minutes - 60.
+
+If you want something to fire in 2 minutes then X = 58.
+
+*Do not display on page layouts</description>
+    <formula>NOW() - 58*(1/24/60)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Creation Offset Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>DateTime</type>
+</CustomField>

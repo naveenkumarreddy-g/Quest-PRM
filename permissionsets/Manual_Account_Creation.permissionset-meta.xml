@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Manual_Account_Creation_Allowed</name>
+    </customPermissions>
+    <description>Do not assigned to non admin users for any reason.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Manual Account Creation</label>
+</PermissionSet>

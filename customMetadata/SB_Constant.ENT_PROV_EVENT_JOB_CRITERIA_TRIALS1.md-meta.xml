@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>ENT_PROV_EVENT_JOB_CRITERIA_TRIALS1</label>
+    <protected>false</protected>
+    <values>
+        <field>Module_Name__c</field>
+        <value xsi:type="xsd:string">PROVISIONING_MODULE</value>
+    </values>
+    <values>
+        <field>Value__c</field>
+        <value xsi:type="xsd:string">Start_Date__c &lt;= :todayDate AND Start_Date__c &gt;= :minDate AND Provisioning_Events_Sent__c = null</value>
+    </values>
+</CustomMetadata>

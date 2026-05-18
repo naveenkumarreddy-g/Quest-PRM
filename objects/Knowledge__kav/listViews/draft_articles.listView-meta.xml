@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>draft_articles</fullName>
+    <columns>TITLE</columns>
+    <columns>ABSTRACT</columns>
+    <columns>ARTICLE_NUMBER</columns>
+    <columns>LANGUAGE</columns>
+    <columns>Article_Status__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PUBLISH_STATUS</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Article_Status__c</field>
+        <operation>equals</operation>
+        <value>In Progress</value>
+    </filters>
+    <filters>
+        <field>Author__c</field>
+        <operation>equals</operation>
+        <value>sylvie quinn</value>
+    </filters>
+    <label>Draft Articles (public)</label>
+</ListView>

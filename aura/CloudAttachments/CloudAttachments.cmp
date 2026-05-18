@@ -1,0 +1,4 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global" controller="CPQQuoteController">
+	<aura:handler name = "init" value = "{!this}" action = "{!c.init}" />
+    <p>Opening Cloud Attachements please wait...</p>
+</aura:component>

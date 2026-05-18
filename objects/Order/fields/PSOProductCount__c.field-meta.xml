@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSOProductCount__c</fullName>
+    <description>If the product family is professional service or training and scoping required is also true then it is PSO product. This fields gives the count of the PSO products
+GK: replaced the Product Family by Quote Line Type as there is no twin field for Product family.</description>
+    <label>PSOProductCount</label>
+    <summaryFilterItems>
+        <field>OrderItem.Quote_Line_Type__c</field>
+        <operation>equals</operation>
+        <value>Professional Services, Training</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>OrderItem.Product_Type2__c</field>
+        <operation>notEqual</operation>
+        <value>PREPAID INSTALLATION</value>
+    </summaryFilterItems>
+    <summaryForeignKey>OrderItem.OrderId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

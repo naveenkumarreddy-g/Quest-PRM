@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <interviewLabel>Scheduler - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Scheduler - Service Appointment After Trigger</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Service_Appointment</name>
+        <label>Update Service Appointment</label>
+        <locationX>458</locationX>
+        <locationY>687</locationY>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>329</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Assign_Opporrtunity</targetReference>
+        </connector>
+        <object>ServiceAppointment</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Assign_Additional_Info</name>
+        <label>Assign Additional Info</label>
+        <locationX>456</locationX>
+        <locationY>543</locationY>
+        <connector>
+            <targetReference>Update_Service_Appointment</targetReference>
+        </connector>
+        <flowName>Scheduler_Assign_Additional_Info</flowName>
+        <inputAssignments>
+            <name>ServiceAppointment</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>$Record</assignToReference>
+            <name>ServiceAppointment</name>
+        </outputAssignments>
+    </subflows>
+    <subflows>
+        <name>Assign_Opporrtunity</name>
+        <label>Assign Opporrtunity</label>
+        <locationX>456</locationX>
+        <locationY>390</locationY>
+        <connector>
+            <targetReference>Assign_Additional_Info</targetReference>
+        </connector>
+        <flowName>Scheduler_Assign_Opporrtunity</flowName>
+        <inputAssignments>
+            <name>ServiceAppointment</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>$Record</assignToReference>
+            <name>ServiceAppointment</name>
+        </outputAssignments>
+    </subflows>
+</Flow>

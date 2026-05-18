@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_New__c</fullName>
+    <description>Sum of ACV - New for ISM, PM, and OID.</description>
+    <formula>ISM_New__c + OID_New__c + PM_New__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Sum of ACV - New for ISM, PM, and OID.</inlineHelpText>
+    <label>Quest - New</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

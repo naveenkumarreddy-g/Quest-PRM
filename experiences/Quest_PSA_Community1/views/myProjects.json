@@ -1,0 +1,83 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "a872b77d-8ebe-4458-a993-7fc50e8d9b8d",
+  "label" : "My Projects",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "7b360bfa-7c1d-405f-af8e-1f3cc62ff1e5",
+          "columns" : [ {
+            "UUID" : "3c392594-93e1-4067-9ba5-182624b5ad7b",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "7b360bfa-7c1d-405f-af8e-1f3cc62ff1e5",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "enableInlineEdit" : true,
+            "filterName" : "My_Projects",
+            "layout" : "FULL",
+            "pageSize" : 25,
+            "scope" : "pse__Proj__c",
+            "showActionBar" : false,
+            "showChartsPanel" : false,
+            "showDisplay" : "showall",
+            "showFilterPanel" : false,
+            "showImageIcon" : false,
+            "showManualRefreshButton" : false,
+            "showObjectName" : false,
+            "showPinnedList" : false,
+            "showSearchBar" : false
+          },
+          "componentName" : "forceCommunity:objectHome",
+          "id" : "0fd624e2-8fd9-4896-852a-cd20263f8582",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "3c392594-93e1-4067-9ba5-182624b5ad7b",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fc772e3a-8287-455e-818a-bc9ed68a7117",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "My Projects"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "4a9f1ded-9a7d-42e7-afc3-dc45fd15a206",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "38db086d-8f40-4733-a0be-45062feb0bd1",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-my-projects"
+}

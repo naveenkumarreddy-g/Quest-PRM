@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>z非推奨：予測計算</value>
+    </caseValues>
+    <layouts>
+        <layout>Forecast Calculation Layout</layout>
+        <sections>
+            <label>バッチ</label>
+            <section>Batch</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Forecast Calculation Updated Layout</layout>
+        <sections>
+            <label>バッチ</label>
+            <section>Batch</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>予測計算名</nameFieldLabel>
+    <webLinks>
+        <label><!-- ForecastSetup --></label>
+        <name>pse__ForecastSetup</name>
+    </webLinks>
+</CustomObjectTranslation>

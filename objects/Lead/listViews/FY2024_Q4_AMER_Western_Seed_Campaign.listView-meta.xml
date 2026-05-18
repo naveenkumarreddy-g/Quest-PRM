@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FY2024_Q4_AMER_Western_Seed_Campaign</fullName>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>TOTAL_ACTIVITY_30DAYS</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>ACTION_CADENCE_ASSIGNEE</columns>
+    <columns>Campaign__c</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>SF_18_Digit_Id__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>FY2024_Q4_AMER_Western_Seed_ Campaign</label>
+    <sharedTo>
+        <role>QST_IM_AMER_NATIONAL_NAMED_REP</role>
+        <role>QST_ISM_AMER_BDR_REP</role>
+    </sharedTo>
+</ListView>

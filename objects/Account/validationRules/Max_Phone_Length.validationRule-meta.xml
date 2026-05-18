@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Max_Phone_Length</fullName>
+    <active>true</active>
+    <description>Max field length to match Siebel</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c  &amp;&amp; 
+$Setup.Validation_Rule_Switch__c.Global_Switch__c  &amp;&amp; 
+(
+LEN( Phone ) &gt; 40 &amp;&amp; NOT($Profile.Name = &apos;Quest Integration Only&apos;|| $Profile.Name = &apos;System Administrator&apos;||
+$Profile.Name = &apos;DAPI&apos;|| $User.Alias=&apos;autoproc&apos; || $User.Alias=&apos;autocln&apos;)
+)</errorConditionFormula>
+    <errorDisplayField>Phone</errorDisplayField>
+    <errorMessage>Phone field can not exceed 40 characters.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>扫描的应付文件</value>
+    </caseValues>
+    <layouts>
+        <layout>Scanned Payable Document Layout</layout>
+        <sections>
+            <label>自定义链接</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>扫描的应付单据编号</nameFieldLabel>
+    <quickActions>
+        <label><!-- Create Invoice --></label>
+        <name>fferpcore__Confirm</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Discard --></label>
+        <name>fferpcore__Discard</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Review &amp; Edit --></label>
+        <name>fferpcore__ReviewAndEdit</name>
+    </quickActions>
+    <validationRules>
+        <errorMessage><!-- The record could not be edited because the status is set to complete or discarded. --></errorMessage>
+        <name>fferpcore__DisableEditWhenStatusCompleteOrDiscarded</name>
+    </validationRules>
+</CustomObjectTranslation>

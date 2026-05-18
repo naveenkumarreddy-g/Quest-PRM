@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Exception d&apos;horaire</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Programmer des exceptions</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Schedule Exception Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Heures</label>
+            <section>Hours</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de l&apos;exception de planification</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- Start and/or End Date does not fall within the start and end dates of the schedule. --></errorMessage>
+        <name>pse__Check_Date_Range</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- End date cannot occur before start date --></errorMessage>
+        <name>pse__check_end_date</name>
+    </validationRules>
+</CustomObjectTranslation>

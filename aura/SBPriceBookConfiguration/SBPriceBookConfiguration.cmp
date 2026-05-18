@@ -1,0 +1,325 @@
+<!--
+ - Created by hmudunuri on 7/28/20.
+ -->
+
+<aura:component description="SBPriceBookConfiguration" controller="SBPriceBookConfigurationCX"
+				implements="flexipage:availableForAllPageTypes,force:appHostable,force:hasRecordId">
+    <aura:attribute name="priceBookList" type="List" description="contains the list of price book mapping wrapper data" />
+    <aura:attribute name="isSpin" type="Boolean" default="false"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="updateAutoCompleteItems" event="c:SBAutoCompleteUpdateItems" action="{!c.handleUpdateItems}"/>
+    <aura:attribute name="synRelatedData" type="Price_Copy_Rule__c"/>
+	
+    <aura:attribute name="syncDataEffectiveStartDate" type="Date"/>
+    <aura:attribute name="syncDataRefreshType" type="String" default="INCREMENTAL"/>
+    <aura:attribute name="productFamily" type="String"/>
+    <aura:attribute name="productGroup" type="String"/>
+    <aura:attribute name="productFamilies" type="String[]"/>
+    <aura:attribute name="productGroups" type="String[]"/>
+    <aura:attribute name="modalLoading" type="Boolean"/>
+    
+    <aura:attribute name="selectedPBMappingId" type="String" default="" />
+    <aura:attribute name="productColumns" type="List" default="[]"/>
+    <aura:attribute name="pricebookColumns" type="List" default="[]"/>
+    <aura:attribute name="products" type="List" default="[]"/>
+    <aura:attribute name="pricebooks" type="List" default="[]"/>
+    <aura:attribute name="productIds" type="List" default="[]"/>
+    <aura:attribute name="selectedProducts" type="List" default="[]"/>
+    <aura:attribute name="selectedPricebooks" type="List" default="[]"/>
+    <aura:attribute name="allSelectedProducts" type="List" default="[]"/>
+    <aura:attribute name="allSelectedPricebooks" type="List" default="[]"/>
+    <aura:attribute name="pricebooksLoading" type="Boolean"/>
+    <aura:attribute name="preSelectedProductsLoading" type="Boolean"/>
+    <aura:attribute name="productsLoading" type="Boolean"/>
+    <aura:attribute name="loadMoreProducts" type="Boolean"/>
+    <aura:attribute name="loadMorePriceBooks" type="Boolean"/>
+    <aura:attribute name="productSearchText" type="String"/>
+    <aura:attribute name="priceBookSearchText" type="String"/>
+    
+    <aura:attribute name="existingPBESColumns" type="List" default="[]"/>
+    <aura:attribute name="isSyncExistingPBESModalOpen" type="Boolean"/>
+    <aura:attribute name="existingPBESEntriesModalLoading" type="Boolean"/>
+    <aura:attribute name="existingPBESEntries" type="List" default="[]"/>
+    <aura:attribute name="selectedExistingPBESEntries" type="List" default="[]"/>
+    <aura:attribute name="allSelectedExistingPBESEntries" type="List" default="[]"/>
+    <aura:attribute name="syncDataExistingPBESEffectiveStartDate" type="Date"/>
+    
+    <aura:attribute name="isSyncPriceBookModalOpen" type="boolean" default="false"/>
+    <aura:if isTrue="{!v.isSpin}">
+        <lightning:spinner alternativeText="Loading" size="medium" />
+    </aura:if>
+    <aura:if isTrue="{! v.priceBookList.length > 0}"> 
+        <lightning:tabset variant="scoped">
+            <aura:iteration items="{!v.priceBookList}" var="priceBook">
+                <lightning:tab label="{!priceBook.tabType}">
+                    <article class="slds-card">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+                                    <span class="slds-icon_container slds-icon-standard-account" title="Target PriceBooks">
+                                        <span class="slds-assistive-text">Synchronize PriceBooks</span>
+                                    </span>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title">
+                                        <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Target PriceBooks">
+                                            <span>Configure and Sync PriceBooks</span>
+                                        </a>
+                                    </h2>
+                                </div>
+                                
+                                <div class="slds-no-flex">
+                                    <button class="slds-button slds-button_neutral" data-pb-id="{!priceBook.priceBookMappingId}" onclick="{!c.continueToExistingEntriesJobCreation}">Sync Existing PriceBook Staging Entries</button>
+                                    <button class="slds-button slds-button_neutral" data-pb-id="{!priceBook.priceBookMappingId}" onclick="{!c.handleSyncPriceBookModal}">Sync PriceBook</button>
+                                </div>
+                            </header>
+                        </div>
+                        
+                        
+                        <article class="slds-card">
+                            <div class="slds-card__header slds-grid">
+                                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                    <div class="slds-media__figure">
+                                        <span class="slds-icon_container slds-icon-standard-account" title="Source PriceBook">
+                                            <span class="slds-assistive-text">Source PriceBook</span>
+                                        </span>
+                                    </div>
+                                    <div class="slds-media__body">
+                                        <h2 class="slds-card__header-title">
+                                            <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Source PriceBook">
+                                                <span>Source PriceBook</span>
+                                            </a>
+                                        </h2>
+                                    </div>
+                                </header>
+                            </div>
+                            <div class="slds-card__body slds-card__body_inner">
+                                <c:SBMultiSelectWithAutoComplete selectedItems="{!priceBook.sourceEntries}" 
+                                                                 populatedItems="{!priceBook.sourcePopulateEntries}"
+                                                                 filterItems="{!priceBook.sourceFilterEntries}"
+                                                                 isFilter="true" isMultiSelect="false"
+                                                                 type="source" parentId="{!priceBook.priceBookMappingId}"/>
+                            </div>
+                        </article>
+                        
+                        <article class="slds-card">
+                            <div class="slds-card__header slds-grid">
+                                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                    <div class="slds-media__figure">
+                                        <span class="slds-icon_container slds-icon-standard-account" title="Target PriceBooks">
+                                            <span class="slds-assistive-text">Target PriceBooks</span>
+                                        </span>
+                                    </div>
+                                    <div class="slds-media__body">
+                                        <h2 class="slds-card__header-title">
+                                            <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Target PriceBooks">
+                                                <span>Target PriceBooks</span>
+                                            </a>
+                                        </h2>
+                                    </div>
+                                </header>
+                            </div>
+                            <div class="slds-card__body slds-card__body_inner">
+                                <c:SBMultiSelectWithAutoComplete selectedItems="{!priceBook.targetEntries}" 
+                                                                 populatedItems="{!priceBook.targetPopulateEntries}"
+                                                                 filterItems="{!priceBook.targetFilterEntries}"
+                                                                 isFilter="true" isMultiSelect="true" 
+                                                                 type="target" parentId="{!priceBook.priceBookMappingId}"/>
+                            </div>
+                        </article>
+                    </article>
+                </lightning:tab>
+            </aura:iteration>
+        </lightning:tabset>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.isSyncExistingPBESModalOpen}">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="width: 100%;display:block !important; max-width: 80%;">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                        Sync Existing Price Book Staging Entries
+                    </h2>
+                    <button class="slds-button slds-button--icon-inverse slds-modal__close" onclick="{!c.closeExistingPBESModal}">
+                        <lightning:icon iconName="utility:close" size="small" variant="bare"/>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium" style="max-height: auto;position: relative;top: 0%;max-height: fit-content;" id="modal-content-id-1">
+                    <div class="slds-grid slds-wrap" style="align-items: stretch;">
+                       <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-medium-size_3-of-12 slds-p-horizontal_xxx-small">
+                           <lightning:input value="{!v.syncDataExistingPBESEffectiveStartDate}" type="date" name="effectiveExistingPBEsStartDate" label="Effective Start Date" onchange="{!c.onExistingPBEsEffectiveStartDateChange}"/>
+                       </div> 
+                    </div>
+                    <div class="slds-grid slds-wrap" style="align-items: stretch;">
+                        <div style="width: 100%; height: 20rem; display: flex; flex-direction: column;">
+                            <div class="slds-grid slds-wrap" style="align-items: stretch;">
+                                <div class="slds-col slds-medium-size_6-of-12">
+                                </div>
+                                <div class="slds-col slds-size_6-of-12" style="display: flex;align-items: center;">
+                                    <p style="font-weight: bold;">Selected Price Book Staging Entries</p>
+                                </div>
+                            </div>
+                            <div style="flex: 1; height: 100%; position: relative;display: flex; width: 100%;">
+                                <div style="width: 50%;">
+                                    <lightning:datatable
+                                                         columns="{! v.existingPBESColumns }"
+                                                         data="{! v.existingPBESEntries }"
+                                                         keyField="Id"
+                                                         showRowNumberColumn="true"                 
+                                                         onrowselection="{! c.updateSelectedExistingPBEs }"
+                                                         selectedRows = "{!v.selectedExistingPBESEntries}"/>
+                                </div>
+                                <div style="width: calc(50% - 2px); border-left: 2px solid black;">
+                                    <lightning:datatable
+                                                         columns="{! v.existingPBESColumns }"
+                                                         data="{! v.allSelectedExistingPBESEntries }"
+                                                         keyField="Id"
+                                                         onrowselection="{! c.updateSelectedExistingPBEs }"
+                                                         selectedRows = "{!v.selectedExistingPBESEntries}"
+                                                         showRowNumberColumn="true" />                
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <aura:if isTrue="{! v.existingPBESEntriesModalLoading }">
+                        <lightning:spinner alternativeText="Loading" size="medium" />
+                    </aura:if>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.closeExistingPBESModal}">Cancel</button>
+                    <aura:if isTrue="{! and(v.selectedExistingPBESEntries != null, v.selectedExistingPBESEntries.length > 0) }">
+                        <button class="slds-button slds-button_brand" onclick="{!c.handleExistingPBESSynPriceBook}">Save</button>
+                    </aura:if>
+                </footer>
+            </div>
+        </section>  
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+    <aura:if isTrue="{!v.isSyncPriceBookModalOpen}">
+       <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+           <div class="slds-modal__container" style="width: 100%;display:block !important; max-width: 80%;">
+               <header class="slds-modal__header">
+                   <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                       Sync Price Book
+                   </h2>
+                   <button class="slds-button slds-button--icon-inverse slds-modal__close" onclick="{!c.closeModal}">
+                       <lightning:icon iconName="utility:close" size="small" variant="bare"/>
+                       <span class="slds-assistive-text">Close</span>
+                   </button>
+               </header>
+               
+               <div class="slds-modal__content slds-p-around_medium" style="max-height: auto;position: relative;top: 0%;max-height: fit-content;" id="modal-content-id-1">
+                   <div class="slds-grid slds-wrap" style="align-items: stretch;">
+                       <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-medium-size_3-of-12 slds-p-horizontal_xxx-small">
+                           <lightning:input value="{!v.syncDataEffectiveStartDate}" type="date" name="effectiveStartDate" label="Effective Start Date" onchange="{!c.onEffectiveStartDateChange}"/>
+                       </div> 
+                       <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-medium-size_3-of-12 slds-p-horizontal_xxx-small"  style="display: flex; align-items: center; justify-content: center; flex-direction: row;">
+                           <lightning:input checked="{! v.syncDataRefreshType == 'INCREMENTAL' ? true : false }" type="toggle" label="" aura:id="syncDataRefreshType" name="syncDataRefreshType" messageToggleActive="" messageToggleInactive="" onchange="{!c.onRefreshTypeChange}"/>
+                           <p style="padding-left: 10px;">Incremental Refresh?</p>
+                       </div>
+                       <aura:If isTrue="{!v.syncDataRefreshType == 'INCREMENTAL'}">
+                           <div class="slds-col slds-size_1-of-1 slds-p-horizontal_xxx-small">
+                               <lightning:tabset selectedTabId="selectedProducts" >
+                                   <lightning:tab label="Selected Products" id="selectedProducts">
+                                       <div style="width: 100%; height: 20rem; display: flex; flex-direction: column;">
+                                           <div style="flex: 1; height: 1px; position: relative; display: flex; width: 100%;">
+                                               <div style="width: 100%;">
+                                                   <aura:if isTrue="{! and(v.selectedProducts != null, v.selectedProducts.length > 0) }">
+                                                       <lightning:datatable
+                                                                            columns="{! v.productColumns }"
+                                                                            data="{! v.allSelectedProducts }"
+                                                                            keyField="Id"
+                                                                            selectedRows = "{!v.selectedProducts}"
+                                                                            showRowNumberColumn="true"
+                                                                            hideCheckboxColumn="true"/>    
+                                                       <aura:set attribute="else">
+                                                           <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                                                               No Products found. Please upload entries in Pricebook entry staging.
+                                                           </div>
+                                                       </aura:set>
+                                                   </aura:if>
+                                               </div>
+                                               <aura:if isTrue="{!v.preSelectedProductsLoading}">
+                                                   <div style="position: absolute; top: 0; left: 0; height: 100%; width: 100%; display: flex; align-items: center; justify-content: center;">
+                                                       <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                                                   </div>
+                                               </aura:if>
+                                           </div>
+                                       </div>
+                                   </lightning:tab>
+                                   <lightning:tab label="Price Books" id="pricebooks">
+                                       <div style="width: 100%; height: 20rem; display: flex; flex-direction: column;">
+                                           <div class="slds-grid slds-wrap" style="align-items: stretch;">
+                                               <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                                   <div onkeyup="{! c.handlePriceBookSearchTextKeyUp }" style="margin-bottom: 10px;">
+                                                       <lightning:input
+                                                                        aura:id="priceBookSearchText"
+                                                                        name="priceBookSearchText"
+                                                                        label="Search Pricebooks"
+                                                                        type="search"
+                                                                        placeholder="Search for Name or Currency ..."
+                                                                        value="{!v.priceBookSearchText}"            
+                                                                        />
+                                                   </div>
+                                               </div>
+                                               <div class="slds-col slds-size_2-of-12">
+                                               </div>
+                                               <div class="slds-col slds-size_6-of-12" style="display: flex;align-items: center;">
+                                                   <p style="font-weight: bold;">Selected Price Books</p>
+                                               </div>
+                                           </div>
+                                           <div style="flex: 1; height: 1px; position: relative;display: flex; width: 100%;">
+                                               <div style="width: 50%;">
+                                                   <lightning:datatable
+                                                                        columns="{! v.pricebookColumns }"
+                                                                        data="{! v.pricebooks }"
+                                                                        keyField="Id"
+                                                                        showRowNumberColumn="true"                 
+                                                                        onrowselection="{! c.updateSelectedPricebooks }"
+                                                                        enableInfiniteLoading="{! true }"
+                                                                        loadMoreOffset="10"
+                                                                        selectedRows = "{!v.selectedPricebooks}"
+                                                                        onloadmore="{! c.loadMorePricebooks }"/>
+                                               </div>
+                                               <div style="width: calc(50% - 2px); border-left: 2px solid black;">
+                                                   <lightning:datatable
+                                                                        columns="{! v.pricebookColumns }"
+                                                                        data="{! v.allSelectedPricebooks }"
+                                                                        keyField="Id"
+                                                                        onrowselection="{! c.updateSelectedPricebooks }"
+                                                                        selectedRows = "{!v.selectedPricebooks}"
+                                                                        showRowNumberColumn="true" />                
+                                               </div>
+                                               <aura:if isTrue="{!v.pricebooksLoading}">
+                                                   <div style="position: absolute; top: 0; left: 0; height: 100%; width: 100%; display: flex; align-items: center; justify-content: center;">
+                                                       <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                                                   </div>
+                                               </aura:if>
+                                           </div>
+                                       </div>
+                                   </lightning:tab>
+                               </lightning:tabset>
+                           </div>
+                       </aura:If>
+                   </div>
+                   <aura:if isTrue="{! v.modalLoading }">
+                       <lightning:spinner alternativeText="Loading" size="medium" />
+                   </aura:if>
+               </div>
+               
+               <footer class="slds-modal__footer">
+                   <button class="slds-button slds-button_neutral" onclick="{!c.closeModal}">Cancel</button>
+                   <aura:if isTrue="{! and(v.selectedProducts != null, v.selectedProducts.length > 0) }">
+                       <button class="slds-button slds-button_brand" onclick="{!c.handleSynPriceBook}">Save</button>
+                   </aura:if>
+               </footer>
+           </div>
+        </section>  
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+</aura:component>

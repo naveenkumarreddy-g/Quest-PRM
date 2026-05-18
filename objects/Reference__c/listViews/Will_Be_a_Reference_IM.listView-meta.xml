@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Will_Be_a_Reference_IM</fullName>
+    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+    <columns>CREATED_DATE</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>ReferenceContact__c</columns>
+    <columns>Industry__c</columns>
+    <columns>Region__c</columns>
+    <columns>Product_Group__c</columns>
+    <columns>Information_Management__c</columns>
+    <columns>Notes__c</columns>
+    <columns>Speak_to_a_prospect__c</columns>
+    <columns>Do_a_case_study__c</columns>
+    <columns>Write_a_Review__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Will_be_a_Reference__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Happy</value>
+    </filters>
+    <filters>
+        <field>Product_Family__c</field>
+        <operation>equals</operation>
+        <value>Information Management</value>
+    </filters>
+    <label>Will Be a Reference - IM</label>
+</ListView>

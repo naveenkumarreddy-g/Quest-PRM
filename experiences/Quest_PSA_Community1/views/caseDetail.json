@@ -1,0 +1,65 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "8067b203-6484-43e5-88f3-28c7f79b4819",
+  "label" : "Case Detail",
+  "regions" : [ {
+    "id" : "5d3ca4ec-10c4-4fb3-a47b-5e35501e9a87",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "d3b320d1-8ca6-4d0a-b3a4-08a50cea1913",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "9dd78260-5b56-4a28-b125-2a027e24ae6d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "71bd6a58-e03f-492a-908f-23b5f4a85084",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "cd5ee683-6e22-4dcb-b5f2-ac73f212bc56",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1e3720ae-84b2-49c8-8ee3-66ac5053d90c",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "009ba804-5071-42bc-90b1-73c6f1da2b4e",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-500"
+}

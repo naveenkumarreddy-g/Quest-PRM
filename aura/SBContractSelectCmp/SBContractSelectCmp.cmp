@@ -1,0 +1,117 @@
+<!--
+ - Created by hmudunuri on 4/29/20.
+ -->
+
+<aura:component description="SBContractSelectCmp" controller="SBContractRenewTreeCtrl" implements="force:appHostable,force:hasRecordId">
+    <!-- component attributes -->
+    <aura:attribute name="gridData" type="Object"/>
+    <aura:attribute name="queueId" type="String"/>
+    <aura:attribute name="jobId" type="String"/>
+    <aura:attribute name="selectedContracts" type="List" access="global"/>
+    <aura:attribute name="selectedFinalRows" type="List" access="global"/>
+    <aura:attribute name="value" type="String"/>
+    <aura:attribute name="masterContract" type="String"/>
+    <aura:attribute name="optionsList" type="List" />
+    <aura:attribute name="contractIds" type="List" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="oppAccountId" type="String" access="global"/>
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>
+    <aura:attribute name="isSubMerge" type="boolean" default="false"/>
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+    <aura:attribute name="noOfDivs" type="Integer" default= "3"/>
+    <aura:attribute name="endDate" type="Date" />
+    <!-- loading moment js to get around date formatting nuances -->
+    <ltng:require scripts="{!join(',',$Resource.SBMoment, $Resource.SBJquery)}" afterScriptsLoaded="{!c.onScriptsLoaded}" />
+
+    <!-- lightning select attributes -->
+    <aura:attribute name="options" type="List" />
+    <aura:attribute name="selectedValue" type="String" default="Red"/>
+    <aura:attribute name="contractsToBeUpdated" type="Integer" />
+
+    <!-- event attributes -->
+    <aura:registerEvent name="contractSelectionDestroyEvent" type="c:SBContractSelectionDestroyEvent"/>
+
+    <!-- event handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+
+    
+    <div class="slds-m-around_xx-large">
+        <!--Use aura:if tag to display/hide popup based on isModalOpen value-->
+        <aura:if isTrue="{!v.isModalOpen}">
+
+            <!-- Modal/Popup Box starts here-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box Header Starts here-->
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close"/>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">SELECT MASTER ACCOUNT FOR CO-TERMING</h2>
+                    </header>
+
+                    <aura:if isTrue="{! v.showSpinner }">
+                        <div aura:id="spinnerId" class="slds-spinner_container">
+                            <div class="slds-spinner--brand  slds-spinner slds-spinner_medium slds-is-relative" role="alert">
+                                <span class="slds-assistive-text">Loading</span>
+                                <div class="slds-spinner__dot-a"></div>
+                                <div class="slds-spinner__dot-b"></div>
+                                <div class="slds-is-relative">
+                                    <div aura:id="spinnerTextDiv" class="spinner-text" style="{!'left:'+v.noOfDivs+'rem;'}">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aura:if>
+
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+                        <div class="slds-box">
+                            <lightning:select name="accountSelectId" label="Select Master Account:" aura:id="accountSelectId" value="{!v.selectedValue}">
+                                <aura:iteration items="{!v.options}" var="item">
+                                    <option text="{!item.label}" value="{!item.value}" selected="{!if(v.selectedValue==item.value,'selected','')}"/>
+                                </aura:iteration>
+                            </lightning:select>
+                            <lightning:input  label="Co-Term End Date" disabled="false" type="date" aura:id="endDateId" value="{!v.endDate}"
+                                               onchange="{!c.onDateChange}"  />
+                        </div>
+                        <div class="slds-card">
+                        <div class="slds-box">
+                        <lightning:radioGroup
+                                aura:id="ContractsAuraId"
+                                name="Contracts"
+                                label="Contracts"
+                                options="{! v.optionsList }"
+                                value="{! v.value }"
+                                onchange="{! c.handleChange }"
+                                required="true"/>
+                        </div>
+                        </div>
+                    </div>
+                    <!--Modal/Popup Box Footer Starts here-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="neutral"
+                                          label="Cancel"
+                                          title="Cancel"
+                                          onclick="{! c.closeModel }"/>
+                        <lightning:button variant="brand"
+                                          label="Renew- Co-Term"
+                                          title="Renew- Co-Term"
+                                          onclick="{!c.submitDetails}"/>
+                        <lightning:button variant="brand"
+                                          label="Renew- Consolidate"
+                                          title="Renew- Consolidate"
+                                          onclick="{!c.mergeAndRenew}"/>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+    </div>
+</aura:component>

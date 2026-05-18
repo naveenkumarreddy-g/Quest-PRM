@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subtopic__c</fullName>
+    <description>Service Cloud Project:  The subtopic that is related to the article.  It is dependent upon topic</description>
+    <label>Subtopic</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Topic__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Access KBs or Doc</fullName>
+                <default>false</default>
+                <label>Access KBs or Doc</label>
+            </value>
+            <value>
+                <fullName>Administering Configs</fullName>
+                <default>false</default>
+                <label>Administering Configs</label>
+            </value>
+            <value>
+                <fullName>Administration</fullName>
+                <default>false</default>
+                <label>Administration</label>
+            </value>
+            <value>
+                <fullName>Administration Privileges</fullName>
+                <default>false</default>
+                <label>Administration Privileges</label>
+            </value>
+            <value>
+                <fullName>Administrative Access/Control</fullName>
+                <default>false</default>
+                <label>Administrative Access/Control</label>
+            </value>
+            <value>
+                <fullName>Back up and Recovery</fullName>
+                <default>false</default>
+                <label>Back up and Recovery</label>
+            </value>
+            <value>
+                <fullName>Change license Machine Host</fullName>
+                <default>false</default>
+                <label>Change license Machine Host</label>
+            </value>
+            <value>
+                <fullName>Change License Subscriber</fullName>
+                <default>false</default>
+                <label>Change License Subscriber</label>
+            </value>
+            <value>
+                <fullName>Command Line Interface (CLI)</fullName>
+                <default>false</default>
+                <label>Command Line Interface (CLI)</label>
+            </value>
+            <value>
+                <fullName>Configuration</fullName>
+                <default>false</default>
+                <label>Configuration</label>
+            </value>
+            <value>
+                <fullName>Create a TSR</fullName>
+                <default>false</default>
+                <label>Create a TSR</label>
+            </value>
+            <value>
+                <fullName>Customization</fullName>
+                <default>false</default>
+                <label>Customization</label>
+            </value>
+            <value>
+                <fullName>Diagnostic Tools</fullName>
+                <default>false</default>
+                <label>Diagnostic Tools</label>
+            </value>
+            <value>
+                <fullName>Download software</fullName>
+                <default>false</default>
+                <label>Download software</label>
+            </value>
+            <value>
+                <fullName>Engineer Tools</fullName>
+                <default>false</default>
+                <label>Engineer Tools</label>
+            </value>
+            <value>
+                <fullName>Error Messages/Drop Codes</fullName>
+                <default>false</default>
+                <label>Error Messages/Drop Codes</label>
+            </value>
+            <value>
+                <fullName>Errors</fullName>
+                <default>false</default>
+                <label>Errors</label>
+            </value>
+            <value>
+                <fullName>Find Product Training Courses</fullName>
+                <default>false</default>
+                <label>Find Product Training Courses</label>
+            </value>
+            <value>
+                <fullName>Firmware</fullName>
+                <default>false</default>
+                <label>Firmware</label>
+            </value>
+            <value>
+                <fullName>Firmware Upgrade/Restore</fullName>
+                <default>false</default>
+                <label>Firmware Upgrade/Restore</label>
+            </value>
+            <value>
+                <fullName>General</fullName>
+                <default>false</default>
+                <label>General</label>
+            </value>
+            <value>
+                <fullName>General Questions</fullName>
+                <default>false</default>
+                <label>General Questions</label>
+            </value>
+            <value>
+                <fullName>Getting Started</fullName>
+                <default>false</default>
+                <label>Getting Started</label>
+            </value>
+            <value>
+                <fullName>Hardware</fullName>
+                <default>false</default>
+                <label>Hardware</label>
+            </value>
+            <value>
+                <fullName>Import/Export</fullName>
+                <default>false</default>
+                <label>Import/Export</label>
+            </value>
+            <value>
+                <fullName>License</fullName>
+                <default>false</default>
+                <label>License</label>
+            </value>
+            <value>
+                <fullName>License Sharing</fullName>
+                <default>false</default>
+                <label>License Sharing</label>
+            </value>
+            <value>
+                <fullName>Logging/Captures</fullName>
+                <default>false</default>
+                <label>Logging/Captures</label>
+            </value>
+            <value>
+                <fullName>Merge a license</fullName>
+                <default>false</default>
+                <label>Merge a license</label>
+            </value>
+            <value>
+                <fullName>Obtain a product license</fullName>
+                <default>false</default>
+                <label>Obtain a product license</label>
+            </value>
+            <value>
+                <fullName>One-Touch Configuration</fullName>
+                <default>false</default>
+                <label>One-Touch Configuration</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Permissions/Account Access</fullName>
+                <default>false</default>
+                <label>Permissions/Account Access</label>
+            </value>
+            <value>
+                <fullName>Professional Services Inquiry</fullName>
+                <default>false</default>
+                <label>Professional Services Inquiry</label>
+            </value>
+            <value>
+                <fullName>Register for support</fullName>
+                <default>false</default>
+                <label>Register for support</label>
+            </value>
+            <value>
+                <fullName>Registration</fullName>
+                <default>false</default>
+                <label>Registration</label>
+            </value>
+            <value>
+                <fullName>Request New / Upgrade License</fullName>
+                <default>false</default>
+                <label>Request New / Upgrade License</label>
+            </value>
+            <value>
+                <fullName>Requirements</fullName>
+                <default>false</default>
+                <label>Requirements</label>
+            </value>
+            <value>
+                <fullName>Service Transfer/Replacement</fullName>
+                <default>false</default>
+                <label>Service Transfer/Replacement</label>
+            </value>
+            <value>
+                <fullName>Sign in or reset password</fullName>
+                <default>false</default>
+                <label>Sign in or reset password</label>
+            </value>
+            <value>
+                <fullName>Software/Utilities</fullName>
+                <default>false</default>
+                <label>Software/Utilities</label>
+            </value>
+            <value>
+                <fullName>Support Maintenance Quotes</fullName>
+                <default>false</default>
+                <label>Support Maintenance Quotes</label>
+            </value>
+            <value>
+                <fullName>Support Maintenance Renewals</fullName>
+                <default>false</default>
+                <label>Support Maintenance Renewals</label>
+            </value>
+            <value>
+                <fullName>Support Policies</fullName>
+                <default>false</default>
+                <label>Support Policies</label>
+            </value>
+            <value>
+                <fullName>System/Hardware issue</fullName>
+                <default>false</default>
+                <label>System/Hardware issue</label>
+            </value>
+            <value>
+                <fullName>System Requirements</fullName>
+                <default>false</default>
+                <label>System Requirements</label>
+            </value>
+            <value>
+                <fullName>Update My Account</fullName>
+                <default>false</default>
+                <label>Update My Account</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Troubleshooting</controllingFieldValue>
+            <valueName>Diagnostic Tools</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Troubleshooting</controllingFieldValue>
+            <valueName>Error Messages/Drop Codes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Troubleshooting</controllingFieldValue>
+            <controllingFieldValue>Best Practices</controllingFieldValue>
+            <controllingFieldValue>Configuration</controllingFieldValue>
+            <controllingFieldValue>How To</controllingFieldValue>
+            <controllingFieldValue>Installation</controllingFieldValue>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <controllingFieldValue>Policy and Procedures</controllingFieldValue>
+            <valueName>General</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Troubleshooting</controllingFieldValue>
+            <controllingFieldValue>How To</controllingFieldValue>
+            <valueName>Logging/Captures</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Troubleshooting</controllingFieldValue>
+            <controllingFieldValue>Installation</controllingFieldValue>
+            <valueName>Permissions/Account Access</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Best Practices</controllingFieldValue>
+            <valueName>Administration Privileges</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Best Practices</controllingFieldValue>
+            <valueName>Back up and Recovery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Best Practices</controllingFieldValue>
+            <valueName>Configuration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Best Practices</controllingFieldValue>
+            <valueName>System Requirements</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Configuration</controllingFieldValue>
+            <valueName>Administering Configs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Configuration</controllingFieldValue>
+            <valueName>Administrative Access/Control</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Configuration</controllingFieldValue>
+            <valueName>Command Line Interface (CLI)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Configuration</controllingFieldValue>
+            <valueName>Getting Started</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Configuration</controllingFieldValue>
+            <valueName>Hardware</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>Access KBs or Doc</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>Create a TSR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>Download software</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>General Questions</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>Register for support</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>Sign in or reset password</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Service</controllingFieldValue>
+            <valueName>Update My Account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>How To</controllingFieldValue>
+            <valueName>Administration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>How To</controllingFieldValue>
+            <valueName>Customization</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>How To</controllingFieldValue>
+            <valueName>Firmware Upgrade/Restore</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>How To</controllingFieldValue>
+            <valueName>Import/Export</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>How To</controllingFieldValue>
+            <valueName>One-Touch Configuration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Installation</controllingFieldValue>
+            <valueName>Firmware</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Installation</controllingFieldValue>
+            <valueName>License</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Installation</controllingFieldValue>
+            <valueName>Software/Utilities</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Installation</controllingFieldValue>
+            <valueName>System/Hardware issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Change license Machine Host</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Change License Subscriber</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Errors</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>License Sharing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Merge a license</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Obtain a product license</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <controllingFieldValue>Professional Services</controllingFieldValue>
+            <valueName>Professional Services Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Registration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Request New / Upgrade License</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Requirements</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Licensing</controllingFieldValue>
+            <valueName>Service Transfer/Replacement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Policy and Procedures</controllingFieldValue>
+            <valueName>Engineer Tools</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Policy and Procedures</controllingFieldValue>
+            <valueName>Support Policies</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Renewals</controllingFieldValue>
+            <valueName>Support Maintenance Quotes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Renewals</controllingFieldValue>
+            <valueName>Support Maintenance Renewals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Training</controllingFieldValue>
+            <valueName>Find Product Training Courses</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

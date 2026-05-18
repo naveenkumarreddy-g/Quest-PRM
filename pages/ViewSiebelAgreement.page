@@ -1,0 +1,10 @@
+<apex:page standardController="Contract" extensions="ViewSiebelAgreementCont" action="{!autoRun}">
+       <apex:pageblock >
+     <apex:outputPanel rendered="{!AgreeId == null}">
+      An error trying to search Siebel Agreement ----
+  </apex:outputPanel>
+    <apex:pageMessages >
+        
+    </apex:pageMessages>
+    </apex:pageblock>
+</apex:page>

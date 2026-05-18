@@ -1,0 +1,203 @@
+<template>
+    <div class="page-container slds-card uplift-card">
+        <div class="content-wrapper">
+        <!-- Loading Spinner -->
+        <template lwc:if={isLoading}>
+        <div class="table-loading-overlay">
+                <lightning-spinner
+                    alternative-text="Loading"
+                    size="large"
+                    variant="brand">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <div class="slds-card__body slds-card__body_inner">
+
+            <!-- Uplift Table -->
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped uplift-table">
+                <thead>
+                     <tr class="title-row">
+        <th colspan="5" class="slds-text-heading_medium slds-p-around_small slds-text-align_center">
+            Update Discounts by Year
+        </th>
+    </tr>
+
+    <!-- Description Row -->
+    <tr class="description-row">
+        <th colspan="5" class="slds-text-body_small slds-text-color_weak slds-p-horizontal_small slds-p-bottom_small slds-text-align_center">
+            Set global values or configure values for each individual year segment.
+        </th>
+    </tr>
+                    <tr class="slds-text-title_caps">
+                        <th></th>
+                        <th>Uplift %</th>
+                        <th>Remove Uplift?</th>
+                        <th>Discount</th>
+                        <th>Remove Discount?</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <!-- All Lines Row -->
+                    <tr class="slds-theme_shade">
+                        <td><strong>{allSegment.segment}</strong></td>
+                        <td class="input-cell">
+                            <lightning-input 
+                                type="number"
+                                variant="label-hidden"
+                                value={allSegment.uplift}
+                                class="narrow-input"
+                                data-inputkey="uplift"
+                                data-inputtype="input"
+                                disabled={allSegment.upliftDisabled}
+                                onchange={handleAllValueChange}>
+                            </lightning-input>
+                        </td>
+                        <td class="checkbox-cell">
+                            <div class="checkbox-wrapper">
+                                <lightning-input 
+                                    variant="label-hidden"
+                                    type="checkbox"
+                                    data-inputkey="uplift"
+                                    data-inputextrakey="Clear"
+                                    data-inputtype="checkbox"
+                                    checked={allSegment.upliftClear}
+                                    onchange={handleAllValueChange}>
+                                </lightning-input>
+                            </div>
+                        </td>
+                        <td class="input-cell">
+                            <div style="display: flex; gap: 0px;">
+                                <lightning-input 
+                                    variant="label-hidden"
+                                    type="number"
+                                    value={allSegment.discount}
+                                    class="narrow-input"
+                                    data-inputkey="discount"
+                                    data-inputtype="input"
+                                    disabled={allSegment.discountDisabled}
+                                    onchange={handleAllValueChange}>
+                                </lightning-input>
+                                <lightning-select
+                                    name="discountType"
+                                    variant="label-hidden"
+                                    value={allSegment.discountType}
+                                    options={discountTypeOptions}
+                                    onchange={handleAllValueChange}
+                                    data-inputkey="discountType"
+                                    data-inputtype="select"
+                                    required ></lightning-select>
+                            </div>
+                        </td>
+                        <td class="checkbox-cell">
+                            <div class="checkbox-wrapper">
+                                <lightning-input 
+                                    variant="label-hidden"
+                                    type="checkbox"
+                                    data-inputkey="discount"
+                                    data-inputextrakey="Clear"
+                                    data-inputtype="checkbox"
+                                    checked={allSegment.discountClear}
+                                    onchange={handleAllValueChange}>
+                                </lightning-input>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Dynamic Segment Rows -->
+                    <template for:each={segmentRows} for:item="row">
+                        <tr key={row.segment}>
+                            <td>{row.segment}</td>
+                            <td class="input-cell">
+                                <lightning-input 
+                                    lwc:if={row.upliftVisible}
+                                    variant="label-hidden"
+                                    type="number"
+                                    value={row.uplift}
+                                    class="narrow-input"
+                                    data-segment={row.segment}
+                                    data-inputkey="uplift"
+                                    data-inputtype="input"
+                                    disabled={row.upliftDisabled}
+                                    onchange={handleSegmentValueChange}>
+                                </lightning-input>
+                            </td>
+                            <td class="checkbox-cell">
+                                <div class="checkbox-wrapper" lwc:if={row.upliftVisible}>
+                                    <lightning-input 
+                                        variant="label-hidden"
+                                        type="checkbox"
+                                        data-segment={row.segment}
+                                        data-inputkey="uplift"
+                                        data-inputextrakey="Clear"
+                                        data-inputtype="checkbox"
+                                        checked={row.upliftClear}
+                                        onchange={handleSegmentValueChange}>
+                                    </lightning-input>
+                                </div>
+                            </td>
+                            <td class="input-cell">
+                                <div style="display: flex; gap: 0px;">
+                                    <lightning-input 
+                                        variant="label-hidden"
+                                        type="number"
+                                        value={row.discount}
+                                        class="narrow-input"
+                                        data-segment={row.segment}
+                                        data-inputkey="discount"
+                                        data-inputtype="input"
+                                        disabled={row.discountDisabled}
+                                        onchange={handleSegmentValueChange}>
+                                    </lightning-input>
+                                    <lightning-select
+                                        name="discountType"
+                                        variant="label-hidden"
+                                        value={row.discountType}
+                                        options={discountTypeOptions}
+                                        onchange={handleSegmentValueChange}
+                                        data-inputkey="discountType"
+                                        data-inputtype="select"
+                                        required ></lightning-select>
+                                </div>
+                            </td>
+                            <td class="checkbox-cell">
+                                <div class="checkbox-wrapper">
+                                    <lightning-input 
+                                        variant="label-hidden"
+                                        type="checkbox"
+                                        data-segment={row.segment}
+                                        data-inputkey="discount"
+                                        data-inputextrakey="Clear"
+                                        data-inputtype="checkbox"
+                                        checked={row.discountClear}
+                                        onchange={handleSegmentValueChange}>
+                                    </lightning-input>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+
+                </tbody>
+            </table>
+
+            <!-- Buttons -->
+            <div class="button-row">
+                <lightning-button 
+                    label="Save" 
+                    variant="brand"
+                    onclick={handleSave}>
+                </lightning-button>
+
+                <lightning-button 
+                    label="Return to Quote" 
+                    class="slds-m-left_small"
+                    onclick={handleReturn}>
+                </lightning-button>
+            </div>
+
+        </div>
+        </div>
+    </div>
+</template>

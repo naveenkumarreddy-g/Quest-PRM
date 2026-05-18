@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>DP-EMEA-FR-IT-Iberia Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>France,Monaco,Spain,Portugal,Andorra,Gibraltar,Italy,San Marino,Holy See (Vatican City State)</value>
+    </ruleItems>
+</Territory2Rule>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <email>orders@quest.com</email>
+    <name>Cash Apps - Credit Debit Requests</name>
+    <queueMembers>
+        <users>
+            <user>95491@quest.com</user>
+            <user>92062@quest.com</user>
+            <user>87931@quest.com</user>
+            <user>90152@quest.com</user>
+            <user>81968@quest.com</user>
+            <user>85428@quest.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

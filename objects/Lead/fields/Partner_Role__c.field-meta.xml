@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Role__c</fullName>
+    <inlineHelpText>Managed Service Provider
+Distributor
+Resell= Partner that is reselling to the End User
+Referral= Use when the partner is approved for a referral fee
+BPO Partner= Business Process Outsourcer Partner
+Influencer= Partner involvement without referral fee</inlineHelpText>
+    <label>Partner Role</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Referral</fullName>
+                <default>false</default>
+                <label>Referral</label>
+            </value>
+            <value>
+                <fullName>Distributor</fullName>
+                <default>false</default>
+                <label>Distributor</label>
+            </value>
+            <value>
+                <fullName>Managed Service Provider</fullName>
+                <default>false</default>
+                <label>Managed Service Provider</label>
+            </value>
+            <value>
+                <fullName>Influencer</fullName>
+                <default>false</default>
+                <label>Influencer</label>
+            </value>
+            <value>
+                <fullName>BPO Partner</fullName>
+                <default>false</default>
+                <label>BPO Partner</label>
+            </value>
+            <value>
+                <fullName>Reseller</fullName>
+                <default>false</default>
+                <label>Reseller</label>
+            </value>
+            <value>
+                <fullName>System Integrator</fullName>
+                <default>false</default>
+                <label>System Integrator</label>
+            </value>
+            <value>
+                <fullName>Alliance Partner</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Alliance Partner</label>
+            </value>
+            <value>
+                <fullName>Disti</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Disti</label>
+            </value>
+            <value>
+                <fullName>Global Partner</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Global Partner</label>
+            </value>
+            <value>
+                <fullName>MSP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>MSP</label>
+            </value>
+            <value>
+                <fullName>Resell</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Resell</label>
+            </value>
+            <value>
+                <fullName>VAR</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>VAR</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

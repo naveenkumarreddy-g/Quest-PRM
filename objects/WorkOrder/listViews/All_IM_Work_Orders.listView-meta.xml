@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_IM_Work_Orders</fullName>
+    <columns>Owner</columns>
+    <columns>Opportunity_Owner__c</columns>
+    <columns>Account</columns>
+    <columns>WorkType</columns>
+    <columns>Duration</columns>
+    <columns>Subject</columns>
+    <columns>StartDate</columns>
+    <columns>EndDate</columns>
+    <columns>Status</columns>
+    <columns>Name</columns>
+    <columns>Opportunity__c</columns>
+    <columns>CreatedDate</columns>
+    <columns>CreatedBy</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Region__c</field>
+        <operation>equals</operation>
+        <value>NAM</value>
+    </filters>
+    <filters>
+        <field>Status</field>
+        <operation>notEqual</operation>
+        <value>Canceled</value>
+    </filters>
+    <filters>
+        <field>B_U__c</field>
+        <operation>equals</operation>
+        <value>IM</value>
+    </filters>
+    <label>All IM Work Orders</label>
+</ListView>

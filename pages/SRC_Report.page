@@ -1,0 +1,334 @@
+<apex:page title="Sales Rep Search" controller="Sales_Rep_Search_Controller">
+    <style>  
+        .hideDropdown select{
+        visibility: hidden !important;
+        display: none !important;
+        }
+        .mandatory {
+        color: #F00;
+        font-weight:bold;
+        }
+        
+        .Custom53Tab .bPageBlock {
+        border-top: 0px solid rgb(0 0 0);
+        }
+        
+    </style> 
+    
+<script>
+  function OpenVfpage(pid){
+      var newwindow = window.open('/apex/SRC_Report_Popup?popupid='+pid, 'name=_blank',
+                                  'height=750,width=750,left=250,top=100'); 
+  newwindow.focus();
+ }
+</script>
+    
+    <apex:form id="frm">
+        
+        <apex:pageBlock title="Sales Rep Search" mode="edit" >
+            <center> <apex:actionStatus id="img1" startText="Please Wait..."  startStyle="color:green;font-size:125%;font:italic bold 14px Gorgia;">
+                <apex:facet name="start">
+                    <apex:image id="theImage" value="/img/loading.gif"  width="20" height="20"> 
+                        <h1> Please Wait...</h1>
+                    </apex:image>
+                </apex:facet> 
+                </apex:actionStatus>
+            </center> 
+            
+            <!-- begin search bar & results -->
+            <table>            
+                <tr>
+                    <td valign="top">
+                        <apex:actionStatus id="countryStatus" onstart="disableStates(true)"/>
+                        
+                        <apex:pageMessages id="messages" escape="false" />  
+                        <apex:pageBlock title="" mode="edit" id="criteria">
+                            
+                            <span style="font-size:12px">Search for sales rep coverage using Account criteria, SRC (Assignment) criteria, Territory Role, or a combination of these.  When including Account Criteria, the DnB fields are optional. <br /><br />
+                                When including Account Criteria, Account Type is optional only when the Country field is United States. When leaving Account Type blank, the results will show both Comercial and Fed/Gov territories.  Some countries <br />
+                                assign by state and some countries/states assign by postal code.  Therefore, in order to return the most accurate results complete Account Criteria should be entered.</span><br /><br />
+                            
+                            <table>
+                                <tr>
+                            		<td style="padding-right: 50px">
+                            			<h2>Rep Criteria:</h2>
+                        
+                                        <table>
+                                            <tr>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Sales Rep: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="rep" value="{!selectedRep}" multiselect="false" size="5" style="width:200px" title="Single-Select">
+                                                        <apex:selectOptions value="{!SalesReps}" />
+                                                    </apex:selectList>
+                                                </td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Manager: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="mgr" value="{!selectedMgr}" multiselect="false" size="5" style="width:200px" title="Single-Select">
+                                                        <apex:selectOptions value="{!Managers}" />
+                                                    </apex:selectList>
+                                                </td>
+                                            </tr>
+                                        </table>
+                    				</td>
+                                    <td style="padding-right: 5px">
+                                        <h2>SRC Criteria:</h2>
+                                
+                                        <table>
+                                            <tr>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Assignment Object: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="assignmentObj" value="{!selectedAO}" multiselect="true" size="5" style="width:150px" title="Multi-Select, Ctrl+Click to deselect">
+                                                        <apex:selectOptions value="{!AssignmentObjects}" />
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Routing Type: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="routingType" value="{!selectedRT}" multiselect="true" size="5" style="width:150px" title="Multi-Select, Ctrl+Click to deselect">
+                                                        <apex:selectOptions value="{!RoutingTypes}" />
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Comp Type: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="compType" value="{!selectedCT}" multiselect="false" size="5" style="width:200px" title="Single-Select">
+                                                        <apex:selectOptions value="{!CompTypes}" />
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Deal Registration: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="dealReg" value="{!selectedDR}" multiselect="false" size="5" style="width:100px" title="Single-Select">
+                                                        <apex:selectOptions value="{!DealRegs}" />
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Business Unit: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="BU" value="{!selectedBU}" multiselect="true" size="5" style="width:100px" title="Multi-Select, Ctrl+Click to deselect">
+                                                        <apex:selectOptions value="{!BUs}" />
+                                                        <apex:actionSupport event="onchange" rerender="products" action="{!pullProducts}"/>
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Product Group: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:outputPanel id="products">
+                                                        <apex:selectList id="gProduct" value="{!selectedPG}" multiselect="true" size="5" style="width:200px" title="Multi-Select, Ctrl+Click to deselect">
+                                                            <apex:selectOptions value="{!gProductOptionList}" />
+                                                        </apex:selectList>
+                                                    </apex:outputPanel></td>
+                                            </tr>
+                                        </table>
+                            		</td>
+                				</tr>
+                            </table>
+                            <table>
+   								<tr>
+                         			<td style="padding-right: 50px">
+                            			<h2>Territory Criteria:</h2>
+                        
+                                        <table>
+                                            <tr>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Sales Role: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="salesRole" value="{!selectedSR}" multiselect="true" size="6" style="width:150px" title="Multi-Select, Ctrl+Click to deselect">
+                                                        <apex:selectOptions value="{!SalesRoles}" />
+                                                    </apex:selectList>
+                                                </td>
+                                            </tr>
+                                        </table>
+                    				</td>
+                                    <td  style="padding-right: 10px">
+			            				<br/><h2>Account Criteria:</h2>
+        
+                                        <table>
+                                            <tr>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Account Type: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="AccountType" value="{!selectedAT}" multiselect="false" size="6" style="width:200px" title="Single-Select, optional if Country is United States">
+                                                        <apex:selectOptions value="{!AccountTypes}" />
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Account Segment: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="AccountSegment" value="{!selectedAS}" multiselect="false" size="6" style="width:200px" title="Single-Select, optional">
+                                                        <apex:selectOptions value="{!AccountSegments}" />
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="D&BEmployee Count: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="employeeCount" value="{!selectedEmp}" multiselect="false" size="6" style="width:125px" title="Single-Select, optional">
+                                                        <apex:selectOptions value="{!EmployeeCounts}" />
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="D&B Sales Volume: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="salesAmount" value="{!selectedSales}" multiselect="false" size="6" style="width:225px" title="Single-Select, optional">
+                                                        <apex:selectOptions value="{!SalesAmounts}" />
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;">
+                                                    <apex:outputLabel value="Global Region: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:selectList id="GR" value="{!selectedGR}" multiselect="false" size="6" style="width:100px" title="Single-Select">
+                                                        <!--    <apex:selectOption itemLabel="--- Select Global Region --- " itemValue="" /> -->
+                                                        <apex:selectOptions value="{!GRs}" />
+                                                        <apex:actionSupport event="onchange" rerender="countries" action="{!pullCountries}"/>
+                                                    </apex:selectList></td>
+                                                <td style="font-weight:bold;"><!--<span class="mandatory">*</span>-->
+                                                    <apex:outputLabel value="Countries: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:outputpanel id="countries">
+                                                        <apex:selectList id="gCountry" value="{!selectedCtry}" multiselect="false" size="6" style="width:200px" title="Single-Select, required if including Account Criteria">
+                                                            <apex:selectOptions value="{!gCountriesList}" />
+                                                            <apex:actionSupport event="onchange" rerender="states" action="{!pullStates}"/>
+                                                        </apex:selectList>
+                                                    </apex:outputpanel></td>
+                                                <td style="font-weight:bold;"><apex:outputLabel value="States/Provinces: " style="font-weight:bold"/>
+                                                    <br/>
+                                                    <apex:outputpanel id="states">
+                                                        <script>
+                                                        function disableStates(disable) {
+                                                            document.getElementById('{!$Component.j_id0:j_id5:j_id36:criteria:State}').disabled = disable;
+                                                        }
+                                                        </script>
+                                                        <apex:selectList id="State" value="{!selectedState}" style="width:200px" multiselect="false" size="1" 
+                                                                         disabled="{!or(isnull(gStatesList),gStatesList.size=0)}" title="The following countries assign by State/Province:  {!assignByState}">
+                                                            <apex:selectOption itemLabel="--- Select State or Province --- " itemValue="" /> 
+                                                            <apex:selectOptions value="{!gStatesList}" />
+                                                        </apex:selectList>
+                                                    </apex:outputpanel>
+                                                    <br/><br/>
+                                                <!--</td>
+                                                <td>-->
+                                                    <apex:outputLabel value="Postal Code: " style="font-weight:bold" for="productBox"/>
+                                                    <br/>
+                                                    <apex:outputPanel >
+                                                        <apex:inputText id="zipID" value="{!inputPost}"  style="width:100px" title="The following states/countries assign by Postal Code/Prefix:  {!assignByZip}" />               
+                                                    </apex:outputPanel>
+                                                </td>                  
+                                            </tr>
+                                        </table> 
+                                    </td>
+                                </tr>
+                                <tr><td style="font-weight:bold;">
+                                    <br />
+                                    <apex:commandButton id="RunQuery" value="Search" reRender="results, messages, recCount" action="{!runQuery}" status="img1"  />
+                                    &nbsp;&nbsp;&nbsp;
+                                    <apex:commandButton id="Clear" value="Clear" reRender="results,criteria,messages, recCount" action="{!Clear}" status="img1" />
+                                    </td>
+                                </tr>
+                            </table>
+    					</apex:pageBlock>
+                        <apex:pageBlock id="recCount"> 
+                            <apex:outputText value="{!RepCountString}"/>
+                            <apex:outputText value="{!RepCount}"/>
+                        </apex:pageBlock>
+                	</td>
+                </tr>   
+                <tr>    
+                    <!-- ****************************************************  -->
+                    <td valign="top">
+                        <apex:pageBlock mode="edit" id="results">
+                            <apex:pageBlockTable value="{!Reps}" var="rep" width="100%">
+                                <apex:column width="75" rendered="{!showAcctTypeCol}">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Account Type"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.AccountType}"/>
+                                </apex:column>
+                                
+                                <apex:column width="75">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="SRC Name"/>
+                                    </apex:facet>
+                                    <b><apex:outputLink Style="color:blue;"  title="Navigates to SRC Detail page" value="/apex/SalesRepConfig_VF?salesrep={!rep.repId}&id={!rep.srcId}">{!rep.srcName}</apex:outputLink></b>
+                                </apex:column>
+                                
+                                <apex:column width="125">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Sales Rep Name"/>
+                                    </apex:facet>
+                                    <b><apex:outputLink Style="color:blue;"  title="Navigates to User detail page" value="/{!rep.repId}">{!rep.repName}</apex:outputLink></b>
+                                </apex:column>
+                                
+                                <apex:column width="125">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Title"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.repTitle}"/>
+                                </apex:column>
+                                
+                                <apex:column width="125">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Sales Rep Manager"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.RepManager}"/>
+                                </apex:column>
+                                
+                                <apex:column width="150">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Assignment Object"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.assignmentObj}"/>
+                                </apex:column>
+                                
+                                <apex:column width="80">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Routing Type"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.routingType}"/>
+                                </apex:column>
+                                
+                                <apex:column width="80">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Comp Type"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.compType}"/>
+                                </apex:column>
+                                
+                                <apex:column width="60">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Deal Reg"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.dealReg}"/>
+                                </apex:column>
+                                
+                                <apex:column width="300">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Territory / Role in Territory"/>
+                                    </apex:facet>
+                                    <!--<apex:outputText value="{!rep.territory}"/>-->
+                                    <apex:pageBlockTable value="{!rep.territories}" var="t">
+                                        <apex:column id="terrCol">
+                                            <!--<apex:outputText value="{!t.name}"/>-->
+                                            <apex:commandLink value="{!t.name}" onclick="OpenVfpage('{!t.id}')" reRender="terrCol"/>
+                                        </apex:column> 
+                                        <apex:column style="text-align:right;">
+                                            <apex:outputText value="{!t.role}"/>
+                                        </apex:column> 
+                                    </apex:pageBlockTable>
+                                </apex:column>
+                                
+                                <apex:column width="400">
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Primary Products"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.product}"/>
+                                </apex:column>  
+                                
+                                <apex:column >
+                                    <apex:facet name="header">
+                                        <apex:outputText value="Business Units"/>
+                                    </apex:facet>
+                                    <apex:outputText value="{!rep.businessUnit}"/>
+                                </apex:column>    
+                                
+                            </apex:pageBlockTable>
+                        </apex:pageBlock>
+                    </td>
+                </tr>
+            </table>
+		</apex:pageBlock>
+	</apex:form>
+</apex:page>

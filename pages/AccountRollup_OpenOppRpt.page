@@ -1,0 +1,8 @@
+<apex:page standardController="Account" showHeader="false" extensions="AccountRollup_OpenOppRpt_Controller" >
+	<analytics:reportChart reportId="{!ReportID}"
+                       hideonerror="false"
+                       filter="{column:'{!ReportParamCol}', operator:'equals', value:'{!ReportParamValue}'}"
+                       size="{!ReportSize}">
+    </analytics:reportChart>
+
+</apex:page>

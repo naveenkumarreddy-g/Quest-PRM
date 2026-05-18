@@ -1,0 +1,73 @@
+<apex:page controller="ApplySalesCreditsController" lightningStylesheets="true">
+    
+    <apex:form >
+        
+        <apex:pageMessages id="msgs" />
+        
+        <apex:pageBlock id="pbContainer" title="Apply Sales Credits">
+            
+            <!-- BUG - if location is both then the doSave action fires twice, throwing an "already deleted" error.  So just use "top". -->
+            <apex:pageBlockButtons location="top">
+                
+                <apex:actionStatus id="ButtonStatus">
+                    <apex:facet name="stop">
+                        <apex:outputPanel >
+                            <apex:commandButton rerender="pbContainer,msgs" status="ButtonStatus" value="Apply" action="{!DoSave}" />
+                            <apex:commandButton rerender="pbContainer,msgs" status="ButtonStatus" value="Cancel" action="{!DoCancel}" immediate="true" />
+                        </apex:outputPanel>
+                    </apex:facet>
+                    <apex:facet name="start">
+                        <apex:outputPanel >
+                            <apex:commandButton value="Processing..." disabled="true" />
+                            <apex:commandButton value="Processing..." disabled="true" />
+                        </apex:outputPanel>
+                    </apex:facet>
+                </apex:actionStatus>
+                
+            </apex:pageBlockButtons>
+            
+            <br />
+            Do you wish to apply the following Product Sales Credits:
+            <br /><br />
+            
+            <apex:pageBlockTable value="{!salesCredits}" var="sc">
+                <apex:column value="{!sc.Sales_Credit_User__c}"/>
+                <apex:column value="{!sc.Sales_Credit_Team__c}"/>
+                <apex:column value="{!sc.Sales_Credit_Split__c}"/>
+                <apex:column value="{!sc.ACV_Type__c}" />
+            </apex:pageBlockTable>
+            
+            <br /><br />
+            To the following Quote Lines from the same Business Unit ({!SourceLine.Product_Business_Unit__c}):
+            <br /><br />
+            
+            <apex:pageBlockTable value="{!quoteLines}" var="ql">
+                <!-- <apex:column headerValue="Line Number" value="{!ql.num}" /> -->
+                <apex:column headervalue="Name" value="{!ql.name}" />
+                <apex:column headervalue="Product Code" value="{!ql.prodCode}" />
+                <!--	<apex:column headervalue="Business Unit" value="{!ql.prodBU}" /> -->
+                <apex:column headervalue="Quantity" value="{!ql.qty}" />
+                <apex:column headervalue="Net Total" value="{!ql.curr} {!ql.netTotal}" />
+                <apex:column headerValue="ACV Amounts" >
+                    <table style="border-collapse: collapse; line-height: 0.8">
+                        <apex:repeat value="{!ql.acvDollars}" var="d" >
+                            <tr><td style="border: 0px solid white">{!d.type}</td>
+                                <td style="border: 0px solid white">{!d.amt}</td>
+                            </tr>                        
+                        </apex:repeat>
+                    </table>
+                </apex:column>
+                <apex:column headervalue="Product Sales Credits">
+                    <apex:pageBlockTable value="{!ql.credits}" var="sc" >
+                        <apex:column headerValue="Sales Credit User" value="{!sc.userName}" width="25%"/>
+                        <apex:column headerValue="Sales Credit Team" value="{!sc.team}" width="25%"/>
+                        <apex:column headerValue="Split Pct" value="{!sc.split}" width="25%"/>
+                        <apex:column headerValue="ACV Type" value="{!sc.acv}" width="25%"/>
+                    </apex:pageBlockTable>
+                </apex:column>
+            </apex:pageBlockTable>
+            
+        </apex:pageBlock>
+        
+    </apex:form>
+</apex:page>

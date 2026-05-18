@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_Rebills</name>
+        <label>Is Rebills</label>
+        <locationX>842</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Rebill_Opp_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Case_Record_Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rebills</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsRebillOpportunityChanged</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Rebill_Opp_Change_Updates</targetReference>
+            </connector>
+            <label>Rebill Opp Changed</label>
+        </rules>
+        <rules>
+            <name>Rebill_Opp_Removed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Case_Record_Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rebills</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsRebillOpportunityRemoved</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Rebill_Opp_Removed_Updates</targetReference>
+            </connector>
+            <label>Rebill Opp Removed</label>
+        </rules>
+        <rules>
+            <name>Rebill_Quote_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Case_Record_Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rebills</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsRebillQuoteChanged</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Rebill_Quote_Change_Updates</targetReference>
+            </connector>
+            <label>Rebill Quote Changed</label>
+        </rules>
+        <rules>
+            <name>Rebill_Quote_Removed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Case_Record_Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rebills</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsRebillQuoteRemoved</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Rebill_Quote_Removed_Updates</targetReference>
+            </connector>
+            <label>Rebill Quote Removed</label>
+        </rules>
+        <rules>
+            <name>Rebill_Order_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Case_Record_Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rebills</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsRebillOrderChanged</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Rebill_Order_Changed_Updates</targetReference>
+            </connector>
+            <label>Rebill Order Changed</label>
+        </rules>
+        <rules>
+            <name>Rebill_Order_Removed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Case_Record_Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rebills</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsRebillOrderRemoved</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Rebill_Order_Removed_Updates</targetReference>
+            </connector>
+            <label>Rebill Order Removed</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>IsRebillOpportunityChanged</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  AND(
+           AND(ISCHANGED({!$Record.Rebill_Opportunity__c}),
+           NOT(ISBLANK({!$Record.Rebill_Opportunity__c}))
+           ),
+           OR(
+                ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+                ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+                )
+           ),
+AND(
+           AND(ISNEW(),
+           NOT(ISBLANK({!$Record.Rebill_Opportunity__c}))
+                  ),
+           OR(
+                ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+                ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+                )
+           )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsRebillOpportunityRemoved</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+AND(
+              ISCHANGED({!$Record.Rebill_Opportunity__c}),
+              ISBLANK({!$Record.Rebill_Opportunity__c})
+               ),
+OR(
+ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsRebillOrderChanged</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  AND(
+           AND(  ISCHANGED({!$Record.Rebill_Order__c}),
+           NOT(ISBLANK({!$Record.Rebill_Order__c}))
+           ),
+           OR(
+                ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+                ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+                )
+           ),
+AND(
+           AND(ISNEW(),
+           NOT(ISBLANK({!$Record.Rebill_Order__c}))
+                  ),
+           OR(
+                ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+                ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+                )
+           )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsRebillOrderRemoved</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+AND(
+              ISCHANGED({!$Record.Rebill_Order__c}),
+              ISBLANK({!$Record.Rebill_Order__c})
+               ),
+OR(
+ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsRebillQuoteChanged</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+  AND(
+           AND(  ISCHANGED({!$Record.Rebill_Quote__c}),
+           NOT(ISBLANK({!$Record.Rebill_Quote__c}))
+           ),
+           OR(
+                ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+                ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+                )
+           ),
+AND(
+           AND(ISNEW(),
+           NOT(ISBLANK({!$Record.Rebill_Quote__c}))
+                  ),
+           OR(
+                ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+                ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+                )
+           )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsRebillQuoteRemoved</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+AND(
+              ISCHANGED({!$Record.Rebill_Quote__c}),
+              ISBLANK({!$Record.Rebill_Quote__c})
+               ),
+OR(
+ISPICKVAL({!$Record.Status} , &quot;New&quot;),
+ISPICKVAL({!$Record.Status} , &quot;In Progress&quot;)
+)
+)</expression>
+    </formulas>
+    <interviewLabel>Case Rebill Info Updates Opportunity Order Quote {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case Rebill Info Updates Opportunity Order Quote</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Case_Record_Type</name>
+        <label>Get Case Record Type</label>
+        <locationX>842</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Rebills</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Rebills</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Case</stringValue>
+            </value>
+        </filters>
+        <object>RecordType</object>
+        <outputAssignments>
+            <assignToReference>Case_Record_Type</assignToReference>
+            <field>DeveloperName</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordUpdates>
+        <name>Rebill_Opp_Change_Updates</name>
+        <label>Rebill Opp Change Updates</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Original_Opportunity__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Opportunity__r.Source_Opportunity__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Order__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Quote__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Opportunity__r.Source_Opportunity__r.SBQQ__PrimaryQuote__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Order__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Quote__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Opportunity__r.SBQQ__PrimaryQuote__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Rebill_Opp_Removed_Updates</name>
+        <label>Rebill Opp Removed Updates</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Original_Opportunity__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Order__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Quote__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Order__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Quote__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Rebill_Order_Changed_Updates</name>
+        <label>Rebill Order Changed Updates</label>
+        <locationX>1106</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Original_Opportunity__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Order__r.Opportunity.Source_Opportunity__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Order__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Quote__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Order__r.Opportunity.SBQQ__PrimaryQuote__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Opportunity__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Order__r.SBQQ__Quote__r.SBQQ__Opportunity2__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Quote__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Order__r.SBQQ__Quote__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Rebill_Order_Removed_Updates</name>
+        <label>Rebill Order Removed Updates</label>
+        <locationX>1370</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Original_Opportunity__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Order__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Quote__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Opportunity__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Quote__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Rebill_Quote_Change_Updates</name>
+        <label>Rebill Quote Change Updates</label>
+        <locationX>578</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Original_Opportunity__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Quote__r.SBQQ__Opportunity2__r.Opportunity_Source__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Order__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Quote__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Quote__r.SBQQ__Opportunity2__r.Source_Opportunity__r.SBQQ__PrimaryQuote__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Opportunity__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Quote__r.SBQQ__Opportunity2__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Order__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Rebill_Quote_Removed_Updates</name>
+        <label>Rebill Quote Removed Updates</label>
+        <locationX>842</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Original_Opportunity__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Order__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Original_Quote__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Opportunity__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Order__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>716</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Case_Record_Type</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Case_Record_Type</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

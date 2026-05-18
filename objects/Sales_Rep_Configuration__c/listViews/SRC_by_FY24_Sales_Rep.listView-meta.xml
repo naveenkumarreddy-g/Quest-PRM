@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_by_FY24_Sales_Rep</fullName>
+    <columns>Sales_Rep__c</columns>
+    <columns>NAME</columns>
+    <columns>Sales_Rep_Name__c</columns>
+    <columns>Territory__c</columns>
+    <columns>MQL_Type__c</columns>
+    <columns>Rollup_Business_Units__c</columns>
+    <columns>Rollup_Products_Primary__c</columns>
+    <columns>Assignment_Object__c</columns>
+    <columns>Comp_Type__c</columns>
+    <columns>Deal_Registration__c</columns>
+    <columns>User_Role__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Sales_Rep_Name__c</field>
+        <operation>equals</operation>
+        <value>David Wright,Doug Zimmerman,Eric Daul,Melissa O&apos;Brien</value>
+    </filters>
+    <label>SRC by FY24 Sales Rep</label>
+</ListView>

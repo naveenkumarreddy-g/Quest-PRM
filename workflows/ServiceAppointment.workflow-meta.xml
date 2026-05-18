@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>FSL_Service_Appointment_Approval_Recalled_Requestor_Notification</fullName>
+        <description>FSL - Service Appointment - Approval Recalled - Requestor Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Approval_Recalled_Requestor_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Approval_Recalled_Resource_Notification</fullName>
+        <description>FSL - Service Appointment - Approval Recalled - Resource Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Approval_Recalled_Resource_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Approved_Requestor_Notification</fullName>
+        <description>FSL - Service Appointment Approved - Requestor Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Approved_Requestor_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Approved_Resource_Notification</fullName>
+        <description>FSL - Service Appointment Approved - Resource Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Approved_Resource_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Canceled</fullName>
+        <description>FSL - Service Appointment Canceled</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <field>Requestor__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Canceled</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Notification_Pending_Approval</fullName>
+        <description>FSL - Service Appointment- Pending Approval - Resource Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Pending_Approval_Resource_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Pending_Approval_Requestor_Notification</fullName>
+        <description>FSL - Service Appointment - Pending Approval - Requestor Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Requestor__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Pending_Approval_Requestor_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Rejected_Requestor_Notification</fullName>
+        <description>FSL - Service Appointment Rejected - Requestor Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_Email_Templates/Service_Appointment_Rejected_Requestor_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Rejected_Resource_Notification</fullName>
+        <description>FSL - Service Appointment Rejected - Resource Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Rejected_Resource_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Rescheduled</fullName>
+        <description>FSL - Service Appointment Rescheduled</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <recipients>
+            <field>Requestor__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Rescheduled</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Scheduled_Requestor_Notification</fullName>
+        <description>FSL - Service Appointment Scheduled - Requestor Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Requestor__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Scheduled_Requestor_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Scheduled_Resource_Notification</fullName>
+        <description>FSL - Service Appointment Scheduled - Resource Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Scheduled_Resource_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Scheduler_Approved_Requestor_Notification</fullName>
+        <description>Scheduler - Approved - Requestor Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Approved_Requestor_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Scheduler_Approved_Requestor_Notification_alert</fullName>
+        <description>Scheduler - Approved - Requestor Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Scheduler_Email_Templates/Scheduler_Approved_Requestor_Notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Description_Update</fullName>
+        <field>Description</field>
+        <formula>&apos;Company Name: &apos;&amp;Opportunity__r.Account_Name__c&amp;BR()&amp;
+BR()&amp;
+&apos;Address: &apos;&amp;IF(ISBLANK(Work_Order__r.Address),&apos;No Address&apos;,Street&amp;BR()&amp;City&amp; &apos; &apos; &amp; State&amp; &apos; &apos; &amp;PostalCode&amp; &apos;, &apos; &amp;Country )&amp;BR()&amp;
+BR()&amp;
+&apos;Contact Name: &apos;&amp;Contact.FirstName&amp;&apos; &apos;&amp; Contact.LastName&amp;BR()&amp;
+BR()&amp;
+&apos;Email: &apos;&amp;Contact.Email&amp;BR()&amp;
+BR()&amp;
+&apos;Work Type: &apos;&amp;Work_Type_Name__c&amp;BR()&amp;
+BR()&amp;
+&apos;Timezone: &apos;&amp;TEXT(ServiceTerritory.OperatingHours.TimeZone)&amp;BR()&amp;
+BR()&amp;
+&apos;Delivery of Work: &apos;&amp;TEXT(Work_Order_Line_Item__r.Line_Item_Location__c)&amp;BR()&amp;
+BR()</formula>
+        <name>Description Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Subject_Update</fullName>
+        <field>Subject</field>
+        <formula>Opportunity__r.Name</formula>
+        <name>Subject Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Service Appointment Notification - Pending Approval</fullName>
+        <actions>
+            <name>FSL_Service_Appointment_Notification_Pending_Approval</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>FSL_Service_Appointment_Pending_Approval_Requestor_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>ServiceAppointment.Status</field>
+            <operation>equals</operation>
+            <value>Pending Approval</value>
+        </criteriaItems>
+        <description>FSL Sends email alert to the assigned resource notifying they have been assigned to a service appointment is pending approval.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

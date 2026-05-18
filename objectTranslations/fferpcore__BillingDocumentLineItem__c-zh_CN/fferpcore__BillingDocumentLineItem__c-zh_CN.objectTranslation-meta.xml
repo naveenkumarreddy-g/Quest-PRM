@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>开票凭证行项目</value>
+    </caseValues>
+    <layouts>
+        <layout>Billing Document Line Item Layout</layout>
+        <sections>
+            <label>分析信息</label>
+            <section>Analysis Information</section>
+        </sections>
+        <sections>
+            <label>自定义链接</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>收货地址信息</label>
+            <section>Shipping Address Information</section>
+        </sections>
+        <sections>
+            <label>税收细分</label>
+            <section>Tax Breakdown</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>文件行</nameFieldLabel>
+</CustomObjectTranslation>

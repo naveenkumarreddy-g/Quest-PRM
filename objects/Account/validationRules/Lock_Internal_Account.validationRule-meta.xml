@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Internal_Account</fullName>
+    <active>true</active>
+    <description>Locks the Accounts with &quot;Type&quot; &quot;Internal&quot; so that only the Siebel Integration or System Admin can edit.</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c  &amp;&amp; 
+$Setup.Validation_Rule_Switch__c.Global_Switch__c  &amp;&amp; 
+(
+ISPICKVAL( Type , &quot;Internal&quot;)  &amp;&amp; NOT( $Profile.Name = &quot;System Administrator&quot; || $Profile.Name = &quot;DAPI&quot; || $Profile.Name = &quot;Quest Integration Only&quot; || $Profile.Name = &quot;System Administrator - IS&quot; || $User.Alias = &quot;autoproc&quot; || $User.Alias = &quot;autocln&quot; )
+)</errorConditionFormula>
+    <errorMessage>Cannot Edit an Account with a Type &quot; Internal&quot; this Account can only be edited through Siebel.</errorMessage>
+</ValidationRule>

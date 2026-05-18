@@ -1,0 +1,59 @@
+<apex:page Controller="ConvertLead" tabStyle="Lead">
+<script src="/soap/ajax/9.0/connection.js" type="text/javascript"></script> 
+<script src="/soap/ajax/15.0/apex.js" type="text/javascript"></script>
+<p>
+<font size="2" >
+<a name="skiplink">
+<img src="/s.gif" height='1' width='1' alt="Content Starts Here" class="skiplink skipLinkTargetInner" title="Content Starts Here"/></a>
+<div class="bPageTitle"><div class="ptBody"><div class="content"><img src="/s.gif" alt="Lead"  class="pageTitleIcon" title="Lead"/>
+<h1 class="pageType">Convert Lead<span  class="titleSeparatingColon">:</span></h1><h2 class="pageDescription"> {!Lead.name}</h2><div class="blank">&nbsp;</div></div><div class="links"><a href="javascript:openPopupFocusEscapePounds(%27/help/doc/user_ed.jsp?loc=help&amp;target=leads_convert.htm&amp;section=Leads%27, %27Help%27, 700, 600, %27width=700,height=600,resizable=yes,toolbar=yes,status=no,scrollbars=yes,menubar=yes,directories=no,location=no,dependant=no%27, false, false);" title="Help for this Page (New Window)"><span  class="helpLink">Help for this Page</span><img src="/s.gif" alt="Help"  class="helpIcon" title="Help"/></a></div></div><div class="ptBreadcrumb"></div></div>
+<table border="0" cellspacing="2" cellpadding="0">
+    <tr>
+        <td colspan="4">This Lead for Prospect already exists as a Contact record. Please choose one of the following options:
+        </td>
+    </tr>
+    <tr>    
+    <td>&nbsp;&nbsp;&nbsp;  •&nbsp;&nbsp;Convert – Converts the lead {!DynamicText}</td>    
+    </tr>
+    <tr>
+    <td>&nbsp;&nbsp;&nbsp;  •&nbsp;&nbsp;Cancel – Returns you to the Lead record</td>
+    </tr>
+    
+</table>
+</font>
+</p>
+
+<apex:form >
+<apex:pageBlock >
+<apex:pageBlockButtons >
+<apex:commandButton action="{!oppOPER}" value="Convert"></apex:commandbutton>
+<apex:commandButton action="{!getopp2}" value="Cancel"></apex:commandbutton><br/>
+</apex:pageBlockButtons> 
+<apex:pageBlockSection >
+<div class="pbSubheader tertiaryPalette" id="head_1_ep"><h3>Convert Lead<span  class="titleSeparatingColon">:</span></h3></div>
+<div class="pbSubsection">
+<table class="detailList" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td class="labelCol">Account</td>
+<td class="data2Col" colspan="3"><a href="/{!account.id}" >{!account.Name}</a></td>
+</tr>
+<tr>
+<td class="labelCol">Account Site</td>
+<td class="data2Col" colspan="3">{!account.site}</td>
+</tr>
+<tr>
+<td class="labelCol">Contact</td>
+<td class="data2Col" colspan="3"><a href="/{!contact.id}" >{!contact.Name}</a></td>
+</tr>
+<tr>
+<td class="labelCol">Converted Status</td>
+<td class="data2Col" colspan="3" id="constat">{!ConvStat}</td>
+</tr>
+
+</table>
+</div>
+</apex:pageBlockSection>
+
+</apex:pageBlock>
+</apex:form>
+</apex:page>

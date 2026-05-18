@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>מצב חישוב המס החיצוני אם משתמשים במערכת חיצונית לחישוב המס על מסמך החיוב. הערך יכול להיות לא מחושב, מחושב, סיים או מבוטל.</help>
+    <label><!-- External Tax Status --></label>
+    <name>fferpcore__ExternalTaxStatus__c</name>
+    <picklistValues>
+        <masterLabel>Calculated</masterLabel>
+        <translation>מחושב</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finalized</masterLabel>
+        <translation>סיים</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Calculated</masterLabel>
+        <translation>לא מחושב</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Voided</masterLabel>
+        <translation>ביטל</translation>
+    </picklistValues>
+</CustomFieldTranslation>

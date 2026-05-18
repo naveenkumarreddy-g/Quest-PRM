@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product__c</fullName>
+    <description>Pick List to help drive correct location with the Partners. Select all the appropriate products that collateral is associated with.</description>
+    <label>Product</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Analyzer</fullName>
+                <default>false</default>
+                <label>Analyzer</label>
+            </value>
+            <value>
+                <fullName>Client/Server AV Suite</fullName>
+                <default>false</default>
+                <label>Client/Server AV Suite</label>
+            </value>
+            <value>
+                <fullName>Enforced Client AV/SPY</fullName>
+                <default>false</default>
+                <label>Enforced Client AV/SPY</label>
+            </value>
+            <value>
+                <fullName>ESA 3300</fullName>
+                <default>false</default>
+                <label>ESA 3300</label>
+            </value>
+            <value>
+                <fullName>ESA 4300</fullName>
+                <default>false</default>
+                <label>ESA 4300</label>
+            </value>
+            <value>
+                <fullName>ESA ES8300</fullName>
+                <default>false</default>
+                <label>ESA ES8300</label>
+            </value>
+            <value>
+                <fullName>SRA EX6000</fullName>
+                <default>false</default>
+                <label>SRA EX6000</label>
+            </value>
+            <value>
+                <fullName>SRA EX7000</fullName>
+                <default>false</default>
+                <label>SRA EX7000</label>
+            </value>
+            <value>
+                <fullName>GMS</fullName>
+                <default>false</default>
+                <label>GMS</label>
+            </value>
+            <value>
+                <fullName>Mobile Connect</fullName>
+                <default>false</default>
+                <label>Mobile Connect</label>
+            </value>
+            <value>
+                <fullName>SuperMassive E10200</fullName>
+                <default>false</default>
+                <label>SuperMassive E10200</label>
+            </value>
+            <value>
+                <fullName>SuperMassive E10400</fullName>
+                <default>false</default>
+                <label>SuperMassive E10400</label>
+            </value>
+            <value>
+                <fullName>SuperMassive E10800</fullName>
+                <default>false</default>
+                <label>SuperMassive E10800</label>
+            </value>
+            <value>
+                <fullName>WXA 2000</fullName>
+                <default>false</default>
+                <label>WXA 2000</label>
+            </value>
+            <value>
+                <fullName>WXA 4000</fullName>
+                <default>false</default>
+                <label>WXA 4000</label>
+            </value>
+            <value>
+                <fullName>WXA 5000 Virtual Appliance</fullName>
+                <default>false</default>
+                <label>WXA 5000 Virtual Appliance</label>
+            </value>
+            <value>
+                <fullName>WXA 500 Software</fullName>
+                <default>false</default>
+                <label>WXA 500 Software</label>
+            </value>
+            <value>
+                <fullName>ES Software</fullName>
+                <default>false</default>
+                <label>ES Software</label>
+            </value>
+            <value>
+                <fullName>ES Virtual Appliance</fullName>
+                <default>false</default>
+                <label>ES Virtual Appliance</label>
+            </value>
+            <value>
+                <fullName>Hosted Email Security</fullName>
+                <default>false</default>
+                <label>Hosted Email Security</label>
+            </value>
+            <value>
+                <fullName>SRA EX9000</fullName>
+                <default>false</default>
+                <label>SRA EX9000</label>
+            </value>
+            <value>
+                <fullName>NSA 2600</fullName>
+                <default>false</default>
+                <label>NSA 2600</label>
+            </value>
+            <value>
+                <fullName>NSA 3600</fullName>
+                <default>false</default>
+                <label>NSA 3600</label>
+            </value>
+            <value>
+                <fullName>NSA 4600</fullName>
+                <default>false</default>
+                <label>NSA 4600</label>
+            </value>
+            <value>
+                <fullName>NSA 5600</fullName>
+                <default>false</default>
+                <label>NSA 5600</label>
+            </value>
+            <value>
+                <fullName>NSA 6600</fullName>
+                <default>false</default>
+                <label>NSA 6600</label>
+            </value>
+            <value>
+                <fullName>SMA 100 Virtual Applianbce</fullName>
+                <default>false</default>
+                <label>SMA 100 Virtual Applianbce</label>
+            </value>
+            <value>
+                <fullName>SMA 200</fullName>
+                <default>false</default>
+                <label>SMA 200</label>
+            </value>
+            <value>
+                <fullName>SMA 400</fullName>
+                <default>false</default>
+                <label>SMA 400</label>
+            </value>
+            <value>
+                <fullName>SMA 6200</fullName>
+                <default>false</default>
+                <label>SMA 6200</label>
+            </value>
+            <value>
+                <fullName>SMA 7200</fullName>
+                <default>false</default>
+                <label>SMA 7200</label>
+            </value>
+            <value>
+                <fullName>SMA 8200 Virtual Appliance</fullName>
+                <default>false</default>
+                <label>SMA 8200 Virtual Appliance</label>
+            </value>
+            <value>
+                <fullName>SonicPoint ACe</fullName>
+                <default>false</default>
+                <label>SonicPoint ACe</label>
+            </value>
+            <value>
+                <fullName>SonicPoint ACi</fullName>
+                <default>false</default>
+                <label>SonicPoint ACi</label>
+            </value>
+            <value>
+                <fullName>SonicPoint N2</fullName>
+                <default>false</default>
+                <label>SonicPoint N2</label>
+            </value>
+            <value>
+                <fullName>SuperMassive 9200</fullName>
+                <default>false</default>
+                <label>SuperMassive 9200</label>
+            </value>
+            <value>
+                <fullName>SuperMassive 9400</fullName>
+                <default>false</default>
+                <label>SuperMassive 9400</label>
+            </value>
+            <value>
+                <fullName>SuperMassive 9600</fullName>
+                <default>false</default>
+                <label>SuperMassive 9600</label>
+            </value>
+            <value>
+                <fullName>SuperMassive 9800</fullName>
+                <default>false</default>
+                <label>SuperMassive 9800</label>
+            </value>
+            <value>
+                <fullName>SOHO Series</fullName>
+                <default>false</default>
+                <label>SOHO Series</label>
+            </value>
+            <value>
+                <fullName>TZ300 Series</fullName>
+                <default>false</default>
+                <label>TZ300 Series</label>
+            </value>
+            <value>
+                <fullName>TZ400 Series</fullName>
+                <default>false</default>
+                <label>TZ400 Series</label>
+            </value>
+            <value>
+                <fullName>TZ500 Series</fullName>
+                <default>false</default>
+                <label>TZ500 Series</label>
+            </value>
+            <value>
+                <fullName>TZ600 Series</fullName>
+                <default>false</default>
+                <label>TZ600 Series</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

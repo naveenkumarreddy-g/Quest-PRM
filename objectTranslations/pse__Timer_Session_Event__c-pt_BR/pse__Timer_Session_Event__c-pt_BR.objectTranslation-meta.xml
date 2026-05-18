@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Evento de sessão do temporizador</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Eventos de sessão do temporizador</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Timer Session Event Layout</layout>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome do evento da sessão do temporizador</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- A currently running timer session cannot have a future-dated start date or time. --></errorMessage>
+        <name>pse__Running_timer_Start_Date_after_Now</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Your timer must end after your start date --></errorMessage>
+        <name>pse__Start_Date_after_End_Date</name>
+    </validationRules>
+</CustomObjectTranslation>

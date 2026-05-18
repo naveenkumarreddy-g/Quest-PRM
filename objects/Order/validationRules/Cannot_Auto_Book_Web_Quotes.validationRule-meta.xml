@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Auto_Book_Web_Quotes</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  ISPICKVAL( Quote_Source__c , &apos;Web&apos;),
+  ISCHANGED( Auto_Book__c ),
+  Auto_Book__c = true
+)</errorConditionFormula>
+    <errorDisplayField>Auto_Book__c</errorDisplayField>
+    <errorMessage>Web Quotes cannot be auto booked</errorMessage>
+</ValidationRule>

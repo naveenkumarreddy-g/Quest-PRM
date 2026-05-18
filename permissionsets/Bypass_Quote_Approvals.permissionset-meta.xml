@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>BypassQuoteApproval</name>
+    </customPermissions>
+    <description>Q2C - Order Mgmt needs to submit quotes but then proceed to status 2 in order to get quotes booked.  This only happens end of month / quarter / year when quotes need to be booked ASAP and maybe the approver is out of office or it&apos;s late at night.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Bypass Quote Approvals</label>
+</PermissionSet>

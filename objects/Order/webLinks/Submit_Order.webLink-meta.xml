@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submit_Order</fullName>
+    <availability>online</availability>
+    <description>Q2C: Added to submit order for fullfillment</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Submit Order</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/42.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/42.0/apex.js&quot;)}
+
+var oId = &quot;{!Order.Id}&quot;; 
+
+if(&apos;{!$Permission.Submit_for_Fulfillment}&apos; == &apos;true&apos;){
+	if (confirm(&apos;Are you sure want to submit the order for fullfillment&apos;) == true) {
+
+		var order = new sforce.SObject(&quot;Order&quot;); 
+		order.Id = oId; 
+		order.Status = &apos;Fulfillment In Progress&apos;; 
+                order.Trigger_Fulfillment__c = true;
+
+		sforce.connection.update([quote]); 
+		window.location.reload(); 
+	} 
+
+} else {
+	alert(&apos;You do not have permission to submit order, please contact a system administrator&apos;);
+}</url>
+</WebLink>

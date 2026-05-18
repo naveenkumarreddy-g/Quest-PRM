@@ -1,0 +1,41 @@
+.layout{
+	margin: 10px;
+}
+
+.convert-section {
+	background-color: #f3f3f3;
+    margin-bottom: 7px;
+    border-top: none !important;
+	padding-bottom: 10px;
+}
+
+.convert-grid{
+	display: flex;
+}
+.col1 {
+	width: 35%;
+    display: flex;
+    flex-direction: column
+}
+.col2 {
+	width: 12%;
+}
+.col3 {
+    width: 45%;
+    margin-right: var(--lwc-spacingMedium, 1rem);
+}
+
+.divisor {
+	overflow: hidden;
+    text-align: center;
+}
+.divider {
+	width: 2px;
+    background-color: #d3d3d3;
+    height: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    top: 45%;
+    transform: translateY(-50%);
+}

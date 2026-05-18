@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_SubStatus__c</fullName>
+    <description>Service Cloud Project: picklist field used on Licensing/Support Admin cases to show granular reason of why case is &quot;In Progress&quot;</description>
+    <label>SubStatus</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer Hold</fullName>
+                <default>false</default>
+                <label>Customer Hold</label>
+            </value>
+            <value>
+                <fullName>Investigating</fullName>
+                <default>false</default>
+                <label>Investigating</label>
+            </value>
+            <value>
+                <fullName>Waiting Customer Response</fullName>
+                <default>false</default>
+                <label>Waiting Customer Response</label>
+            </value>
+            <value>
+                <fullName>Waiting OP</fullName>
+                <default>false</default>
+                <label>Waiting OP</label>
+            </value>
+            <value>
+                <fullName>Waiting Product Management</fullName>
+                <default>false</default>
+                <label>Waiting Product Management</label>
+            </value>
+            <value>
+                <fullName>Waiting Sales</fullName>
+                <default>false</default>
+                <label>Waiting Sales</label>
+            </value>
+            <value>
+                <fullName>Waiting Support Billing</fullName>
+                <default>false</default>
+                <label>Waiting Support Billing</label>
+            </value>
+            <value>
+                <fullName>Waiting Tech Support</fullName>
+                <default>false</default>
+                <label>Waiting Tech Support</label>
+            </value>
+            <value>
+                <fullName>Follow-up 1</fullName>
+                <default>false</default>
+                <label>Follow-up 1</label>
+            </value>
+            <value>
+                <fullName>Follow-up 2</fullName>
+                <default>false</default>
+                <label>Follow-up 2</label>
+            </value>
+            <value>
+                <fullName>Resolved</fullName>
+                <default>false</default>
+                <label>Resolved</label>
+            </value>
+            <value>
+                <fullName>Customer Closed</fullName>
+                <default>false</default>
+                <label>Customer Closed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

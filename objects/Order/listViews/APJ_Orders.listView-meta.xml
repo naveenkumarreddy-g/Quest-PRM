@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>APJ_Orders</fullName>
+    <columns>ORDERS.CREATED_DATE</columns>
+    <columns>ORDER.SHIPPING_COUNTRY</columns>
+    <columns>ORDERS.STATUS</columns>
+    <columns>ORDERS.ORDER_NUMBER</columns>
+    <columns>OPOwner__c</columns>
+    <columns>Bill_To_Account__c</columns>
+    <columns>SALES.ACCOUNT.NAME</columns>
+    <columns>PO_Number__c</columns>
+    <columns>ORDERS.TOTAL_AMOUNT</columns>
+    <columns>ORDERS.EFFECTIVE_DATE</columns>
+    <columns>OrderCreatedDate__c</columns>
+    <columns>Total_with_Tax__c</columns>
+    <columns>PaymentTerms__c</columns>
+    <columns>ORDERS.TYPE</columns>
+    <columns>Oracle_Order_Number__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ShipToLegalEntity__c</field>
+        <operation>equals</operation>
+        <value>161 - Ireland,548 - China,602 - Japan,1467 - Ireland</value>
+    </filters>
+    <filters>
+        <field>ORDERS.STATUS</field>
+        <operation>notEqual</operation>
+        <value>1-Prof. Services Approved,10-Completed,Activated,Returned,11-Cancelled</value>
+    </filters>
+    <label>APJ Orders</label>
+    <sharedTo>
+        <group>APJ_Sales_Support</group>
+    </sharedTo>
+</ListView>

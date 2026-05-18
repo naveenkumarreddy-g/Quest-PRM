@@ -1,0 +1,39 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "59d2a2b1-eaca-4fcf-9a40-aaff4ab2b73c",
+  "label" : "Billing Event Related List",
+  "regions" : [ {
+    "id" : "63223164-29f5-4a3c-81f8-fb7f2048a0a5",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "1a0440cc-eb7c-471d-8638-896691241594",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8e1a6cc6-0839-4880-9d3f-8cc0af2ea4bc",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "d105add7-dd65-41f3-a89d-a523c253c838",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-aHo"
+}

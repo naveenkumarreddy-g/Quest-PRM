@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Kace_Leads</fullName>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Out_of_SLA__c</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>Campaign__c</columns>
+    <columns>ACTION_CADENCE_ASSIGNEE</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>9/1/2023 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>notEqual</operation>
+        <value>Cognism,Sales Prospecting List,ZoomInfo</value>
+    </filters>
+    <filters>
+        <field>Product_Interest__c</field>
+        <operation>contains</operation>
+        <value>KACE</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New,SAL,Nurture,Converted</value>
+    </filters>
+    <label>Kace Leads</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

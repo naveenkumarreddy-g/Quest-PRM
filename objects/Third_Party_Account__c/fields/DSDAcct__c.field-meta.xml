@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DSDAcct__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(TRIM(siebel_account_row_id__c) = TRIM(DSGAccount__r.Siebel_Row_Id__c), DSGAccount__r.Id,&quot;&quot;)</formula>
+    <label>DSDAcct</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

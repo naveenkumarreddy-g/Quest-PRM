@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Status_Change_PhoneNumberValidation</fullName>
+    <active>true</active>
+    <description>Validate Lead data before changing to &apos;EDQ Qualification&apos;</description>
+    <errorConditionFormula>AND(
+ISCHANGED(Status),
+ISPICKVAL(Status, &quot;EDQ Qualification&quot;),
+OR(ISBLANK(Phone), ISNULL(Phone)),
+OR(RecordType.DeveloperName ==&apos;Default_Lead_Record_Type&apos;,
+RecordType.DeveloperName==&apos;Deal_Registration_Lead_Record_Type&apos;,
+RecordType.DeveloperName==&apos;FedGov_Lead_Record_Type&apos;,
+RecordType.DeveloperName==&apos;Marketing_Lead_Record_Type&apos;
+	)
+)</errorConditionFormula>
+    <errorDisplayField>Phone</errorDisplayField>
+    <errorMessage>Phone number is required for updating Lead status to &apos;EDQ Qualification&apos;.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,3 @@
+<aura:component implements="force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global" >
+    <c:scpKnowledgeAddSupportProductsVersions recordId="{!v.recordId}" onCloseModal="{!c.handleCloseModal}" />
+ </aura:component>

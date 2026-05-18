@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Term_License__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Identify term license at line item level.  A line item can be term, while other line items are perpetual or other types of revenue.</description>
+    <inlineHelpText>Check this box when the line item license amount is TERM (not perpetual).
+Integration: CI</inlineHelpText>
+    <label>Is Term License?</label>
+    <type>Checkbox</type>
+</CustomField>

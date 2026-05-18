@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Support_Partner_User_Relationship</fullName>
+    <columns>Partner_Account_Number__c</columns>
+    <columns>Partner_Account__c</columns>
+    <columns>End_User_Account_Number__c</columns>
+    <columns>End_User_Account__c</columns>
+    <columns>Comments__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Partner_Account_Number__c</field>
+        <operation>equals</operation>
+        <value>Act-3112168</value>
+    </filters>
+    <filters>
+        <field>End_User_Account_Number__c</field>
+        <operation>equals</operation>
+        <value>Act-13188660</value>
+    </filters>
+    <label>All Support Partner User Relationship</label>
+</ListView>

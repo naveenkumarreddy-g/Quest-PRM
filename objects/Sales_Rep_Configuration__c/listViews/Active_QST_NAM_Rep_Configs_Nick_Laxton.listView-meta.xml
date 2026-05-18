@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_QST_NAM_Rep_Configs_Nick_Laxton</fullName>
+    <columns>Sales_Rep__c</columns>
+    <columns>User_Role__c</columns>
+    <columns>Rep_Manager__c</columns>
+    <columns>Rep_Location__c</columns>
+    <columns>Sales_Rep_Name__c</columns>
+    <columns>MQL_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Rep_Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <filters>
+        <field>User_Role__c</field>
+        <operation>contains</operation>
+        <value>AMER</value>
+    </filters>
+    <filters>
+        <field>Rep_Manager__c</field>
+        <operation>equals</operation>
+        <value>Nick Laxton</value>
+    </filters>
+    <label>Active QST NAM Rep Configs-Nick Laxton</label>
+    <language>en_US</language>
+</ListView>

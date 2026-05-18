@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>License_Amount_USD__c</fullName>
+    <description>Filled in by Apex Class: OpportunityHelper uses the &quot;currencyhelper&quot; to caluclate based on Currency Management.
+Per Rajesh 03/07/16: •         If lead Record Type is “Dell Software Referral” and Product Not equal to “CBO”  , We set the  Oppty amount is  0. 
+•         If Lead Record Type is NOT Dell Software Referral  , We copy the LineItem Amount to Oppty Amount. 
+•         If  Product is CBO and Line Item Amount not NULL we copy to Oppty.
+Per CO 2020-01-13 Deal Registrations and Subscriptions Opportunities are not included in the calculation</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Filled in by Apex Class: OpportunityHelper uses the &quot;currencyhelper&quot; to caluclate based on Currency Management.
+03/07/16:Rules based on &quot;Dell Software Referral field and CBO Indicator
+Deal Registrations and Subscriptions Opptys will not calculate</inlineHelpText>
+    <label>License Amount USD</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

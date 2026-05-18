@@ -1,0 +1,209 @@
+<template>
+    <div class="quest-page">
+
+            <div class="back-button-wrapper">
+        <button class="back-btn" onclick={handleBackNavigation}>
+            ← Back
+        </button>
+    </div>
+
+
+        <h1 class="page-title">Complete your Registration</h1>
+
+        <p class="page-subtitle">
+            We found an existing company based on the email domain.
+            Please review the company details and complete contact information.
+        </p>
+        
+        <!-- ── Progress Bar ──────────────────────────────────────── -->
+        <div class="progress-card">
+            <div class="progress-heading">Application Progress: {progressText}</div>
+            <div class="progress-track">
+                <div class="progress-fill" style={progressStyle}></div>
+            </div>
+            <div class="progress-label">
+                <span>{progressText} complete</span>
+                <strong>{completedSections} of {totalSections} sections done</strong>
+            </div>
+        </div>
+        
+        <div class={sectionAccountClass}>
+            <div class="section-header" onclick={toggleAccountSection}>
+                <div class={sectionAccountDotClass}></div>
+                <div class="section-htext">
+                    <span class="section-name">Company Information</span>
+                </div>
+                <span class="section-badge badge-matched">Matched</span>
+                <span class={sectionAccountChevronClass}>▼</span>
+            </div>
+
+            <template lwc:if={sectionAccountOpen}>
+                <div class="section-body">
+                    <div class="company-row">
+
+                        <!-- LEFT: Company Name dropdown -->
+                        <div class="company-col-left">
+                            <label class="form-label">Company Name <span class="req">*</span></label>
+                            <select class="form-select" value={selectedAccountId} data-field="selectedAccount" onchange={handleAccountChange}>
+                                <option value="">— Select Company —</option>
+                                <template for:each={matchedAccounts} for:item="acc">
+                                    <option key={acc.Id} value={acc.Id}>{acc.Name}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <!-- RIGHT: Account Info Panel -->
+                        <div class="company-col-right">
+                            <template lwc:if={showAccountInfo}>
+                                <div class="aip-card">
+                                    <div class="aip-row">
+                                        <span class="aip-label">Description :</span>
+                                        <span class="aip-value">{accountData.description}</span>
+                                    </div>
+                                    <div class="aip-row">
+                                        <span class="aip-label">Phone  :</span>
+                                        <span class="aip-value">{accountData.phone}</span>
+                                    </div>
+                                    <div class="aip-row aip-row-last">
+                                        <span class="aip-label">Website  :</span>
+                                        <a class="aip-link" href={accountData.websiteUrl} target="_blank">{accountData.website}</a>
+                                    </div>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <div class="aip-empty">
+                                    Select a company to view account details
+                                </div>
+                            </template>
+                        </div>
+
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- ── Contact Information Section ──────────────────────── -->
+        <div class={sectionContactClass}>
+            <div class="section-header" onclick={toggleContactSection}>
+
+                <!-- Status dot -->
+                <div class={sectionContactDotClass}></div>
+
+                <div class="section-htext">
+                    <span class="section-name">Contact Information</span>
+                    <span class="section-meta">Enter the contact details for onboarding</span>
+                </div>
+
+                <span class={contactCompletedBadgeClass}>
+                    <template lwc:if={isContactSectionCompleted}>
+                        Completed
+                    </template>
+                    <template lwc:else>
+                        Pending
+                    </template>
+                </span>
+
+                <span class={sectionContactChevronClass}>▼</span>
+            </div>
+
+            <template lwc:if={sectionContactOpen}>
+                <div class="section-body">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label class="form-label">Salutation</label>
+                            <select class="form-select" data-field="salutation" onchange={handleInput} value={formData.salutation}>
+                                <option value="">— Select —</option>
+                                <template for:each={salutationOptions} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">First Name <span class="req">*</span></label>
+                            <input class="form-input" type="text" data-field="firstName" oninput={handleInput} value={formData.firstName} placeholder="e.g. Sarah" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Last Name <span class="req">*</span></label>
+                            <input class="form-input" type="text" data-field="lastName" oninput={handleInput} value={formData.lastName} placeholder="e.g. Chen" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email <span class="req">*</span></label>
+                            <input class="form-input readonly-input" type="email" data-field="email" value={formData.email} readonly />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Job Title</label>
+                            <input class="form-input" type="text" data-field="jobTitle" oninput={handleInput} value={formData.jobTitle} placeholder="e.g. Channel Account Manager" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Country</label>
+                            <select class="form-select"
+                                    data-field="country"
+                                    value={formData.countryId}
+                                    onchange={handleCountryChange}>
+                                <option value="">-- Select Country --</option>
+                                <template for:each={countries} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Street</label>
+                            <input class="form-input" type="text" data-field="street" oninput={handleInput} value={formData.street} placeholder="123 Main Street" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input class="form-input" type="text" data-field="city" oninput={handleInput} value={formData.city} placeholder="e.g. Austin" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">State</label>
+                            <select class="form-select"
+                                    data-field="state"
+                                    value={formData.stateId}
+                                    disabled={isStateDisabled}
+                                    onchange={handleStateChange}>
+                                <option value="">-- Select State --</option>
+                                <template for:each={filteredStates} for:item="opt">
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                </template>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Postal Code</label>
+                            <input class="form-input" type="text" data-field="postalCode" oninput={handleInput} value={formData.postalCode} placeholder="e.g. 78701" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input class="form-input" type="tel" data-field="phone" oninput={handleInput} value={formData.phone} placeholder="+1 (555) 000-0000" />
+                        </div>
+
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- ── Submit Bar ─────────────────────────────────────────── -->
+        <div class="submit-bar">
+            <p class="submit-note">
+                Required fields: First Name, Last Name, and Email.
+            </p>
+
+            <button class="btn-primary" onclick={handleSubmit} disabled={isSubmitting}>
+                <template lwc:if={isSubmitting}>Submitting…</template>
+                <template lwc:else>Submit Application →</template>
+            </button>
+
+        </div>
+
+    </div>
+</template>

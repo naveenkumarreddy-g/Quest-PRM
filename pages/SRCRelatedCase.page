@@ -1,0 +1,8 @@
+<apex:page standardController="Sales_Rep_Configuration__c" sidebar="false" showHeader="false">
+     <!-- Added Related Case button in the parent VF page: SalesRepConfig_VF to showup Case Related lists for the given SRC in this window -->
+    <apex:pageBlock >
+        You're looking at related Cases for  <b><apex:outputLink Style="color:blue;position:absolute;left:250px;right:40px;font-size:120%" title="Navigates to SRC detail page" value="/{!Sales_Rep_Configuration__c.id}">{!Sales_Rep_Configuration__c.Sales_Rep_Name__r.Name}__{!Sales_Rep_Configuration__c.Name} </apex:outputLink></b> 
+    </apex:pageBlock>
+    
+    <apex:relatedList list="Cases__r"  />
+</apex:page>

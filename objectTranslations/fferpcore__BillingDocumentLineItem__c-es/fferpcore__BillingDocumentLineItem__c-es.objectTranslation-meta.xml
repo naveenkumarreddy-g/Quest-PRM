@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Línea de documento de facturación</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Líneas de pedido de documentos de facturación</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Billing Document Line Item Layout</layout>
+        <sections>
+            <label>Información de análisis</label>
+            <section>Analysis Information</section>
+        </sections>
+        <sections>
+            <label>Enlaces personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Información de dirección de envío</label>
+            <section>Shipping Address Information</section>
+        </sections>
+        <sections>
+            <label>Desglose de impuestos</label>
+            <section>Tax Breakdown</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Línea de documentos</nameFieldLabel>
+</CustomObjectTranslation>

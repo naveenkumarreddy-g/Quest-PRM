@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Email_to_Case_Pending_Sales_Rep_Response_Unchecked</name>
+        <label>Email-to-Case Pending Sales Rep Response Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_PSO_Completion_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Sales_Rep_Response_False</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Sales_Rep_Response__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Sales_Rep_Response__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Sales_Rep_Response_Pending_Since_and_Total_Days_Saved</targetReference>
+            </connector>
+            <label>Pending Sales Rep Response False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_PSO_Completion_Pending_Unchecked</name>
+        <label>Email-to-Case PSO Completion Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_PSO_Waiver_Approval_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_PS_Order_is_False</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_PSO_Completion__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_PSO_Completion__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_PSO_Completion_Pending_Since_and_Total_Days_Saved</targetReference>
+            </connector>
+            <label>Pending PS Order is False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_PSO_Waiver_Approval_Pending_Unchecked</name>
+        <label>Email-to-Case PSO Waiver Approval Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Queue_Mgmt_Team_Other_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_PSO_Waiver_is_False</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_PSO_Waiver__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_PSO_Waiver__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_PSO_Waiver_Pending_Since_and_Total_Days_Saved</targetReference>
+            </connector>
+            <label>Pending PSO Waiver is False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Queue_Mgmt_Team_Other_Pending_Unchecked</name>
+        <label>Email-to-Case Queue Mgmt Team Other Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Quote_Correction_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Data_Quality_is_False</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Data_Quality__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Data_Quality__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Data_Quality_Total_Days_Saved_and_Pending_Since</targetReference>
+            </connector>
+            <label>Pending Data Quality is False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Quote_Correction_Pending_Unchecked</name>
+        <label>Email-to-Case Quote Correction Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>1523</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Rebill_Sign_off_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Quote_Correction_is_False</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Quote_Correction__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Quote_Correction__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Quote_Correction_Total_Days_Saved_and_Pending_Since</targetReference>
+            </connector>
+            <label>Pending Quote Correction is False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Rebill_Sign_off_Pending_Unchecked</name>
+        <label>Email-to-Case Rebill Sign-off Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>1823</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Renewal_Completion_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Rebill_Sign_Off_is_false</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Rebill_Sign_off__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Rebill_Sign_off__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Rebill_Sign_off_Total_Days_Saved_and_Pending_Since</targetReference>
+            </connector>
+            <label>Pending Rebill Sign Off is false</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Renewal_Completion_Pending_Unchecked</name>
+        <label>Email-to-Case Renewal Completion Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>2123</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Replacement_PO_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Renewal_Completion_is_False</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Renewal_Completion__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Renewal_Completion__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Renewal_Completion_Total_Days_Saved_and_Pending_Since</targetReference>
+            </connector>
+            <label>Pending Renewal Completion is False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Replacement_PO_Pending_Unchecked</name>
+        <label>Email-to-Case Replacement PO Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>2423</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Required_Quote_Language_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Replacement_PO_is_false</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Replacement_PO__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Replacement_PO__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Replacement_PO_Total_Days_Saved_and_Pending_Since</targetReference>
+            </connector>
+            <label>Pending Replacement PO is false</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Required_Quote_Language_Pending_Unchecked</name>
+        <label>Email-to-Case Required Quote Language Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>2723</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Revised_Signed_Doc_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Required_Quote_Language_is_False</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Required_Quote_Language__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Required_Quote_Language__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Required_Quote_Language_Total_Days_Saved_and_Pending_Since</targetReference>
+            </connector>
+            <label>Pending Required Quote Language is False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Revised_Signed_Doc_Pending_Unchecked</name>
+        <label>Email-to-Case Revised Signed Doc Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>3023</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Revised_Signed_Document_is_false</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Revised_Signed_Document__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Revised_Signed_Document__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Revised_Signed_Document_Total_Days_Saved_and_Pending_Since</targetReference>
+            </connector>
+            <label>Pending Revised Signed Document is false</label>
+        </rules>
+    </decisions>
+    <description>This is a Streamlined flow for below workflows on Case:
+
+Email-to-Case Pending Sales Rep Response Unchecked
+Email-to-Case PSO Completion Pending Unchecked 1
+Email-to-Case PSO Waiver Approval Pending Unchecked 1
+Email-to-Case Queue Mgmt Team Other Pending Unchecked 1
+Email-to-Case Quote Correction Pending Unchecked 1
+Email-to-Case Rebill Sign-off Pending Unchecked
+Email-to-Case Renewal Completion Pending Unchecked 1
+Email-to-Case Replacement PO Pending Unchecked
+Email-to-Case Required Quote Language Pending Unchecked 1
+Email-to-Case Revised Signed Doc Pending Unchecked</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Returns true if a record is new</description>
+        <name>NewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Case - Streamlined Field Update Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Streamlined Field Update Flow (Group C)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Data_Quality_Total_Days_Saved_and_Pending_Since</name>
+        <label>Update Data Quality Total Days Saved and Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Quote_Correction_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Data_Quality_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Data_Quality_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Data_Quality_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_PSO_Completion_Pending_Since_and_Total_Days_Saved</name>
+        <label>Update PSO Completion Pending Since and Total Days Saved</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>Email_to_Case_PSO_Waiver_Approval_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>PSO_Completion_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PSO_Completion_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.PSO_Completion_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_PSO_Waiver_Pending_Since_and_Total_Days_Saved</name>
+        <label>Update PSO Waiver Pending Since and Total Days Saved</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Queue_Mgmt_Team_Other_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>PSO_Waiver_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PSO_Waiver_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.PSO_Waiver_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Quote_Correction_Total_Days_Saved_and_Pending_Since</name>
+        <label>Update Quote Correction Total Days Saved and Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>1631</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Rebill_Sign_off_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Quote_Correction_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Quote_Correction_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Quote_Correction_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Rebill_Sign_off_Total_Days_Saved_and_Pending_Since</name>
+        <label>Update Rebill Sign-off Total Days Saved and Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>1931</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Renewal_Completion_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Rebill_Sign_off_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rebill_Sign_off_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Rebill_Sign_off_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Renewal_Completion_Total_Days_Saved_and_Pending_Since</name>
+        <label>Update Renewal Completion Total Days Saved and Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>2231</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Replacement_PO_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Renewal_Completion_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Renewal_Completion_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Renewal_Completion_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Replacement_PO_Total_Days_Saved_and_Pending_Since</name>
+        <label>Update Replacement PO Total Days Saved and Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>2531</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Required_Quote_Language_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Replacement_PO_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Replacement_PO_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Replacement_PO_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Required_Quote_Language_Total_Days_Saved_and_Pending_Since</name>
+        <label>Update Required Quote Language Total Days Saved and Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>2831</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Revised_Signed_Doc_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Required_Quote_Language_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Required_Quote_Language_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Required_Quote_Language_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Revised_Signed_Document_Total_Days_Saved_and_Pending_Since</name>
+        <label>Update Revised Signed Document Total Days Saved and Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>3131</locationY>
+        <inputAssignments>
+            <field>Revised_Signed_Document_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Revised_Signed_Document_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Revised_Signed_Document_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Sales_Rep_Response_Pending_Since_and_Total_Days_Saved</name>
+        <label>Update Sales Rep Response Pending Since and Total Days Saved</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Email_to_Case_PSO_Completion_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Sales_Rep_Response_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Rep_Response_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Sales_Rep_Response_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Pending_Sales_Rep_Response_Unchecked</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

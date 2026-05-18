@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_case_reason_subtype__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Convert HA unit to Primary unit&quot;), &quot;Monetized&quot;, 
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Customer purchased wrong service for hardware&quot;), &quot;Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;General Customer issue (CS resolution)&quot;), &quot;Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;General Customer Issue (SE resolution)&quot;), &quot;Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;MegaPath License Request&quot;), &quot;Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Missing services upon activation&quot;), &quot;Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;NFR renewal or services needed&quot;), &quot;Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Waive services reinstatement fees&quot;), &quot;Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Disti/DMR internal appliance service request&quot;), &quot;Non - Monetized&quot;, 
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Reset Services on Demo or other Non-Production Appliance&quot;), &quot;Non - Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;SE appliance&quot;), &quot;Non - Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;SE appliance/Loan-To-Own service request&quot;), &quot;Non - Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Service or entitlement extension up to 14 days&quot;), &quot;Non - Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Transfer of services for different type units&quot;), &quot;Non - Monetized&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Transfer of services for same type units&quot;), &quot;Non - Monetized&quot;, 
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Email Security Free Trial – Hosted&quot;), &quot;SE Support&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;Email Security Free Trial - Windows/Virtual Appliance&quot;), &quot;SE Support&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;GMS Free Trial&quot;), &quot;SE Support&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;SRA Enterprise Virtual Appliance Free Trial&quot;), &quot;SE Support&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;SRA SMB Virtual Appliance Free Trial&quot;), &quot;SE Support&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;WXA 500 Live CD Free Trial&quot;), &quot;SE Support&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;WXA 5000 Virtual Appliance Free Trial&quot;), &quot;SE Support&quot;,
+IF (ISPICKVAL( Sales_Case_Reason__c, &quot;SE/Dell Employee Appliance&quot;), &quot;SE Support&quot;,&quot;&quot;
+
+
+)))))))))))))))))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Sub type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interfaced_Account_Validation</fullName>
+    <active>true</active>
+    <description>Prevent updates to Name and Address fields if the Account Status has been Interfaced. LDW 9/25/20 needs to check read only flag</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c  &amp;&amp; 
+$Setup.Validation_Rule_Switch__c.Global_Switch__c  &amp;&amp; 
+(
+AND( 
+OR( ISPICKVAL( Status__c , &apos;Interfaced&apos;), Read_Only__c), 
+
+OR ( ISCHANGED ( Name), 
+ISCHANGED ( BillingCountry ), 
+ISCHANGED ( BillingState ), 
+ISCHANGED ( BillingCity ), 
+ISCHANGED ( BillingStreet ), 
+ISCHANGED ( BillingPostalCode )) 
+, 
+NOT($Profile.Name = &apos;Quest Integration Only&apos; || 
+$Profile.Name = &apos;System Administrator&apos; ||
+$Profile.Name = &apos;Business Sys Admin&apos; || 
+$Profile.Name = &apos;IS Administrator&apos; || 
+$Profile.Name = &apos;DAPI&apos; ||
+$User.Alias = &apos;autocln&apos;
+))
+)</errorConditionFormula>
+    <errorMessage>The Name or Address of an Interfaced Account cannot be updated without Data Quality involvement.  
+Please request any changes to these fields directly to that team.</errorMessage>
+</ValidationRule>

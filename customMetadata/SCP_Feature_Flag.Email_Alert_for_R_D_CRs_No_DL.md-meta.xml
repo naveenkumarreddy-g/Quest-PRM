@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Email Alert for R&amp;D CRs - No DL</label>
+    <protected>false</protected>
+    <values>
+        <field>How_is_this_record_used__c</field>
+        <value xsi:type="xsd:string">Referenced within Flow: SCP - Collaboration Request - New CR and Reminder Email.
+
+Used to turn on email alerts when a Collaboration Request record is created/edited, owned by R&amp;D Collab Request queue, the CR R&amp;D Notification DL email field is null.
+
+This is used for both an immediate email alert and a time-delayed 48-hour paused flow email alert.
+
+First introduced as part of Jira - SCP1-2366, to disable email notifications from spamming R&amp;D Team during bulk updates.</value>
+    </values>
+    <values>
+        <field>SCP_Turn_on_Feature__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+</CustomMetadata>

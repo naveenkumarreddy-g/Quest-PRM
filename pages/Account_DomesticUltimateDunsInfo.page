@@ -1,0 +1,136 @@
+<apex:page sidebar="false" standardController="Account" showHeader="false" extensions="Account_DomesticUltimateDunsController" >
+    <head>
+        
+        <style>
+            .bPageBlock .detailList .labelCol { width: 1%; min-width:180px; }
+            .bPageBlock .detailList .data2Col { width: 99%; }
+        </style>
+        
+    </head>
+    <body>
+        
+        <apex:form id="theForm" >
+            
+            <apex:pageBlock mode="maindetail">
+
+                <apex:outputLabel for="ErrorMsg" value="" />
+                <apex:outputText id="ErrorMsg" value="{!ErrorMsg}"/>
+                
+                <apex:pageBlockSection columns="2" title="Domestic Ultimate Company Information">
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="DunsNum" value="DUNS Number: " />
+                        <apex:outputText id="DunsNum" value="{!Duns}"/>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="BusinessName" value="Business Name: " />
+                        <apex:outputText id="BusinessName" value="{!BusinessName}"/>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="EmployeesTotal" value="Employees Total: " />
+                        <apex:outputText id="EmployeesTotal" value="{0,number,###,##0}">
+                            <apex:param value="{!EmployeesTotal}"/>
+                        </apex:outputText>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="RevenueUSD" value="Sales Volume USD: " />
+                        <apex:outputText id="RevenueUSD" value="{0,number,###,##0.00}">
+                            <apex:param value="{!RevenueUSD}"/>
+                        </apex:outputText>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="EmployeesTotalRange" value="Employees Total (Range): " />
+                        <apex:outputText id="EmployeesTotalRange" value="{!EmployeesRange}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="RevenueUSDRange" value="Sales Volume USD (Range): " />
+                        <apex:outputText id="RevenueUSDRange" value="{!RevenueUSDRange}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="PrimaryCityName" value="Primary Address City: " />
+                        <apex:outputText id="PrimaryCityName" value="{!PrimaryCityName}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="PrimaryStateProvinceAbbreviation" value="Primary Address State/Province: " />
+                        <apex:outputText id="PrimaryStateProvinceAbbreviation" value="{!PrimaryStateProvinceAbbreviation}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="PrimaryPostalCode" value="Primary Address Postal Code: " />
+                        <apex:outputText id="PrimaryPostalCode" value="{!PrimaryPostalCode}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="PrimaryCountryName" value="Primary Address Country/Region: " />
+                        <apex:outputText id="PrimaryCountryName" value="{!PrimaryCountryName}" />
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+
+                <br /><br />
+                <apex:pageBlockSection columns="2" title="Global Ultimate Company Information">
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="DunsNum" value="DUNS Number: " />
+                        <apex:outputText id="DunsNum" value="{!GlobalDuns}"/>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="BusinessName" value="Business Name: " />
+                        <apex:outputText id="BusinessName" value="{!GlobalBusinessName}"/>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="EmployeesTotal" value="Employees Total: " />
+                        <apex:outputText id="EmployeesTotal" value="{0,number,###,##0}">
+                            <apex:param value="{!GlobalEmployeesTotal}"/>
+                        </apex:outputText>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="RevenueUSD" value="Sales Volume USD: " />
+                        <apex:outputText id="RevenueUSD" value="{0,number,###,##0.00}">
+                            <apex:param value="{!GlobalRevenueUSD}"/>
+                        </apex:outputText>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="EmployeesTotalRange" value="Employees Total (Range): " />
+                        <apex:outputText id="EmployeesTotalRange" value="{!GlobalEmployeesRange}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="RevenueUSDRange" value="Sales Volume USD (Range): " />
+                        <apex:outputText id="RevenueUSDRange" value="{!GlobalRevenueUSDRange}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="PrimaryCityName" value="Primary Address City: " />
+                        <apex:outputText id="PrimaryCityName" value="{!GlobalPrimaryCityName}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="PrimaryStateProvinceAbbreviation" value="Primary Address State/Province: " />
+                        <apex:outputText id="PrimaryStateProvinceAbbreviation" value="{!GlobalPrimaryStateProvinceAbbreviation}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="PrimaryPostalCode" value="Primary Address Postal Code: " />
+                        <apex:outputText id="PrimaryPostalCode" value="{!GlobalPrimaryPostalCode}" />
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem helpText="...">
+                        <apex:outputLabel for="PrimaryCountryName" value="Primary Address Country/Region: " />
+                        <apex:outputText id="PrimaryCountryName" value="{!GlobalPrimaryCountryName}" />
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>                
+            </apex:pageBlock>
+        </apex:form>
+    </body>
+</apex:page>

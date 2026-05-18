@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Belgium_Postal_Prefixes</fullName>
+    <columns>NAME</columns>
+    <columns>Country__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>Belgium</value>
+    </filters>
+    <label>Belgium Postal Prefixes</label>
+    <language>en_US</language>
+</ListView>

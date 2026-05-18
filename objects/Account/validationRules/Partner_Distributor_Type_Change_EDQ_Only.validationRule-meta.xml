@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Distributor_Type_Change_EDQ_Only</fullName>
+    <active>true</active>
+    <description>Only EDQ can change Account Type to or from &apos;Partner&apos;, &apos;Distributor&apos;, &apos;Internal&apos;.</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c  &amp;&amp; 
+$Setup.Validation_Rule_Switch__c.Global_Switch__c  &amp;&amp; 
+(
+AND(  ISCHANGED(Type),
+OR(ISPICKVAL( PRIORVALUE (Type), &quot;Partner&quot;), 
+ISPICKVAL( PRIORVALUE (Type), &quot;Internal&quot;), 
+ISPICKVAL( PRIORVALUE (Type), &quot;Distributor&quot;), 
+ISPICKVAL((Type), &quot;Partner&quot;), 
+ISPICKVAL((Type), &quot;Distributor&quot;)), 
+NOT($Profile.Name = &apos;Quest Integration Only&apos; || 
+$Profile.Name = &apos;Quest Partner Ops&apos; ||
+$Profile.Name = &apos;Quest Sales Ops&apos; || 
+$Profile.Name = &apos;System Administrator&apos; || 
+$Profile.Name = &apos;IS Administrator&apos; || 
+$Profile.Name = &apos;DAPI&apos;))
+)</errorConditionFormula>
+    <errorMessage>Only EDQ can change Account Type to or from &apos;Partner&apos;, &apos;Distributor&apos;, &apos;Internal&apos;.</errorMessage>
+</ValidationRule>

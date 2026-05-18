@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>verify the Discount Approval Pending is unchecked (i.e. Email-to-Case Discount Approval Pending Unchecked 1)</description>
+        <name>Is_Discount_Approval_Pending</name>
+        <label>Is Discount Approval Pending?</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>Is_Pending_ELA_Documents</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Discount_Approval_Pending</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Discount_Approval__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Discount_Approval__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Discount_Approval_Pending_Info</targetReference>
+            </connector>
+            <label>Discount Approval Pending?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>verify the Opportunity Confirmation Pending is Unchecked (i.e. Email-to-Case Opportunity Confirmation Pending Unchecked 1)</description>
+        <name>Is_Opportunity_Confirmation_Pending_Unchecked</name>
+        <label>Is Opportunity Confirmation Pending Unchecked?</label>
+        <locationX>182</locationX>
+        <locationY>2123</locationY>
+        <defaultConnector>
+            <targetReference>Is_Pending_Other_Order_Entry_Team_Item</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Opportunity_Confirmation_Pending_Unchecked</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Opportunity_Confirmation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Opportunity_Confirmation__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Opportunity_Confirmation_Days</targetReference>
+            </connector>
+            <label>Opportunity Confirmation Pending Unchecked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verify the Pending Customer Response (i.e. Email-to-Case Customer Response Pending Unchecked)</description>
+        <name>Is_Pending_Customer_Response</name>
+        <label>Is Pending Customer Response?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Is_Pending_Deal_Desk_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Email_to_Case_Customer_Response_Pending_Unchecked</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Customer_Response__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Customer_Response__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Customer_Response_Info</targetReference>
+            </connector>
+            <label>Email-to-Case Customer Response Pending Unchecked?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verify the Pending Deal Desk Approved (i.e. Email-to-Case Deal Desk Approval Pending Unchecked 1)</description>
+        <name>Is_Pending_Deal_Desk_Approval</name>
+        <label>Is Pending Deal Desk Approval?</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Is_Pending_Defer_Next_Month</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Deal_Desk_Approval</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Deal_Desk_Approval__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Deal_Desk_Approval__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Deal_Desk_Approval_Info</targetReference>
+            </connector>
+            <label>Pending Deal Desk Approval?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verify the Pending Defer Next Month is unchecked (i.e. Email-to-Case Defer Next Month Pending Unchecked)</description>
+        <name>Is_Pending_Defer_Next_Month</name>
+        <label>Is Pending Defer Next Month?</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Is_Discount_Approval_Pending</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Defer_Next_Month_Pending_Unchecked</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Defer_Next_Month__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Defer_Next_Month__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Defer_Next_Month_Info</targetReference>
+            </connector>
+            <label>Defer Next Month Pending Unchecked?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>verify the Pending ELA Documents is Unchecked</description>
+        <name>Is_Pending_ELA_Documents</name>
+        <label>Is Pending ELA Documents?</label>
+        <locationX>182</locationX>
+        <locationY>1523</locationY>
+        <defaultConnector>
+            <targetReference>Is_Pending_Legal_Approval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_ELA_Documents_is_Unchecked</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_ELA_Documents__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_ELA_Documents__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Pending_ELA_Documents_Info</targetReference>
+            </connector>
+            <label>Pending ELA Documents is Unchecked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Auto-populates Legal Approval Pending Since with today&apos;s date when Pending Legal Approval checkbox is checked.</description>
+        <name>Is_Pending_Legal_Approval</name>
+        <label>Is Pending Legal Approval?</label>
+        <locationX>182</locationX>
+        <locationY>1823</locationY>
+        <defaultConnector>
+            <targetReference>Is_Opportunity_Confirmation_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Legal_Approval_Pending_Unchecked</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Legal_Approval__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Legal_Approval__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Legal_Approval_Pending_Info</targetReference>
+            </connector>
+            <label>Legal Approval Pending Unchecked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>verify the Pending Other Order Entry Team Item is Unchecked</description>
+        <name>Is_Pending_Other_Order_Entry_Team_Item</name>
+        <label>Is Pending Other Order Entry Team Item</label>
+        <locationX>182</locationX>
+        <locationY>2423</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Other_Order_Entry_Team_Item_is_Checked</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Other_Order_Entry_Team_Item__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Other_Order_Entry_Team_Item__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Other_Order_Entry_Info</targetReference>
+            </connector>
+            <label>Pending Other Order Entry Team Item is Checked</label>
+        </rules>
+    </decisions>
+    <description>Email-to-Case Customer Response Pending Unchecked
+Email-to-Case Deal Desk Approval Pending Unchecked 1
+Email-to-Case Defer Next Month Pending Unchecked
+Email-to-Case Discount Approval Pending Unchecked 1
+Email-to-Case ELA Documents Pending Unchecked 1
+Email-to-Case Last Modified 72 Hours
+Email-to-Case Legal Approval Pending Unchecked
+Email-to-Case Opportunity Confirmation Pending Unchecked 1
+Email-to-Case Other Order Entry Team Item Pending Unchecked 1</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>check if it&apos;s New Record</description>
+        <name>IsNewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>IsNew()</expression>
+    </formulas>
+    <interviewLabel>Case - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Streamlined Field Update Flow (Group F)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update the Customer Response Info when Pending Customer Response is Unchecked</description>
+        <name>Update_Customer_Response_Info</name>
+        <label>Update Customer Response Info</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Is_Pending_Deal_Desk_Approval</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Customer_Response_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Response_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Customer_Response_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update Deal Deck Approval Information when Pending Deal Desk Approval is Unchecked</description>
+        <name>Update_Deal_Desk_Approval_Info</name>
+        <label>Update Deal Desk Approval Info</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>Is_Pending_Defer_Next_Month</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Deal_Desk_Approval_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Deal_Desk_Approval_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Deal_Desk_Approval_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update the Defer Next Month Info when Pending Defer Next Month is Unchecked</description>
+        <name>Update_Defer_Next_Month_Info</name>
+        <label>Update Defer Next Month Info</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Is_Discount_Approval_Pending</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Defer_Next_Month_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Defer_Next_Month_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Defer_Next_Month_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update the Discount Approval Pending Information when Pending Discount Approval is unchecked</description>
+        <name>Update_Discount_Approval_Pending_Info</name>
+        <label>Update Discount Approval Pending Info</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <connector>
+            <targetReference>Is_Pending_ELA_Documents</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Discount_Approval_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Discount_Approval_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Discount_Approval_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update Legal Approval Pending Information</description>
+        <name>Update_Legal_Approval_Pending_Info</name>
+        <label>Update Legal Approval Pending Info</label>
+        <locationX>50</locationX>
+        <locationY>1931</locationY>
+        <connector>
+            <targetReference>Is_Opportunity_Confirmation_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Legal_Approval_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Legal_Approval_Saved__c</field>
+            <value>
+                <elementReference>$Record.Legal_Approval_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update Opportunity Confirmation Days (i.e. Email-to-Case Opportunity Confirmation Pending Unchecked 1)</description>
+        <name>Update_Opportunity_Confirmation_Days</name>
+        <label>Update Opportunity Confirmation Days</label>
+        <locationX>50</locationX>
+        <locationY>2231</locationY>
+        <connector>
+            <targetReference>Is_Pending_Other_Order_Entry_Team_Item</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Opportunity_Confirmation_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Opportunity_Confirmation_Total_Days_Save__c</field>
+            <value>
+                <elementReference>$Record.Opportunity_Confirm_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update the Update Other Order Entry Information</description>
+        <name>Update_Other_Order_Entry_Info</name>
+        <label>Update Other Order Entry Info</label>
+        <locationX>50</locationX>
+        <locationY>2531</locationY>
+        <inputAssignments>
+            <field>Order_Entry_Team_Other_Item_Pending_Sinc__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Order_Entry_Team_Other_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Order_Entry_Team_Other_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update the Pending ELA Document Info</description>
+        <name>Update_Pending_ELA_Documents_Info</name>
+        <label>Update Pending ELA Documents Info</label>
+        <locationX>50</locationX>
+        <locationY>1631</locationY>
+        <connector>
+            <targetReference>Is_Pending_Legal_Approval</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ELA_Documents_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ELA_Documents_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.ELA_Documents_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Pending_Customer_Response</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

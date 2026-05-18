@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fax_Length_if_Country_is_USA_or_Canada</fullName>
+    <active>true</active>
+    <description>If fax is populated, it must be 10+ characters for US and Canada.</description>
+    <errorConditionFormula>AND(LEN( Fax ) &lt; 10,
+OR(Country__r.Name == &apos;United States&apos;,Country__r.Name == &apos;Canada&apos;),
+NOT( ISBLANK(Fax ) ) ,
+NOT($Profile.Name = &apos;Quest Territory Admin&apos; ||
+$Profile.Name = &apos;DAPI&apos;))</errorConditionFormula>
+    <errorDisplayField>Fax</errorDisplayField>
+    <errorMessage>Fax must be either NULL or at least 10 characters for USA or Canada.</errorMessage>
+</ValidationRule>

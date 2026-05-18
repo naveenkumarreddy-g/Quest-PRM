@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_Product_Group__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to custom Product hierarchy table</description>
+    <inlineHelpText>Integration: CI</inlineHelpText>
+    <label>Quest Product Group</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>((1 OR 2) AND 3) OR (4 OR 5)</booleanFilter>
+        <errorMessage>Value does not exist or does not match filter criteria. The product may be inActive and no longer available for sale.</errorMessage>
+        <filterItems>
+            <field>$Profile.Id</field>
+            <operation>notEqual</operation>
+            <value>00e30000001bAPjAAM</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Id</field>
+            <operation>notEqual</operation>
+            <value>00e30000001HX7VAAW</value>
+        </filterItems>
+        <filterItems>
+            <field>Product_Hierarchy__c.InActive__c</field>
+            <operation>notEqual</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Id</field>
+            <operation>equals</operation>
+            <value>00e30000001bAPjAAM</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Id</field>
+            <operation>equals</operation>
+            <value>00e30000001HX7VAAW</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Product_Hierarchy__c</referenceTo>
+    <relationshipLabel>Opportunity Product</relationshipLabel>
+    <relationshipName>Opportunity_Product</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

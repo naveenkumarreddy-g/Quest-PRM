@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AutoResponseRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <autoResponseRule>
+        <fullName>Operations Support Rule</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.Subject</field>
+                <operation>notContain</operation>
+                <value>[Email Loop Protection],undeliverable,quarantine,delayed,out of office,automatic,accepted,invitation,Boxbe,offer,Dell Software Website Feedback</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>CE Record Type</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Case_Id_18_digits__c</field>
+                <operation>equals</operation>
+                <value>INACTIVE_RULE</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>sales@quest.com</senderEmail>
+            <senderName>Quest Customer Experience</senderName>
+            <template>E2CP__E2CP_Templates/E2CP__New_Case_Auto_Response_w_o_Markers_text</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.Subject</field>
+                <operation>notContain</operation>
+                <value>[Email Loop Protection],undeliverable,quarantine,delayed,out of office,automatic,accepted,invitation,Boxbe,offer</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Dell Case Record Type</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Case_Id_18_digits__c</field>
+                <operation>equals</operation>
+                <value>INACTIVE_RULE</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>sales@quest.com</senderEmail>
+            <senderName>Dell Support</senderName>
+            <template>E2CP__E2CP_Templates/E2CP__New_Case_Auto_Response_w_o_Markers_text</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.Subject</field>
+                <operation>notContain</operation>
+                <value>Email Loop Protection],undeliverable,quarantine,delayed,out of office,automatic,accepted,invitation,Boxbe,offer</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Channel Operations</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Case_Id_18_digits__c</field>
+                <operation>equals</operation>
+                <value>INACTIVE_RULE_channel.orders@quest.com</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <replyToEmail>channel.orders@quest.com</replyToEmail>
+            <senderEmail>noreply@quest.com</senderEmail>
+            <senderName>Quest Channel Operations</senderName>
+            <template>Case_Emails/New_Case_Auto_Response_Default</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.Subject</field>
+                <operation>notContain</operation>
+                <value>[Email Loop Protection],undeliverable,quarantine,delayed,out of office,automatic,accepted,invitation,Boxbe,offer</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Sales Operations</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Case_Id_18_digits__c</field>
+                <operation>equals</operation>
+                <value>INACTIVE_RULE_qdl.sales.siebel.administration@quest.com</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@quest.com</senderEmail>
+            <senderName>Quest Sales Operations</senderName>
+            <template>Case_Emails/New_Case_Auto_Response_Default</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>SPR Rebates</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Status</field>
+                <operation>equals</operation>
+                <value>Submitted</value>
+            </criteriaItems>
+            <notifyCcRecipients>true</notifyCcRecipients>
+            <senderEmail>rebatesreply@sonicwall.com</senderEmail>
+            <senderName>SPR Rebates</senderName>
+            <template>Email_to_Case_Rebates_Templates/Email_to_Case_Rebates_New_Claim_Submission</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.OwnerId</field>
+                <operation>notEqual</operation>
+                <value>Undeliverable-SPAM</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Subject</field>
+                <operation>notContain</operation>
+                <value>[Email Loop Protection]</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>CE Record Type</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>sales@quest.com</senderEmail>
+            <senderName>Quest Customer Experience</senderName>
+            <template>E2CP__E2CP_Templates/E2CP__New_Case_Auto_Response_w_o_Markers_text</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.OwnerId</field>
+                <operation>notEqual</operation>
+                <value>Undeliverable-SPAM</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Subject</field>
+                <operation>notContain</operation>
+                <value>[Email Loop Protection]</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Dell Case Record Type</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>sales@quest.com</senderEmail>
+            <senderName>Dell Support</senderName>
+            <template>E2CP__E2CP_Templates/E2CP__New_Case_Auto_Response_w_o_Markers_text</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.OwnerId</field>
+                <operation>notEqual</operation>
+                <value>Undeliverable-SPAM</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Subject</field>
+                <operation>notContain</operation>
+                <value>[Email Loop Protection]</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Channel Operations</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@quest.com</senderEmail>
+            <senderName>Quest Channel Operations</senderName>
+            <template>Case_Emails/New_Case_Auto_Response_Default</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Case.OwnerId</field>
+                <operation>notEqual</operation>
+                <value>Undeliverable-SPAM</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.Subject</field>
+                <operation>notContain</operation>
+                <value>[Email Loop Protection]</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Case.RecordTypeId</field>
+                <operation>equals</operation>
+                <value>Sales Operations</value>
+            </criteriaItems>
+            <notifyCcRecipients>false</notifyCcRecipients>
+            <senderEmail>noreply@quest.com</senderEmail>
+            <senderName>Quest Sales Operations</senderName>
+            <template>Case_Emails/New_Case_Auto_Response_Default</template>
+        </ruleEntry>
+    </autoResponseRule>
+</AutoResponseRules>

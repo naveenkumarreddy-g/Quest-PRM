@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>外部システムを使用して請求伝票の税金を計算する場合の外部税計算のステータス。値は、計算なし、計算済み、確定済み、または無効にすることができます。</help>
+    <label><!-- External Tax Status --></label>
+    <name>fferpcore__ExternalTaxStatus__c</name>
+    <picklistValues>
+        <masterLabel>Calculated</masterLabel>
+        <translation>計算済み</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finalized</masterLabel>
+        <translation>確定</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Calculated</masterLabel>
+        <translation>計算されていません</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Voided</masterLabel>
+        <translation>無効</translation>
+    </picklistValues>
+</CustomFieldTranslation>

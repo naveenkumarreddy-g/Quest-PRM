@@ -1,0 +1,104 @@
+.THIS {
+    width:100%;
+    padding:1rem;
+    background: white;
+}
+
+.THIS .title{
+    font-size: 2rem;
+    font-weight: 600;
+    padding-bottom: 1rem;
+    text-align: center;
+}
+  
+.THIS .spanner{
+    position:absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    display:block;
+    text-align:center;
+    height: 300px;
+    color: #FFF;
+    transform: translateY(-50%);
+    z-index: 1000;
+    visibility: visible;
+}
+  
+.THIS .overlay{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgb(0 0 0 / 52%);
+    visibility: visible;
+    z-index:1000;
+}
+  
+.THIS .loader,
+.THIS .loader:before,
+.THIS .loader:after {
+    border-radius: 50%;
+    width: 2.5em;
+    height: 2.5em;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+    -webkit-animation: load7 1.8s infinite ease-in-out;
+    animation: load7 1.8s infinite ease-in-out;
+  }
+.THIS .loader {
+    color: #ffffff;
+    font-size: 10px;
+    margin: 80px auto;
+    position: relative;
+    text-indent: -9999em;
+    -webkit-transform: translateZ(0);
+    -ms-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-animation-delay: -0.16s;
+    animation-delay: -0.16s;
+}
+.THIS .loader:before,
+.THIS .loader:after {
+    content: '';
+    position: absolute;
+    top: 0;
+}
+.THIS .loader:before {
+    left: -3.5em;
+    -webkit-animation-delay: -0.32s;
+    animation-delay: -0.32s;
+  }
+.THIS .loader:after {
+    left: 3.5em;
+}
+  @-webkit-keyframes load7 {
+    0%,
+    80%,
+    100% {
+      box-shadow: 0 2.5em 0 -1.3em;
+    }
+    40% {
+      box-shadow: 0 2.5em 0 0;
+    }
+  }
+  @keyframes load7 {
+    0%,
+    80%,
+    100% {
+      box-shadow: 0 2.5em 0 -1.3em;
+    }
+    40% {
+      box-shadow: 0 2.5em 0 0;
+    }
+  }
+  
+.THIS.show{
+    visibility: visible;
+}
+  
+.THIS .spanner, .THIS .overlay{
+      opacity: 1;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+}

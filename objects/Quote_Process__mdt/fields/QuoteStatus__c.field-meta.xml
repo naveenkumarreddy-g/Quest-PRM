@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuoteStatus__c</fullName>
+    <description>Status values available on the quote object</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Quote Status</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Draft</fullName>
+                <default>true</default>
+                <label>Draft</label>
+            </value>
+            <value>
+                <fullName>1- Waiting Mgmt Approval</fullName>
+                <default>false</default>
+                <label>1- Waiting Mgmt Approval</label>
+            </value>
+            <value>
+                <fullName>2 - Approved by Mgmt</fullName>
+                <default>false</default>
+                <label>2 - Approved by Mgmt</label>
+            </value>
+            <value>
+                <fullName>3 - Sent to Customer</fullName>
+                <default>false</default>
+                <label>3 - Sent to Customer</label>
+            </value>
+            <value>
+                <fullName>4 - Received from Customer</fullName>
+                <default>false</default>
+                <label>4 - Received from Customer</label>
+            </value>
+            <value>
+                <fullName>5 - Pending Order Creation</fullName>
+                <default>false</default>
+                <label>5 - Pending Order Creation</label>
+            </value>
+            <value>
+                <fullName>6 - Created Order</fullName>
+                <default>false</default>
+                <label>6 - Created Order</label>
+            </value>
+            <value>
+                <fullName>7 - Cancelled</fullName>
+                <default>false</default>
+                <label>7 - Cancelled</label>
+            </value>
+            <value>
+                <fullName>8 - Closed Lost</fullName>
+                <default>false</default>
+                <label>8 - Closed Lost</label>
+            </value>
+            <value>
+                <fullName>9 - Under OM Review</fullName>
+                <default>false</default>
+                <label>9 - Under OM Review</label>
+            </value>
+            <value>
+                <fullName>10 - Held By OM</fullName>
+                <default>false</default>
+                <label>10 - Held By OM</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

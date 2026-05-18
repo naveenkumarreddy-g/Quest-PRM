@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NAM_MPM_Service_Appointments</fullName>
+    <columns>Name</columns>
+    <columns>Resource_Name__c</columns>
+    <columns>Account</columns>
+    <columns>Work_Type_Name__c</columns>
+    <columns>SchedStartTime</columns>
+    <columns>Actual_Duration_Hours__c</columns>
+    <columns>Status</columns>
+    <columns>CreatedBy</columns>
+    <columns>Work_Order__c</columns>
+    <columns>Opportunity__c</columns>
+    <columns>ServiceTerritory</columns>
+    <columns>Work_Order_Line_Item__c</columns>
+    <columns>Work_Order_Location_Name__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ServiceTerritory</field>
+        <operation>contains</operation>
+        <value>NAM - MPM</value>
+    </filters>
+    <filters>
+        <field>Status</field>
+        <operation>equals</operation>
+        <value>Pending Approval,Dispatched,Assigned,Completed</value>
+    </filters>
+    <filters>
+        <field>SchedStartTime</field>
+        <operation>equals</operation>
+        <value>7/21/2020 12:00 AM</value>
+    </filters>
+    <label>NAM MPM Service Appointments</label>
+</ListView>

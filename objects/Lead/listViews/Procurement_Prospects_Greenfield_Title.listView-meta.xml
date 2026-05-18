@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Procurement_Prospects_Greenfield_Title</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Product_Group__c</columns>
+    <columns>Product_Family__c</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>ACTION_CADENCE_STATE</columns>
+    <columns>ACTIVE_TRACKER_COUNT</columns>
+    <columns>Campaign__c</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>2/1/2024 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Reject,Return to Marketing</value>
+    </filters>
+    <label>Procurement Prospects Greenfield - Title</label>
+    <sharedTo>
+        <role>QST_OI_EMEA_UKI_DSOFT_REP</role>
+    </sharedTo>
+</ListView>

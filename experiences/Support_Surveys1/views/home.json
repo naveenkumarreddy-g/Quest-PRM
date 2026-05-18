@@ -1,0 +1,48 @@
+{
+  "appPageId" : "00ebfdb5-fda2-4def-a8d9-65f4f01d137b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "5e33c278-059b-4822-a769-94aa79a89e3a",
+  "label" : "Home",
+  "regions" : [ {
+    "id" : "de94057a-245b-4f13-8820-14bc97988cc0",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<p><span style=\"font-size: 48px;\">Let's get started!</span></p><ol><li><span style=\"font-size: 18px;\">Unfamiliar with Build Your Own? Click Take a Tour in the Help menu.</span></li><li><span style=\"font-size: 18px;\">Want to add more pages? Take a look at the Pages menu.</span></li><li><span style=\"font-size: 18px;\">Want more components on your page? Drag and drop components from the Components panel.</span></li><li><span style=\"font-size: 18px;\">Want your users to see your company logo? Head on over to the Theme panel.</span></li><li><span style=\"font-size: 18px;\">Refine the look of your site with a custom theme layout. See the Experience Cloud Developer Guide.</span></li></ol>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "9a607e7d-9d85-4ea2-9444-5d54b324164a",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ec6506de-bcc7-426f-b6a1-5f47b208837e",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "d0c7f0ff-4d73-4afa-9ad0-17894443c750",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "8ad9a61b-bc8c-4316-8c01-f502ab29ca3b",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ec654e81-768d-48d0-a32e-35bbb32443bd",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

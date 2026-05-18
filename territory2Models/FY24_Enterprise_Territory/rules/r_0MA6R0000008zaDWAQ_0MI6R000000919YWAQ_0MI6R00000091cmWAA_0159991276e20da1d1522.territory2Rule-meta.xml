@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>Generated Boundary Rule</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country_State__c</field>
+        <operation>equals</operation>
+        <value>USA_Maryland,USA_Pennsylvania,USA_Virginia,USA_West Virginia</value>
+    </ruleItems>
+</Territory2Rule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Billing_Type__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(TEXT(SBQQ__BillingType__c) == NULL, IF(TEXT(SBQQ__ChargeType__c) == &apos;Usage&apos;, &apos;Arrears&apos;, &apos;Advance&apos;),TEXT(SBQQ__BillingType__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Billing Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

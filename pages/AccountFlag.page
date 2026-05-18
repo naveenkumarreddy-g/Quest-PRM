@@ -1,0 +1,9 @@
+<apex:page standardController="Account">
+ <apex:form >
+   <apex:pageBlock >
+    
+   <font color="red"><apex:outputtext style="white-space: pre;font-size:20px;" title="ALERT" value="{!Account.Alert__c}" rendered="{!Account.Alert__c <>""}"/></font>
+    
+   </apex:pageBlock>
+ </apex:form>
+ </apex:page>

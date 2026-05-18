@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Reg_Form_Distributor__c</fullName>
+    <label>Deal Reg Distributor</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Ingram</fullName>
+                <default>false</default>
+                <label>Ingram</label>
+            </value>
+            <value>
+                <fullName>Promark Technologies</fullName>
+                <default>false</default>
+                <label>Promark Technologies</label>
+            </value>
+            <value>
+                <fullName>Synnex Corporation</fullName>
+                <default>false</default>
+                <label>Synnex Corporation</label>
+            </value>
+            <value>
+                <fullName>Cloud Distribution Storage</fullName>
+                <default>false</default>
+                <label>Cloud Distribution Storage</label>
+            </value>
+            <value>
+                <fullName>IOdis BV</fullName>
+                <default>false</default>
+                <label>IOdis BV</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

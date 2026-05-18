@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dell_Quest_Contract_Type__c</fullName>
+    <description>Dell needs to leverage this type of Quest Contract for Dell compensation purposes</description>
+    <inlineHelpText>Dell needs to leverage this type of Quest Contract for Dell compensation purposes</inlineHelpText>
+    <label>Dell Quest Contract Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>true</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Dell Federal</fullName>
+                <default>false</default>
+                <label>Dell Federal</label>
+            </value>
+            <value>
+                <fullName>Dell MPA/SPA</fullName>
+                <default>false</default>
+                <label>Dell MPA/SPA</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

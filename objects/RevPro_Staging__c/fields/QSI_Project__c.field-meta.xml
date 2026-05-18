@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_Project__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>PSA Project lookup</description>
+    <inlineHelpText>PSA Project lookup</inlineHelpText>
+    <label>Project</label>
+    <referenceTo>pse__Proj__c</referenceTo>
+    <relationshipLabel>RevPro Stagings</relationshipLabel>
+    <relationshipName>RevPro_Stagings</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

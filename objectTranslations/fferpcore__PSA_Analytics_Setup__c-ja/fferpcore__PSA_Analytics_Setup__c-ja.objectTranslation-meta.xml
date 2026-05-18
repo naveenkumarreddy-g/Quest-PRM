@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>PS クラウド分析のセットアップ</value>
+    </caseValues>
+    <layouts>
+        <layout>PSAAnalyticsSetup Layout</layout>
+        <sections>
+            <label>追加フィールド</label>
+            <section>Additional Fields</section>
+        </sections>
+        <sections>
+            <label>追加のリンク</label>
+            <section>Additional Links</section>
+        </sections>
+        <sections>
+            <label>日付処理</label>
+            <section>Date Handling</section>
+        </sections>
+        <sections>
+            <label>情報</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>オプションのデータ</label>
+            <section>Optional Data</section>
+        </sections>
+        <sections>
+            <label>オプションのデータセキュリティ</label>
+            <section>Optional Data Security</section>
+        </sections>
+        <sections>
+            <label>収益予測の許可管理</label>
+            <section>Revenue Forecast Permission Controls</section>
+        </sections>
+        <sections>
+            <label>システムインフォメーション</label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label>稼働率計算タイプ</label>
+            <section>Utilization Calculation Type</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>PS Cloud Analytics セットアップ名</nameFieldLabel>
+    <quickActions>
+        <label><!-- Manage Additional Fields --></label>
+        <name>fferpcore__Additional_Fields</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create PS Cloud Core Analytics App --></label>
+        <name>fferpcore__CoreAnalytics_App</name>
+    </quickActions>
+</CustomObjectTranslation>

@@ -1,0 +1,40 @@
+<apex:page standardController="SBQQ__Quote__c" extensions="CPQQuoteCreateCaseController">
+
+<apex:form >
+	<apex:pageBlock title="Create Case" rendered="{!show==true}">
+	
+		<apex:pageBlockSection title="" columns="1" collapsible="false" >
+		    <apex:pageBlockSectionItem >
+
+				<label>Choose your case type :</label>
+		        <apex:selectList id="chooseColor" value="{!caseType}" size="1">
+		            <apex:selectOptions value="{!caseOptions}"/>
+		        </apex:selectList> 
+			</apex:pageBlockSectionItem>
+		</apex:pageBlockSection>
+
+		<apex:pageBlockButtons >
+			<apex:commandButton value="Create" action="{!go}"/>
+			<apex:commandButton value="Cancel" action="{!Cancel}"/>
+		</apex:pageBlockButtons>
+		
+	</apex:pageBlock>
+	
+	<apex:pageBlock title="Create Case" rendered="{!show==false}">
+	
+		<apex:pageBlockSection title="" columns="1" collapsible="false" >
+		    <apex:pageBlockSectionItem >
+				<apex:messages />
+			</apex:pageBlockSectionItem>
+		</apex:pageBlockSection>
+
+		<apex:pageBlockButtons >
+			<apex:commandButton value="Back" action="{!Cancel}"/>
+		</apex:pageBlockButtons>
+	</apex:pageBlock>
+
+</apex:form>
+
+
+
+</apex:page>

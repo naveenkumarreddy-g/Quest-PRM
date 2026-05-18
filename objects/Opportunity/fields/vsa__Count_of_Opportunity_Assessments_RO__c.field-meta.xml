@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>vsa__Count_of_Opportunity_Assessments_RO__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Count of Opportunity Assessments</label>
+    <summaryForeignKey>vsa__Opportunity_Assessment__c.vsa__Opportunity_OAT__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

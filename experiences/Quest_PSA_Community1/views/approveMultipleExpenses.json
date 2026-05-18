@@ -1,0 +1,50 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "c372045b-a610-4a7a-9d7f-27f6a010580b",
+  "label" : "Approve Multiple Expenses",
+  "regions" : [ {
+    "id" : "564bb194-53a1-4ccd-8a29-deb25eccf9a2",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "height" : "600",
+        "pageName" : "pse__ManageERToApprove",
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:visualforcePage",
+      "id" : "be59d0d7-0f1e-43c1-a21e-d099cd059e7c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "92cdb11b-5cde-4f60-9387-5d2128649ac3",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "1dc47195-8c84-47ea-903f-de1045ba43f6",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Approve Multiple Expenses"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "8ac3f139-cc68-462c-8114-f5a02c287e40",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "3b15d4a0-f0f1-40ef-943d-038e85fc8c27",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-approve-multiple-expenses"
+}

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>פעולות קבוצתיות</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>פעולות קבוצתיות</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>פעולות קבוצתיות</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>פעולות קבוצתיות</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Group Actuals Layout</layout>
+        <sections>
+            <label>בפועל</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>צבר</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>קישורים מותאמים אישית</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>מידע</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>מידע מערכת</label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label>פעולות זמן</label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>פעולות קבוצתיות עבור</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- A Group Actuals record must have the same currency as its parent Group. --></errorMessage>
+        <name>pse__Group_Actuals_Currency_Mismatch</name>
+    </validationRules>
+</CustomObjectTranslation>

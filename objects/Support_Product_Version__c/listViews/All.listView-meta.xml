@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>Support_Product__c</columns>
+    <columns>NAME</columns>
+    <columns>Stage__c</columns>
+    <columns>Status__c</columns>
+    <columns>Commercial__c</columns>
+    <columns>Licensing__c</columns>
+    <columns>Portal_Searchable__c</columns>
+    <columns>Country__c</columns>
+    <columns>PLC__c</columns>
+    <columns>Keyword__c</columns>
+    <columns>General_Availability_Date__c</columns>
+    <columns>Discontinued_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>equals</operation>
+        <value>7.4.x,7.2.x,7.3.x,7.1.x,6.x.0,7.0.x</value>
+    </filters>
+    <filters>
+        <field>Support_Product__c</field>
+        <operation>equals</operation>
+        <value>QoreStor</value>
+    </filters>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Rep_Configs_HK_TAIWAN</fullName>
+    <booleanFilter>(1 OR 2) AND 3</booleanFilter>
+    <columns>Rep_Location__c</columns>
+    <columns>Sales_Rep__c</columns>
+    <columns>User_Role__c</columns>
+    <columns>Rep_Manager__c</columns>
+    <columns>NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Rep_Location__c</field>
+        <operation>contains</operation>
+        <value>China,Hong Kong,Taiwan,Malaysia,Singapore,Japan,Australia,India</value>
+    </filters>
+    <filters>
+        <field>Rep_Location__c</field>
+        <operation>contains</operation>
+        <value>New Zealand,Korea</value>
+    </filters>
+    <filters>
+        <field>User_Role__c</field>
+        <operation>contains</operation>
+        <value>QST-APJ,SIM-APJ</value>
+    </filters>
+    <label>Active Rep Configs_QST-APJ</label>
+    <language>en_US</language>
+</ListView>

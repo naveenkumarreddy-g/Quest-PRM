@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Valores reales de recursos</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Valores reales de recursos</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Resource Actuals Layout</layout>
+        <sections>
+            <label>Datos reales</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>Enlaces personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Datos estadísticos de tiempo</label>
+            <section>Time Actuals</section>
+        </sections>
+        <sections>
+            <label>Utilización</label>
+            <section>Utilization</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Datos reales de recursos para</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- A Resource Actuals record must have the same currency as its parent Resource. --></errorMessage>
+        <name>pse__Resource_Actuals_Currency_Mismatch</name>
+    </validationRules>
+</CustomObjectTranslation>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DiscoveryStory xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <content xsi:nil="true"/>
+    <application>Forecasting_Snapshot</application>
+    <autopilot>Disabled</autopilot>
+    <label>Likelihood to Win</label>
+    <outcome>
+        <failureValue>false</failureValue>
+        <field>IsWon</field>
+        <goal>Maximize</goal>
+        <label>Won</label>
+        <successValue>true</successValue>
+        <type>Text</type>
+    </outcome>
+    <sourceContainer>opportunity8</sourceContainer>
+    <sourceType>AnalyticsDataset</sourceType>
+</DiscoveryStory>

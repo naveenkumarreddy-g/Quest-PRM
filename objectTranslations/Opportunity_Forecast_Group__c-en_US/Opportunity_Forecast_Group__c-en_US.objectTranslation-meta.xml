@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Forecast Group</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Forecast Groups</value>
+    </caseValues>
+    <layouts>
+        <layout>Forecast Group Layout</layout>
+        <sections>
+            <label><!-- Amounts --></label>
+            <section>Amounts</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Opportunity Forecast Product Layout</layout>
+        <sections>
+            <label><!-- Amounts --></label>
+            <section>Amounts</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- ACV Type is required. --></errorMessage>
+        <name>ACV_Type_is_required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- ARR Type is required. --></errorMessage>
+        <name>ARR_Type_is_required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Amount and Subscription Term is required for SaaS and Subscription Products. --></errorMessage>
+        <name>Amount_and_Term_Duration_is_required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Price Increase is not a valid value for pre-quote forecasting. --></errorMessage>
+        <name>Price_Increase_not_allowed_pre_quote</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Sales Rep is a required field. --></errorMessage>
+        <name>Sales_Rep_Required</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- New_Forecast_Group --></label>
+        <name>New_Forecast_Group</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nicholas_Oppty_all_time</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>Forecast_Category_Custom__c</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>OPPORTUNITY_SCORE</columns>
+    <filterScope>MyTeamTerritory</filterScope>
+    <filters>
+        <field>OPPORTUNITY.CLOSE_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>2/1/2024</value>
+    </filters>
+    <label>Nicholas Oppty all time</label>
+    <sharedTo>
+        <role>QST_IM_AMER_SLED_MGR</role>
+        <role>QST_IM_AMER_SLED_REP</role>
+        <role>Report_Operations</role>
+    </sharedTo>
+</ListView>

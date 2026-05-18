@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Transaktion</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Transaktionen</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Transaktion</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Transaktionen</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Transaktion</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Transaktionen</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Transaktion</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Transaktionen</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Transaction Layout</layout>
+        <sections>
+            <label>Währungsinformationen</label>
+            <section>Currency Information</section>
+        </sections>
+        <sections>
+            <label>Benutzerdefinierte Links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Information</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Region, Praxis und Gruppe</label>
+            <section>Region, Practice, and Group</section>
+        </sections>
+        <sections>
+            <label>System Information</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Transaktionsnummer</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Transactions must have an Effective Date. --></errorMessage>
+        <name>pse__Transactions_must_have_an_Effective_Date</name>
+    </validationRules>
+</CustomObjectTranslation>

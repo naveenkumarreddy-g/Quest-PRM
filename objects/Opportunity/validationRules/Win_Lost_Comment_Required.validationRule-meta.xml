@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Win_Lost_Comment_Required</fullName>
+    <active>true</active>
+    <description>When specific Lost Reasons are selected, please enter additional context in the &quot;Win Loss Comments&quot; field.</description>
+    <errorConditionFormula>AND(
+OR(
+ISCHANGED(Lost_Reason__c),
+ISCHANGED(Win_Lost_Comment__c)
+),
+ISBLANK(Win_Lost_Comment__c ),
+OR
+(ISPICKVAL(StageName,&apos;Closed Lost&apos;),
+ISPICKVAL(StageName,&apos;Lost &amp; Submitted&apos;)
+)
+)</errorConditionFormula>
+    <errorMessage>Please enter additional context in the &quot;Win/Lost Comment&quot; field.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Key_Field__c</fullName>
+    <caseSensitive>true</caseSensitive>
+    <description>Unique key field so that we don&apos;t introduce duplicates.  Currently we don&apos;t distinguish discount schedule on quote type so the only uniqueness is one per product id.</description>
+    <externalId>true</externalId>
+    <label>Key Field</label>
+    <length>50</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

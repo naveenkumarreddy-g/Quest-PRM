@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Course d’utilisation</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Cycles d’utilisation</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Utilization Run Calculation Layout</layout>
+        <sections>
+            <label>Modifier les dates</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Paramètres de notification</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>Dates de traitement</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Les valeurs de seuil</label>
+            <section>Threshold Values</section>
+        </sections>
+        <sections>
+            <label>Dates d’exécution d’utilisation</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Deletion Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Paramètres de notification</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>Dates de traitement</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Dates d’exécution d’utilisation</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Layout</layout>
+        <sections>
+            <label>Changer les dates</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>Dates du processus</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Dates d’exécution d’utilisation</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de l’exécution</nameFieldLabel>
+    <recordTypes>
+        <description><!-- A Utilization calculation run. --></description>
+        <label><!-- Calculation --></label>
+        <name>pse__Calculation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Utilization deletion run. --></description>
+        <label><!-- Deletion --></label>
+        <name>pse__Deletion</name>
+    </recordTypes>
+    <startsWith>Vowel</startsWith>
+</CustomObjectTranslation>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Money__c</fullName>
+    <label>Money (Wt. = 3)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0 - Funding yet to be identified and secured</fullName>
+                <default>false</default>
+                <label>0 - Funding yet to be identified and secured</label>
+            </value>
+            <value>
+                <fullName>1 - General software funds available but not yet secured</fullName>
+                <default>false</default>
+                <label>1 - General software funds available but not yet secured</label>
+            </value>
+            <value>
+                <fullName>2 - Software funds specific to a budgeted project are available but not secured</fullName>
+                <default>false</default>
+                <label>2 - Software funds specific to a budgeted project are available but not secured</label>
+            </value>
+            <value>
+                <fullName>3 - Funds secured and price and value established</fullName>
+                <default>false</default>
+                <label>3 - Funds secured and price and value established</label>
+            </value>
+            <value>
+                <fullName>4 - Quotation Sent, reviewed and negotiating</fullName>
+                <default>false</default>
+                <label>4 - Quotation Sent, reviewed and negotiating</label>
+            </value>
+            <value>
+                <fullName>5 - Final quotation sent, reviewed and accepted</fullName>
+                <default>false</default>
+                <label>5 - Final quotation sent, reviewed and accepted</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

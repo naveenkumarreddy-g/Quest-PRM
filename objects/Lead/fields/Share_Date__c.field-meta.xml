@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Share_Date__c</fullName>
+    <description>This is to create a share rule that will allow to be filtered by Created Date. Filtering in Share Rules does not allow the use of Created Date as part of the Criteria. The work around is to copy the created date to this custom field. It&apos;s a hack, but since we can&apos;t open full access of leads to reps, we have to go this route.</description>
+    <label>Share Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

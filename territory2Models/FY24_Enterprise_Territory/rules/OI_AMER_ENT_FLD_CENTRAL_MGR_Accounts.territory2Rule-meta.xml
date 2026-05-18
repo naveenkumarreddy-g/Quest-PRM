@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>OI-AMER-ENT-FLD-CENTRAL-MGR Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country_State__c</field>
+        <operation>equals</operation>
+        <value>USA_Kansas,USA_Missouri,USA_Nebraska,USA_Illinois,USA_Wisconsin,USA_Indiana,USA_Michigan,USA_Arkansas,USA_Louisiana,USA_Oklahoma,USA_Texas,USA_Ohio,USA_Iowa,USA_Minnesota,USA_North Dakota,USA_South Dakota</value>
+    </ruleItems>
+</Territory2Rule>

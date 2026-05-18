@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSO_Waiver_Reason__c</fullName>
+    <description>Used to report on reason why a PSO was not provided.</description>
+    <label>PSO Waiver Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Additional Licenses - Services Not Needed</fullName>
+                <default>false</default>
+                <label>Additional Licenses - Services Not Needed</label>
+            </value>
+            <value>
+                <fullName>Certified Partner Delivering</fullName>
+                <default>false</default>
+                <label>Certified Partner Delivering</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Support_Product_Version__c</entityName>
+    <fieldName>Stage__c</fieldName>
+    <masterLabel>Support Product Version Lifecycle</masterLabel>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;Product version is available for customers to obtain License support only. &lt;/li&gt;&lt;li&gt;Knowledgebase and product documentation for the specific version are still searchable and available on web portals but are not actively updated. &lt;/li&gt;&lt;li&gt;Product version downloads are removed from support portal, hotfix and Patches are still available. &lt;/li&gt;&lt;li&gt;Customers can still obtain technical and customer service support to upgrade the product version. &lt;/li&gt;&lt;li&gt;Product version is hidden in Product version listing. &lt;/li&gt;&lt;li&gt;Product version is displayed in Salesforce case forms for internal case tracking and content creation (knowledgebase, technical documentation etc.) &lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Discontinued</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;All Product version downloads are removed from support portal. &lt;/li&gt;&lt;li&gt;Customers can no longer obtain Licensing support for the product version. &lt;/li&gt;&lt;li&gt;Product version documentation and version is no longer displayed in knowledge articles. &lt;/li&gt;&lt;li&gt;Product version is hidden in Product Version listing. &lt;/li&gt;&lt;li&gt;Product version is NOT displayed in Salesforce case forms for internal case tracking and content creation (knowledgebase, technical documentation etc.) &lt;/li&gt;&lt;li&gt;Version may appear in PLC table. &lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>End of Life</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;Release/version is fully supported by both Support and Development. &lt;/li&gt;&lt;li&gt;Enhancement requests for this product version are accepted and may be considered for future releases. &lt;/li&gt;&lt;li&gt;Maintenance releases (Patches) and/or Hotfixes are periodically made available for this release. &lt;/li&gt;&lt;li&gt;Product version is displayed in Salesforce case forms for internal case tracking and content creation (knowledgebase, technical documentation etc.) &lt;/li&gt;&lt;li&gt;Product Version is displayed for downloads if applicable. &lt;/li&gt;&lt;li&gt;Product version is available in search, knowledgebase and Technical documentation &lt;/li&gt;&lt;li&gt;Product version is visible in Product version listing &lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Full Support</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;Product version is no longer supported by R&amp;amp;D&lt;/li&gt;&lt;li&gt;Product Version End of Life process has been initiated for the release&lt;/li&gt;&lt;li&gt;Support is available for this version, and we will use best efforts to provide known workarounds or fixes for the latest version.&lt;/li&gt;&lt;li&gt;No new Patches or Hotfixes will be generated except under extreme circumstances&lt;/li&gt;&lt;li&gt;Enhancement requests are not accepted.&lt;/li&gt;&lt;li&gt;Customers are encouraged to upgrade to a newer product version (if available).&lt;/li&gt;&lt;li&gt;Product version is displayed in CRM forms for internal case and content creation&lt;/li&gt;&lt;li&gt;Product downloads are available from Support Portal.&lt;/li&gt;&lt;li&gt;Product Version is displayed for downloads if applicable.&lt;/li&gt;&lt;li&gt;Product version is available in search, knowledgebase and Technical documentation&lt;/li&gt;&lt;li&gt;Product version is visible in Product version listings&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Limited Support</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;Product version is a new Major or Minor release &lt;/li&gt;&lt;li&gt;Version, not yet generally available and not officially supported but may be in Beta &lt;/li&gt;&lt;li&gt;Product version is displayed in Salesforce case forms for internal case tracking and content creation (knowledgebase, technical documentation etc.) &lt;/li&gt;&lt;li&gt;Product does not appear in Support portals &lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Pre-Release</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

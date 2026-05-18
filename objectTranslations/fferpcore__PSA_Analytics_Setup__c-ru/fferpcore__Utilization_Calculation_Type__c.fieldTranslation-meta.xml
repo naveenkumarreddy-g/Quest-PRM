@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Если выбран параметр «Настройка использования», создается набор данных «Результаты использования». Если выбран параметр «Расчет использования», создаются данные в наборе данных «Емкость и использование». Если выбраны оба типа расчета (для целей миграции), создаются наборы данных «Результаты использования», «Сводка/подробности использования» и «Использование». Сведения о панелях мониторинга и приложениях, которые можно создать из этих наборов данных, см. в справке Business Analytics.</help>
+    <label><!-- Utilization Calculation Type --></label>
+    <name>fferpcore__Utilization_Calculation_Type__c</name>
+    <picklistValues>
+        <masterLabel>Both Calculation Types (for migration purposes)</masterLabel>
+        <translation>Оба типа расчета (для целей миграции)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Calculation</masterLabel>
+        <translation>Расчет использования</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Setup</masterLabel>
+        <translation>Настройка использования</translation>
+    </picklistValues>
+</CustomFieldTranslation>

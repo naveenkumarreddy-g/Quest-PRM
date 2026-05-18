@@ -1,0 +1,68 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "af0ca4db-d2b0-4edc-9e56-46f8175df930",
+  "label" : "Existing Partner Onboarding",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "e0b8e076-31d0-42af-9893-89346e84e018",
+          "columns" : [ {
+            "UUID" : "18c58df5-53d1-4350-b36b-86c1fd4fe372",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "e0b8e076-31d0-42af-9893-89346e84e018",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:qST_OnboardongRegistartionShortForm",
+          "id" : "3e081893-223b-4686-a7c9-939edabd1406",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "18c58df5-53d1-4350-b36b-86c1fd4fe372",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b1241c1c-b75d-4a1d-b973-07042665f6d2",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Existing Partner Onboarding"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1ba80f9a-6003-4512-ab09-86f82a31b076",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "3133bcf0-34af-42a6-a700-d0a7925c1fec",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-existing-partner-onboarding"
+}

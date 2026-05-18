@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fields_Required_for_Approval_Submission__c</fullName>
+    <description>PSO Contact no longer required, Oppty, Scope, Coverage Area and Payment are now required fields before save.</description>
+    <externalId>false</externalId>
+    <formula>IF(TEXT(Subsuming_existing_assets__c)=null, &quot;Subsuming Assets; &quot;, &quot;&quot;) &amp;
+IF(Target_Cost__c=0, &quot;Target Cost; &quot;, &quot;&quot;) &amp;
+IF(Payment_Terms__c=null, &quot;Payment Terms; &quot;, &quot;&quot;) &amp;
+IF(ISBLANK(Product_Business_Units__c), &quot;Product Business Units; &quot;, &quot;&quot;) &amp;
+IF(Opportunity__c=null, &quot;Opportunity; &quot;, &quot;&quot;) &amp;
+IF(Quote_Number__c=null, &quot;Quote; &quot;, &quot;&quot;) &amp;
+IF(TEXT(Perpetual_or_Term__c)=null, &quot;Perpetual/Term; &quot;, &quot;&quot;) &amp;
+IF(Enterprise_License_Duration__c=0, &quot;ELA Start/End Date; &quot;, &quot;&quot;) &amp;
+IF(TEXT(CurrencyIsoCode)=null, &quot;Currency; &quot;, &quot;&quot;) &amp;
+IF(TEXT(Option_to_Extend__c)=null, &quot;Option to Extend; &quot;, &quot;&quot;) &amp;
+IF(TEXT(Option_to_Extend__c)=&quot;Yes&quot;,
+   IF(Extension_Cost__c=0, &quot;Extension Cost; &quot;, &quot;&quot;) &amp; 
+   IF(Extension_Duration__c=0,&quot;Extension Duration; &quot;, &quot;&quot;),
+   &quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Fields Required for Approval Submission</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

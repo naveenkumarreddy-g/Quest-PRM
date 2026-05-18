@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Statut du calcul de la taxe externe si vous utilisez un système externe pour calculer la taxe sur la facture. La valeur peut être non calculée, calculée, finalisée ou annulée.</help>
+    <label><!-- External Tax Status --></label>
+    <name>fferpcore__ExternalTaxStatus__c</name>
+    <picklistValues>
+        <masterLabel>Calculated</masterLabel>
+        <translation>Calculé</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Finalized</masterLabel>
+        <translation>Finalisé</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Not Calculated</masterLabel>
+        <translation>Non calculé</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Voided</masterLabel>
+        <translation>Annulé</translation>
+    </picklistValues>
+</CustomFieldTranslation>

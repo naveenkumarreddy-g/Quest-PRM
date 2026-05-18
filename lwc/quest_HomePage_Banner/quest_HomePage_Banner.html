@@ -1,0 +1,49 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 01-09-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div id="guestHomePage_Banner" class="guestHomePage_Banner">
+        <div class="pt-40 pb-40">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xs-12 col-md-6 banner-info">
+                        <h1 class="banner-title">{labels.homePageTiltle}</h1>
+                        <p>
+                            <b class="banner-content-b">{labels.homePageSubtitle}</b>
+                        </p>
+                        <b></b>
+                        <p class="banner-content">
+                            {labels.homePageContent}
+                        </p>
+                    </div>
+                    <div class="col-xs-12 col-md-6 video-frame">
+                        <div class="video-frame-container">
+                            <div style="padding-top: 56.25%;">
+                                <iframe src="https://players.brightcove.net/5857818218001/default_default/index.html?videoId=5987963965001" allow="encrypted-media" allowfullscreen class="banner-vid-iframe"></iframe>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 banner-btns">
+                        <div class="banner-btns-container">
+                            <a class="pull-left btn btn-orange" href="/QuestPRM/s/partneronboarding" target="_self">{labels.applyNowBtn}</a>
+                            <!-- <a class="pull-left btn btn-orange-outline" href="https://www.quest.com/msp/" target="_self">{labels.mspBtn}</a> -->
+                            <!-- <a class="pull-left btn btn-orange-outline" href="/questpartnerportal/s/partner-locator" target="_self">{labels.findPartnerBtn}</a> -->
+                            <a class="pull-left btn btn-orange-outline" href="/questpartnerportal/s/login" target="_self">{labels.signInBtn}</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    
+</template>

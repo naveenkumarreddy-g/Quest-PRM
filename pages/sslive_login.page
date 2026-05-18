@@ -1,0 +1,17 @@
+<apex:page controller="ScreenStepsLiveRemoteLoginController">
+
+  <h1>Redirecting to ScreenSteps Live...</h1>
+  
+  <script>   
+    var theSSLiveURL = 'https://quest.screenstepslive.com/login/remote/?';
+    var theOrganization = escape('');
+    
+    theSSLiveURL += 'first_name=' + escape('{!$User.FirstName}');
+    theSSLiveURL += '&last_name=' + escape('{!$User.LastName}') + '&email=' + escape('{!$User.Email}');
+    theSSLiveURL += '&external_id=' + escape('{!$User.Id}') + '&organization=' + theOrganization;
+    theSSLiveURL += '&timestamp={!$CurrentPage.parameters.timestamp}' + '&hash={!md5String}';
+    theSSLiveURL += '&return_to_url=' + escape('{!$CurrentPage.parameters.return_to_url}');
+    
+    window.location = theSSLiveURL;
+</script>
+</apex:page>

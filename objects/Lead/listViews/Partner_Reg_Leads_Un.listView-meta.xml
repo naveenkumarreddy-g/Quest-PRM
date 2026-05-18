@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Reg_Leads_Un</fullName>
+    <columns>LEAD.STATUS</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>Coverage_Area__c</columns>
+    <columns>LEAD.CITY</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.FIRST_NAME</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <columns>Company_Type__c</columns>
+    <columns>Registration_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Lead_Source_del__c</field>
+        <operation>equals</operation>
+        <value>Partner Registration</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>uqueu</value>
+    </filters>
+    <label>Partner Reg Leads Unassigned</label>
+    <language>en_US</language>
+</ListView>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>리소스 실제</value>
+    </caseValues>
+    <layouts>
+        <layout>Resource Actuals Layout</layout>
+        <sections>
+            <label>실제</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>맞춤 링크</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>시간 실제</label>
+            <section>Time Actuals</section>
+        </sections>
+        <sections>
+            <label>이용</label>
+            <section>Utilization</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>리소스 실제</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- A Resource Actuals record must have the same currency as its parent Resource. --></errorMessage>
+        <name>pse__Resource_Actuals_Currency_Mismatch</name>
+    </validationRules>
+</CustomObjectTranslation>

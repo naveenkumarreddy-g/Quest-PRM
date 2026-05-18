@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Failed_Orders</fullName>
+    <columns>ORDERS.ORDER_NUMBER</columns>
+    <columns>SALES.ACCOUNT.NAME</columns>
+    <columns>Total_with_Tax__c</columns>
+    <columns>OrderCreatedDate__c</columns>
+    <columns>ORDERS.LAST_UPDATE</columns>
+    <columns>ORDERS.STATUS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ORDERS.STATUS</field>
+        <operation>equals</operation>
+        <value>4-Submit to Oracle,Compliance Failed,4.5 - Publish Failed,6-Interface Failed-See Rpt,8-Rejected by Oracle,5–Interface to Oracle,Fulfillment Failed</value>
+    </filters>
+    <label>All Failed Orders</label>
+    <sharedTo></sharedTo>
+</ListView>

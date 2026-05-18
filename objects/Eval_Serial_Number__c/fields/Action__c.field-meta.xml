@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Eval_Product__r.Product_Category__c == &quot;Hardware&quot;,
+IF(NOT(Is_Returned__c) &amp;&amp; ISPICKVAL(Hardware_Device_Status__c,&quot;Error&quot;) , HYPERLINK(&quot;/apex/PartnerEvalHardwareDeviceAction?id=&quot;&amp;Id&amp;&quot;&amp;call=Retry&quot;,&quot;Retry&quot;, &quot;_self&quot;),
+IF(NOT(Is_Returned__c) &amp;&amp; ISPICKVAL(Hardware_Device_Status__c,&quot;Staging&quot;) , HYPERLINK(&quot;/apex/PartnerEvalHardwareDeviceAction?id=&quot;&amp;Id&amp;&quot;&amp;call=Refresh&quot;,&quot;Refresh&quot;, &quot;_self&quot;),&quot;&quot;)),
+IF(Eval_Product__r.Product_Category__c == &quot;Software&quot;,
+IF(NOT(Is_Returned__c) ,HYPERLINK(&quot;/apex/PartnerEvalSoftwareReturn?id=&quot;&amp;Id,&quot;Return&quot;, &quot;_self&quot;),&quot;&quot;),&quot;&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Action</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

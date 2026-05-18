@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PM_OPEN_TODAY</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>SCP_Account_Country__c</columns>
+    <columns>SCP_Support_Product_Name__c</columns>
+    <columns>SCP_Support_Product__c</columns>
+    <columns>SCP_Support_Product_Subproduct__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Customer_Response_Pending_Since__c</columns>
+    <columns>Days_To_Close_Case__c</columns>
+    <columns>Resolution__c</columns>
+    <columns>SCP_Root_Cause__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.CREATED_DATE_DATE_ONLY</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>cdestefa,dskalica,jbudahaz,pprata,tmclough,yvan,sblackmo,pjenei,mklizan,iahmadov,rhiggins,squinn,mwalshe</value>
+    </filters>
+    <label>PM_OPEN_TODAY</label>
+</ListView>

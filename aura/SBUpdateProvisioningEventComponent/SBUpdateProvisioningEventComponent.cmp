@@ -1,0 +1,46 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global" controller="SBUpdateProvisioningEventComponent">
+    
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 100rem !important;
+        width:50% !important;
+        height : auto;
+       
+        }
+        .modal-body{ 
+     height : 40vh !important; 
+     max-height: 40vh !important; 
+   } 
+ 
+    </aura:html>    
+    <!-- Order Id attribute -->
+    <aura:attribute name="recordId" type="Id" />
+    
+    <!-- onload event handler -->
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    
+    <!-- boolean attribute to show/hide the spinner -->
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+    
+    <aura:if isTrue="{!v.showSpinner}">
+        <lightning:spinner variant="brand" size="large" aura:id="aprSpinner" style="position: initial !important;"/>
+        <aura:set attribute="else">
+        	<div style="height: 250px; display: flex; width: 100%; align-items: center; justify-content: center; flex-direction: column;">
+            	<div class="row">        
+                                        
+                    <!--Modal Box Content Start-->
+                    <h1 class="slds-text-heading--medium" style="text-align: center;">
+                        Are you sure you want to send an update event for this order?
+                    </h1>
+                    <!--Modal Box Content End-->
+                </div>
+            </div>
+            <div class="modal-footer slds-modal__footer slds-size_2-of-2" style="margin-top:15px;">
+                <lightning:button variant="neutral" name='Cancel' label='Cancel' onclick='{!c.handleConfirmDialogNo}'/>
+                <lightning:button variant="brand" name='Finish' label='Continue' onclick='{!c.handleConfirmDialogYes}'/>
+            </div>
+        </aura:set>
+    </aura:if>
+    
+    
+</aura:component>

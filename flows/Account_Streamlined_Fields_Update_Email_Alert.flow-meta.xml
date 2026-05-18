@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Partner_Tier_Change</name>
+        <label>Account.Partner_Tier_Change</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <actionName>Account.Partner_Tier_Change</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Update_Postal_Prefix</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Account.Partner_Tier_Change</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>WorkFlowRuleName:- Add Country Calling Code</description>
+        <name>Add_Country_Calling_Code</name>
+        <label>Add Country Calling Code</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Default_Phone</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_Add_Country_Calling_Code</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AddCountryCallingCodeFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Add_Country_Calling_Code</targetReference>
+            </connector>
+            <label>Check Add Country Calling Code</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:- Partner Tier Change</description>
+        <name>Check_Partner_Tier_Change</name>
+        <label>Check Partner Tier Change</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Update_Postal_Prefix</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Account_Partner_Tier_Change</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Partner_Tier_ChangeFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Partner_Tier_Change</targetReference>
+            </connector>
+            <label>Account.Partner_Tier_Change</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Workflow rule name:- Deafult Phone</description>
+        <name>Default_Phone</name>
+        <label>Default Phone</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>DefaultPhoneFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateDefaultPhone</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkflowruleName:- Update Postal Prefix</description>
+        <name>Update_Postal_Prefix</name>
+        <label>Update Postal Prefix</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Add_Country_Calling_Code</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_Update_Postal_Prefix</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Zip_Postal_Code__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.country_desc__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdatePostalPrefix</targetReference>
+            </connector>
+            <label>Check Update Postal Prefix</label>
+        </rules>
+    </decisions>
+    <description>1.Partner Tier Change
+2.Update Postal Prefix
+3.Add Country Calling Code
+4.Default Phone</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AddCountryCallingCodeFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISBLANK({!$Record.Phone}),
+{!$Record.Country__r.Name} &lt;&gt; &apos;United States&apos;,{!$Record.Country__r.Name} &lt;&gt; &apos;Canada&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>DefaultPhoneFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISBLANK({!$Record.Phone}),OR({!$Record.Country__r.Name} == &apos;United States&apos;,{!$Record.Country__r.Name} == &apos;Canada&apos;))</expression>
+    </formulas>
+    <formulas>
+        <name>Partner_Tier_ChangeFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISCHANGED( {!$Record.NS_Partner_Tier__c} ), TEXT(PRIORVALUE({!$Record.NS_Partner_Tier__c}))&lt;&gt;TEXT({!$Record.NS_Partner_Tier__c}), NOT(ISNEW()))
+
+/* PRIORVALUE checks performed to prevent workflow re-evaluation due to touch from integration platform. TEXT casts picklist value so it can be compared */</expression>
+    </formulas>
+    <formulas>
+        <name>Update_Postal_PrefixFormula</name>
+        <dataType>String</dataType>
+        <expression>IF( $Record.country_desc__c = &apos;France&apos;,  LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.country_desc__c = &apos;Germany&apos;,  LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.country_desc__c = &apos;Sweden&apos;,  LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( AND($Record.country_desc__c = &apos;United Kingdom&apos;, OR( BEGINS($Record.Zip_Postal_Code__c, &apos;EC&apos;), BEGINS($Record.Zip_Postal_Code__c, &apos;WC&apos;) ) ), LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( $Record.country_desc__c = &apos;United Kingdom&apos;, LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.country_desc__c = &apos;Brazil&apos;,  LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( $Record.country_desc__c = &apos;Belgium&apos;,  LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.country_desc__c = &apos;Italy&apos;,  LEFT( $Record.Zip_Postal_Code__c , 2) , 
+ &apos;&apos;) ) ) ) ) ) ) )</expression>
+    </formulas>
+    <interviewLabel>Account - Streamlined Field update/Email Alert {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account - Streamlined Fields Update, Email Alert</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Add_Country_Calling_Code</name>
+        <label>Update Add Country Calling Code</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Default_Phone</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Phone</field>
+            <value>
+                <elementReference>$Record.Country__r.Country_Calling_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Default blank phone field with country calling code.</description>
+        <name>UpdateDefaultPhone</name>
+        <label>UpdateDefaultPhone</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <inputAssignments>
+            <field>Phone</field>
+            <value>
+                <stringValue>9999999999</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdatePostalPrefix</name>
+        <label>UpdatePostalPrefix</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>Add_Country_Calling_Code</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Postal_Prefix__c</field>
+            <value>
+                <elementReference>Update_Postal_PrefixFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Partner_Tier_Change</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

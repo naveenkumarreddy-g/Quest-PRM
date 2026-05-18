@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>EMEA-RNWL-DS-REP 3 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>United Kingdom</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Territory_Planning_Postal_Code__c</field>
+        <operation>startsWith</operation>
+        <value>AB,AL,B1,B2,B3,B4,B5,B6,B7,B8,B9,BA,BB,BD,BH,BL,BN,BR,BS,BT,CA,CB,CF,CH,CM,CO,CR,CT,CV,CW,DA,DD,DE,DG,DH,DL,DN,DT,DY,E1,E2,E3,E4,E5,E6,E7,E8,E9,EC,EH,EN,EX,FK,FY,G1,G2,G3,G4,G5,G6,G7,G8,G9,GL,GU,GY,HA,HD,HG,HP,HR</value>
+    </ruleItems>
+</Territory2Rule>

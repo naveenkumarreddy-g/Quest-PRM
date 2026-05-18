@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Siebel_Quote_Location__c</fullName>
+    <label>Siebel Quote Location</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ENG</fullName>
+                <default>false</default>
+                <label>ENG</label>
+            </value>
+            <value>
+                <fullName>ENU</fullName>
+                <default>true</default>
+                <label>ENU</label>
+            </value>
+            <value>
+                <fullName>DEU</fullName>
+                <default>false</default>
+                <label>DEU</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

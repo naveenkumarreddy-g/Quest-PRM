@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Referral__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Deal Registration information
+
+This field was on the legacy field removal list but has been repurposed for IMPartner. It is copied from lead to Opportunity and also Sync to Siebel. - 3/4/19</description>
+    <inlineHelpText>Deal Registration information</inlineHelpText>
+    <label>Lead Referral</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

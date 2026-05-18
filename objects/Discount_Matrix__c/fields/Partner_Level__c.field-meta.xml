@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Level__c</fullName>
+    <label>Partner Level</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>All Partners No Accreditation</fullName>
+                <default>false</default>
+                <label>All Partners No Accreditation</label>
+            </value>
+            <value>
+                <fullName>Silver</fullName>
+                <default>false</default>
+                <label>Silver</label>
+            </value>
+            <value>
+                <fullName>Gold</fullName>
+                <default>false</default>
+                <label>Gold</label>
+            </value>
+            <value>
+                <fullName>Platinum</fullName>
+                <default>false</default>
+                <label>Platinum</label>
+            </value>
+            <value>
+                <fullName>PSO Select</fullName>
+                <default>false</default>
+                <label>PSO Select</label>
+            </value>
+            <value>
+                <fullName>PSO Select Plus</fullName>
+                <default>false</default>
+                <label>PSO Select Plus</label>
+            </value>
+            <value>
+                <fullName>Gold w/ Accreditation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Gold w/ Accreditation</label>
+            </value>
+            <value>
+                <fullName>Platinum w/ Accreditation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Platinum w/ Accreditation</label>
+            </value>
+            <value>
+                <fullName>Silver w/ Accreditation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Silver w/ Accreditation</label>
+            </value>
+            <value>
+                <fullName>Silver, Gold, Platinum w/ Accreditation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Silver, Gold, Platinum w/ Accreditation</label>
+            </value>
+            <value>
+                <fullName>SilverNew</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>SilverNew</label>
+            </value>
+            <value>
+                <fullName>Support Providing Partners</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Support Providing Partners</label>
+            </value>
+            <value>
+                <fullName>erwin Diamond</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>erwin Diamond</label>
+            </value>
+            <value>
+                <fullName>erwin Korea</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>erwin Korea</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

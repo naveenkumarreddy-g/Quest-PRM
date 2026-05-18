@@ -1,0 +1,17 @@
+<apex:page sidebar="false" showHeader="false" >
+    <script language="javascript">
+        function refreshParent(){
+            window.opener.location.href='/{!$CurrentPage.parameters.id}';   
+            window.close();
+        }
+    </script>
+    <body onunload=" window.opener.location.href='/{!$CurrentPage.parameters.id}'">
+        <apex:outputpanel rendered="{!IF(CONTAINS($CurrentPage.parameters.message , ' '), true, false)}">
+            <center>We were unable to create a Quote at this time. Please try again.</center>
+        </apex:outputpanel>
+        <apex:outputpanel rendered="{!IF(NOT(CONTAINS($CurrentPage.parameters.message , ' ')) , true, false)}">
+            <center>Quote is successfully created.Quote Number is {!$CurrentPage.parameters.message}.</center>
+        </apex:outputpanel><br/><br/><br/>
+        <center><input type="button" onclick="refreshParent();" value="Ok"/></center>
+    </body>
+</apex:page>

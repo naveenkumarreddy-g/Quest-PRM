@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Field_cannot_be_null_for_Portal_Type</fullName>
+    <active>true</active>
+    <description>When Portal Functionality Type is &apos;None&apos;, Support External URL is required</description>
+    <errorConditionFormula>NOT( $Permission.ByPass_SCP_Validation_Rules ) &amp;&amp; 
+(
+TEXT( Portal_Functionality__c) == &apos;None&apos; &amp;&amp;  Support_External_URL__c == NULL
+)</errorConditionFormula>
+    <errorDisplayField>Support_External_URL__c</errorDisplayField>
+    <errorMessage>When Portal Functionality Type is &apos;None&apos;, Support External URL is required</errorMessage>
+</ValidationRule>

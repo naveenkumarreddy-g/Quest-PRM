@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Support_Queue_List__c</fullName>
+    <description>Picklist of all Support Queue values from the Support Queue field on Support Products, used for Skills Based Routing</description>
+    <label>Support Queue List</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>ApexSQL</fullName>
+                <default>false</default>
+                <label>ApexSQL</label>
+            </value>
+            <value>
+                <fullName>ApexSQL LS</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ApexSQL LS</label>
+            </value>
+            <value>
+                <fullName>Binary Tree</fullName>
+                <default>false</default>
+                <label>Binary Tree</label>
+            </value>
+            <value>
+                <fullName>Change Mgmt</fullName>
+                <default>false</default>
+                <label>Change Mgmt</label>
+            </value>
+            <value>
+                <fullName>DP AppAssure</fullName>
+                <default>false</default>
+                <label>DP AppAssure</label>
+            </value>
+            <value>
+                <fullName>DP NetVault</fullName>
+                <default>false</default>
+                <label>DP NetVault</label>
+            </value>
+            <value>
+                <fullName>DP QoreStor</fullName>
+                <default>false</default>
+                <label>DP QoreStor</label>
+            </value>
+            <value>
+                <fullName>DP vRanger</fullName>
+                <default>false</default>
+                <label>DP vRanger</label>
+            </value>
+            <value>
+                <fullName>erwin</fullName>
+                <default>false</default>
+                <label>erwin</label>
+            </value>
+            <value>
+                <fullName>erwin DI</fullName>
+                <default>false</default>
+                <label>erwin DI</label>
+            </value>
+            <value>
+                <fullName>erwin DM</fullName>
+                <default>false</default>
+                <label>erwin DM</label>
+            </value>
+            <value>
+                <fullName>erwin Evolve</fullName>
+                <default>false</default>
+                <label>erwin Evolve</label>
+            </value>
+            <value>
+                <fullName>IDAM–TPAM/SafeGuard</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IDAM–TPAM/SafeGuard</label>
+            </value>
+            <value>
+                <fullName>IDAM-Windows</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IDAM-Windows</label>
+            </value>
+            <value>
+                <fullName>Identity Manager</fullName>
+                <default>false</default>
+                <label>Identity Manager</label>
+            </value>
+            <value>
+                <fullName>IDM1</fullName>
+                <default>false</default>
+                <label>IDM1</label>
+            </value>
+            <value>
+                <fullName>IDM2</fullName>
+                <default>false</default>
+                <label>IDM2</label>
+            </value>
+            <value>
+                <fullName>IDM3</fullName>
+                <default>false</default>
+                <label>IDM3</label>
+            </value>
+            <value>
+                <fullName>IM ML 1</fullName>
+                <default>false</default>
+                <label>IM ML 1</label>
+            </value>
+            <value>
+                <fullName>IM ML 2</fullName>
+                <default>false</default>
+                <label>IM ML 2</label>
+            </value>
+            <value>
+                <fullName>IM Statistica</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>IM Statistica</label>
+            </value>
+            <value>
+                <fullName>JProbe, JClass, XRT</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>JProbe, JClass, XRT</label>
+            </value>
+            <value>
+                <fullName>KACE</fullName>
+                <default>false</default>
+                <label>KACE</label>
+            </value>
+            <value>
+                <fullName>KACE Cloud</fullName>
+                <default>false</default>
+                <label>KACE Cloud</label>
+            </value>
+            <value>
+                <fullName>KACE SDA</fullName>
+                <default>false</default>
+                <label>KACE SDA</label>
+            </value>
+            <value>
+                <fullName>KACE SMA</fullName>
+                <default>false</default>
+                <label>KACE SMA</label>
+            </value>
+            <value>
+                <fullName>LiteSpeed</fullName>
+                <default>false</default>
+                <label>LiteSpeed</label>
+            </value>
+            <value>
+                <fullName>Monitoring</fullName>
+                <default>false</default>
+                <label>Monitoring</label>
+            </value>
+            <value>
+                <fullName>Notes Transition</fullName>
+                <default>false</default>
+                <label>Notes Transition</label>
+            </value>
+            <value>
+                <fullName>OI IAM Legacy</fullName>
+                <default>false</default>
+                <label>OI IAM Legacy</label>
+            </value>
+            <value>
+                <fullName>OI Identity Gov</fullName>
+                <default>false</default>
+                <label>OI Identity Gov</label>
+            </value>
+            <value>
+                <fullName>OI Privileged Mgmt</fullName>
+                <default>false</default>
+                <label>OI Privileged Mgmt</label>
+            </value>
+            <value>
+                <fullName>OI SAAS</fullName>
+                <default>false</default>
+                <label>OI SAAS</label>
+            </value>
+            <value>
+                <fullName>OI Syslog</fullName>
+                <default>false</default>
+                <label>OI Syslog</label>
+            </value>
+            <value>
+                <fullName>OI UAM</fullName>
+                <default>false</default>
+                <label>OI UAM</label>
+            </value>
+            <value>
+                <fullName>OneLogin</fullName>
+                <default>false</default>
+                <label>OneLogin</label>
+            </value>
+            <value>
+                <fullName>OP Migration</fullName>
+                <default>false</default>
+                <label>OP Migration</label>
+            </value>
+            <value>
+                <fullName>QuadroTech</fullName>
+                <default>false</default>
+                <label>QuadroTech</label>
+            </value>
+            <value>
+                <fullName>RemoteScan</fullName>
+                <default>false</default>
+                <label>RemoteScan</label>
+            </value>
+            <value>
+                <fullName>Shareplex</fullName>
+                <default>false</default>
+                <label>Shareplex</label>
+            </value>
+            <value>
+                <fullName>Spotlight</fullName>
+                <default>false</default>
+                <label>Spotlight</label>
+            </value>
+            <value>
+                <fullName>Toad</fullName>
+                <default>false</default>
+                <label>Toad</label>
+            </value>
+            <value>
+                <fullName>Toad/DB</fullName>
+                <default>false</default>
+                <label>Toad/DB</label>
+            </value>
+            <value>
+                <fullName>Unassigned Support Queue</fullName>
+                <default>false</default>
+                <label>Unassigned Support Queue</label>
+            </value>
+            <value>
+                <fullName>UWM Desktop</fullName>
+                <default>false</default>
+                <label>UWM Desktop</label>
+            </value>
+            <value>
+                <fullName>WM AD</fullName>
+                <default>false</default>
+                <label>WM AD</label>
+            </value>
+            <value>
+                <fullName>WM Exchange</fullName>
+                <default>false</default>
+                <label>WM Exchange</label>
+            </value>
+            <value>
+                <fullName>WM Migration</fullName>
+                <default>false</default>
+                <label>WM Migration</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Internal_Comment_Character_Limit</fullName>
+    <active>true</active>
+    <description>Order integration fails when the Internal Comment (OP comments) are longer than 255 characters.</description>
+    <errorConditionFormula>LEN(  Internal_Comment__c ) &gt; 255</errorConditionFormula>
+    <errorDisplayField>Internal_Comment__c</errorDisplayField>
+    <errorMessage>Internal Comment cannot be more than 255 characters.</errorMessage>
+</ValidationRule>

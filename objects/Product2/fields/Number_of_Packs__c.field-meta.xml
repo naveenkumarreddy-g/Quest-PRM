@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Number_of_Packs__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (
+     FIND(&quot;PACK&quot;,Description) = 0,
+     1,
+     IF(
+          MID(Description,FIND(&quot;PACK&quot;,Description) - 3,1) = &quot; &quot; || MID(Description,FIND(&quot;PACK&quot;,Description) - 3,1) = &quot;(&quot;,
+          VALUE(MID(Description,FIND(&quot;PACK&quot;,Description) - 2,1)),
+          IF(
+               MID(Description,FIND(&quot;PACK&quot;,Description) - 4,1) = &quot; &quot; || MID(Description,FIND(&quot;PACK&quot;,Description) - 4,1) = &quot;(&quot;,
+               VALUE(MID(Description,FIND(&quot;PACK&quot;,Description) - 3,2)),
+               IF(
+                    MID(Description,FIND(&quot;PACK&quot;,Description) - 5,1) = &quot; &quot; || MID(Description,FIND(&quot;PACK&quot;,Description) - 5,1) = &quot;(&quot;,
+                    VALUE(MID(Description,FIND(&quot;PACK&quot;,Description) - 4,3)),
+                    1
+               )
+          )
+     )         
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Number of Packs</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

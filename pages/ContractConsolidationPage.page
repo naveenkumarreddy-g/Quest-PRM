@@ -1,0 +1,31 @@
+<apex:page standardController="Contract" applyBodyTag="False" applyHtmlTag="False" showHeader="false"  docType="html-5.0" title="ELA Subsume">
+
+    <style>
+        html, body{
+            display: block;
+        }
+    </style>  
+
+    <apex:includeLightning />
+
+    <div id="consolidate-wrapper">
+        
+    </div>
+
+    <script>
+        document.addEventListener('lightning__showtoast', event => {
+            sforce.one.showToast(event.toastAttributes);
+        });
+        $Lightning.use("c:ContractConsolidateApp", function() {
+          $Lightning.createComponent("c:contractConsolidation",
+              { recordId : "{!$CurrentPage.parameters.id}", },
+              "consolidate-wrapper",
+              function(cmp) {
+                console.log("Comp added");
+                
+              }
+          );
+        });
+    </script>
+
+</apex:page>

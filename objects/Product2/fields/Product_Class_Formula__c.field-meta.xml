@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Class_Formula__c</fullName>
+    <description>ADO 10866 no longer translating class for erwin.  leaving as formula field in case we need to revive this for some other product, and so I don&apos;t have to modify the discount matrix code.</description>
+    <externalId>false</externalId>
+    <formula>TEXT( Product_Class__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Product Class Formula</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

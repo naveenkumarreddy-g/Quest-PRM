@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>D_B_Global_Ultimate_Employee_Range__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(NOT(ISBLANK(TEXT(D_B_Global_Ultimate_Employee_Override__c))), TEXT(D_B_Global_Ultimate_Employee_Override__c),
+IF(ISBLANK(D_B_Global_Ultimate_Account2__c), &quot;&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 15000, &quot;15,000 and more&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 9000, &quot;9,000-14,999&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 5000, &quot;5,000-8,999&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 4000, &quot;4,000-4,999&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 2500, &quot;2,500-3,999&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 2001, &quot;2,001-2,499&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 1001, &quot;1,001-2,000&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 200, &quot;200-1,000&quot;,
+IF(D_B_Global_Ultimate_Account2__r.cons_numberofemployees_val__c &gt;= 50, &quot;50-199&quot;,
+&quot;1-49&quot;)))))))))
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>D&amp;B Global Ultimate Employee Range</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

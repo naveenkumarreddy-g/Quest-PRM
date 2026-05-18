@@ -1,0 +1,424 @@
+<template>
+
+    <!-- ══════════════════════════════════════
+         CONTACT MODAL OVERLAY
+         ══════════════════════════════════════ -->
+    <div class="pd-overlay" onclick={hideModal}></div>
+
+    <!-- Contact Modal -->
+    <div class="pd-modal-wrap">
+        <section class="pd-modal">
+            <div class="pd-modal-content partner-contact-form">
+                <div class="pd-modal-header">
+                    <h4 class="pd-modal-title">Have Partner Contact Me</h4>
+                    <button class="pd-modal-close" onclick={hideModal} aria-label="Close">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                            <path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/>
+                        </svg>
+                    </button>
+                </div>
+                <form novalidate>
+                    <div class="pd-modal-body">
+                        <p class="pd-modal-desc">Please enter your contact information below. A representative from this company will be in touch with you shortly.</p>
+
+                        <div class="pd-form-row">
+                            <div class="pd-form-group">
+                                <label class="pd-label"><span class="pd-required">*</span> First Name</label>
+                                <input type="text" id="first-name" name="FirstName" class="pd-input" onchange={handleChange} required autofocus />
+                            </div>
+                            <div class="pd-form-group">
+                                <label class="pd-label"><span class="pd-required">*</span> Last Name</label>
+                                <input type="text" id="last-name" name="LastName" class="pd-input" onchange={handleChange} required />
+                            </div>
+                        </div>
+
+                        <div class="pd-form-row">
+                            <div class="pd-form-group">
+                                <label class="pd-label"><span class="pd-required">*</span> E-mail Address</label>
+                                <input type="email" id="email" class="pd-input" />
+                            </div>
+                            <div class="pd-form-group">
+                                <label class="pd-label"><span class="pd-required">*</span> Phone</label>
+                                <input type="text" id="phone" class="pd-input" />
+                            </div>
+                        </div>
+
+                        <div class="pd-form-row">
+                            <div class="pd-form-group pd-full">
+                                <label class="pd-label"><span class="pd-required">*</span> Company Name</label>
+                                <input type="text" id="company-name" class="pd-input" name="Company" onchange={handleChange} required />
+                            </div>
+                        </div>
+
+                        <div class="pd-form-row">
+                            <div class="pd-form-group">
+                                <label class="pd-label"><span class="pd-required">*</span> Country</label>
+                                <select name="country" id="country" class="pd-select">
+                                    <option value=""></option>
+                                    <option value="United States">United States</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="United Kingdom">United Kingdom</option>
+                                    <option value="Australia">Australia</option>
+                                    <option value="Germany">Germany</option>
+                                    <option value="France">France</option>
+                                    <option value="India">India</option>
+                                    <option value="Japan">Japan</option>
+                                    <option value="Brazil">Brazil</option>
+                                    <option value="Mexico">Mexico</option>
+                                    <option value="Afghanistan">Afghanistan</option>
+                                    <option value="Albania">Albania</option>
+                                    <option value="Algeria">Algeria</option>
+                                    <option value="Argentina">Argentina</option>
+                                    <option value="Austria">Austria</option>
+                                    <option value="Belgium">Belgium</option>
+                                    <option value="Chile">Chile</option>
+                                    <option value="China">China</option>
+                                    <option value="Colombia">Colombia</option>
+                                    <option value="Czech Republic">Czech Republic</option>
+                                    <option value="Denmark">Denmark</option>
+                                    <option value="Egypt">Egypt</option>
+                                    <option value="Finland">Finland</option>
+                                    <option value="Greece">Greece</option>
+                                    <option value="Hungary">Hungary</option>
+                                    <option value="Indonesia">Indonesia</option>
+                                    <option value="Ireland">Ireland</option>
+                                    <option value="Israel">Israel</option>
+                                    <option value="Italy">Italy</option>
+                                    <option value="Malaysia">Malaysia</option>
+                                    <option value="Netherlands">Netherlands</option>
+                                    <option value="New Zealand">New Zealand</option>
+                                    <option value="Nigeria">Nigeria</option>
+                                    <option value="Norway">Norway</option>
+                                    <option value="Pakistan">Pakistan</option>
+                                    <option value="Philippines">Philippines</option>
+                                    <option value="Poland">Poland</option>
+                                    <option value="Portugal">Portugal</option>
+                                    <option value="Romania">Romania</option>
+                                    <option value="Saudi Arabia">Saudi Arabia</option>
+                                    <option value="Singapore">Singapore</option>
+                                    <option value="South Africa">South Africa</option>
+                                    <option value="South Korea">South Korea</option>
+                                    <option value="Spain">Spain</option>
+                                    <option value="Sweden">Sweden</option>
+                                    <option value="Switzerland">Switzerland</option>
+                                    <option value="Taiwan">Taiwan</option>
+                                    <option value="Thailand">Thailand</option>
+                                    <option value="Turkey">Turkey</option>
+                                    <option value="Ukraine">Ukraine</option>
+                                    <option value="United Arab Emirates">United Arab Emirates</option>
+                                    <option value="Vietnam">Vietnam</option>
+                                </select>
+                            </div>
+                            <div class="pd-form-group">
+                                <label class="pd-label"><span class="pd-required">*</span> State / Province</label>
+                                <select name="state" id="state" class="pd-select">
+                                    <option value=""></option>
+                                    <optgroup label="Canada">
+                                        <option value="Alberta">Alberta</option>
+                                        <option value="British Columbia">British Columbia</option>
+                                        <option value="Manitoba">Manitoba</option>
+                                        <option value="Ontario">Ontario</option>
+                                        <option value="Quebec">Quebec</option>
+                                    </optgroup>
+                                    <optgroup label="United States">
+                                        <option value="Alabama">Alabama</option>
+                                        <option value="Alaska">Alaska</option>
+                                        <option value="Arizona">Arizona</option>
+                                        <option value="California">California</option>
+                                        <option value="Colorado">Colorado</option>
+                                        <option value="Connecticut">Connecticut</option>
+                                        <option value="Florida">Florida</option>
+                                        <option value="Georgia">Georgia</option>
+                                        <option value="Illinois">Illinois</option>
+                                        <option value="Indiana">Indiana</option>
+                                        <option value="Massachusetts">Massachusetts</option>
+                                        <option value="Michigan">Michigan</option>
+                                        <option value="Minnesota">Minnesota</option>
+                                        <option value="New York">New York</option>
+                                        <option value="North Carolina">North Carolina</option>
+                                        <option value="Ohio">Ohio</option>
+                                        <option value="Oregon">Oregon</option>
+                                        <option value="Pennsylvania">Pennsylvania</option>
+                                        <option value="Tennessee">Tennessee</option>
+                                        <option value="Texas">Texas</option>
+                                        <option value="Virginia">Virginia</option>
+                                        <option value="Washington">Washington</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pd-form-row">
+                            <div class="pd-form-group pd-full">
+                                <label class="pd-label"><span class="pd-required">*</span> Please provide us with a description of your need or project</label>
+                                <textarea name="project-description" id="project-description" class="pd-textarea" rows="5"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="pd-form-row">
+                            <div class="pd-form-group pd-full">
+                                <label class="pd-label"><span class="pd-required">*</span> Please confirm the following</label>
+                                <div id="contact_recaptcha">
+                                    <div style="width:304px;height:78px;">
+                                        <div>
+                                            <iframe title="reCAPTCHA" width="304" height="78" role="presentation"
+                                                name="a-26i79fxrywf4" frameborder="0" scrolling="no"
+                                                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation"
+                                                src="https://www.google.com/recaptcha/api2/anchor?ar=1&k=6LdhnAITAAAAAJcNnQ-uixct-XaExEuBBjcbQzU_&co=aHR0cHM6Ly9wYXJ0bmVycy5xdWVzdC5jb206NDQz&hl=en&v=zIriijn3uj5Vpknvt_LnfNbF&size=normal&cb=bwn6mfsov18n">
+                                            </iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pd-modal-footer">
+                        <button type="button" class="pd-btn-submit">Submit</button>
+                        <button type="button" class="pd-btn-cancel" onclick={hideModal}>Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         VIDEO MODAL
+         ══════════════════════════════════════ -->
+    <template if:true={video}>
+        <div class="pd-video-overlay" onclick={hideVideoModal}></div>
+        <div class="pd-video-modal-wrap">
+            <div class="pd-modal-content">
+                <div class="pd-modal-header">
+                    <h4 class="pd-modal-title">Partner Video</h4>
+                    <button class="pd-modal-close" onclick={hideVideoModal}>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                            <path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="pd-modal-body pd-video-body">
+                    <iframe src={videoUrl} frameborder="0" allowfullscreen class="pd-video-iframe"></iframe>
+                </div>
+                <div class="pd-modal-footer">
+                    <button type="button" class="pd-btn-cancel" onclick={hideVideoModal}>Close</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ══════════════════════════════════════
+         PAGE WRAP
+         ══════════════════════════════════════ -->
+    <div class="pd-wrap">
+
+        <!-- ── Sticky Header ── -->
+        <div class="pd-header">
+            <div class="pd-header-inner">
+                <a class="pd-back-link" href="/QuestPRM/s/partner-locator">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                        <path d="M177.5 414c-8.8 3.8-19 2-26-4.6l-144-136C2.7 268.9 0 262.6 0 256s2.7-12.9 7.5-17.4l144-136c7-6.6 17.2-8.4 26-4.6s14.5 12.5 14.5 22l0 72 288 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-288 0 0 72c0 9.6-5.7 18.2-14.5 22z"/>
+                    </svg>
+                    Back to Search Results
+                </a>
+
+                <template if:true={partnerAccount}>
+                    <!-- <button class="pd-btn-contact-header" onclick={showModal}>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                            <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/>
+                        </svg>
+                        Have Partner Contact Me
+                    </button> -->
+                </template>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             HERO SECTION: Partner Info + Map
+             ══════════════════════════════════════ -->
+        <template if:true={partnerAccount}>
+
+            <section class="pd-hero">
+                <div class="pd-hero-inner">
+
+                    <!-- Left: Info Panel -->
+                    <div class="pd-info-panel">
+
+                        <!-- Avatar + Name Row -->
+                        <div class="pd-name-row">
+                            <div class="pd-avatar">
+                                <span class="pd-avatar-initials">{partnerInitials}</span>
+                            </div>
+                            <div>
+                                <h1 class="pd-partner-name">{partnerAccount.Name}</h1>
+                                <span class={tierBadgeClass}>{partnerAccount.Partner_Tier__c}</span>
+                            </div>
+                        </div>
+
+                        <!-- Meta Chips -->
+                        <div class="pd-meta-row">
+                            <template if:true={partnerAccount.Region__c}>
+                                <span class="pd-meta-chip pd-chip-region">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                                        <path d="M384 476.1L192 421.2l0-385.3L384 90.8l0 385.3zm32-1.2l0-386.5L543.1 37.5c15.8-6.3 32.9 5.3 32.9 22.3l0 334.8c0 9.8-6 18.6-15.1 22.3L416 474.8zM15.1 95.1L160 37.2l0 386.5L32.9 474.5C17.1 480.8 0 469.2 0 452.2L0 117.4c0-9.8 6-18.6 15.1-22.3z"/>
+                                    </svg>
+                                    {partnerAccount.Region__c}
+                                </span>
+                            </template>
+                            <template if:true={partnerAccount.BillingCountry}>
+                                <span class="pd-meta-chip pd-chip-country">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                        <path d="M352 256c0 22.2-1.2 43.6-3.3 64l-185.3 0c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64l185.3 0c2.2 20.4 3.3 41.8 3.3 64zm28.8-64l123.1 0c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64l-123.1 0c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32l-116.7 0c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0l-176.6 0c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0L18.6 160C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192l123.1 0c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64L8.1 320C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6l176.6 0c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352l116.7 0zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6l116.7 0z"/>
+                                    </svg>
+                                    {partnerAccount.BillingCountry}
+                                </span>
+                            </template>
+                        </div>
+
+                        <!-- Contact Details Card -->
+                        <div class="pd-contact-card">
+                            <template if:true={partnerAccount.Phone}>
+                                <div class="pd-contact-row">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                        <path d="M347.1 24.6c7.7-18.6 28-28.5 47.4-23.2l88 24C499.9 30.2 512 46 512 64c0 247.4-200.6 448-448 448c-18 0-33.8-12.1-38.6-29.5l-24-88c-5.3-19.4 4.6-39.7 23.2-47.4l96-40c16.3-6.8 35.2-2.1 46.3 11.6L207.3 368c70.4-33.3 127.4-90.3 160.7-160.7L318.7 167c-13.7-11.2-18.4-30-11.6-46.3l40-96z"/>
+                                    </svg>
+                                    <span>+{partnerAccount.Phone}</span>
+                                </div>
+                            </template>
+
+                            <div class="pd-contact-row">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                                    <path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/>
+                                </svg>
+                                <span>
+                                    {partnerAccount.BillingStreet}
+                                    <template if:true={partnerAccount.BillingCity}>, {partnerAccount.BillingCity}</template>
+                                    <template if:true={partnerAccount.BillingState}>, {partnerAccount.BillingState}</template>
+                                    {partnerAccount.BillingPostalCode}
+                                    <template if:true={partnerAccount.BillingCountry}>, {partnerAccount.BillingCountry}</template>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <button class="pd-btn-contact" onclick={showModal}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/>
+                            </svg>
+                            Have Partner Contact Me
+                        </button>
+
+                    </div>
+
+                    <!-- Right: Leaflet Map -->
+                    <div class="pd-map-panel">
+                        <div class="pd-map-container" lwc:dom="manual"></div>
+                        <template if:true={isGeocoding}>
+                            <div class="pd-map-loading">
+                                <div class="pd-map-spinner"></div>
+                                <span>Locating partner...</span>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ══════════════════════════════════════
+                 CONTENT SECTIONS
+                 ══════════════════════════════════════ -->
+
+            <!-- Solutions -->
+            <template if:true={partnerAccount.Solutions__c}>
+                <section class="pd-section">
+                    <div class="pd-section-inner">
+                        <div class="pd-section-header">
+                            <div class="pd-section-icon pd-icon-solutions">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                    <path d="M78.6 5C69.1-2.4 55.6-1.5 47 7L7 47c-8.5 8.5-9.4 22-2.1 31.6l80 104c4.5 5.9 11.6 9.4 19 9.4l54.1 0 109 109c-14.7 29-10 65.4 14.3 89.6l112 112c12.5 12.5 32.8 12.5 45.3 0l64-64c12.5-12.5 12.5-32.8 0-45.3l-112-112c-24.2-24.2-60.6-29-89.6-14.3l-109-109 0-54.1c0-7.5-3.5-14.5-9.4-19L78.6 5zM19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L233.7 374.3c-7.8-20.9-9-43.6-3.6-65.1l-61.7-61.7L19.9 396.1zM512 144c0-10.5-1.1-20.7-3.2-30.5c-2.4-11.2-16.1-14.1-24.2-6l-63.9 63.9c-3 3-7.1 4.7-11.3 4.7L352 176c-8.8 0-16-7.2-16-16l0-57.4c0-4.2 1.7-8.3 4.7-11.3l63.9-63.9c8.1-8.1 5.2-21.8-6-24.2C388.7 1.1 378.5 0 368 0C288.5 0 224 64.5 224 144l0 .8 85.3 85.3c36-9.1 75.8 .5 104 28.7L429 274.5c49-23 83-72.8 83-130.5zM56 432a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/>
+                                </svg>
+                            </div>
+                            <h2 class="pd-section-title">Solutions</h2>
+                        </div>
+                        <div class="pd-tags-grid">
+                            <template for:each={solutionTags} for:item="tag">
+                                <span class="pd-solution-tag" key={tag}>{tag}</span>
+                            </template>
+                        </div>
+                    </div>
+                </section>
+            </template>
+
+            <!-- Services -->
+            <template if:true={partnerAccount.Services__c}>
+                <section class="pd-section pd-section-alt">
+                    <div class="pd-section-inner">
+                        <div class="pd-section-header">
+                            <div class="pd-section-icon pd-icon-services">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                                    <path d="M176 88a8 8 0 1 0 0-16 8 8 0 1 0 0 16zm-56 0a8 8 0 1 0 0-16 8 8 0 1 0 0 16zm-56 0a8 8 0 1 0 0-16 8 8 0 1 0 0 16zM0 448c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-288c0-35.3-28.7-64-64-64l-384 0c-35.3 0-64 28.7-64 64L0 448zm192-192a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zm-64-32c0-11.6 9.4-21 21-21l214 0c11.6 0 21 9.4 21 21l0 6c0 11.6-9.4 21-21 21l-214 0c-11.6 0-21-9.4-21-21l0-6z"/>
+                                </svg>
+                            </div>
+                            <h2 class="pd-section-title">Services</h2>
+                        </div>
+                        <div class="pd-tags-grid">
+                            <template for:each={servicesTags} for:item="tag">
+                                <span class="pd-service-tag" key={tag}>{tag}</span>
+                            </template>
+                        </div>
+                    </div>
+                </section>
+            </template>
+
+            <!-- Video -->
+            <template if:true={video}>
+                <section class="pd-section">
+                    <div class="pd-section-inner">
+                        <div class="pd-section-header">
+                            <div class="pd-section-icon pd-icon-video">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                                    <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/>
+                                </svg>
+                            </div>
+                            <h2 class="pd-section-title">Videos</h2>
+                        </div>
+                        <div class="pd-video-thumb-wrap" onclick={showVideoModal}>
+                            <div class="pd-video-thumb">
+                                <div class="pd-play-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                                        <path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/>
+                                    </svg>
+                                </div>
+                                <span class="pd-video-label">Watch Video</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </template>
+
+            <!-- ══════════════════════════════════════
+                 FOOTER CTA
+                 ══════════════════════════════════════ -->
+            <section class="pd-footer-cta">
+                <div class="pd-footer-cta-inner">
+                    <!-- <button class="pd-btn-contact" onclick={showModal}>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                            <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/>
+                        </svg>
+                        Have Partner Contact Me
+                    </button> -->
+                    <a class="pd-back-btn" href="/QuestPRM/s/partner-locator">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                            <path d="M177.5 414c-8.8 3.8-19 2-26-4.6l-144-136C2.7 268.9 0 262.6 0 256s2.7-12.9 7.5-17.4l144-136c7-6.6 17.2-8.4 26-4.6s14.5 12.5 14.5 22l0 72 288 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-288 0 0 72c0 9.6-5.7 18.2-14.5 22z"/>
+                        </svg>
+                        Back to Search Results
+                    </a>
+                </div>
+            </section>
+
+        </template>
+
+    </div>
+    <!-- end pd-wrap -->
+
+</template>

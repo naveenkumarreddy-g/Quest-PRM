@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Forecast_Category__c</fullName>
+    <description>Q2C2-1207 Forecast Category related to Matched Opportunity</description>
+    <externalId>false</externalId>
+    <formula>TEXT(Matched_Opportunity__r.Forecast_Category_Custom__c)</formula>
+    <label>Forecast Category</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cloud_Attachments</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Cloud Attachments</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/40.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/40.0/apex.js&quot;)} 
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;; 
+
+var result = sforce.connection.query(&quot;SELECT ServerUrl__c FROM ServerUrl__c WHERE Name=&apos;AmazonCloudAttachmentIframe&apos; LIMIT 1&quot;);
+var records = result.getArray(&quot;records&quot;);
+
+if (records.length == 1) {
+  var iframeUrl = records[0].ServerUrl__c;
+
+  //var Qid=&apos;{!Order.SBQQ__Quote__c}&apos;; 
+  var Qid=&apos;{!Order.ID18__c}&apos;; 
+
+  var message = sforce.apex.execute(&quot;CPQ_CloudAttachment_RESTcall&quot;,&quot;getToken&quot;, {QuoteID:Qid}); 
+  var url=iframeUrl + &quot;?token=&quot;+message; 
+  newwindow=window.open(url,&apos;_blank&apos;,&apos;width=1000,height=700,resizable=yes,scrollbars=yes&apos;);
+}</url>
+</WebLink>

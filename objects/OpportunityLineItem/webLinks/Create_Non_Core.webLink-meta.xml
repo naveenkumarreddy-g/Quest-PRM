@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_Non_Core</fullName>
+    <availability>online</availability>
+    <description>It wil create a non-core oppty line item for Rep</description>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Create Non-Core</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>var recordsId = {!GETRECORDIDS($ObjectType.OpportunityLineItem)};
+var urlId = &apos;&apos;;
+if(recordsId.length == 0) {
+  alert(&quot;Please select at least one record.&quot;);
+}
+else {
+  for(var i=0; i&lt;recordsId.length; i++){
+    if(urlId != &apos;&apos;){
+      urlId = urlId + &apos;:&apos;;
+	}
+	urlId = urlId + recordsId[i];
+  }
+  window.parent.location.href = &apos;/apex/CreateNonCoreOppItem?id=&apos; + urlId+&apos;&amp;retURL=/{!Opportunity.Id}&apos; ;
+}</url>
+</WebLink>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Draft_Revenue_Events_Rolled_Back</fullName>
+    <columns>NAME</columns>
+    <columns>QSI_Status__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>QSI_Project_ID__c</columns>
+    <columns>QSI_Project__c</columns>
+    <columns>QSI_Assignment__c</columns>
+    <columns>QSI_Milestone__c</columns>
+    <columns>QSI_Release_Amount__c</columns>
+    <columns>QSI_RevPro_Staging__c</columns>
+    <columns>QSI_Error_message__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>QSI_Status__c</field>
+        <operation>equals</operation>
+        <value>Rolled back</value>
+    </filters>
+    <label>Draft Revenue Events - Rolled Back</label>
+</ListView>

@@ -1,0 +1,172 @@
+<apex:page standardController="Opportunity" extensions="AddProductsChangePricebookClass">
+
+    <apex:sectionHeader Title="Manage {!$ObjectType.Product2.LabelPlural}" subtitle="{!opportunity.Name}"/>
+    <apex:messages style="color:red"/>
+
+    <style>
+        .search{
+            font-size:14pt;
+            margin-right: 20px;    
+        }
+        .fyi{
+            color:red;
+            font-style:italic;
+        }
+        .label{
+            margin-right:10px;
+            font-weight:bold;
+        }
+    </style>
+  
+    <apex:form >
+        
+         <apex:outputpanel >
+     <apex:actionstatus id="counterStatus">
+       <apex:facet name="start">
+      <div class="waitingSearchDiv" id="el_loading" style="background-color: #DCD6D6; height: 100%;opacity:0.65;width:100%;">
+      <div class="waitingHolder" style="top: 74.2px; width: 91px;">
+        <img class="waitingImage" src="/img/loading.gif"     title="Please Wait..." />
+        <span class="waitingDescription">Please wait...</span>
+         </div>
+          </div>
+      </apex:facet>
+ </apex:actionstatus>
+    </apex:outputpanel>
+
+         <apex:outputPanel id="mainBody">
+            <apex:pageBlock title="Pricebook Selection ">
+                <apex:pageBlockSection >
+                <apex:selectList label="Pricebook Selection" value="{!selectedpricebook}" multiselect="false" size="1"> 
+                <apex:actionSupport event="onchange" onsubmit="if(!confirm('This change will delete all existing products?')){return false};" action="{!actionchain}" status="counterStatus" oncomplete="window.location.reload()" reRender="selected"/>
+                <apex:selectOptions value="{!pbiesOptions}"/>
+                </apex:selectList>
+                <apex:selectList label="Product Family" value="{!selectedCountry2}" multiselect="false" size="1" >
+                     <apex:actionSupport event="onchange" status="counterStatus" action="{!productchange}" reRender="selected,reset"/>
+                <apex:selectOptions value="{!countriesOptions}"/>
+                </apex:selectList>
+           
+                </apex:pageBlockSection>       
+               
+            </apex:pageBlock>
+           
+              <apex:variable var="rowNumber" value="{!0}" id="reset"/> 
+               
+          <apex:pageBlock title="Selected {!$ObjectType.Product2.LabelPlural}" id="selected">
+                       
+                <apex:pageblockTable value="{!shoppingcart}" var="s">
+                <apex:column headerValue="No." style="width:20px; text-align:center;" headerClass="centertext">
+                     <apex:outputText value="{0}" style="text-align:center;"> 
+                          <apex:variable var="rowNumber" value="{!rowNumber+1}"/> 
+                     <apex:param value="{!rowNumber}" /> 
+                     </apex:outputText>
+                     </apex:column> 
+                   
+                      
+                     <apex:column width="20px" >
+                        <apex:commandLink value="Del" action="{!removeFromShoppingCart}" reRender="selected,reset" immediate="true" style="color:#4571b7">
+                            <!-- this param is how we send an argument to the controller, so it knows which row we clicked 'remove' on -->
+                           <apex:param value="{!s.id}" assignTo="{!toUnselect}" name="toUnselect"/>
+                            <apex:param name="rowIndex" value="{!rowNumber}" assignTo="{!rownumber1}"/>
+                        </apex:commandLink>
+                      
+                    </apex:column>  
+                      <apex:column width="20px">
+                      <apex:commandLink value="Add" action="{!addnewToShoppingCart}" reRender="selected,reset" immediate="true" style="color:#4571b7">
+                            <!-- this param is how we send an argument to the controller, so it knows which row we clicked 'remove' on -->
+                            <apex:param value="{!s.pricebookentryid}" assignTo="{!toselect}" name="toselect"/>
+                           <apex:param name="rowIndex" value="{!rowNumber}" assignto="{!rownumber1}"/>
+                          </apex:commandLink>  
+                    </apex:column>
+                    <apex:column headerValue="{!$ObjectType.Product2.LabelPlural}" value="{!s.PriceBookEntry.Product2.Name}"/>
+                    <apex:column headerValue="{!$ObjectType.Product2.Fields.Family.label}" value="{!s.PriceBookEntry.Product2.family}"/>
+                    
+                    
+                    <apex:column headerValue="{!$ObjectType.OpportunityLineItem.Fields.Quantity.Label}">
+                        <apex:inputField value="{!s.Quantity}" style="width:70px" required="true" onkeyup="refreshTotals();">
+                       
+                        </apex:inputField>   
+                    </apex:column>
+                    
+                    <apex:column headerValue="{!$ObjectType.OpportunityLineItem.Fields.UnitPrice.Label}">
+                        <apex:inputField value="{!s.UnitPrice}" style="width:70px" required="true" onkeyup="refreshTotals();"/>
+                    </apex:column>
+                    
+                     <apex:column headerValue="{!$ObjectType.OpportunityLineItem.Fields.Quest_Product_Group__c.Label}">
+                        <apex:inputField value="{!s.Quest_Product_Group__c}" style="width:70px"  onkeyup="refreshTotals();"/>
+                    </apex:column>
+                    
+                    <apex:column headerValue="{!$ObjectType.OpportunityLineItem.Fields.Description.Label}">
+                        <apex:inputField value="{!s.Description}" required="false"/>
+                    </apex:column>
+                  <apex:variable var="rowNumber" value="{!rowNumber+1}"/>   
+                </apex:pageblockTable>
+            
+            
+                <apex:pageBlockButtons >
+                    <apex:commandButton action="{!onSave}" value="Save"/>
+                    <apex:commandButton action="{!onCancel}" value="Cancel" immediate="true"/>
+                </apex:pageBlockButtons>
+            
+            </apex:pageBlock>
+    
+<!-- this is the lower table: search bar and search results -->
+    
+            <apex:pageBlock rendered="false">
+ <!--           
+                <apex:outputPanel styleClass="search">
+                    Search for {!$ObjectType.Product2.LabelPlural}:
+                </apex:outputPanel>
+
+                <apex:actionRegion renderRegionOnly="false" immediate="true">
+                
+                    <apex:actionFunction name="fetchResults" action="{!updateAvailableList}" reRender="searchResults" status="searchStatus"/>
+                    
+                   
+                    <apex:inputText value="{!searchString}" onkeydown="if(event.keyCode==13){this.blur();}else{resetTimer();}" style="width:300px"/>
+                    &nbsp;&nbsp;
+                    <i>
+                       
+                        <apex:actionStatus id="searchStatus" startText="searching..." stopText=" "/>
+                    </i>
+                    
+                </apex:actionRegion>
+            
+                <br/>
+                <br/>
+ -->           
+                <apex:outputPanel id="searchResults">
+                
+                    <apex:pageBlockTable value="{!AvailableProducts}" var="a">
+                    
+                        <apex:column headerValue="{!$ObjectType.Product2.Fields.Name.Label}" value="{!a.Product2.Name}" />
+                        
+                        <apex:column headerValue="{!$ObjectType.Product2.Fields.Family.Label}" value="{!a.Product2.Family}"/>
+                        
+                        <apex:column headerValue="{!$ObjectType.Product2.Fields.Description.Label}" value="{!a.Product2.Description}"/>
+                        
+                        <apex:column >
+                            <!-- command button in a column... neato -->
+                            <apex:commandButton value="Select" action="{!addToShoppingCart}" reRender="selected,searchResults" immediate="true">
+                               
+                                <apex:param value="{!a.Id}" assignTo="{!toSelect}" name="toSelect"/>
+                            </apex:commandButton>
+                        </apex:column>
+                        
+                    </apex:pageBlockTable>
+                    
+                    <!-- We put up a warning if results exceed 100 rows -->
+                    <apex:outputPanel styleClass="fyi" rendered="{!overLimit}">
+                        <br/>
+                        Your search returned over 100 results, use a more specific search string if you do not see the desired {!$ObjectType.Product2.Label}.
+                        <br/>
+                    </apex:outputPanel>
+                    
+                </apex:outputPanel>
+            
+            </apex:pageBlock>
+            
+        </apex:outputPanel>
+
+    </apex:form>
+
+</apex:page>

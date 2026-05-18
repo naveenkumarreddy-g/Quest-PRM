@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Maintenance_Date__c</fullName>
+    <description>Q2C: Get the Lock Maintenance Date flag value from the Quote Header.</description>
+    <formula>Order.SBQQ__Quote__r.Lock_Maintenance_Start_End_Date__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Lock Maintenance Date</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

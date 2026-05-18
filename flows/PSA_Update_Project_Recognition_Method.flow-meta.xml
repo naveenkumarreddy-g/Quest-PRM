@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Include_In_Forecasting_True_or_False</name>
+        <label>Include In Forecasting True or False</label>
+        <locationX>523</locationX>
+        <locationY>116</locationY>
+        <defaultConnector>
+            <targetReference>Set_Project_Recognition_Method_Deliverable</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>IIF True</defaultConnectorLabel>
+        <rules>
+            <name>IIF_False</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.pse__Include_In_Forecasting__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Recognition_Method_Blank</targetReference>
+            </connector>
+            <label>IIF False</label>
+        </rules>
+    </decisions>
+    <description>If a PSA project has Include in Forecasting checked, set the project&apos;s Recognition Method field to &quot;Deliverable&quot; so that project records are rolled up into FF OOB forecasting. Fires on create and update to handle changes in the Include in Forecasting flag.</description>
+    <interviewLabel>PSA - Update Project Recognition Method {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>PSA - Update Project Recognition Method</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_Project_Recognition_Method_Deliverable</name>
+        <label>Set Project Recognition Method Deliverable</label>
+        <locationX>785</locationX>
+        <locationY>111</locationY>
+        <connector>
+            <targetReference>Update_TC_Splits_Recognition_Method_Deliverable</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>pse__Recognition_Method__c</field>
+            <value>
+                <stringValue>Deliverable</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Recognition_Method_Blank</name>
+        <label>Set Recognition Method Blank</label>
+        <locationX>540</locationX>
+        <locationY>343</locationY>
+        <connector>
+            <targetReference>Update_TC_Split_Recognition_Method_NULL</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>pse__Recognition_Method__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets Recognition Method to NULL for TC split records related to project that set or changed Include in Forecasting</description>
+        <name>Update_TC_Split_Recognition_Method_NULL</name>
+        <label>Update TC Split Recognition Method NULL</label>
+        <locationX>542</locationX>
+        <locationY>519</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>pse__Project__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pse__Recognition_Method__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <object>pse__Timecard__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Sets Recognition Method to Deliverable for TC split records related to project that set or changed Include in Forecasting</description>
+        <name>Update_TC_Splits_Recognition_Method_Deliverable</name>
+        <label>Update TC Splits Recognition Method Deliverable</label>
+        <locationX>996</locationX>
+        <locationY>111</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>pse__Project__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>pse__Recognition_Method__c</field>
+            <value>
+                <stringValue>Deliverable</stringValue>
+            </value>
+        </inputAssignments>
+        <object>pse__Timecard__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Include_In_Forecasting_True_or_False</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>pse__Include_In_Forecasting__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>pse__Proj__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

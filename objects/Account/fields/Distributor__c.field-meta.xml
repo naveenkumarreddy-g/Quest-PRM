@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Distributor__c</fullName>
+    <businessStatus>DeprecateCandidate</businessStatus>
+    <description>Field for Distributor name from Quest partner portal. Mapped with Distributor field from RV Account.</description>
+    <label>Distributor</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Available to AMER region only</fullName>
+                <default>false</default>
+                <label>Available to AMER region only</label>
+            </value>
+            <value>
+                <fullName>Arrow ECS</fullName>
+                <default>false</default>
+                <label>Arrow ECS</label>
+            </value>
+            <value>
+                <fullName>Arrow ECS - Canada</fullName>
+                <default>false</default>
+                <label>Arrow ECS - Canada</label>
+            </value>
+            <value>
+                <fullName>Arrow/Immix Group (Public Sector Only)</fullName>
+                <default>false</default>
+                <label>Arrow/Immix Group (Public Sector Only)</label>
+            </value>
+            <value>
+                <fullName>TechData</fullName>
+                <default>false</default>
+                <label>TechData</label>
+            </value>
+            <value>
+                <fullName>TechData - Canada</fullName>
+                <default>false</default>
+                <label>TechData - Canada</label>
+            </value>
+            <value>
+                <fullName>Lifeboat</fullName>
+                <default>false</default>
+                <label>Lifeboat</label>
+            </value>
+            <value>
+                <fullName>Lifeboat - Canada</fullName>
+                <default>false</default>
+                <label>Lifeboat - Canada</label>
+            </value>
+            <value>
+                <fullName>Sample Distributor Name</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sample Distributor Name</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

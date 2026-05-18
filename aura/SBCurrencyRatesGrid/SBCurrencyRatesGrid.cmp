@@ -1,0 +1,189 @@
+<aura:component description="SBCurrencyRatesGrid" implements="flexipage:availableForAllPageTypes,force:appHostable,force:hasRecordId"
+                controller="SBCurrencyRatesGridCtrl" extends="c:SBPriceConfigurationBase">
+
+    <aura:attribute name="mydata" type="Object"/>
+    <aura:attribute name="myChildData" type="Object"/>
+
+    <aura:attribute name="mycolumns" type="List"/>
+    <aura:attribute name="myChildColumns" type="List"/>
+
+    <aura:attribute name="draftValues" type="Object" default="[]"/>
+    <aura:attribute name="childDraftValues" type="Object" default="[]"/>
+    <aura:attribute name="spinner" type="boolean" default="false"/>
+    <aura:attribute name="objectApiName" type="String" default=""/>
+    <aura:attribute name="isModalSpinner" type="boolean" default="false"/>
+
+
+
+    <aura:handler name="init" value="{! this }" action="{! c.init }"/>
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+
+    <aura:attribute name="currencyRateId" type="String" />
+    <aura:attribute name="isEditModalOpen" type="boolean" default="false"/>
+    <aura:attribute name="isViewModalOpen" type="boolean" default="false"/>
+
+    <!-- datagrid sort attributes -->
+    <aura:attribute name="sortedBy" type="String"/>
+    <aura:attribute name="sortedDirection" type="String"/>
+    <aura:attribute name="defaultSortDirection" type="String"/>
+
+    <!--loading spinner start-->
+    <aura:if isTrue="{!v.spinner}">
+        <div aura:id="spinnerId" class="slds-spinner_container">
+            <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative" role="alert">
+                <span class="slds-assistive-text">Loading...</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    <!-- Loading spinner end-->
+
+
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+        <span class="slds-icon_container slds-icon-standard-account" title="account">
+            <lightning:icon iconName="action:update" title="Sync" size="medium"/>
+        </span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <a href="javascript:void(0);" class="slds-card__header-link slds-truncate"
+                           title="Configure Currency Rates">
+                            <span>Configure Currency Rates</span>
+                        </a>
+                    </h2>
+                </div>
+                <div class="slds-no-flex">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.createNewRates}" >New</button>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <lightning:datatable data="{! v.mydata }"
+                                 columns="{! v.mycolumns }"
+                                 keyField="Id"
+                                 hideCheckboxColumn="true"
+                                 sortedBy="{! v.sortedBy }"
+                                 sortedDirection="{! v.sortedDirection }"
+                                 defaultSortDirection="{! v.defaultSortDirection }"
+                                 onsort="{! c.updateColumnSorting }"
+                                 onrowaction="{! c.handleRowAction }"
+                                 draftValues = "{! v.draftValues }"
+                                 onsave = "{! c.handleSaveEdition }"/>
+        </div>
+    </article>
+
+
+    <!--Use aura:if tag to display/hide popup based on isEditModalOpen value-->
+    <aura:if isTrue="{!v.isEditModalOpen}">
+        <div class="slds-m-around_xx-large">
+            <!-- Modal/Popup Box starts here-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box Header Starts here-->
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close"/>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+						<aura:if isTrue="{!v.isModalSpinner}">
+                            <lightning:spinner alternativeText="Loading" size="large" />
+                        </aura:if>
+                        <lightning:card iconName="custom:custom19" title="New Currency Conversion">
+                            <div class="slds-p-left_large slds-p-right_medium">
+                                <aura:if isTrue="{!v.objectApiName != 'Currency_Rate_Entry__c'}">
+                                    <lightning:recordForm
+                                            recordId="{!v.currencyRateId}"
+                                            objectApiName="{!v.objectApiName}"
+                                            layoutType="Full"
+                                            oncancel="{!c.closeModel}"
+                                            onsuccess="{!c.onSuccess}"
+                                            columns="2"
+                                    />
+                                    <aura:set attribute="else">
+                                    	<lightning:recordEditForm 
+                                                               objectApiName="{!v.objectApiName}"
+                                                                    onsuccess="{!c.onSuccess}"
+                                                                  onsubmit ="{!c.onHandleRateEntrySubmit}"
+                                                                  aura:id="rateEntryRecordCreateForm">
+                                            <lightning:inputField fieldName="Price_Book__c" />
+                                            <lightning:inputField fieldName="Currency_Rate__c" value="{!v.currencyRateId}" disabled="true"/>
+                                            <div style="display: flex; justify-items: flex-end;">
+                                                <lightning:button class="slds-m-top_small" label="Cancel" onclick="{!c.closeModel}"/>
+                                            	<lightning:button variant="brand" class="slds-m-top_small" type="submit" label="Save"/>
+                                            </div>
+                                        </lightning:recordEditForm>
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                        </lightning:card>
+
+
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </aura:if>
+
+
+    <!--Use aura:if tag to display/hide popup based on isViewModalOpen value-->
+    <aura:if isTrue="{!v.isViewModalOpen}">
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <article class="slds-card">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__figure">
+        <span class="slds-icon_container slds-icon-standard-account" title="account">
+            <lightning:icon iconName="action:update" title="Sync" size="medium"/>
+        </span>
+                                </div>
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title">
+                                        <a href="javascript:void(0);" class="slds-card__header-link slds-truncate"
+                                           title="Configure Currency Rates">
+                                            <span>Configure Currency Rate Entries</span>
+                                        </a>
+                                    </h2>
+                                </div>
+                                <div class="slds-no-flex">
+                                    <button class="slds-button slds-button_neutral" onclick="{!c.createNewRateEntries}">New</button>
+                                </div>
+                            </header>
+                        </div>
+                        <div class="slds-card__body slds-card__body_inner">
+                            <lightning:datatable data="{! v.myChildData }"
+                                                 columns="{! v.myChildColumns }"
+                                                 keyField="Id"
+                                                 hideCheckboxColumn="true"
+                                                 sortedBy="{! v.sortedBy }"
+                                                 sortedDirection="{! v.sortedDirection }"
+                                                 defaultSortDirection="{! v.defaultSortDirection }"
+                                                 onsort="{! c.updateColumnSorting }"
+                                                 onrowaction="{! c.handleChildRowAction }"
+                                                 draftValues = "{! v.childDraftValues }"
+                                                 onsave = "{! c.handleChildSaveEdition }"/>
+                        </div>
+                    </article>
+
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.handleViewModalCancel}">Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick="{!c.handleViewModalCancel}">Save</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+</aura:component>

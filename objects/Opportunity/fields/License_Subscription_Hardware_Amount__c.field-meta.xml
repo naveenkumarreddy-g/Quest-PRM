@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>License_Subscription_Hardware_Amount__c</fullName>
+    <description>forecast groups specify subscription and hardware product categories, and those map to separate amounts on the opp header, but those amounts aren&apos;t used by oppty splits and therefore the forecast tab.  I can either combine subscription and hardware into license, thus eliminating those buckets on the oppty header, or create this combined field for the 3 amounts that&apos;s used by splits and therefore forecast tab.</description>
+    <label>License + Subscription + Hardware Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

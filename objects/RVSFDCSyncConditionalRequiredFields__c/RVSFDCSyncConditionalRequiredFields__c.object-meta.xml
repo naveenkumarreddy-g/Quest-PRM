@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>List</customSettingsType>
+    <description>This custom setting is used to conditionally set field values in standard SFDC objects that are created during the RV-to-SF link integrity enforcement process. You can satisfy conditions for validation rules using this setting.
+
+For example, set the SFDC Account SubRegion to &quot;Mid Western&quot; if the Reseller View Account Region field is &quot;United States&quot;:
+
+Enter &quot;rvpe__RVAccount__c:rvpe__Region__c&quot; in the &quot;Object A Field&quot;
+Enter &quot;United States&quot; in the &quot;Object A Field Value&quot; field (the conditional field value)
+Enter &quot;Account:SubRegion__c&quot; in the &quot;Object B Field&quot; field
+Enter &quot;Mid Western&quot; in the &quot;Object B Field Value&quot; (the target field value if the conditional field value is met)</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Reseller View Conditional Req Fields</label>
+    <visibility>Public</visibility>
+</CustomObject>

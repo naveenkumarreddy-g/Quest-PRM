@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>this workflow updates the Survey Last Updated field on the contact page for keeping track of opt in dates and Survey Last Updated field on the contact page when Opt-In set to No</description>
+        <name>Contact_Customer_Satisfaction_Survey_Opt_in</name>
+        <label>Contact: Customer Satisfaction Survey Opt in</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Manual_Consent</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Customer_Satisfaction_Survey_Opt_in_Yes_No</name>
+            <conditionLogic>(1 AND 2) OR (3 AND 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.NPS_Survey_Opt_in__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.NPS_Survey_Opt_in__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.NPS_Survey_Opt_in__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.NPS_Survey_Opt_in__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>No</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.NPS_Survey_Opt_in__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.NPS_Survey_Opt_in__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Survey_Opt_in_Last_Updated_by_and_Survey_Opt_in_Last_Updated</targetReference>
+            </connector>
+            <label>Customer Satisfaction Survey Opt in (Yes/No)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Contact: Phone Number remove . and + Workflow rule.</description>
+        <name>Contact_Phone_Number_remove_and</name>
+        <label>Contact: Phone Number remove . and +</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Formula_for_Phone_and_Countries_and_Userprofiles</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PhoneandCountriesandUserProfiles</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Phone</targetReference>
+            </connector>
+            <label>Formula for Phone and Countries and Userprofiles</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Manual_Consent</name>
+        <label>Manual Consent</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Contact_Phone_Number_remove_and</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>check_Email_Opt_in</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ChecktheEmailoptinandUserprofile</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_the_Opt_in_Fields</targetReference>
+            </connector>
+            <label>check Email Opt in</label>
+        </rules>
+    </decisions>
+    <description>1. Contact: Phone Number remove &apos; .&apos;  and  &apos;+&apos;
+2. Manual Consent
+3. Orphaned Contact
+4. Survey Opt-In Last Updated
+5. Survey set to No
+
+removing email alert on orphaned contacts since none of the recipients are here anymore and it&apos;s failing.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ChecktheEmailoptinandUserprofile</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( 
+ISCHANGED({!$Record.Email_Opt_in__c}), 
+{!$Record.Email_Opt_in__c} = true, 
+{!$Profile.Name} != &apos;DAPI&apos; 
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FormulatocheckAccount</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( ISCHANGED({!$Record.AccountId}),
+{!$Record.AccountId} = &apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>Formulatoupdatephone</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    AND(
+        LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) = 11,
+        LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) = &quot;1&quot;
+    ),
+    &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 2, 3) &amp; &quot;) &quot; &amp;
+    MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 5, 3) &amp; &quot;-&quot; &amp;
+    MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 8, 4),
+    
+    IF(
+        AND(
+            LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) = 10,
+            LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) &lt;&gt; &quot;1&quot;
+        ),
+        &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1, 3) &amp; &quot;) &quot; &amp;
+        MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 4, 3) &amp; &quot;-&quot; &amp;
+        MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 7, 4),
+
+        IF(
+            AND(
+                LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) &gt; 11,
+                LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) = &quot;1&quot;,
+                MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 12, 2) = &quot; x&quot;
+            ),
+            &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 2, 3) &amp; &quot;) &quot; &amp;
+            MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 5, 3) &amp; &quot;-&quot; &amp;
+            MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 8, 
+                LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) - 7),
+            
+            {!$Record.Phone}
+        )
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ManualConsentDateFormula</name>
+        <dataType>Date</dataType>
+        <expression>Today()</expression>
+    </formulas>
+    <formulas>
+        <name>PhoneandCountriesandUserProfiles</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+    ISCHANGED({!$Record.Phone}), 
+    OR(
+        CONTAINS({!$Record.Phone}, &quot;.&quot;), 
+        CONTAINS({!$Record.Phone}, &quot;+&quot;)
+    ),
+    OR(
+        {!$Record.Account.Country__r.Name} = &quot;United States&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Canada&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;American Samoa&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Anguilla&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Antigua and Barbuda&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Bahamas&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Barbados&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Bermuda&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Cayman Islands&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Dominica&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Dominican Republic&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Grenada&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Guam&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Jamaica&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Montserrat&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Northern Mariana Islands&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Puerto Rico&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Saint Kitts and Nevis&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Saint Lucia&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Saint Vincent &amp; the Grenadines&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Sint Maarten&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Trinidad and Tobago&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Turks and Caicos Islands&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Virgin Islands, British&quot;,
+        {!$Record.Account.Country__r.Name} = &quot;Virgin Islands, U.S.&quot;
+    ),
+    AND(
+        {!$Profile.Name} != &apos;Quest Integration Only&apos;,
+        {!$Profile.Name} != &apos;DAPI&apos;
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>SurveyOptInlastUpdated</name>
+        <dataType>String</dataType>
+        <expression>TEXT( {!$Record.LastModifiedDate} )</expression>
+    </formulas>
+    <formulas>
+        <name>SurveyOptinLastUpdatedBy</name>
+        <dataType>String</dataType>
+        <expression>{!$User.Full_Name__c}</expression>
+    </formulas>
+    <interviewLabel>Contact - Streamlined  Merged flows {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact - Streamlined Fields update, Email Alert</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Survey_Opt_in_Last_Updated_by_and_Survey_Opt_in_Last_Updated</name>
+        <label>Survey Opt in Last Updated by and Survey Opt in Last Updated</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Manual_Consent</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Survey_Opt_in_Last_Updated_By__c</field>
+            <value>
+                <elementReference>SurveyOptinLastUpdatedBy</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Survey_Opt_in_Last_Updated__c</field>
+            <value>
+                <elementReference>SurveyOptInlastUpdated</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Phone</name>
+        <label>Update Phone</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <inputAssignments>
+            <field>Phone</field>
+            <value>
+                <elementReference>Formulatoupdatephone</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Date Rep obtained customer consent to Opt-In
+Method of Manual Consent
+Manual consent obtained by</description>
+        <name>Update_the_Opt_in_Fields</name>
+        <label>Update the Opt in Fields</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>Contact_Phone_Number_remove_and</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Manual_Consent_By__c</field>
+            <value>
+                <elementReference>$User.Full_Name__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Opt_In_Date__c</field>
+            <value>
+                <elementReference>ManualConsentDateFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Opt_In_Method__c</field>
+            <value>
+                <stringValue>Rep Initiated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Contact_Customer_Satisfaction_Survey_Opt_in</targetReference>
+        </connector>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ChannelLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesExcludeFieldLabels>true</doesExcludeFieldLabels>
+    <doesExcludeFiles>false</doesExcludeFiles>
+    <enabledChannels>Email</enabledChannels>
+    <label>SCP Customer Service Email</label>
+    <layoutItems>
+        <field>External_Article_Number__c</field>
+    </layoutItems>
+    <layoutItems>
+        <field>Title</field>
+    </layoutItems>
+    <layoutItems>
+        <field>SCP_Link_to_External_Article__c</field>
+    </layoutItems>
+    <recordType>Customer Service</recordType>
+</ChannelLayout>

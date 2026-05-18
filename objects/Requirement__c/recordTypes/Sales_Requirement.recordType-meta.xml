@@ -1,0 +1,1289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Requirement</fullName>
+    <active>true</active>
+    <label>Sales Requirement</label>
+    <picklistValues>
+        <picklist>Build_Type__c</picklist>
+        <values>
+            <fullName>Configuration</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Customization</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Business_Status__c</picklist>
+        <values>
+            <fullName>Improve</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replace</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Business_Unit__c</picklist>
+        <values>
+            <fullName>CustomerExperience</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Global Tech Supt %2F Support Admin %2F Support Ops</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IS Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Licensing Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Category__c</picklist>
+        <values>
+            <fullName>Acquisitions - Future</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Acquisitions - Visioncore</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CHAT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Handling %28CTI%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Update %26 Track</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collaboration - Licensing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collaboration - R%26D</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Data</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CustomerSat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email Interface</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entitlement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oracle%2FSiebel Interface</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Search %2FCMS Integration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support Admin Cases %28Action Item%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support Renewals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>System Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website Integration</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dev_Cycle__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Development_Category__c</picklist>
+        <values>
+            <fullName>Code</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Config</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interface</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OOTB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>To Be Discussed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Workflow</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Functional_Area__c</picklist>
+        <values>
+            <fullName>Acquisitions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Satisfaction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support Engineers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support Renewals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TIMS</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Level_of_Effort_BSA__c</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Level_of_Effort_Dev__c</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Phase__c</picklist>
+        <values>
+            <fullName>Phase 1</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Phase 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phase 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phase 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phase 5</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority__c</picklist>
+        <values>
+            <fullName>Critical</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Project__c</picklist>
+        <values>
+            <fullName>BakBone Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BakBone NonJapan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Remotescan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SVG%2FPartner Integration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales SFDC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ScriptLogic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service SFDC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Siebel 8%2E1</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Related_Projects__c</picklist>
+        <values>
+            <fullName>Integration SFDC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales SFDC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service SFDC</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Req_Review_Status__c</picklist>
+        <values>
+            <fullName>Draft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New %2F Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest Verified</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Review_Status__c</picklist>
+        <values>
+            <fullName>1-Open</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>10-Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>11-Canceled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12-Deferred</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2-Requirements Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3-Design Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4-Assigned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5-In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6-Dev Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7-Ready for Test</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7-Ready for UAT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8-Pass</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9-Failed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Process__c</picklist>
+        <values>
+            <fullName>AD Integration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accept</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accept Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Access rights control</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Action Item</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Activity Dates</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Activity Log</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Activity Notification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>After hours call list</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asset Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attachments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Audit Trail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auto Dispatch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auto Dispatch Pop-up</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Hours</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CHAT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CRUD Permissions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CTI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Escalation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case History</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Link</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Notifications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Preview</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Unlink</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Case Work Object</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Contact</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Close Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Close Case - Auto Close</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collaboration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commitment Alerts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commitment Calendar%2FTracking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commitment Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commitment Email Interface</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Configurable Icons</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Create Dialogue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Create Subcase</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Create via Chat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Create via Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Create via Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Create via website</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Custom Content Categorization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Interaction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Sat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer stats</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CustomerSat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Export</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Import</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Loading Tools</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Sharing Rules for Custom Database Objects</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Validation Tools</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data extract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Date Display</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deactivate Login</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delegated Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delete Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delete Custom Fields</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dispatch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Downloads</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ease of Installation %26 Deployment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Edit Case History</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Edit Search Results</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email Interface</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environment Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environment Profile</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Find Caller</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Flashes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>History</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Import Wizard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inactivity Notification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incoming Calls</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interface Module</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Link CR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Link Dialogue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Link to Cases</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log Notes to Dialogue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log Phone Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log Research</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logging</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maintain Logins</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manage Work Folders</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mass Password Reset</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mass Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Merge Duplicate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Minimal Data Bandwidth Usage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Module</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Move case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Move contact</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multi-tasking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multiple record types</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Timeout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notifications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Object Update Notificiation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opt out</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out of Office</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outgoing calls</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Override</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pop up Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Previous Cases</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Print</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Groups</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Hierarchy Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Query</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Queue Notification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Queue Review</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Receive CR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Redispatch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reopen case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request CR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reset Password</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reset Passwords</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retrieve Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Screen resolution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Search CR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Search Filters</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Search Parameters</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Security Override</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Severity Level</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site Flags</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site Groups</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site Notifications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site Profile</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solution Attachments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solution Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solution Link to Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solution Updates</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spell Check</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sub-queue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subcase ID</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subcase Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subcase Ownership</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support for Current Devices</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support for Custom Code to Define Data Validation Rules</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Synonyms</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Templates</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Time to Relief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Title</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Training %26 Help</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unique Identifier</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unlink CR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unlink Dialogue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Update Commitments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Usage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User Defined List of Values</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User Defined Tables</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User Preferences</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User Profile Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Version Control</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>View CR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>View Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>View Downloads</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>View Results</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Visual Role Hierarchy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web Interface</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Work Object Teams</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Work Object configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Workflow</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Use_Case__c</picklist>
+        <values>
+            <fullName>Scenario 1 - Customer Experience Only %28Phone%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 1 - Licensing Admin %28Phone%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 1 - R%26D FROM Support Engineer %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 1 - Support Administration %28Phone%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 1 - Support Engineer or Support Admin %28Phone%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 10 - Licensing Admin TO Support Engineers %28Transferred%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 11 - Licensing Admin FROM Customer Exp %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 2 - Licensing Admin %28Customer Email%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 2 - R%26D  To  R%26D %28Transferred%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 2 - Support Administration %28Customer Email%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 2 - Support Engineer %28Customer Web Portal%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 2 -Customer Experience Only %28Email%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 3 - Customer Experience to Renewals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 3 - Licensing Admin %28Customer Web Portal%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 3 - Support Administration %28Customer Web Portal%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 3 - Support Engineer %28Transfer to Other Support Teams%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 4 - Customer Experience to Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 4 - Licensing Admin %28Order Processing Email%E2%80%99s%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 4 - Support Administration TO Other Teams %28Transfer%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 4 - Support Engineers FROM Customer Experience %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 5 - Customer Experience to Support Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 5 - Licensing Admin FROM R%26D %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 5 - Support Administration FROM Other Teams %28Transfer%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 5 - Support Engineers FROM Support Admin %28Transfer%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 6 - Customer Experience to Licensing Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 6 - Licensing Admin TO Support Admin %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 6 - Support Administration FROM Other Teams %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 6 - Support Engineers FROM Licensing Admin %28Transfer%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 7 - Customer Experience to Support Engineers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 7 - Licensing Admin TO Other Team %28Transferred%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 7 - Support Engineers TO Support Admin %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 8 - Customer Experience to Sales</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 8 - Licensing Admin FROM Support Admin %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 8 - Support Engineers TO R%26D %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 9 - Licensing Admin TO Support Engineers %28Linked%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scenario 9 - Support Engineer  TO Support Engineers %28Transferred%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

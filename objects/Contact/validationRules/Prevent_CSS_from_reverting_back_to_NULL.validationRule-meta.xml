@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_CSS_from_reverting_back_to_NULL</fullName>
+    <active>true</active>
+    <description>Prevent CSS from being set back to NULL if the previous value is Yes or No.</description>
+    <errorConditionFormula>AND(ISPICKVAL(NPS_Survey_Opt_in__c ,&quot;&quot;), 
+OR(ISPICKVAL(PRIORVALUE( NPS_Survey_Opt_in__c ), &quot;YES&quot;), 
+ISPICKVAL(PRIORVALUE( NPS_Survey_Opt_in__c ), &quot;NO&quot;)))</errorConditionFormula>
+    <errorDisplayField>NPS_Survey_Opt_in__c</errorDisplayField>
+    <errorMessage>Blank value not permitted if previous value is Yes or No. Select No to represent a blank value.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EMEA_Orders_In_progress</fullName>
+    <columns>OrderCreatedDate__c</columns>
+    <columns>Type__c</columns>
+    <columns>ORDERS.ORDER_NUMBER</columns>
+    <columns>Siebel_Row_Id__c</columns>
+    <columns>OPOwner__c</columns>
+    <columns>ORDERS.STATUS</columns>
+    <columns>SALES.ACCOUNT.NAME</columns>
+    <columns>ORDERS.TOTAL_AMOUNT</columns>
+    <columns>Total_with_Tax__c</columns>
+    <columns>PaymentTerms__c</columns>
+    <columns>Oracle_Order_Number__c</columns>
+    <columns>OracleOrderType__c</columns>
+    <columns>Internal_Comment__c</columns>
+    <columns>ORDERS.TYPE</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>ORDERS.STATUS</field>
+        <operation>notContain</operation>
+        <value>10,11,1-,Open,Returned</value>
+    </filters>
+    <filters>
+        <field>ShipToLegalEntity__c</field>
+        <operation>notEqual</operation>
+        <value>84 - United States</value>
+    </filters>
+    <filters>
+        <field>OracleOrderType__c</field>
+        <operation>equals</operation>
+        <value>IAM IE - Standard Order,IE - Standard Order</value>
+    </filters>
+    <label>EMEA Orders - In Progress</label>
+</ListView>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Support Product</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Support Products</value>
+    </caseValues>
+    <layouts>
+        <layout>Support Product Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Product --></label>
+            <section>Product</section>
+        </sections>
+        <sections>
+            <label><!-- Queues and Notifications --></label>
+            <section>Queues and Notifications</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- When soft fail type is &quot;Acquisition&quot;, Acquisition soft fail end date is required --></errorMessage>
+        <name>Field_cannot_be_null_for_Aquisition_Type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- When soft fail exception type is &apos;Channel&apos;, Channel soft fail grace period is required --></errorMessage>
+        <name>Field_cannot_be_null_for_Channel_Type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- When Portal Functionality Type is &apos;None&apos;, Support External URL is required --></errorMessage>
+        <name>Field_cannot_be_null_for_Portal_Type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- When product stage is set tp Full Support, Limited Support or End of Support, Type is required --></errorMessage>
+        <name>Type_to_be_populated_if_changing_Stage</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- When the product stage is set to Full Support, Limited Support or End of Support, Portal functionality is required --></errorMessage>
+        <name>Value_must_be_populated_changing_Stage</name>
+    </validationRules>
+</CustomObjectTranslation>

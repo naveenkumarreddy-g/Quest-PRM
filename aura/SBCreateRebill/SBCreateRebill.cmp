@@ -1,0 +1,56 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global" controller="SBRebillController">
+	
+	<aura:html tag="style">
+		.slds-modal__container{
+			max-width: 100rem !important;
+			width:50% !important;
+			height : auto;
+		}
+		.modal-body{ 
+	 		height : 40vh !important; 
+		} 
+		.slds-modal__content{
+			height:auto !important; 
+			max-height: 500px !important;
+		}
+		.delivery-field{
+			margin-top:10px;
+		}
+	</aura:html>
+	
+	<aura:attribute name="recordId" type="String" />
+	<aura:attribute name="hasHardware" type="Boolean" default="false"/>
+
+	<aura:attribute name="rebillReason" type="String" />
+	<aura:attribute name="rebillHardwareDelivery" type="Boolean" default="false" />
+	
+	<aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+	
+	<aura:attribute name="showSpinner" type="boolean" default="false"/>
+	
+	<aura:if isTrue="{!v.showSpinner}">
+		<lightning:spinner variant="brand" size="large" aura:id="aprSpinner" style="position: initial !important;"/>
+	</aura:if>
+
+	<div class="row">
+		<header class="slds-modal__header">
+			<h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Create Rebill</h2>
+		</header>
+		
+		<lightning:textarea aura:id="fstname" type="text" label="Enter Rebill Reason" 
+			class="slds-input" value="{!v.rebillReason}" required="true"/>
+
+
+		<aura:if isTrue="{!v.hasHardware}">
+			<div class="delivery-field">
+				<ui:inputCheckbox aura:id="delivery" label="Hardware Rebill With Delivery?" change="{!c.onCheck}"/>
+			</div>
+		</aura:if>
+	</div>
+
+	<br/>
+	<div class="modal-footer slds-modal__footer slds-size_2-of-2" style="margin-top:15px;">
+		<lightning:button variant="brand" label="Save" onclick="{!c.save}" />
+	</div>
+	
+</aura:component>

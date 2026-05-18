@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Team__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(AND(Contains(Sales_Rep_Role__c,&quot;LATAM&quot;),TEXT(Solution_Area__c)=&quot;Erwin&quot;),&quot;LATAM&quot;,
+IF(contains(Sales_Rep_Role__c,&quot;USFED&quot;),&quot;USFED&quot;,
+
+IF(AND(contains(Sales_Rep_Role__c,&quot;AMER&quot;),TEXT(Solution_Area__c)=&quot;Erwin&quot;),&quot;ISM NAM&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;EMEA&quot;),TEXT(Solution_Area__c)=&quot;Erwin&quot;),&quot;ISM EMEA&quot;,
+
+IF(contains(Sales_Rep_Role__c,&quot;APJ&quot;),&quot;APJ&quot;,
+IF(contains(Sales_Rep_Role__c,&quot;LATAM&quot;),&quot;LATAM&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;AMER&quot;),OR(TEXT(Solution_Area__c)=&quot;Data Protection&quot;,TEXT(Product_Family__c)=&quot;Foglight Evolve&quot;)),&quot;ISM NAM&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;EMEA&quot;),OR(TEXT(Solution_Area__c)=&quot;Data Protection&quot;,TEXT(Product_Family__c)=&quot;Foglight Evolve&quot;)),&quot;ISM EMEA&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;AMER&quot;),TEXT(Solution_Area__c)=&quot;Unified Endpoint Management&quot;),&quot;ISM NAM&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;EMEA&quot;),TEXT(Solution_Area__c)=&quot;Unified Endpoint Management&quot;),&quot;ISM EMEA&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;AMER&quot;),TEXT(Solution_Area__c)=&quot;Database Management&quot;),&quot;ISM NAM&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;EMEA&quot;),TEXT(Solution_Area__c)=&quot;Database Management&quot;),&quot;ISM EMEA&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;AMER&quot;),TEXT(Solution_Area__c)=&quot;One Identity&quot;),&quot;OID NAM&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;EMEA&quot;),TEXT(Solution_Area__c)=&quot;One Identity&quot;),&quot;OID EMEA&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;NAM&quot;,OR(TEXT(Solution_Area__c)=&quot;Data Protection&quot;,TEXT(Product_Family__c)=&quot;Foglight Evolve&quot;)),&quot;ISM NAM&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;EMEA&quot;,OR(TEXT(Solution_Area__c)=&quot;Data Protection&quot;,TEXT(Product_Family__c)=&quot;Foglight Evolve&quot;)),&quot;ISM EMEA&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;NAM&quot;,TEXT(Solution_Area__c)=&quot;Unified Endpoint Management&quot;),&quot;ISM NAM&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;EMEA&quot;,TEXT(Solution_Area__c)=&quot;Unified Endpoint Management&quot;),&quot;ISM EMEA&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;NAM&quot;,TEXT(Solution_Area__c)=&quot;Database Management&quot;),&quot;ISM NAM&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;EMEA&quot;,TEXT(Solution_Area__c)=&quot;Database Management&quot;),&quot;ISM EMEA&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;NAM&quot;,TEXT(Solution_Area__c)=&quot;One Identity&quot;),&quot;OID NAM&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;EMEA&quot;,TEXT(Solution_Area__c)=&quot;One Identity&quot;),&quot;OID EMEA&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;AMER&quot;),TEXT(Business_Unit__c)=&quot;Platform Management&quot;),&quot;PM NAM&quot;,
+IF(AND(contains(Sales_Rep_Role__c,&quot;EMEA&quot;),TEXT(Business_Unit__c)=&quot;Platform Management&quot;),&quot;PM EMEA&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;NAM&quot;,TEXT(Business_Unit__c)=&quot;Platform Management&quot;),&quot;PM NAM&quot;,
+IF(AND(Opportunity__r.Account.Global_Geographic_Region__c=&quot;EMEA&quot;,TEXT(Business_Unit__c)=&quot;Platform Management&quot;),&quot;PM EMEA&quot;,
+IF(Opportunity__r.Account.Global_Geographic_Region__c=&quot;APJ&quot;,&quot;APJ&quot;,
+IF(Opportunity__r.Account.Global_Geographic_Region__c=&quot;LATAM&quot;,&quot;LATAM&quot;,&quot;Undefined&quot;
+))))))))))))))))))))))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Sales Team</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

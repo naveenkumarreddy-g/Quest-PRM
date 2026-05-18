@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unassigned_Queue_Public_Sector_Rejects</fullName>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>Reject,Converted,Oppty Created</value>
+    </filters>
+    <label>Unassigned Queue Public Sector Rejects</label>
+    <language>en_US</language>
+    <queue>Unassigned_Queue_Public_Sector_OLD</queue>
+    <sharedTo>
+        <group>Public_Sector_Unassigned_Group</group>
+    </sharedTo>
+</ListView>

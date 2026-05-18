@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Group_Ownership__c</fullName>
+    <inlineHelpText>The value in this field is populated based on Sales Case Reason selected. The purpose of this field is to show which groups are responsible for fulfilling these Sales Case requests.</inlineHelpText>
+    <label>Group Ownership</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Sales_Case_Reason__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Customer Support</fullName>
+                <default>false</default>
+                <label>Customer Support</label>
+            </value>
+            <value>
+                <fullName>System Engineer</fullName>
+                <default>false</default>
+                <label>System Engineer</label>
+            </value>
+            <value>
+                <fullName>Encover</fullName>
+                <default>false</default>
+                <label>Encover</label>
+            </value>
+            <value>
+                <fullName>Sales Ops system Engineer</fullName>
+                <default>false</default>
+                <label>Sales Ops system Engineer</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>WXA 5000 Virtual Appliance Free Trial</controllingFieldValue>
+            <controllingFieldValue>SE/Dell Employee Appliance</controllingFieldValue>
+            <controllingFieldValue>Transfer of services for different type units</controllingFieldValue>
+            <controllingFieldValue>Email Security Free Trial – Hosted</controllingFieldValue>
+            <controllingFieldValue>Email Security Free Trial - Windows/Virtual Appliance</controllingFieldValue>
+            <controllingFieldValue>GMS Free Trial</controllingFieldValue>
+            <controllingFieldValue>SRA Enterprise Virtual Appliance Free Trial</controllingFieldValue>
+            <controllingFieldValue>Customer purchased wrong service for hardware</controllingFieldValue>
+            <controllingFieldValue>General Customer Issue (SE resolution)</controllingFieldValue>
+            <controllingFieldValue>Disti/DMR internal appliance service request</controllingFieldValue>
+            <controllingFieldValue>SRA SMB Virtual Appliance Free Trial</controllingFieldValue>
+            <controllingFieldValue>WXA 500 Live CD Free Trial</controllingFieldValue>
+            <valueName>System Engineer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Service or entitlement extension up to 14 days</controllingFieldValue>
+            <controllingFieldValue>Transfer of services for same type units</controllingFieldValue>
+            <controllingFieldValue>General Customer issue (CS resolution)</controllingFieldValue>
+            <controllingFieldValue>MegaPath License Request</controllingFieldValue>
+            <controllingFieldValue>Missing services upon activation</controllingFieldValue>
+            <controllingFieldValue>NFR renewal or services needed</controllingFieldValue>
+            <controllingFieldValue>Waive services reinstatement fees</controllingFieldValue>
+            <valueName>Customer Support</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Convert HA unit to Primary unit</controllingFieldValue>
+            <valueName>Sales Ops system Engineer</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

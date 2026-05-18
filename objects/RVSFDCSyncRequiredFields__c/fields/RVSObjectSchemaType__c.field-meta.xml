@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RVSObjectSchemaType__c</fullName>
+    <description>This field specifies an sObject Schema type for which a specific field is required to be defined in order to participate in mapped field synchronization.  Use &quot;All&quot; for an sObject Schema type if the associated required field must be present across any and all participating sObjects.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This field specifies an sObject Schema type for which a specific field is required to be defined in order to participate in mapped field synchronization.</inlineHelpText>
+    <label>Object Schema Type</label>
+    <length>200</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

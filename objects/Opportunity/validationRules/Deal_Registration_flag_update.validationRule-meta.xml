@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Registration_flag_update</fullName>
+    <active>true</active>
+    <description>This rule prevents a Deal Registration Opportunity from being re-Opened once it has been Closed. NOTE: This rule also applies to Sales Operations teams other than System Administrators.</description>
+    <errorConditionFormula>AND((NOT(OR( 
+$Profile.Name == &apos;DAPI&apos;, 
+$Profile.Name == &apos;IS Administrator&apos;, 
+$Profile.Name == &apos;Quest Integration Only&apos;, 
+$Profile.Name == &apos;System Administrator&apos;, 
+$Profile.Name == &apos;Business Sys Admin&apos;, 
+$Profile.Name == &apos;Zuora Admin&apos;, 
+$Profile.Name == &apos;Zyme Vendor Profile&apos;, 
+$Profile.Name == &apos;Quest Sales Ops Admin&apos;, 
+$Profile.Name == &apos;Quest Partner Ops&apos; 
+) 
+) 
+), 
+AND( 
+rvpe__IsDealRegistration__c 
+), 
+OR(AND(ISCHANGED(StageName),TEXT(PRIORVALUE(StageName))==&apos;07 - Closed Won&apos;), 
+AND(ISCHANGED(StageName),TEXT(PRIORVALUE(StageName))==&apos;08 - Booked&apos;), 
+AND(ISCHANGED(StageName),TEXT(PRIORVALUE(StageName))==&apos;09 - Closed Lost&apos;), 
+AND(ISCHANGED(StageName),TEXT(PRIORVALUE(StageName))==&apos;10 - Cancelled&apos;) 
+) 
+)</errorConditionFormula>
+    <errorMessage>Deal Registrations cannot be re-Opened after they have been Closed please contact: PartnerCircle.NAMDealReg@quest.com for support</errorMessage>
+</ValidationRule>

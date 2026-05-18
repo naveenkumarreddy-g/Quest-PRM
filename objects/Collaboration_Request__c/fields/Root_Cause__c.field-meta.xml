@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Root_Cause__c</fullName>
+    <label>Root Cause</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>3rd Party Change</fullName>
+                <default>false</default>
+                <label>3rd Party Change</label>
+            </value>
+            <value>
+                <fullName>Case Closed</fullName>
+                <default>false</default>
+                <label>Case Closed</label>
+            </value>
+            <value>
+                <fullName>Complex Case</fullName>
+                <default>false</default>
+                <label>Complex Case</label>
+            </value>
+            <value>
+                <fullName>Created in Error</fullName>
+                <default>false</default>
+                <label>Created in Error</label>
+            </value>
+            <value>
+                <fullName>Customer/Sales Escalation</fullName>
+                <default>false</default>
+                <label>Customer/Sales Escalation</label>
+            </value>
+            <value>
+                <fullName>Data/Database Related</fullName>
+                <default>false</default>
+                <label>Data/Database Related</label>
+            </value>
+            <value>
+                <fullName>Defect / Enhancement</fullName>
+                <default>false</default>
+                <label>Defect / Enhancement</label>
+            </value>
+            <value>
+                <fullName>Existing Knowledge Not Leveraged/Overlooked</fullName>
+                <default>false</default>
+                <label>Existing Knowledge Not Leveraged/Overlooked</label>
+            </value>
+            <value>
+                <fullName>No Existing Knowledge / Knowledge Outdated</fullName>
+                <default>false</default>
+                <label>No Existing Knowledge / Knowledge Outdated</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows management to edit all SPR fields
+For Opportunities -
+update Deal reg approved and expiration dates</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Opportunity.Deal_Registration_Approved_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Opportunity.Deal_Registration_Expiration_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>SPR modify all and Deal Reg dates</label>
+    <license>Salesforce</license>
+</PermissionSet>

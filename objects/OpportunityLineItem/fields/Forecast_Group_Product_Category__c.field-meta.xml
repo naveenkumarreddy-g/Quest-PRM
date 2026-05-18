@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Forecast_Group_Product_Category__c</fullName>
+    <description>***** NOTE there is a similar formula field on cpq quote line.  If you edit here please edit both.
+
+This now matches formula on quote line type since we no longer have z-quotes populating oppty products.  Everything comes from the CPQ quote.</description>
+    <externalId>false</externalId>
+    <formula>CASE( TEXT( Quote_Line_Type__c ), &quot;Term License&quot;, &quot;Term License&quot;,
+&quot;Term License/Maint.&quot;, &quot;Term License&quot;,
+&quot;Term Maintenance&quot;, &quot;Term License&quot;,
+&quot;1st Yr Maintenance&quot;, &quot;Perpetual License&quot;,
+&quot;Back Maintenance&quot;, &quot;Renewal Maint.&quot;,
+&quot;Co-Term Back Maint.&quot;, &quot;Renewal Maint.&quot;,
+&quot;Co-Term Renewal Maint.&quot;, &quot;Renewal Maint.&quot;,
+&quot;Maintenance&quot;, &quot;Perpetual License&quot;,
+&quot;Reinstatement&quot;, &quot;Renewal Maint.&quot;,
+&quot;Renewal Maintenance&quot;, &quot;Renewal Maint.&quot;,
+&quot;Professional Services&quot;, &quot;PSO&quot;,
+&quot;Training&quot;, &quot;PSO&quot;,
+&quot;Hardware Refresh&quot;, &quot;Perpetual License&quot;,
+&quot;Hardware&quot;, &quot;Perpetual License&quot;,
+&quot;Perpetual License&quot;, &quot;Perpetual License&quot;,
+&quot;Perpetual License/Fwd Maint.&quot;, &quot;Perpetual License&quot;,
+&quot;Perpetual License/Maint.&quot;, &quot;Perpetual License&quot;,
+&quot;Swap License/Maint.&quot;, &quot;Perpetual License&quot;,
+&quot;Upgrade License/Maint.&quot;, &quot;Perpetual License&quot;,
+&quot;Co-Term Forward Maint.&quot;, IF( TEXT( Opportunity.Type ) = &quot;Existing Business&quot;, &quot;Renewal Maint.&quot;, &quot;Forward Maint.&quot;),
+&quot;Forward Maintenance&quot;, &quot;Forward Maint.&quot;,
+&quot;SAAS Software&quot;, &quot;SAAS Software&quot;,
+&quot;OnPremise Subscription&quot;, &quot;OnPremise Subscription&quot;,
+&quot;Term License&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Forecast Group Product Category</label>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Sales_Mgmt_Tools</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <applicationVisibilities>
+        <application>Sales_Mgmt_Tools_Lightning</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>Sales Management Tool App access to specified users</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sales Management Tool App Access</label>
+</PermissionSet>

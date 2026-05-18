@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>이용률 실행</value>
+    </caseValues>
+    <layouts>
+        <layout>Utilization Run Calculation Layout</layout>
+        <sections>
+            <label>날짜 변경</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>맞춤 링크</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>알림 설정</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>처리 날짜</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>임계값</label>
+            <section>Threshold Values</section>
+        </sections>
+        <sections>
+            <label>사용률 실행 날짜</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Deletion Layout</layout>
+        <sections>
+            <label>맞춤 링크</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>알림 설정</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>처리 날짜</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>사용률 실행 날짜</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Layout</layout>
+        <sections>
+            <label>날짜 변경</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>처리 날짜</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>활용 실행 날짜</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>사용 런 이름</nameFieldLabel>
+    <recordTypes>
+        <description><!-- A Utilization calculation run. --></description>
+        <label><!-- Calculation --></label>
+        <name>pse__Calculation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Utilization deletion run. --></description>
+        <label><!-- Deletion --></label>
+        <name>pse__Deletion</name>
+    </recordTypes>
+</CustomObjectTranslation>

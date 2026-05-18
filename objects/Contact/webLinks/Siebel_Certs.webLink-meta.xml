@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Siebel_Certs</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Siebel Certs</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>var lattid=&apos;{!Contact.LatteOrgId__c}&apos;;
+var srid=&apos;{!Contact.Siebel_Row_Id__c}&apos;;
+if(srid==&quot;&quot;||lattid==&quot;&quot;){
+alert(&quot;Latte Org Id and Siebel Row Id cannot be blank&quot;);
+}else{
+var href=&quot;/apex/contact_Certifications_VF?id=&quot;+&apos;{!Contact.Id}&apos;; 
+newwindow=window.open(href,&apos;_blank&apos;,&apos;width=1200,height=600,resizable=yes,scrollbars=yes&apos;); 
+newwindow.focus();
+}</url>
+</WebLink>

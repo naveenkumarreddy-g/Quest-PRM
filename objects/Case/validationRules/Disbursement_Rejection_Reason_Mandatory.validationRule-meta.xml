@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disbursement_Rejection_Reason_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( Disbursement_ReSubmission__c = True,  ISBLANK( TEXT( Disbursement_Rejection_Reasons__c ) ), OR(ISPICKVAL( Disbursement_Status__c  , &apos;For Completion&apos;), ISPICKVAL( Status , &apos;For Completion&apos;)),RecordType.Name != &apos;SPR Inquiry&apos;    )</errorConditionFormula>
+    <errorMessage>Please specify the &apos;Disbursement Rejection Reason&apos; as this Claim has been marked as Disbursement Resubmission due to Rejection.</errorMessage>
+</ValidationRule>

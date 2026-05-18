@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Kullanım Kurulumu seçilirse Kullanım Sonuçları veri kümesini oluşturur. Kullanım Hesaplaması seçilirse, Kapasite ve Kullanım veri kümesinde veri oluşturur. Her İki Hesaplama Türü (geçiş amaçları için) seçilirse Kullanım Sonuçları, Kullanım Özeti/Ayrıntısı ve Kullanım veri kümelerini oluşturur. Bu veri kümelerinden oluşturulabilecek panolar ve uygulamalar hakkında bilgi için İş Analitiği Yardımı’na bakın.</help>
+    <label><!-- Utilization Calculation Type --></label>
+    <name>fferpcore__Utilization_Calculation_Type__c</name>
+    <picklistValues>
+        <masterLabel>Both Calculation Types (for migration purposes)</masterLabel>
+        <translation>Her İki Hesaplama Türü (geçiş amaçları için)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Calculation</masterLabel>
+        <translation>Kullanım Hesaplaması</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Setup</masterLabel>
+        <translation>Kullanım Kurulumu</translation>
+    </picklistValues>
+</CustomFieldTranslation>

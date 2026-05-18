@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSO_Contract_Type__c</fullName>
+    <label>PSO Contract Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>DSG</fullName>
+                <default>false</default>
+                <label>DSG</label>
+            </value>
+            <value>
+                <fullName>S&amp;P</fullName>
+                <default>false</default>
+                <label>S&amp;P</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

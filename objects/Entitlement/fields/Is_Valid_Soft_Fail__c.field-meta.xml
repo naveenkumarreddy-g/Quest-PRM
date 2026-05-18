@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Valid_Soft_Fail__c</fullName>
+    <description>Check for Valid Soft Fail
+Acquisition: Soft Failed End Date is in the future
+Channel: Today is within the grace period</description>
+    <formula>IF(
+ OR(
+   (ISPICKVAL(Support_Product__r.Entitlement_Soft_Fail_Exception_Type__c, &apos;Acquisition&apos;) &amp;&amp; Support_Product__r.Acquisition_Soft_Fail_End_Date__c &gt;= TODAY()),
+   (ISPICKVAL(Order__r.Quote_Source__c, &apos;Channel&apos;) &amp;&amp; ISPICKVAL(Support_Product__r.Entitlement_Soft_Fail_Exception_Type__c, &apos;Channel&apos;) &amp;&amp; EndDate &gt;= (TODAY()-  Support_Product__r.Channel_Soft_Fail_Grace_Period__c ))
+ )
+,TRUE
+,FALSE
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Valid Soft Fail</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

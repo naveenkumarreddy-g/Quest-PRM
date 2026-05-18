@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_EDQ_Case</fullName>
+    <availability>online</availability>
+    <description>Used to create a case on an account.</description>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Create EDQ Case</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/500/e?
+retURL=%2F{!Account.Id}
+&amp;RecordType=0121O000001RZoK
+&amp;ent=Case
+&amp;Subject=EDQ+Request
+&amp;cas4_lkid={!Account.Id}
+&amp;cas4={!Account.Name}
+&amp;cas14=EDQ+Request
+&amp;cas21=1
+&amp;cas11=SFDC</url>
+</WebLink>

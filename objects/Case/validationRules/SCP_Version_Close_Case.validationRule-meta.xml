@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Version_Close_Case</fullName>
+    <active>true</active>
+    <description>Version must be filled out in order to move case to Resolution Proposed or Closed with Record Type of Technical Support</description>
+    <errorConditionFormula>AND(
+NOT(ISCHANGED(SCP_Entitlement_Last_Checked__c)),
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+RecordType.DeveloperName = &quot;SCP_Technical_Support&quot;,
+ISBLANK(Support_Product_Version__c),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Duplicate Case&quot;)),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Testing&quot;)),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Spam&quot;)),
+
+OR(
+ISPICKVAL(Status, &quot;Closed&quot;),
+ISPICKVAL(Status, &quot;Resolution Proposed&quot;)
+),
+
+ISPICKVAL(SCP_Hard_Fail_Type__c, &quot;&quot;),
+
+OR(NOT(ISPICKVAL(SCP_Root_Cause__c,&quot;Customer Closed&quot;)),
+
+NOT(ISPICKVAL(SCP_Root_Cause__c,&quot;Hard Fail&quot;)))
+
+)</errorConditionFormula>
+    <errorDisplayField>Support_Product_Version__c</errorDisplayField>
+    <errorMessage>Version must be filled out in order to move case to Resolution Proposed or Closed</errorMessage>
+</ValidationRule>

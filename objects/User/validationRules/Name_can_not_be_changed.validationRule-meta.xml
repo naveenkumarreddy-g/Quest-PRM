@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Name_can_not_be_changed</fullName>
+    <active>true</active>
+    <description>If Profile is NOT &apos;Quest Integration Only&apos; OR &apos;Quest Sales Ops Admin&apos; OR &apos;System Administrator&apos; then first name and last name can not be changed</description>
+    <errorConditionFormula>( ISCHANGED(FirstName) || ISCHANGED(LastName) )
+&amp;&amp;
+( $Profile.Name &lt;&gt; &apos;Quest Sales Ops Admin&apos; )
+&amp;&amp;
+( $Profile.Name &lt;&gt; &apos;Quest Integration Only&apos; )
+&amp;&amp;
+( $Profile.Name &lt;&gt; &apos;System Administrator&apos; )</errorConditionFormula>
+    <errorMessage>First Name and Last Name cannot be changed</errorMessage>
+</ValidationRule>

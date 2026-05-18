@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <label>Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Competitive - Response/Analysis</fullName>
+                <default>false</default>
+                <label>Competitive - Response/Analysis</label>
+            </value>
+            <value>
+                <fullName>Analysts - Vendor/Technology</fullName>
+                <default>false</default>
+                <label>Analysts - Vendor/Technology</label>
+            </value>
+            <value>
+                <fullName>Solutions - White Papers/Webinars</fullName>
+                <default>false</default>
+                <label>Solutions - White Papers/Webinars</label>
+            </value>
+            <value>
+                <fullName>Technical - Under the Hood/Deep Dive</fullName>
+                <default>false</default>
+                <label>Technical - Under the Hood/Deep Dive</label>
+            </value>
+            <value>
+                <fullName>Technology Alliance - Integrate/Comp</fullName>
+                <default>false</default>
+                <label>Technology Alliance - Integrate/Comp</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

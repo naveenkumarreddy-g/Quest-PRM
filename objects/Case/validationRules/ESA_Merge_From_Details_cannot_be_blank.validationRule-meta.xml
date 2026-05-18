@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ESA_Merge_From_Details_cannot_be_blank</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND 
+( 
+RecordType.Id = &apos;01214000001Ft54&apos;, 
+ISPICKVAL( Status, &quot;Submit&quot;), 
+ISPICKVAL( Reason,&quot;ESA Merge&quot;),
+OR 
+( 
+AND 
+(	
+ISBLANK( ESA_Merge_From_Contact_Email__c ),	
+ISBLANK( Contact_Merge_From_Alternative_Email__c ),
+ISBLANK( Contact_Merge_From_Alternative_Username__c ), 
+ISBLANK( ESA_Merge_From_Contact_Username__c ) 
+) 
+) 
+)</errorConditionFormula>
+    <errorMessage>Please ensure either an email address or username is provided</errorMessage>
+</ValidationRule>

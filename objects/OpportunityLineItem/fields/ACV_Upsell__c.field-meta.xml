@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACV_Upsell__c</fullName>
+    <description>Expansion of existing Product Family. Active Contract ARR from the same Product Family. Pulled from Quote Line.</description>
+    <formula>SBQQ__QuoteLine__r.ACV_Upsell__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Expansion of existing Product Family. Active Contract ARR from the same Product Family. Pulled from Quote Line.</inlineHelpText>
+    <label>ACV - Upsell</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

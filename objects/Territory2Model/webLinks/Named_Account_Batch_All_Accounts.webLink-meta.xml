@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Named_Account_Batch_All_Accounts</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Named Account Batch - All Accounts</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/apex.js&quot;)}
+
+var str = &quot;SELECT COUNT() FROM objectTerritory2Association WHERE AssociationCause = &apos;Territory2Manual&apos; and territory2.territory2Model.state = &apos;Active&apos;&quot;;
+var results = sforce.connection.query(str);
+var count= results.get(&quot;size&quot;);
+
+
+
+if (confirm(&apos;Found approximately &apos; + count + &apos; records when processing all accounts for the active model, are you sure you want to continue?&apos;) == true) {
+sforce.apex.execute(&quot;NamedAccountAssignmentbatch&quot;,&quot;createBatch_forAllAccounts&quot;,
+{&quot;batchSize&quot;:100});
+
+alert(&apos;Batch process initiated, you can monitor from the Apex Jobs list. You will also receive an email when it is finished.&apos;);
+}
+else {
+alert(&apos;Batch process cancelled.&apos;);
+}</url>
+</WebLink>

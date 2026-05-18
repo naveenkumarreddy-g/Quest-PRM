@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Supplier_Forms_EMEA</fullName>
+    <booleanFilter>(1 OR 3) AND 2</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>Order_Value__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.NAME</columns>
+    <columns>CASES.EMAIL</columns>
+    <columns>To_Address__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>SubType__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Original_To_Address__c</field>
+        <operation>contains</operation>
+        <value>SupplierformsEMEA</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.OE_Order</value>
+    </filters>
+    <filters>
+        <field>Original_CC_Address__c</field>
+        <operation>contains</operation>
+        <value>SupplierformsEMEA</value>
+    </filters>
+    <label>Supplier Forms EMEA</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>EMEA_Sales_Support</group>
+    </sharedTo>
+</ListView>

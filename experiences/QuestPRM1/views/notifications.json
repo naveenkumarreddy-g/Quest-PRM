@@ -1,0 +1,38 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "552b4509-2126-4564-8fe4-cf78c3f8f6dc",
+  "label" : "Notifications",
+  "regions" : [ {
+    "id" : "f7a2f955-db0d-4010-8db5-96d195dcfef1",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "9744aff9-9429-42e4-a96d-1ee2ab006971",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "6a7c77c4-0d4f-4a9b-838a-a03a5076be98",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Notifications"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "5ca69fe0-1da1-4b9e-98ac-3f31af32bd80",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a251a86b-bdfc-4a18-8572-a56e647a580e",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-notifications"
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>License_Age__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (ISNULL(License_Activated_Date__c),0, IF( License_Expiry_Date__c &lt; TODAY(), License_Expiry_Date__c - License_Activated_Date__c, TODAY() - License_Activated_Date__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>License Age Activation</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

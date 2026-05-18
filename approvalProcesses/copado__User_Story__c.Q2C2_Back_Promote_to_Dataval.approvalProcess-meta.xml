@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <submitter>Copado_Release_Manager</submitter>
+        <type>group</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+        <field>copado__User_Story_Title__c</field>
+        <field>copado__Environment__c</field>
+        <field>copado__Project__c</field>
+        <field>Link_To_Jira__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>67194@quest.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>Step 1</label>
+        <name>Step_1</name>
+    </approvalStep>
+    <emailTemplate>Copado_Release_Email_Templates/Copado_Back_Promote_to_Dataval_Sandbox_Approvers</emailTemplate>
+    <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>NOT(ISBLANK( copado__Project__c )) &amp;&amp;
+copado__Project__r.Name = &apos;Quote-to-Cash Phase 2&apos; &amp;&amp;
+(copado__Environment__r.Name = &apos;QA&apos; || copado__Environment__r.Name = &apos;UAT&apos; ) &amp;&amp;
+NOT( copado__Exclude_From_CBM__c ) &amp;&amp;
+NOT(Dataval_Back_Promoted__c)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Copado_Dataval_Back_Promoted_True</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Copado_Submitted_For_Approval_False</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Copado_Submitted_For_Approval_False</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>Copado_Submitted_for_Approval</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Q2C2 - Back Promote to Dataval</label>
+    <processOrder>2</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

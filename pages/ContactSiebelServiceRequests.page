@@ -1,0 +1,13 @@
+<apex:page standardcontroller="Contact" tabstyle="Contact" extensions="SiebelServiceRequestController">
+ <script>
+ function goBack(){
+  window.location.href='/{!$CurrentPage.parameters.id}';
+}
+</script>
+<apex:form >
+<br/><br/>
+ <apex:commandButton onclick="goBack();return false" value="<< Back"/>
+</apex:form> 
+<br/><br/>
+<apex:include pageName="SiebelServiceRequests"/>
+</apex:page>

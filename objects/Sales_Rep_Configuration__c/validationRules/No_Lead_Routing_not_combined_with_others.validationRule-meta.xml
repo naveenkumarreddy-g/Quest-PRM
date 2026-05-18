@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Lead_Routing_not_combined_with_others</fullName>
+    <active>true</active>
+    <errorConditionFormula>PICKLISTCOUNT( MQL_Type__c ) &gt; 1  &amp;&amp; 
+INCLUDES( MQL_Type__c, &quot;No Lead Routing&quot;)</errorConditionFormula>
+    <errorDisplayField>MQL_Type__c</errorDisplayField>
+    <errorMessage>The &quot;No Lead Routing&quot; option cannot be used in combination with other values.</errorMessage>
+</ValidationRule>

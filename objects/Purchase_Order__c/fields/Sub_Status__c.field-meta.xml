@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Status__c</fullName>
+    <label>Sub Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Error - 5- Waiting Auto order</fullName>
+                <default>false</default>
+                <label>Error - 5- Waiting Auto order</label>
+            </value>
+            <value>
+                <fullName>Error - Accounts Not Approved</fullName>
+                <default>false</default>
+                <label>Error - Accounts Not Approved</label>
+            </value>
+            <value>
+                <fullName>Error - Add PO Item</fullName>
+                <default>false</default>
+                <label>Error - Add PO Item</label>
+            </value>
+            <value>
+                <fullName>Error - Auto order</fullName>
+                <default>false</default>
+                <label>Error - Auto order</label>
+            </value>
+            <value>
+                <fullName>Error - Non Quotable SKUs</fullName>
+                <default>false</default>
+                <label>Error - Non Quotable SKUs</label>
+            </value>
+            <value>
+                <fullName>Error - Submit to Oracle</fullName>
+                <default>false</default>
+                <label>Error - Submit to Oracle</label>
+            </value>
+            <value>
+                <fullName>In Progress</fullName>
+                <default>false</default>
+                <label>In Progress</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

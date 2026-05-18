@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>AUTO_RENEWAL_CRITERIA_DEFAULT</label>
+    <protected>false</protected>
+    <values>
+        <field>Module_Name__c</field>
+        <value xsi:type="xsd:string">AUTO RENEWAL</value>
+    </values>
+    <values>
+        <field>Value__c</field>
+        <value xsi:type="xsd:string">SBQQ__Primary__c=true AND
+SBQQ__Ordered__c = false AND
+SBQQ__Type__c = &apos;Renewal&apos; AND
+SBQQ__Opportunity2__r.SBQQ__RenewedContract__r.Non_Automatic_Renewal__c = true</value>
+    </values>
+</CustomMetadata>

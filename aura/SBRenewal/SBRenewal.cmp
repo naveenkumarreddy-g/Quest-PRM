@@ -1,0 +1,15 @@
+<aura:component controller="SBRenewalController" implements="flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName,force:lightningQuickAction" access="global">
+	
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="quoteId" type="String" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <!-- boolean attribute to show/hide the spinner -->
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+
+    <aura:if isTrue="{!v.showSpinner}">
+        <lightning:spinner variant="brand" size="large" aura:id="Accspinner" style="position: initial !important;"/>
+    </aura:if>
+    
+</aura:component>

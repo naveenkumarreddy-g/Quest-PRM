@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Company_Type__c</fullName>
+    <label>Company Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Large Account Reseller</fullName>
+                <default>false</default>
+                <label>Large Account Reseller</label>
+            </value>
+            <value>
+                <fullName>Distributor</fullName>
+                <default>false</default>
+                <label>Distributor</label>
+            </value>
+            <value>
+                <fullName>Global System Integrator</fullName>
+                <default>false</default>
+                <label>Global System Integrator</label>
+            </value>
+            <value>
+                <fullName>Industry Alliance Partner</fullName>
+                <default>false</default>
+                <label>Industry Alliance Partner</label>
+            </value>
+            <value>
+                <fullName>Government Systems Integrator</fullName>
+                <default>false</default>
+                <label>Government Systems Integrator</label>
+            </value>
+            <value>
+                <fullName>Managed Service Provider</fullName>
+                <default>false</default>
+                <label>Managed Service Provider</label>
+            </value>
+            <value>
+                <fullName>National Regional VAR or SI</fullName>
+                <default>false</default>
+                <label>National Regional VAR or SI</label>
+            </value>
+            <value>
+                <fullName>Original Equipment Manufacturer</fullName>
+                <default>false</default>
+                <label>Original Equipment Manufacturer</label>
+            </value>
+            <value>
+                <fullName>Services-only Partner</fullName>
+                <default>false</default>
+                <label>Services-only Partner</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>3</visibleLines>
+</CustomField>

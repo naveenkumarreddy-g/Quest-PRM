@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Build_Type__c</fullName>
+    <label>Build Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Configuration</fullName>
+                <default>true</default>
+                <label>Configuration</label>
+            </value>
+            <value>
+                <fullName>Customization</fullName>
+                <default>false</default>
+                <label>Customization</label>
+            </value>
+            <value>
+                <fullName>GAP - Outside</fullName>
+                <default>false</default>
+                <label>GAP - Outside</label>
+            </value>
+            <value>
+                <fullName>GAP - Deferred</fullName>
+                <default>false</default>
+                <label>GAP - Deferred</label>
+            </value>
+            <value>
+                <fullName>Tech - Capability</fullName>
+                <default>false</default>
+                <label>Tech - Capability</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

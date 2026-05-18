@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>This will set the output variable that the parent flow needs returned. It will either be &apos;true&apos; if the &apos;Turn on Feature&apos; custom metadata field is checked or &apos;false&apos; if the &apos;Turn on Feature&apos; custom metadata field is unchecked.</description>
+        <name>Set_Output_variable_to_true_or_false</name>
+        <label>Set Output variable to true or false</label>
+        <locationX>176</locationX>
+        <locationY>278</locationY>
+        <assignmentItems>
+            <assignToReference>StatusofFeatureFlag</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Custom_Metadata_Record_To_Check.SCP_Turn_on_Feature__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>This sub-flow can be called from any flow that needs to check if a Feature Flag that has been introduced for a specific Feature is turned on or off. You just need to pass in a variable that includes the specific &apos;SCP Feature Flag Name&apos; of the record</description>
+    <environments>Default</environments>
+    <interviewLabel>SCP - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCP - Feature Flag Check</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>This will use the passed in variable from parent flow to get the specific Custom Metadata record</description>
+        <name>Custom_Metadata_Record_To_Check</name>
+        <label>Custom Metadata Record To Check</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Output_variable_to_true_or_false</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Custom_Metadata_Record_API_Name</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SCP_Feature_Flag__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Custom_Metadata_Record_To_Check</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>This will allow for a parent flow to send through the API name of the specific Custom Metadata Record to check to see if the Feature should be enabled in the parent flow.</description>
+        <name>Custom_Metadata_Record_API_Name</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>This variable will return either true or false, whether the &apos;Turn on Feature&apos; custom metadata record field is checked or unchecked.</description>
+        <name>StatusofFeatureFlag</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

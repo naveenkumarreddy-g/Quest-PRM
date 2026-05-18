@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Number_Of_Quotes__c</fullName>
+    <description>Calculate the number of child quotes associated to this opportunity.  This field is referenced by Cast Iron in integration procedures.  it needs to be on the record so that Cast Iron can operate against the value.  it does not - and is not intended - to be on the page layout.</description>
+    <label>Number Of Quotes</label>
+    <summaryForeignKey>Quote__c.Opportunity__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

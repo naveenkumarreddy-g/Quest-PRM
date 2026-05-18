@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_US_Federal__c</fullName>
+    <description>Service Could Project:  Indicates if the case is associated to a US Federal account.  Field is mastered on the account but also can come from the portal.  This field is true if either source indicates a US Federal account.  NOTE:  account type being fed/central gov includes other country&apos;s governments and only including those in the United States excludes US embassies and military bases in other countries.  Account Segment seems to be the more accurate.</description>
+    <formula>Account.US_Federal__c || SCP_US_Federal_From_Portal__c</formula>
+    <inlineHelpText>If the account is marked as a US Federal account, or the customer marked the US Federal checkbox on the portal page.</inlineHelpText>
+    <label>US Federal</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

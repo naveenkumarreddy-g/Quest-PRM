@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Company_Size__c</fullName>
+    <description>Q2C2-507 - renewal oppty &amp; quote assignment, need to map company size pickilst values from the response assignment logic to the account for oppty &amp; quote assignment</description>
+    <externalId>false</externalId>
+    <formula>if (Number_of_Employees__c &gt; 0,
+if (Number_of_Employees__c &lt;= 1000, &quot;1-1,000&quot;,
+if (Number_of_Employees__c &lt;= 2000, &quot;1,001-2,000&quot;,
+if (Number_of_Employees__c &lt;= 5000, &quot;2,001-5,000&quot;,
+if (Number_of_Employees__c &lt;= 15000, &quot;5,001-15,000&quot;,
+&quot;15,001 and more&quot;)))),
+&quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Company Size</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

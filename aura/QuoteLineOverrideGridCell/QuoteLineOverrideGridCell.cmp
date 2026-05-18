@@ -1,0 +1,37 @@
+<aura:component>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="row" type="Object[]" access="global" />
+    <aura:attribute name="column" type="Object" access="global" />
+    <aura:attribute name="key" type="String" access="global" />    
+    <aura:attribute name="previousValue" type="String" access="global" />    
+    <aura:attribute name="value" type="String" access="global" />    
+    <aura:attribute name="changeType" type="String" access="global" />    
+    <aura:attribute name="indent" type="String" access="global" />
+
+    <aura:attribute name="showEdit" type="Boolean" default="false" access="global" />
+
+
+    <aura:method name="getData" action="{!c.getData}" />
+    <aura:method name="getRecordId" action="{!c.getRecordId}" />
+    <aura:method name="getValue" action="{!c.getValue}" />
+    <aura:method name="commitValue" action="{!c.commitValue}" />
+    <aura:method name="clearOverride" action="{!c.clearOverride}" />
+    
+
+    <span>
+        <aura:if isTrue="{!v.column.type == 'productLabel'}">
+            <div class="{!'indent' + v.indent}">{!v.value}</div>
+        </aura:if>
+
+        <aura:if isTrue="{!v.column.type == 'text'}">
+            <div class="slds-truncate" title="">{!v.value}</div>
+        </aura:if>
+
+        <aura:if isTrue="{!v.showEdit == true}">
+            <div class="editable">
+                <lightning:input type="text" value="{!v.value}" variant="label-hidden"/>
+            </div>
+        </aura:if>
+
+    </span>
+</aura:component>

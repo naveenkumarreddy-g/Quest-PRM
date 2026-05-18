@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Team Membership</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Team Memberships</value>
+    </caseValues>
+    <layouts>
+        <layout>Team Membership Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- This person has already been added to the team --></errorMessage>
+        <name>Duplicate_Member</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This Agent already belongs to a team. Only Team Leads and Support Managers and Support VIPs can belong to more than one team --></errorMessage>
+        <name>Only_1_Team_for_Agents</name>
+    </validationRules>
+</CustomObjectTranslation>

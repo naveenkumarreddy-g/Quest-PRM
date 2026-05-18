@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_At_Risk_Details_Description_null</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND((At_Risk__c), ISBLANK(At_Risk_Details_Description__c))</errorConditionFormula>
+    <errorDisplayField>At_Risk_Details_Description__c</errorDisplayField>
+    <errorMessage>The At-Risk Details/Description field is required if the Account is flagged as an At-Risk Account</errorMessage>
+</ValidationRule>

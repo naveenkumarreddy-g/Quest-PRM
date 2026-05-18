@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>CC-Warenkorb</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>CC-Warenkörbe</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>CC-Warenkorb</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>CC-Warenkörben</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>CC-Warenkorbs</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>CC-Warenkörbe</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>CC-Warenkorb</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>CC-Warenkörben</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>CC Cart Layout</layout>
+        <sections>
+            <label>Beträge</label>
+            <section>Amounts</section>
+        </sections>
+        <sections>
+            <label>Abrechnung</label>
+            <section>Billing</section>
+        </sections>
+        <sections>
+            <label>Info zum Käufer</label>
+            <section>Buyer Info</section>
+        </sections>
+        <sections>
+            <label>Kontakt</label>
+            <section>Contact</section>
+        </sections>
+        <sections>
+            <label>Benutzerdefinierte Links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Versand</label>
+            <section>Shipping</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Warenkorb – Automatische Nummer</nameFieldLabel>
+    <webLinks>
+        <label><!-- View_in_Storefront --></label>
+        <name>ccrz__View_in_Storefront</name>
+    </webLinks>
+</CustomObjectTranslation>

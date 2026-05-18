@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cell_Color__c</fullName>
+    <label>Cell Color</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Discount_Category__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>TableTitleGreen</fullName>
+                <default>false</default>
+                <label>TableTitleGreen</label>
+            </value>
+            <value>
+                <fullName>TableTitleLightGrey</fullName>
+                <default>false</default>
+                <label>TableTitleLightGrey</label>
+            </value>
+            <value>
+                <fullName>TableTitleOrange</fullName>
+                <default>false</default>
+                <label>TableTitleOrange</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Distributor Discount</controllingFieldValue>
+            <valueName>TableTitleOrange</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Base Discount</controllingFieldValue>
+            <valueName>TableTitleLightGrey</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Channel Sourced Discount</controllingFieldValue>
+            <valueName>TableTitleGreen</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

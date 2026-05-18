@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Closed_Won_wo_Submitted_Order</fullName>
+    <active>true</active>
+    <description>Cannot move Opp stage to &quot;07 - Won &amp; Submitted&quot; without Quote submitted for fulfillment. Primary Quote MUST be in status 5,6,9,10.</description>
+    <errorConditionFormula>AND( 
+    ISCHANGED(StageName), 
+    ISPICKVAL(StageName, &quot;07 - Won &amp; Submitted&quot;),
+    OR(
+       ISBLANK( SBQQ__PrimaryQuote__c ), 
+       AND(
+           NOT ISPICKVAL( SBQQ__PrimaryQuote__r.SBQQ__Status__c, &quot;5 - Pending Order Creation&quot;), 
+           NOT ISPICKVAL( SBQQ__PrimaryQuote__r.SBQQ__Status__c, &quot;6 - Created Order&quot;), 
+           NOT ISPICKVAL( SBQQ__PrimaryQuote__r.SBQQ__Status__c, &quot;9 - Under OM Review&quot;), 
+           NOT ISPICKVAL( SBQQ__PrimaryQuote__r.SBQQ__Status__c, &quot;10 - Held By OM&quot;) 
+           )
+       ),
+
+    NOT($Profile.Name == &apos;System Administrator&apos;),
+    NOT($Profile.Name == &apos;Quest Integration Only&apos;)
+)</errorConditionFormula>
+    <errorMessage>Please go to Primary Quote and click &quot;Submit for Processing&quot; before moving Opp stage to &quot;07 - Won &amp; Submitted&quot;</errorMessage>
+</ValidationRule>

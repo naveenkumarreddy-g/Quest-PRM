@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fields_cannot_be_changed_if_DR_Locked</fullName>
+    <active>true</active>
+    <description>These fields cannot be changed if DR Locked checkbox is checked:
+Close date, amount, owner</description>
+    <errorConditionFormula>IF( 
+    OR(
+        $Profile.Name == &apos;System Administrator&apos;,
+$Profile.Name == &apos;Business Sys Admin&apos;,
+        $Profile.Name == &apos;Quest Sales Ops Admin&apos;
+    )
+    ,false
+    ,IF(
+        AND(
+            DR_Locked__c = TRUE,
+            OR(
+                ISCHANGED( CloseDate ),
+                ISCHANGED( Amount ),
+                ISCHANGED( OwnerId )
+            ),
+            NOT(
+                OR(
+                    $Profile.Name == &apos;System Administrator&apos;,
+                    $Profile.Name == &apos;Quest Sales Ops Admin&apos;
+                )
+            )
+        )
+        ,true
+        ,false
+    )
+)</errorConditionFormula>
+    <errorMessage>The following values cannot be changed while DR series opportunity is locked for booking: close date, amount, owner</errorMessage>
+</ValidationRule>

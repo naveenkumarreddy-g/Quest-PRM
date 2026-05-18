@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>UEM-EMEA-Sharktank Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>Andorra,Austria,Belgium,Denmark,Faroe Islands,Finland,France,Germany,Gibraltar,Greenland,Guernsey,Holy See (Vatican City State),Iceland,Ireland,Italy,Jersey,Liechtenstein,Luxembourg,Monaco,Netherlands,Norway,Portugal,Spain,Svalbard and Jan Mayen Islands,Sweden,Switzerland,United Kingdom</value>
+    </ruleItems>
+</Territory2Rule>

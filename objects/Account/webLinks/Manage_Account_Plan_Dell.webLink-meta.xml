@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manage_Account_Plan_Dell</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Manage Account Plan (Dell)</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/26.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/26.0/apex.js&quot;)} 
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;; 
+
+
+if(&apos;{!Account.Focus_Account__c}&apos;!=true){ 
+alert(&quot;Only Focus Accounts can be accessed from the DSG instance for account planning.&quot;+&quot;\n\n&quot;+&quot;For any non- focus accounts you should login directly to the Dell main instance to participate in Account Planning.&quot;); 
+} 
+else{ 
+newwindow=window.open(&quot;https://dell.my.salesforce.com/&quot;+&apos;{!Account.Dell_SFDC_Acct_ID__c}&apos;,&quot;_blank&quot;, &quot; scrollbars=yes, resizable=yes,width=1200, height=800&quot;); 
+newwindow.focus(); 
+}</url>
+</WebLink>

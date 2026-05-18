@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reassigned_EMEA_APAC</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>LEAD.CITY</columns>
+    <columns>LEAD.ZIP</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>Created_Date_Locale__c</columns>
+    <columns>LEAD.INDUSTRY</columns>
+    <columns>Run_Territory_Assignment__c</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Reject</value>
+    </filters>
+    <filters>
+        <field>LEAD.COUNTRY</field>
+        <operation>notEqual</operation>
+        <value>United States,Argentina</value>
+    </filters>
+    <filters>
+        <field>LEAD.COUNTRY</field>
+        <operation>notEqual</operation>
+        <value>Canada,Chile,Peru,Colombia</value>
+    </filters>
+    <filters>
+        <field>LEAD.COUNTRY</field>
+        <operation>notEqual</operation>
+        <value>Mexico,Bolivia</value>
+    </filters>
+    <filters>
+        <field>LEAD.COUNTRY</field>
+        <operation>notEqual</operation>
+        <value>Brazil</value>
+    </filters>
+    <label>Reassigned EMEA APAC</label>
+    <language>en_US</language>
+    <queue>ReassignLeads</queue>
+    <sharedTo>
+        <group>CRMSalesOps</group>
+    </sharedTo>
+</ListView>

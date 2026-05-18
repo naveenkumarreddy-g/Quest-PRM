@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disbursement_status_cannot_be_closed</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Disbursement_Status__c,&quot;Closed&quot;),
+NOT(ISPICKVAL(PRIORVALUE( Disbursement_Status__c) , &quot;For Completion&quot;)),
+Not( Contains($Profile.Name,&apos;System Administrator&apos;)) 
+)</errorConditionFormula>
+    <errorDisplayField>Disbursement_Status__c</errorDisplayField>
+    <errorMessage>You cannot close the case before the status is &apos;For Completion&apos;</errorMessage>
+</ValidationRule>

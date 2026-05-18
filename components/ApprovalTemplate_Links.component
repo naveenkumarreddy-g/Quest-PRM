@@ -1,0 +1,29 @@
+<!-- component is used in advanced approvals email templates -->
+<apex:component controller="ApprovalTemplate_GetLinks" access="global">
+    <style>
+        .heading{
+        font-family: Calibri, Candara, Segoe, "Segoe UI", Optima, Arial, sans-serif;
+        background: LightGrey;
+        white-space:nowrap;
+        }
+    </style>
+    
+    <apex:attribute name="approvalId" description="Approval Id" type="id" assignTo="{!appId}"/>
+    <apex:attribute name="theSubject" description="Subject" type="string" assignTo="{!subject}" />
+    <apex:attribute name="approvalText" description="Approval Email Text" type="string" assignTo="{!approvedBody}" />
+    <apex:attribute name="rejectedText" description="Rejected Email Text" type="string" assignTo="{!rejectedBody}" />
+
+    <apex:outputlink value="{!LEFT($Api.Partner_Server_URL_270,FIND('.com',$Api.Partner_Server_URL_270)+4)+appId}">Click here</apex:outputlink> to view Approval Request.
+    <br /><br />
+    
+    <apex:outputlink value="{!LEFT($Api.Partner_Server_URL_270,FIND('.com',$Api.Partner_Server_URL_270)+4)}apex/sbaa__Approve?id={!appId}">Approve via Salesforce</apex:outputlink>
+    &nbsp;or&nbsp;
+    <a href="mailto:{!replyTo}?Subject={!subject}&body={!approvedBody}" target="_top">Approve via email</a>
+    <br /><br />
+    
+    <apex:outputlink value="{!LEFT($Api.Partner_Server_URL_270,FIND('.com',$Api.Partner_Server_URL_270)+4)}apex/sbaa__Reject?id={!appId}">Reject via Salesforce</apex:outputlink>
+    &nbsp;or&nbsp;
+    <a href="mailto:{!replyTo}?Subject={!subject}&body={!rejectedBody}" target="_top">Reject via email</a>
+    <br /><br />
+    
+</apex:component>

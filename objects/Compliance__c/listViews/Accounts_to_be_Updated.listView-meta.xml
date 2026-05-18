@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Accounts_to_be_Updated</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Migration_Account__c</columns>
+    <columns>Migration_Country__c</columns>
+    <columns>Migration_Geo__c</columns>
+    <columns>Migration_Sub_Geo__c</columns>
+    <columns>Opportunity__c</columns>
+    <columns>Project_Phase__c</columns>
+    <columns>Compliance_Manager__c</columns>
+    <columns>Assigned_Auditor__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Account__c</field>
+        <operation>equals</operation>
+        <value>TEST ACCOUNT FOR COMPLIANCE MIGRATION ACCOUNT</value>
+    </filters>
+    <label>Accounts to be Updated All</label>
+    <language>en_US</language>
+</ListView>

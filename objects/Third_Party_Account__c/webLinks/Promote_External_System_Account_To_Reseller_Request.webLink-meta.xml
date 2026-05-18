@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Promote_External_System_Account_To_Reseller_Request</fullName>
+    <availability>online</availability>
+    <description>Promote External System Account To Reseller Request</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Promote External System Account To Reseller Request</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/apex.js&quot;)}
+
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;;
+var result = sforce.connection.query(&quot;select id,name,Partner_Level__c,Partner_Type__c from account where Siebel_Row_Id__c =&apos;{!Third_Party_Account__c.siebel_account_row_id__c}&apos;&quot;);
+var records = result.getArray(&quot;records&quot;); 
+if(records.length==0){
+alert(&quot;Cannot process this request.\n\nThis External System Account is not related to any DSG Account&quot;);
+}else{
+var type=&apos;{!Third_Party_Account__c.Promote_To_Reseller_flag__c}&apos;;
+if(type==1){
+alert(&apos;Request is already submitted&apos;);
+}else{
+window.top.location.href=&quot;/apex/Promote_To_Resseller?srid=&quot;+&quot;{!Third_Party_Account__c.siebel_account_row_id__c}&quot;+&apos;&amp;id=&apos;+&quot;{!Third_Party_Account__c.Id}&quot;;
+}
+
+}</url>
+</WebLink>

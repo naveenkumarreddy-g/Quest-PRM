@@ -1,0 +1,39 @@
+<apex:page id="SBQuoteLineELASubsumePage" controller="SBQuoteLineELASubsumeController" applyBodyTag="False" applyHtmlTag="False" showHeader="false"  docType="html-5.0" title="ELA Subsume">
+    <head><title>ELA Subsume</title></head>
+    <style>
+        html, body{
+        	height: 100%;
+        	width: 100%
+        }
+        #elaSubsumeMainWrapper{
+        	height: 100%
+        }
+    </style>    
+    <apex:includeLightning />
+    <div style="height: 100%;">
+        <div id="elaSubsumeMainWrapper"/> 
+        <apex:pageMessages escape="false" />
+        <script>
+        var userContext = "{!$User.UITheme}";
+            $Lightning.use("c:SBQuoteLineELASubsumeApp", function() {
+                $Lightning.createComponent(
+                    "c:SBQuoteLineELASubsume",
+                    {
+                        productId:"{!$CurrentPage.parameters.productId}",
+                        quoteId:"{!$CurrentPage.parameters.quoteId}",
+                        quoteLineId:"{!$CurrentPage.parameters.quoteLineId}"
+                    },
+                    "elaSubsumeMainWrapper",
+                    function(cmp) {
+                        $A.eventService.addHandler({
+                            event: 'force:closeQuickAction',
+                            handler: function(event) {
+                               window.history.back();
+                            }
+                        });
+                	}
+                );
+            });
+        </script>
+    </div>
+</apex:page>

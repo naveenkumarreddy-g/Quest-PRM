@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSO_Partner_Model__c</fullName>
+    <label>PSO Partner Model</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Quest Prime - Do</fullName>
+                <default>false</default>
+                <label>Quest Prime - Do</label>
+            </value>
+            <value>
+                <fullName>Quest Prime - Fix</fullName>
+                <default>false</default>
+                <label>Quest Prime - Fix</label>
+            </value>
+            <value>
+                <fullName>Quest Prime - Teach</fullName>
+                <default>false</default>
+                <label>Quest Prime - Teach</label>
+            </value>
+            <value>
+                <fullName>Quest Sub - Do</fullName>
+                <default>false</default>
+                <label>Quest Sub - Do</label>
+            </value>
+            <value>
+                <fullName>Quest Sub - Fix</fullName>
+                <default>false</default>
+                <label>Quest Sub - Fix</label>
+            </value>
+            <value>
+                <fullName>Quest Sub - Teach</fullName>
+                <default>false</default>
+                <label>Quest Sub - Teach</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

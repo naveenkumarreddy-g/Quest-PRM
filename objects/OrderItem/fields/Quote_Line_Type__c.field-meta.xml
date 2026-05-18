@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quote_Line_Type__c</fullName>
+    <label>Quote Line Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1st Yr Maintenance</fullName>
+                <default>false</default>
+                <label>1st Yr Maintenance</label>
+            </value>
+            <value>
+                <fullName>Back Maintenance</fullName>
+                <default>false</default>
+                <label>Back Maintenance</label>
+            </value>
+            <value>
+                <fullName>Co-Term Back Maint.</fullName>
+                <default>false</default>
+                <label>Co-Term Back Maint.</label>
+            </value>
+            <value>
+                <fullName>Co-Term Forward Maint.</fullName>
+                <default>false</default>
+                <label>Co-Term Forward Maint.</label>
+            </value>
+            <value>
+                <fullName>Co-Term Renewal Maint.</fullName>
+                <default>false</default>
+                <label>Co-Term Renewal Maint.</label>
+            </value>
+            <value>
+                <fullName>Forward Maintenance</fullName>
+                <default>false</default>
+                <label>Forward Maintenance</label>
+            </value>
+            <value>
+                <fullName>Hardware</fullName>
+                <default>false</default>
+                <label>Hardware</label>
+            </value>
+            <value>
+                <fullName>Hardware Refresh</fullName>
+                <default>false</default>
+                <label>Hardware Refresh</label>
+            </value>
+            <value>
+                <fullName>Maintenance</fullName>
+                <default>false</default>
+                <label>Maintenance</label>
+            </value>
+            <value>
+                <fullName>Perpetual License</fullName>
+                <default>false</default>
+                <label>Perpetual License</label>
+            </value>
+            <value>
+                <fullName>Perpetual License/Fwd Maint.</fullName>
+                <default>false</default>
+                <label>Perpetual License/Fwd Maint.</label>
+            </value>
+            <value>
+                <fullName>Perpetual License/Maint.</fullName>
+                <default>false</default>
+                <label>Perpetual License/Maint.</label>
+            </value>
+            <value>
+                <fullName>Professional Services</fullName>
+                <default>false</default>
+                <label>Professional Services</label>
+            </value>
+            <value>
+                <fullName>Reinstatement</fullName>
+                <default>false</default>
+                <label>Reinstatement</label>
+            </value>
+            <value>
+                <fullName>Renewal Maintenance</fullName>
+                <default>false</default>
+                <label>Renewal Maintenance</label>
+            </value>
+            <value>
+                <fullName>Seed</fullName>
+                <default>false</default>
+                <label>Seed</label>
+            </value>
+            <value>
+                <fullName>Swap License/Maint.</fullName>
+                <default>false</default>
+                <label>Swap License/Maint.</label>
+            </value>
+            <value>
+                <fullName>Term License</fullName>
+                <default>false</default>
+                <label>Term License</label>
+            </value>
+            <value>
+                <fullName>Term License/Maint.</fullName>
+                <default>false</default>
+                <label>Term License/Maint.</label>
+            </value>
+            <value>
+                <fullName>Term Maintenance</fullName>
+                <default>false</default>
+                <label>Term Maintenance</label>
+            </value>
+            <value>
+                <fullName>Training</fullName>
+                <default>false</default>
+                <label>Training</label>
+            </value>
+            <value>
+                <fullName>Upgrade License/Maint.</fullName>
+                <default>false</default>
+                <label>Upgrade License/Maint.</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>SAAS Software</fullName>
+                <default>false</default>
+                <label>SAAS Software</label>
+            </value>
+            <value>
+                <fullName>OnPremise Subscription</fullName>
+                <default>false</default>
+                <label>OnPremise Subscription</label>
+            </value>
+            <value>
+                <fullName>License Only</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>License Only</label>
+            </value>
+            <value>
+                <fullName>Maintenance Only</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Maintenance Only</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

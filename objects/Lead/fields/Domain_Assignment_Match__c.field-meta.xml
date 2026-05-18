@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Domain_Assignment_Match__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The account used as the named domain match</description>
+    <label>Domain Assignment Match</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Leads (Domain Assignment Match)</relationshipLabel>
+    <relationshipName>DomainMatchedLeads</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bill_To_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Q2CP2 - bill to account on the oppty, cannot be a partner account</description>
+    <label>Bill To Account</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>You cannot select a Partner account for this field.</errorMessage>
+        <filterItems>
+            <field>Account.Record_Type_Name__c</field>
+            <operation>equals</operation>
+            <value>Default Account Record Type</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Opportunities (Bill To Account)</relationshipLabel>
+    <relationshipName>Opportunities_BillTo</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

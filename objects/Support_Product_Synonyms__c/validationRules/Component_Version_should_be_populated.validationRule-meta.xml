@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Component_Version_should_be_populated</fullName>
+    <active>false</active>
+    <description>Component Version Should be populated if version Type is Component</description>
+    <errorConditionFormula>Component_Version__c == NULL &amp;&amp;  
+TEXT(Type__c) == &apos;Component&apos;</errorConditionFormula>
+    <errorDisplayField>Component_Version__c</errorDisplayField>
+    <errorMessage>Component Version Should be populated if version Type is Component</errorMessage>
+</ValidationRule>

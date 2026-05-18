@@ -1,0 +1,117 @@
+<aura:component implements="lightning:isUrlAddressable,force:appHostable,force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" 
+                description="ELA Subsume"
+                controller="SBQuoteLineELASubsumeController">
+    <aura:attribute name="isLoading" type="Boolean" default="true"/>
+    <aura:attribute name="assetsLoading" type="Boolean" default="false"/>
+    
+    <aura:attribute name="productId" type="String"/>
+    <aura:attribute name="quoteId" type="String"/>
+    <aura:attribute name="quoteLineId" type="String"/>
+    
+    <aura:attribute name="accountId" type="String"/>
+    <aura:attribute name="productFamily" type="String"/>
+    <aura:attribute name="searchText" type="String"/>
+    <aura:attribute name="includeFromAccountHierarchy" type="Boolean" default="false"/>
+    
+    <aura:attribute name="productFamilies" type="String[]"/>
+    
+    <aura:attribute name="assets" type="List" default="[]"/>
+    <aura:attribute name="lastChildAccsQueried" type="String" default=""/>
+    <aura:attribute name="columns" type="List" default="[]"/>
+    <aura:attribute name="selectedList" type="List"/>
+    <aura:attribute name="selectedRowsCount" type="Integer" default="0"/>
+    <aura:attribute name="enableInfiniteLoading" type="Boolean" default="true"/>
+    
+    <aura:attribute name="selectedRows" type="List" default="[]"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.accountId}" action="{!c.onAccountSelectionChange}"/>
+    
+	<article class="slds-card" style="height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column">
+        
+        <div class="slds-page-header" style="width: 100%">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-page-header__name">
+                        <div class="slds-page-header__name-title">
+                            <h1>
+                                <span class="slds-page-header__title slds-truncate" >Select Assets / Subscription to Subsume</span>
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-grid slds-gutters slds-wrap" style="width: 100%;">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <lightning:layout >
+                <lightning:layoutItem  flexibility="auto">
+                    <lightning:recordEditForm objectApiName="SBQQ__Quote__c">                                
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning:inputField  fieldName="SBQQ__Account__c" value="{!v.accountId}" disabled="{! or(v.isLoading, v.assetsLoading) }"/> 
+                            </div>
+                        </div>
+                    </lightning:recordEditForm>
+                </lightning:layoutItem>
+            </lightning:layout>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <lightning:select name="productFamily" label="Product Family" aura:id="productFamily" value="{!v.productFamily}" onchange="{!c.handleProductFamilyChange}" disabled="{! or(v.isLoading, v.assetsLoading) }">
+                <aura:iteration items="{!v.productFamilies}" var="productFamily">
+                    <option text="{!productFamily.value}" value="{!productFamily.value}" selected="{! productFamily.value == v.productFamily }"/>
+                </aura:iteration>
+            </lightning:select>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <div onkeyup="{! c.handleSearchTextKeyUp }">
+                <lightning:input
+                    aura:id="searchText"
+                    name="searchText"
+                    label="Search Text"
+                    type="search"
+                    placeholder="Search for SKU or Asset Name ..."
+                    value="{!v.searchText}"
+                    disabled="{! or(v.isLoading, v.assetsLoading) }"             
+                />
+            </div>
+          </div>
+        </div>
+        <div class="slds-grid slds-gutters slds-wrap" style="width: 100%; margin-top: 5px; align-items: center; margin-bottom: 5px;">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12"  style="display: flex; align-items: center; justify-content: flex-end; flex-direction: row; padding-right: 20px;">
+              <lightning:input type="toggle" label="" aura:id="includeFromAccountHierarchy" name="accountHierarchy" messageToggleActive="" messageToggleInactive="" onchange="{!c.onIncludeChanged}"
+                               disabled="{! or(v.isLoading, v.assetsLoading) }" style="margin-right: 10px;"/>
+              <p>Include Assets from Account Hierarchy</p>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12" style="display: flex; align-items: center; justify-content: flex-start; flex-direction: row;">
+              <lightning:button variant="neutral" label="Search" onclick="{!c.searchButtonClicked}" disabled="{! or(v.isLoading, v.assetsLoading, empty(v.assets)) }"/>
+          </div>
+        </div>
+        <div style="flex: 1; height: 1px;">
+            <lightning:datatable
+                        columns="{! v.columns }"
+                        data="{! v.assets }"
+                        keyField="assetId"
+                        showRowNumberColumn="true"                 
+                        onrowselection="{! c.updateSelectedText }"
+                        enableInfiniteLoading="{! v.enableInfiniteLoading }"
+                        loadMoreOffset="10"
+                        onloadmore="{! c.loadMoreAssetsData }"
+                        selectedRows="{!v.selectedRows}"/>
+            <aura:if isTrue="{!v.assetsLoading}">
+                <div style="position: absolute; top: 0; left: 0; height: 100%; width: 100%; display: flex; align-items: center; justify-content: center;">
+                    <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                </div>
+            </aura:if>
+        </div>
+        <div class="slds-modal__footer slds-is-relative" style="width: 100%">
+            <lightning:button variant="neutral" label="Attach Selected Assets as Subsumed" onclick="{!c.onConfirmClicked}" disabled="{! or(v.isLoading, v.assetsLoading, empty(v.assets)) }"/>
+            <lightning:button variant="neutral" label="Cancel" onclick="{!c.cancelButtonClicked}" disabled="{! or(v.isLoading, v.assetsLoading) }"/>
+        </div>
+        <aura:if isTrue="{!v.isLoading}">
+            <div style="position: absolute; top: 0; left: 0; height: 100%; width: 100%; display: flex; align-items: center; justify-content: center;">
+            	<lightning:spinner variant="brand" aura:id="sldsspinner" />
+            </div>
+        </aura:if>
+    </article>
+</aura:component>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FiscalQuarterCreateWeek__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( AND
+( Month(Date_Created__c) &gt;= 2,Month(Date_Created__c) &lt; 5), 
+CEILING( ( Date_Created__c- DATE( YEAR( Date_Created__c), 2, 1) + 1) / 7), 
+IF(AND
+( Month(Date_Created__c) &gt;= 5,Month(Date_Created__c) &lt; 8), 
+CEILING( ( Date_Created__c- DATE( YEAR( Date_Created__c), 5, 1) + 1) / 7), 
+IF(AND
+( Month(Date_Created__c) &gt;= 8,Month(Date_Created__c) &lt; 11), 
+CEILING( ( Date_Created__c- DATE( YEAR( Date_Created__c), 8, 1) + 1) / 7), 
+CEILING( ( Date_Created__c- DATE( YEAR( Date_Created__c), 11, 1) + 1) / 7))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Fiscal Quarter Create Week</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

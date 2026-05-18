@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Tijdsperiode</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Tijdsperiodes</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Time Period Layout</layout>
+        <sections>
+            <label>Aangepaste links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informatie</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Systeem informatie</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Tijd Periode Naam</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Time Period may not end before it starts --></errorMessage>
+        <name>pse__Time_Period_may_not_end_before_it_starts</name>
+    </validationRules>
+</CustomObjectTranslation>

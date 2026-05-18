@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rebates_Reject_Reason_Codes__c</fullName>
+    <description>Hidden in PROD 12/7 - To be deleted 6/1/2018</description>
+    <label>Rebates Rejection Reasons</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Amount Processed</fullName>
+                <default>false</default>
+                <label>Amount Processed</label>
+            </value>
+            <value>
+                <fullName>Claim line issue</fullName>
+                <default>false</default>
+                <label>Claim line issue</label>
+            </value>
+            <value>
+                <fullName>Claim Period</fullName>
+                <default>false</default>
+                <label>Claim Period</label>
+            </value>
+            <value>
+                <fullName>Customer Acct Number</fullName>
+                <default>false</default>
+                <label>Customer Acct Number</label>
+            </value>
+            <value>
+                <fullName>Customer Name</fullName>
+                <default>false</default>
+                <label>Customer Name</label>
+            </value>
+            <value>
+                <fullName>Imbalanced Accrual Box</fullName>
+                <default>false</default>
+                <label>Imbalanced Accrual Box</label>
+            </value>
+            <value>
+                <fullName>Issue with Customer Credit.</fullName>
+                <default>false</default>
+                <label>Issue with Customer Credit.</label>
+            </value>
+            <value>
+                <fullName>Method of Payment</fullName>
+                <default>false</default>
+                <label>Method of Payment</label>
+            </value>
+            <value>
+                <fullName>Region</fullName>
+                <default>false</default>
+                <label>Region</label>
+            </value>
+            <value>
+                <fullName>SubPartner Name</fullName>
+                <default>false</default>
+                <label>SubPartner Name</label>
+            </value>
+            <value>
+                <fullName>Workflow</fullName>
+                <default>false</default>
+                <label>Workflow</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

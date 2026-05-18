@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Configuración de utilización</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Configuraciones de utilización</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Utilization Setup Layout</layout>
+        <sections>
+            <label>Configuraciones de lote</label>
+            <section>Batch Settings</section>
+        </sections>
+        <sections>
+            <label>Detalles de configuración</label>
+            <section>Setup Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nombre de configuración de utilización</nameFieldLabel>
+    <quickActions>
+        <label><!-- Start Utilization Run --></label>
+        <name>pse__Run_Now</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Schedule Utilization Run --></label>
+        <name>pse__Schedule</name>
+    </quickActions>
+</CustomObjectTranslation>

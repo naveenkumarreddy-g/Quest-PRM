@@ -1,0 +1,38 @@
+.THIS .parent {
+    overflow: hidden; 
+    position: relative; 
+}
+
+.THIS .ribbon {
+    margin: 0;
+    padding: 0;
+    background: rebeccapurple;
+    color:white;
+    padding:1em 0;
+    position: absolute;
+    top:0;
+    right:0;
+    transform: translateX(30%) translateY(0%) rotate(45deg);
+    transform-origin: top left;
+}
+.THIS .ribbon:before,
+.THIS .ribbon:after {
+    content: '';
+    position: absolute;
+    top:0;
+    margin: 0 -1px; /* tweak */
+    width: 100%;
+    height: 100%;
+    background: rebeccapurple;
+}
+.THIS .ribbon:before {
+    right:100%;
+}
+
+.THIS .ribbon:after {
+    left:100%;
+}
+
+.THIS .slds-card{
+    cursor: pointer;
+}

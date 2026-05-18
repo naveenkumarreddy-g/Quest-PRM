@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <interviewLabel>Scheduler - Assigned Resource After Trigger {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Scheduler - Assigned Resource After Trigger</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>329</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Scheduler_Approve_Reject_Service_Appointment</targetReference>
+        </connector>
+        <object>AssignedResource</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Scheduler_Approve_Reject_Service_Appointment</name>
+        <label>Scheduler - Approve / Reject Service Appointment</label>
+        <locationX>458</locationX>
+        <locationY>399</locationY>
+        <connector>
+            <targetReference>Scheduler_Update_Email_Fields_from_Assigned_Resources</targetReference>
+        </connector>
+        <flowName>Scheduler_Approve_Reject_Service_Appointment</flowName>
+        <inputAssignments>
+            <name>AssignedResource</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>$Record</assignToReference>
+            <name>AssignedResource</name>
+        </outputAssignments>
+    </subflows>
+    <subflows>
+        <name>Scheduler_Update_Email_Fields_from_Assigned_Resources</name>
+        <label>Scheduler - Update Email Fields from Assigned Resources</label>
+        <locationX>458</locationX>
+        <locationY>545</locationY>
+        <flowName>Scheduler_Update_Email_Fields_from_Assigned_Resources</flowName>
+        <inputAssignments>
+            <name>AssignedResource</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>$Record</assignToReference>
+            <name>AssignedResource</name>
+        </outputAssignments>
+    </subflows>
+</Flow>

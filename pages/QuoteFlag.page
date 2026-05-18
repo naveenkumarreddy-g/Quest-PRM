@@ -1,0 +1,9 @@
+<apex:page standardController="Quote__c">
+ <apex:form >
+   <apex:pageBlock >
+    
+   <font color="red"><apex:outputtext style="white-space: pre;font-size:20px;" title="ALERT" value="{!Quote__c.Flag__c}" rendered="{!Quote__c.Flag__c<>""}"/></font>
+    
+   </apex:pageBlock>
+ </apex:form>
+ </apex:page>

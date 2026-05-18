@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Add_Merge_License__c</fullName>
+    <description>Selected if Asset is Selected in Add/ Merge Assets page</description>
+    <formula>SBQQ__QuoteLine__r.Add_Merge_License__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Selected if Asset is Selected in Add/ Merge Assets page</inlineHelpText>
+    <label>Add / Merge License</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

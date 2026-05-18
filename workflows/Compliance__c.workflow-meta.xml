@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Set_Moratorium_Passed_field</fullName>
+        <description>Sets moratorium end date passed field</description>
+        <field>Moratorium_End_Date_Passed__c</field>
+        <literalValue>1</literalValue>
+        <name>Set Moratorium Passed field</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Moratorium End Date Passed</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Compliance__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Compliance Moratorium</value>
+        </criteriaItems>
+        <description>Compliance Moratorium alert on the account needs to go away when the date has passed but the rollup summary field controlling the alert can&apos;t use a formula TODAY() and can&apos;t use a formula field.  Need to set an actual field when the end date is passed.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>Set_Moratorium_Passed_field</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <offsetFromField>Compliance__c.Moratorium_End_Date__c</offsetFromField>
+            <timeLength>1</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+</Workflow>

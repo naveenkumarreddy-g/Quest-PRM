@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Processes sales credits into forecast groups, called after sales credit platform event.  not necessary when sales credits edited in the UI.</description>
+    <eventType>HighVolume</eventType>
+    <label>Sales Credit Trigger Event</label>
+    <pluralLabel>Sales Credit Trigger Events</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

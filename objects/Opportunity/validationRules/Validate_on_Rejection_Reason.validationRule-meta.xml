@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_on_Rejection_Reason</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( 
+( ISPICKVAL( Approval_Status__c ,&apos;Rejected&apos;)) , 
+(ISBLANK(Deal_Registration_Rejection_Reason__c ) ) 
+)</errorConditionFormula>
+    <errorDisplayField>Deal_Registration_Rejection_Reason__c</errorDisplayField>
+    <errorMessage>Please write the Rejection Reason</errorMessage>
+</ValidationRule>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Subscription_Quote_Custom</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>New Subscription Quote</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>var stageName = &apos;{!Opportunity.StageName}&apos;;
+var accRecTypeId = &apos;{!Account.RecordTypeId}&apos;;
+var profilename = &apos;{!User.Profile}&apos;;
+
+{!REQUIRESCRIPT(&quot;/soap/ajax/30.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/24.0/apex.js&quot;)} 
+
+var contactRoles = sforce.connection.query(&quot;SELECT id from OpportunityContactRole where OpportunityId = &apos;{!Opportunity.Id}&apos; limit 1&quot;);
+if(!contactRoles.getArray(&quot;records&quot;).length) 
+{
+alert(&quot;Cannot create quote when there are no Contact Roles associated to the opportunity.&quot;); 
+}
+else
+{
+if (profilename == &apos;System Administrator&apos; 
+|| profilename == &apos;Quest Sales Rep&apos; 
+|| profilename == &apos;Sales Manager (InsideSales)&apos;
+|| profilename == &apos;Quest Sales Rep - Account Planning&apos;
+|| profilename == &apos;Quest Sales Ops&apos;
+|| profilename == &apos;Quest Sales Ops Admin&apos;
+|| profilename == &apos;Sales Rep (InsideSales)&apos;
+|| profilename == &apos;Quest Sales Manager&apos;
+|| profilename == &apos;Sales Rep - DataProtection&apos;
+|| profilename == &apos;Sales Manager - DataProtection&apos;
+|| profilename == &apos;EMM Sales Rep&apos;
+|| profilename == &apos;EMM Sales Rep (InsideSales)&apos;
+|| profilename == &apos;Sales Rep - Data Protection - IS&apos; 
+|| profilename == &apos;Sales Rep - Enterprise Security&apos; 
+|| profilename == &apos;Sales Manager - Enterprise Security&apos; 
+|| profilename == &apos;Business Process Outsourced Sales&apos;
+){
+var closedStage1 = &quot;07 - Closed Won&quot;;
+var closedStage2 = &quot;08 - Booked&quot;;
+var closedStage3 = &quot;09 - Closed Lost&quot;;
+var closedStage4 = &quot;10 - Cancelled&quot;;
+var partnerAccRecTypeId = &quot;01230000000wvEl&quot;;
+
+if (accRecTypeId == partnerAccRecTypeId) {
+	alert(&quot;Subscription Quote cannot be created on Partner Accounts&quot;);
+}
+else{
+	if (stageName == closedStage1 || stageName == closedStage2 || stageName == closedStage3 || stageName == closedStage4) {
+	  alert(&apos;Opportunity is closed&apos;);
+	}
+	else{
+	  var href=&quot;/apex/zqu__QuoteOption?scontrolCaching=1&amp;id={!Opportunity.Id}&quot;;
+	  var pop = window.open(href,&apos;_self&apos;,&apos;resizable,location,menubar,toolbar,scrollbars,status&apos;);
+	}
+}
+}
+else {
+	alert(&quot;Not authorized to create Subscription Quotes&quot;); 
+}
+}</url>
+</WebLink>

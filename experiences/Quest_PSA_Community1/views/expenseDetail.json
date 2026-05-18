@@ -1,0 +1,65 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "d3f67916-d973-4251-934e-f088387c9c68",
+  "label" : "Expense Detail",
+  "regions" : [ {
+    "id" : "9d09d9b4-a971-40dc-af4e-bf6eb8b21714",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "9fe4916a-856e-405f-9abf-f31b53e70d04",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "f052e68f-0d35-4af8-918c-f2f75c6f8f1e",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "dcb6dd43-07de-41de-9c7c-137848ea216d",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "c9b9a6e1-658a-49f3-8bf0-8e197d66c7df",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "3ccb1fe4-dd7a-40a0-847c-aff2e1409be1",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "1a370a76-181a-4fba-8fc8-71a59b73fbaa",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-aIC"
+}

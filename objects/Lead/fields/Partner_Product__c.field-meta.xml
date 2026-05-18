@@ -1,0 +1,1312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Product__c</fullName>
+    <description>Field for Partner Product from Quest partner portal.</description>
+    <label>Partner Product</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Access Management MFA / SSO (OneLogin)</fullName>
+                <default>false</default>
+                <label>Access Management MFA / SSO (OneLogin)</label>
+            </value>
+            <value>
+                <fullName>Active Administrator</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Active Administrator</label>
+            </value>
+            <value>
+                <fullName>Active Directory Auditing (ChangeAuditor for AD)</fullName>
+                <default>false</default>
+                <label>Active Directory Auditing (ChangeAuditor for AD)</label>
+            </value>
+            <value>
+                <fullName>Active Directory Disaster Recovery (Recovery Manager for AD Disaster Recovery Edition)</fullName>
+                <default>false</default>
+                <label>Active Directory Disaster Recovery (Recovery Manager for AD Disaster Recovery Edition)</label>
+            </value>
+            <value>
+                <fullName>Active Directory Management and security (Active Roles)</fullName>
+                <default>false</default>
+                <label>Active Directory Management and security (Active Roles)</label>
+            </value>
+            <value>
+                <fullName>Active Directory Migration, on-prem (BT Active Directory Pro)</fullName>
+                <default>false</default>
+                <label>Active Directory Migration, on-prem (BT Active Directory Pro)</label>
+            </value>
+            <value>
+                <fullName>Active Directory Migration, SaaS (On Demand Migration for AD)</fullName>
+                <default>false</default>
+                <label>Active Directory Migration, SaaS (On Demand Migration for AD)</label>
+            </value>
+            <value>
+                <fullName>Active Directory Quires Auditing (Change Auditor for AD Queries)</fullName>
+                <default>false</default>
+                <label>Active Directory Quires Auditing (Change Auditor for AD Queries)</label>
+            </value>
+            <value>
+                <fullName>Active Directory Recovery (Recovery Manager for AD)</fullName>
+                <default>false</default>
+                <label>Active Directory Recovery (Recovery Manager for AD)</label>
+            </value>
+            <value>
+                <fullName>Active Roles</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Active Roles</label>
+            </value>
+            <value>
+                <fullName>Administrator for Office 365</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Administrator for Office 365</label>
+            </value>
+            <value>
+                <fullName>APEXSQL DBA</fullName>
+                <default>false</default>
+                <label>APEXSQL DBA</label>
+            </value>
+            <value>
+                <fullName>APEXSQL DEVELOPER</fullName>
+                <default>false</default>
+                <label>APEXSQL DEVELOPER</label>
+            </value>
+            <value>
+                <fullName>Archive Manager</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Archive Manager</label>
+            </value>
+            <value>
+                <fullName>Archive Manager (Quest – see below for Metalogix)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Archive Manager (Quest – see below for Metalogix)</label>
+            </value>
+            <value>
+                <fullName>Archive to M365 Migration (QT Archive Shuttle)</fullName>
+                <default>false</default>
+                <label>Archive to M365 Migration (QT Archive Shuttle)</label>
+            </value>
+            <value>
+                <fullName>Asset Manager</fullName>
+                <default>false</default>
+                <label>Asset Manager</label>
+            </value>
+            <value>
+                <fullName>Authentication Services</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Authentication Services</label>
+            </value>
+            <value>
+                <fullName>Backup &amp; Disaster Recovery Suite</fullName>
+                <default>false</default>
+                <label>Backup &amp; Disaster Recovery Suite</label>
+            </value>
+            <value>
+                <fullName>Binary Tree Active Directory Pro</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binary Tree Active Directory Pro</label>
+            </value>
+            <value>
+                <fullName>Binary Tree Directory Sync Pro</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binary Tree Directory Sync Pro</label>
+            </value>
+            <value>
+                <fullName>Binary Tree Exchange Pro</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binary Tree Exchange Pro</label>
+            </value>
+            <value>
+                <fullName>Binary Tree Notes Integration</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binary Tree Notes Integration</label>
+            </value>
+            <value>
+                <fullName>Binary Tree Notes Migrator</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binary Tree Notes Migrator</label>
+            </value>
+            <value>
+                <fullName>Binary Tree Power365</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binary Tree Power365</label>
+            </value>
+            <value>
+                <fullName>Binary Tree PowerBA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binary Tree PowerBA</label>
+            </value>
+            <value>
+                <fullName>Binary Tree Remote Hosted Migrations</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Binary Tree Remote Hosted Migrations</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor</fullName>
+                <default>false</default>
+                <label>ChangeAuditor</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for AD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for AD</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor For Ad Queries</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor For Ad Queries</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for EMC</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for EMC</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for Exchange</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for Exchange</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for FluidFS</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for FluidFS</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for LDAP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for LDAP</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for Logon Activity (Per User only)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for Logon Activity (Per User only)</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for Lync</fullName>
+                <default>false</default>
+                <label>ChangeAuditor for Lync</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for NetApp</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for NetApp</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for SharePoint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for SharePoint</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for SQL</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for SQL</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor for Windows File Servers</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor for Windows File Servers</label>
+            </value>
+            <value>
+                <fullName>ChangeAuditor Threat Detection</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeAuditor Threat Detection</label>
+            </value>
+            <value>
+                <fullName>ChangeBase</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ChangeBase</label>
+            </value>
+            <value>
+                <fullName>Cloud Access Manager</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Cloud Access Manager</label>
+            </value>
+            <value>
+                <fullName>Collaboration Services for Exchange</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Collaboration Services for Exchange</label>
+            </value>
+            <value>
+                <fullName>Complex SharePoint Migrations (MLX Content Matrix)</fullName>
+                <default>false</default>
+                <label>Complex SharePoint Migrations (MLX Content Matrix)</label>
+            </value>
+            <value>
+                <fullName>Content Migrator SharePoint</fullName>
+                <default>false</default>
+                <label>Content Migrator SharePoint</label>
+            </value>
+            <value>
+                <fullName>Customer Identity and Access Management (CIAM)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Customer Identity and Access Management (CIAM)</label>
+            </value>
+            <value>
+                <fullName>Customer Identity and Access Management (CIAM from OneLogin)</fullName>
+                <default>false</default>
+                <label>Customer Identity and Access Management (CIAM from OneLogin)</label>
+            </value>
+            <value>
+                <fullName>Defender</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Defender</label>
+            </value>
+            <value>
+                <fullName>Desktop Authority</fullName>
+                <default>false</default>
+                <label>Desktop Authority</label>
+            </value>
+            <value>
+                <fullName>Directory Synchronization (BT Directory Sync Pro)</fullName>
+                <default>false</default>
+                <label>Directory Synchronization (BT Directory Sync Pro)</label>
+            </value>
+            <value>
+                <fullName>DL1300</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DL1300</label>
+            </value>
+            <value>
+                <fullName>DL4300</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DL4300</label>
+            </value>
+            <value>
+                <fullName>DL6300</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DL6300</label>
+            </value>
+            <value>
+                <fullName>DR2000v</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DR2000v</label>
+            </value>
+            <value>
+                <fullName>DR4300</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DR4300</label>
+            </value>
+            <value>
+                <fullName>DR4300E</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DR4300E</label>
+            </value>
+            <value>
+                <fullName>DR6300</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DR6300</label>
+            </value>
+            <value>
+                <fullName>EMC Auditing (ChangeAuditor for EMC)</fullName>
+                <default>false</default>
+                <label>EMC Auditing (ChangeAuditor for EMC)</label>
+            </value>
+            <value>
+                <fullName>Enterprise Reporter</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Enterprise Reporter</label>
+            </value>
+            <value>
+                <fullName>Enterprise Reporter for Windows Server</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Enterprise Reporter for Windows Server</label>
+            </value>
+            <value>
+                <fullName>Enterprise Single Sign-on</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Enterprise Single Sign-on</label>
+            </value>
+            <value>
+                <fullName>Entra ID Auditing (On Demand Audit)</fullName>
+                <default>false</default>
+                <label>Entra ID Auditing (On Demand Audit)</label>
+            </value>
+            <value>
+                <fullName>Entra ID Recovery (On Demand Recovery)</fullName>
+                <default>false</default>
+                <label>Entra ID Recovery (On Demand Recovery)</label>
+            </value>
+            <value>
+                <fullName>erwin Data Intelligence</fullName>
+                <default>false</default>
+                <label>erwin Data Intelligence</label>
+            </value>
+            <value>
+                <fullName>erwin Data Modeler</fullName>
+                <default>false</default>
+                <label>erwin Data Modeler</label>
+            </value>
+            <value>
+                <fullName>erwin Data Modeling</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>erwin Data Modeling</label>
+            </value>
+            <value>
+                <fullName>erwin Evolve</fullName>
+                <default>false</default>
+                <label>erwin Evolve</label>
+            </value>
+            <value>
+                <fullName>Exchange Archive Management (MLX Archive Manager for Exchange)</fullName>
+                <default>false</default>
+                <label>Exchange Archive Management (MLX Archive Manager for Exchange)</label>
+            </value>
+            <value>
+                <fullName>Exchange Auditing (ChangeAuditor for Exchange)</fullName>
+                <default>false</default>
+                <label>Exchange Auditing (ChangeAuditor for Exchange)</label>
+            </value>
+            <value>
+                <fullName>Exchange Migration (BT Exchange Pro)</fullName>
+                <default>false</default>
+                <label>Exchange Migration (BT Exchange Pro)</label>
+            </value>
+            <value>
+                <fullName>File Server Auditing (ChangeAuditor for Windows File Servers)</fullName>
+                <default>false</default>
+                <label>File Server Auditing (ChangeAuditor for Windows File Servers)</label>
+            </value>
+            <value>
+                <fullName>File Server Migration (Secure Copy)</fullName>
+                <default>false</default>
+                <label>File Server Migration (Secure Copy)</label>
+            </value>
+            <value>
+                <fullName>Foglight</fullName>
+                <default>false</default>
+                <label>Foglight</label>
+            </value>
+            <value>
+                <fullName>Foglight Applications</fullName>
+                <default>false</default>
+                <label>Foglight Applications</label>
+            </value>
+            <value>
+                <fullName>Foglight Database</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight Database</label>
+            </value>
+            <value>
+                <fullName>Foglight DB Performance Analysis for Oracle</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight DB Performance Analysis for Oracle</label>
+            </value>
+            <value>
+                <fullName>Foglight DB Performance Analysis for SQL Server</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight DB Performance Analysis for SQL Server</label>
+            </value>
+            <value>
+                <fullName>Foglight End User</fullName>
+                <default>false</default>
+                <label>Foglight End User</label>
+            </value>
+            <value>
+                <fullName>Foglight Evolve</fullName>
+                <default>false</default>
+                <label>Foglight Evolve</label>
+            </value>
+            <value>
+                <fullName>Foglight for Databases</fullName>
+                <default>false</default>
+                <label>Foglight for Databases</label>
+            </value>
+            <value>
+                <fullName>Foglight for DB2</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight for DB2</label>
+            </value>
+            <value>
+                <fullName>Foglight for Oracle</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight for Oracle</label>
+            </value>
+            <value>
+                <fullName>Foglight for SQL Server</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight for SQL Server</label>
+            </value>
+            <value>
+                <fullName>Foglight for StorageManagement</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight for StorageManagement</label>
+            </value>
+            <value>
+                <fullName>Foglight for Sybase</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight for Sybase</label>
+            </value>
+            <value>
+                <fullName>Foglight for Virtualization</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight for Virtualization</label>
+            </value>
+            <value>
+                <fullName>Foglight Virtualization Edition</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Foglight Virtualization Edition</label>
+            </value>
+            <value>
+                <fullName>GPOADmin</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>GPOADmin</label>
+            </value>
+            <value>
+                <fullName>Group Policy Management (GPOADmin)</fullName>
+                <default>false</default>
+                <label>Group Policy Management (GPOADmin)</label>
+            </value>
+            <value>
+                <fullName>Identity Governance</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Identity Governance</label>
+            </value>
+            <value>
+                <fullName>Identity Governance and Administration (JML, Governance: Identity Manager)</fullName>
+                <default>false</default>
+                <label>Identity Governance and Administration (JML, Governance: Identity Manager)</label>
+            </value>
+            <value>
+                <fullName>Identity Manager</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Identity Manager</label>
+            </value>
+            <value>
+                <fullName>Identity Manager Data Governance Edition</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Identity Manager Data Governance Edition</label>
+            </value>
+            <value>
+                <fullName>InTrust</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>InTrust</label>
+            </value>
+            <value>
+                <fullName>JClass DesktopViews</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>JClass DesktopViews</label>
+            </value>
+            <value>
+                <fullName>K1000 as a Service</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>K1000 as a Service</label>
+            </value>
+            <value>
+                <fullName>K1000 Systems Management</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>K1000 Systems Management</label>
+            </value>
+            <value>
+                <fullName>K2000 Systems Deployment</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>K2000 Systems Deployment</label>
+            </value>
+            <value>
+                <fullName>KACE as a Service</fullName>
+                <default>false</default>
+                <label>KACE as a Service</label>
+            </value>
+            <value>
+                <fullName>KACE Cloud</fullName>
+                <default>false</default>
+                <label>KACE Cloud</label>
+            </value>
+            <value>
+                <fullName>KACE SDA</fullName>
+                <default>false</default>
+                <label>KACE SDA</label>
+            </value>
+            <value>
+                <fullName>KACE SMA</fullName>
+                <default>false</default>
+                <label>KACE SMA</label>
+            </value>
+            <value>
+                <fullName>LiteSpeed</fullName>
+                <default>false</default>
+                <label>LiteSpeed</label>
+            </value>
+            <value>
+                <fullName>LiteSpeed Std for SQL Svr</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>LiteSpeed Std for SQL Svr</label>
+            </value>
+            <value>
+                <fullName>Log Collection and management (syslog-ng)</fullName>
+                <default>false</default>
+                <label>Log Collection and management (syslog-ng)</label>
+            </value>
+            <value>
+                <fullName>Log Management (InTrust)</fullName>
+                <default>false</default>
+                <label>Log Management (InTrust)</label>
+            </value>
+            <value>
+                <fullName>Logon Activity Auditing (ChangeAuditor for Logon Activity)</fullName>
+                <default>false</default>
+                <label>Logon Activity Auditing (ChangeAuditor for Logon Activity)</label>
+            </value>
+            <value>
+                <fullName>M365 Reporting (QT Nova)</fullName>
+                <default>false</default>
+                <label>M365 Reporting (QT Nova)</label>
+            </value>
+            <value>
+                <fullName>M365 Tenant to Tenant Migration (On Demand Migration)</fullName>
+                <default>false</default>
+                <label>M365 Tenant to Tenant Migration (On Demand Migration)</label>
+            </value>
+            <value>
+                <fullName>Management of local admin account for Windows clients (Privilege Manager for Windows)</fullName>
+                <default>false</default>
+                <label>Management of local admin account for Windows clients (Privilege Manager for Windows)</label>
+            </value>
+            <value>
+                <fullName>MessageStats</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>MessageStats</label>
+            </value>
+            <value>
+                <fullName>Metalogix Archive Manager Exchange Edition</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Archive Manager Exchange Edition</label>
+            </value>
+            <value>
+                <fullName>Metalogix Archive Manager Files Edition</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Archive Manager Files Edition</label>
+            </value>
+            <value>
+                <fullName>Metalogix Archive Manager for Exchange Edition</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Archive Manager for Exchange Edition</label>
+            </value>
+            <value>
+                <fullName>Metalogix Archive Manager for Files Edition</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Archive Manager for Files Edition</label>
+            </value>
+            <value>
+                <fullName>Metalogix Backup for Sharepoint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Backup for Sharepoint</label>
+            </value>
+            <value>
+                <fullName>Metalogix Content Matrix</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Content Matrix</label>
+            </value>
+            <value>
+                <fullName>Metalogix ControlPoint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix ControlPoint</label>
+            </value>
+            <value>
+                <fullName>Metalogix Diagnostic Manager</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Diagnostic Manager</label>
+            </value>
+            <value>
+                <fullName>Metalogix Essentials for Office 365</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Essentials for Office 365</label>
+            </value>
+            <value>
+                <fullName>Metalogix Expert</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Expert</label>
+            </value>
+            <value>
+                <fullName>Metalogix Replicator</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Metalogix Replicator</label>
+            </value>
+            <value>
+                <fullName>Migration Manager Ex Intra-org</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Migration Manager Ex Intra-org</label>
+            </value>
+            <value>
+                <fullName>Migration Manager for Active Directory</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Migration Manager for Active Directory</label>
+            </value>
+            <value>
+                <fullName>Migration Manager for E-mail archives</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Migration Manager for E-mail archives</label>
+            </value>
+            <value>
+                <fullName>Migration Manager for Exchange</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Migration Manager for Exchange</label>
+            </value>
+            <value>
+                <fullName>Migration Manager for PSTs Enterprise Edition</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Migration Manager for PSTs Enterprise Edition</label>
+            </value>
+            <value>
+                <fullName>Migrator for GroupWise</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Migrator for GroupWise</label>
+            </value>
+            <value>
+                <fullName>NDS Migrator</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>NDS Migrator</label>
+            </value>
+            <value>
+                <fullName>NetApp Auditing (ChangeAuditor for NetApp)</fullName>
+                <default>false</default>
+                <label>NetApp Auditing (ChangeAuditor for NetApp)</label>
+            </value>
+            <value>
+                <fullName>NetVault</fullName>
+                <default>false</default>
+                <label>NetVault</label>
+            </value>
+            <value>
+                <fullName>NetVault Backup</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>NetVault Backup</label>
+            </value>
+            <value>
+                <fullName>NetVault FastRecover</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>NetVault FastRecover</label>
+            </value>
+            <value>
+                <fullName>Notes Migrator for Exchange</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Notes Migrator for Exchange</label>
+            </value>
+            <value>
+                <fullName>Notes Migrator for SharePoint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Notes Migrator for SharePoint</label>
+            </value>
+            <value>
+                <fullName>Notes to M365 Migration (Notes Migrator for Exchange)</fullName>
+                <default>false</default>
+                <label>Notes to M365 Migration (Notes Migrator for Exchange)</label>
+            </value>
+            <value>
+                <fullName>Notes to SharePoint Migration (Notes Migrator for SharePoint)</fullName>
+                <default>false</default>
+                <label>Notes to SharePoint Migration (Notes Migrator for SharePoint)</label>
+            </value>
+            <value>
+                <fullName>On Demand Audit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Audit</label>
+            </value>
+            <value>
+                <fullName>On Demand Group Management</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Group Management</label>
+            </value>
+            <value>
+                <fullName>On Demand License Management</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand License Management</label>
+            </value>
+            <value>
+                <fullName>On Demand Migration</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Migration</label>
+            </value>
+            <value>
+                <fullName>OnDemand Migration for Email</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OnDemand Migration for Email</label>
+            </value>
+            <value>
+                <fullName>On Demand Migration for Email</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Migration for Email</label>
+            </value>
+            <value>
+                <fullName>On Demand Policy Management for Exchange Online</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Policy Management for Exchange Online</label>
+            </value>
+            <value>
+                <fullName>On Demand Policy Management for Skype for Business Online</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Policy Management for Skype for Business Online</label>
+            </value>
+            <value>
+                <fullName>On Demand Recovery</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Recovery</label>
+            </value>
+            <value>
+                <fullName>On Demand Recovery for Azure AD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>On Demand Recovery for Azure AD</label>
+            </value>
+            <value>
+                <fullName>One Identity Solution</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>One Identity Solution</label>
+            </value>
+            <value>
+                <fullName>Password Management and self service portal (Password Manager)</fullName>
+                <default>false</default>
+                <label>Password Management and self service portal (Password Manager)</label>
+            </value>
+            <value>
+                <fullName>Password Manager</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Password Manager</label>
+            </value>
+            <value>
+                <fullName>Performance Analysis for DB2</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Performance Analysis for DB2</label>
+            </value>
+            <value>
+                <fullName>Policy Authority for Unified Communications</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Policy Authority for Unified Communications</label>
+            </value>
+            <value>
+                <fullName>Privileged Access Management (PAM: Safeguard)</fullName>
+                <default>false</default>
+                <label>Privileged Access Management (PAM: Safeguard)</label>
+            </value>
+            <value>
+                <fullName>Privileged Access Suite</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Privileged Access Suite</label>
+            </value>
+            <value>
+                <fullName>Privileged Access Suite for Unix</fullName>
+                <default>false</default>
+                <label>Privileged Access Suite for Unix</label>
+            </value>
+            <value>
+                <fullName>Privileged Password Manager</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Privileged Password Manager</label>
+            </value>
+            <value>
+                <fullName>Privilege Manager</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Privilege Manager</label>
+            </value>
+            <value>
+                <fullName>PST to M365 Migration (QT PST Flight Deck)</fullName>
+                <default>false</default>
+                <label>PST to M365 Migration (QT PST Flight Deck)</label>
+            </value>
+            <value>
+                <fullName>QoreStor</fullName>
+                <default>false</default>
+                <label>QoreStor</label>
+            </value>
+            <value>
+                <fullName>Quadrotech Archive Shuttle</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quadrotech Archive Shuttle</label>
+            </value>
+            <value>
+                <fullName>Quadrotech Nova</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quadrotech Nova</label>
+            </value>
+            <value>
+                <fullName>Quadrotech PST Flight Deck</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quadrotech PST Flight Deck</label>
+            </value>
+            <value>
+                <fullName>Quadrotech Tenant to Tenant Migration as a Service</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quadrotech Tenant to Tenant Migration as a Service</label>
+            </value>
+            <value>
+                <fullName>Quest Enterprise Reporter</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quest Enterprise Reporter</label>
+            </value>
+            <value>
+                <fullName>Quest One Access Governance</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quest One Access Governance</label>
+            </value>
+            <value>
+                <fullName>Quest One Privileged Password Mgr</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quest One Privileged Password Mgr</label>
+            </value>
+            <value>
+                <fullName>Quest One Privileged Session Mgr</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quest One Privileged Session Mgr</label>
+            </value>
+            <value>
+                <fullName>Quick Apps for SharePoint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quick Apps for SharePoint</label>
+            </value>
+            <value>
+                <fullName>Rapid Recovery</fullName>
+                <default>false</default>
+                <label>Rapid Recovery</label>
+            </value>
+            <value>
+                <fullName>Recovery Manager for AD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Recovery Manager for AD</label>
+            </value>
+            <value>
+                <fullName>Recovery Manager for AD Forest Edition</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Recovery Manager for AD Forest Edition</label>
+            </value>
+            <value>
+                <fullName>Recovery Manager for Exchange</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Recovery Manager for Exchange</label>
+            </value>
+            <value>
+                <fullName>Recovery Mgr for SharePoint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Recovery Mgr for SharePoint</label>
+            </value>
+            <value>
+                <fullName>RemoteScan</fullName>
+                <default>false</default>
+                <label>RemoteScan</label>
+            </value>
+            <value>
+                <fullName>Safeguard</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Safeguard</label>
+            </value>
+            <value>
+                <fullName>Secure Copy</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Secure Copy</label>
+            </value>
+            <value>
+                <fullName>Security Explorer</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Security Explorer</label>
+            </value>
+            <value>
+                <fullName>Security Guardian</fullName>
+                <default>false</default>
+                <label>Security Guardian</label>
+            </value>
+            <value>
+                <fullName>Server Security Management (Security Explorer)</fullName>
+                <default>false</default>
+                <label>Server Security Management (Security Explorer)</label>
+            </value>
+            <value>
+                <fullName>SharePlex</fullName>
+                <default>false</default>
+                <label>SharePlex</label>
+            </value>
+            <value>
+                <fullName>SharePlex for Oracle</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>SharePlex for Oracle</label>
+            </value>
+            <value>
+                <fullName>SharePoint and File Migration to M365 (MLX Essentials)</fullName>
+                <default>false</default>
+                <label>SharePoint and File Migration to M365 (MLX Essentials)</label>
+            </value>
+            <value>
+                <fullName>SharePoint Auditing (ChangeAuditor for SharePoint)</fullName>
+                <default>false</default>
+                <label>SharePoint Auditing (ChangeAuditor for SharePoint)</label>
+            </value>
+            <value>
+                <fullName>SharePoint Migration</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>SharePoint Migration</label>
+            </value>
+            <value>
+                <fullName>Shell Control Box</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Shell Control Box</label>
+            </value>
+            <value>
+                <fullName>Simplified Active Directory Management (Active Administrator)</fullName>
+                <default>false</default>
+                <label>Simplified Active Directory Management (Active Administrator)</label>
+            </value>
+            <value>
+                <fullName>Social Migrator for SharePoint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Social Migrator for SharePoint</label>
+            </value>
+            <value>
+                <fullName>Space Mgmnt w/Live Option</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Space Mgmnt w/Live Option</label>
+            </value>
+            <value>
+                <fullName>Spotlight</fullName>
+                <default>false</default>
+                <label>Spotlight</label>
+            </value>
+            <value>
+                <fullName>Spotlight Cloud</fullName>
+                <default>false</default>
+                <label>Spotlight Cloud</label>
+            </value>
+            <value>
+                <fullName>Spotlight on AD Pack</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Spotlight on AD Pack</label>
+            </value>
+            <value>
+                <fullName>Spotlight on SQL Server Enterprise</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Spotlight on SQL Server Enterprise</label>
+            </value>
+            <value>
+                <fullName>SQL Auditing (ChangeAuditor for SQL)</fullName>
+                <default>false</default>
+                <label>SQL Auditing (ChangeAuditor for SQL)</label>
+            </value>
+            <value>
+                <fullName>SQL Navigator</fullName>
+                <default>false</default>
+                <label>SQL Navigator</label>
+            </value>
+            <value>
+                <fullName>Starling</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Starling</label>
+            </value>
+            <value>
+                <fullName>Starling Connect</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Starling Connect</label>
+            </value>
+            <value>
+                <fullName>Starling Two-Factor Authentication</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Starling Two-Factor Authentication</label>
+            </value>
+            <value>
+                <fullName>STAT</fullName>
+                <default>false</default>
+                <label>STAT</label>
+            </value>
+            <value>
+                <fullName>Storage Maximizer SharePoint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Storage Maximizer SharePoint</label>
+            </value>
+            <value>
+                <fullName>syslog-ng PE</fullName>
+                <default>false</default>
+                <label>syslog-ng PE</label>
+            </value>
+            <value>
+                <fullName>syslog-ng Store Box</fullName>
+                <default>false</default>
+                <label>syslog-ng Store Box</label>
+            </value>
+            <value>
+                <fullName>Toad Data Modeler</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toad Data Modeler</label>
+            </value>
+            <value>
+                <fullName>TOAD Data Point</fullName>
+                <default>false</default>
+                <label>TOAD Data Point</label>
+            </value>
+            <value>
+                <fullName>TOAD Data Point*</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>TOAD Data Point*</label>
+            </value>
+            <value>
+                <fullName>Toad Data Studio</fullName>
+                <default>false</default>
+                <label>Toad Data Studio</label>
+            </value>
+            <value>
+                <fullName>Toad Decision Point</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toad Decision Point</label>
+            </value>
+            <value>
+                <fullName>Toad DevOps Toolkit</fullName>
+                <default>false</default>
+                <label>Toad DevOps Toolkit</label>
+            </value>
+            <value>
+                <fullName>TOAD EDGE</fullName>
+                <default>false</default>
+                <label>TOAD EDGE</label>
+            </value>
+            <value>
+                <fullName>TOAD EDGE*</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>TOAD EDGE*</label>
+            </value>
+            <value>
+                <fullName>Toad for Data Analysts</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toad for Data Analysts</label>
+            </value>
+            <value>
+                <fullName>TOAD for DB2</fullName>
+                <default>false</default>
+                <label>TOAD for DB2</label>
+            </value>
+            <value>
+                <fullName>Toad for DB2 (LUW &amp; z/OS)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toad for DB2 (LUW &amp; z/OS)</label>
+            </value>
+            <value>
+                <fullName>TOAD for DB2*</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>TOAD for DB2*</label>
+            </value>
+            <value>
+                <fullName>TOAD for Oracle</fullName>
+                <default>false</default>
+                <label>TOAD for Oracle</label>
+            </value>
+            <value>
+                <fullName>Toad for Oracle*</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Toad for Oracle*</label>
+            </value>
+            <value>
+                <fullName>TOAD for SQL Server</fullName>
+                <default>false</default>
+                <label>TOAD for SQL Server</label>
+            </value>
+            <value>
+                <fullName>TOAD for SQL Server*</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>TOAD for SQL Server*</label>
+            </value>
+            <value>
+                <fullName>Token based Access control (Defender)</fullName>
+                <default>false</default>
+                <label>Token based Access control (Defender)</label>
+            </value>
+            <value>
+                <fullName>Unified Communications Analytics</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Unified Communications Analytics</label>
+            </value>
+            <value>
+                <fullName>Unified Communications Command Suite</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Unified Communications Command Suite</label>
+            </value>
+            <value>
+                <fullName>Unified Communications Diagnostics</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Unified Communications Diagnostics</label>
+            </value>
+            <value>
+                <fullName>UNIX access integration to Active Directory (Privileged Access Suite)</fullName>
+                <default>false</default>
+                <label>UNIX access integration to Active Directory (Privileged Access Suite)</label>
+            </value>
+            <value>
+                <fullName>vRanger</fullName>
+                <default>false</default>
+                <label>vRanger</label>
+            </value>
+            <value>
+                <fullName>vReplicator</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>vReplicator</label>
+            </value>
+            <value>
+                <fullName>VROOM</fullName>
+                <default>false</default>
+                <label>VROOM</label>
+            </value>
+            <value>
+                <fullName>Windows and Active Directory Reporting (Enterprise Reporter)</fullName>
+                <default>false</default>
+                <label>Windows and Active Directory Reporting (Enterprise Reporter)</label>
+            </value>
+            <value>
+                <fullName>Workforce Identity (IAM) - Add-on</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Workforce Identity (IAM) - Add-on</label>
+            </value>
+            <value>
+                <fullName>Workforce Identity (IAM) - Advanced Bundle</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Workforce Identity (IAM) - Advanced Bundle</label>
+            </value>
+            <value>
+                <fullName>Workforce Identity (IAM) - Professional Bundle</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Workforce Identity (IAM) - Professional Bundle</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

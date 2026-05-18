@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Target_Price_Book__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Target Price Book</label>
+    <referenceTo>Pricebook2</referenceTo>
+    <relationshipLabel>Currency Rates (Target Price Book)</relationshipLabel>
+    <relationshipName>Currency_Rates1</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

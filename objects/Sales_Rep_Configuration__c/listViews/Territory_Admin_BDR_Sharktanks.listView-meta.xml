@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Territory_Admin_BDR_Sharktanks</fullName>
+    <booleanFilter>1 OR 2 OR (3 AND 4)</booleanFilter>
+    <columns>Sales_Rep__c</columns>
+    <columns>NAME</columns>
+    <columns>Sales_Rep_Name__c</columns>
+    <columns>Queue_Owner_Leads__c</columns>
+    <columns>MQL_Type__c</columns>
+    <columns>Rollup_Business_Units__c</columns>
+    <columns>Territory__c</columns>
+    <columns>Rollup_Products_Primary__c</columns>
+    <columns>Assignment_Object__c</columns>
+    <columns>Comp_Type__c</columns>
+    <columns>Deal_Registration__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Sales_Rep_Name__c</field>
+        <operation>equals</operation>
+        <value>Territory Administrator</value>
+    </filters>
+    <filters>
+        <field>Sales_Rep_Name__c</field>
+        <operation>equals</operation>
+        <value>Hope Pattison,Patrick Ratliff,Allen Ojeda,Chad Thompson</value>
+    </filters>
+    <filters>
+        <field>Territory__c</field>
+        <operation>contains</operation>
+        <value>ISM-AMER-COMM-,ISM-AMER-STRATEGIC-</value>
+    </filters>
+    <filters>
+        <field>Assignment_Object__c</field>
+        <operation>includes</operation>
+        <value>Lead</value>
+    </filters>
+    <label>Territory Admin - BDR Sharktanks</label>
+</ListView>

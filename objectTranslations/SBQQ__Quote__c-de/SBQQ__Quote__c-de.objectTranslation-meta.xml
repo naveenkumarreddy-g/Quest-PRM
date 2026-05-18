@@ -1,0 +1,923 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Angebot</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Angebote</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Angebot</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Angebote</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Angebots</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Angebote</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Angebot</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Angeboten</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Amendment Line Editor --></label>
+        <name>Amendment_Line_Editor</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Default Line Editor --></label>
+        <name>Default_Line_Editor</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Calculating Fields --></label>
+        <name>SBQQ__CalculatingFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Line Editor --></label>
+        <name>SBQQ__LineEditor</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Non-Current Quote Locked Fields --></label>
+        <name>SBQQ__NonCurrentQuoteLockedFields</name>
+    </fieldSets>
+    <gender>Neuter</gender>
+    <layouts>
+        <layout>Approved Quote</layout>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Approvals Info --></label>
+            <section>Approvals Info</section>
+        </sections>
+        <sections>
+            <label><!-- Bakbone Japan --></label>
+            <section>Bakbone Japan</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Bill To --></label>
+            <section>Bill To</section>
+        </sections>
+        <sections>
+            <label><!-- Channel Information --></label>
+            <section>Channel Information</section>
+        </sections>
+        <sections>
+            <label><!-- Contracts Information --></label>
+            <section>Contracts Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Discount Information --></label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label><!-- Document Options --></label>
+            <section>Document Options</section>
+        </sections>
+        <sections>
+            <label><!-- End User Information --></label>
+            <section>End User Information</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- Non Standard T&amp;C --></label>
+            <section>Non Standard T&amp;C</section>
+        </sections>
+        <sections>
+            <label><!-- Order Management --></label>
+            <section>Order Management</section>
+        </sections>
+        <sections>
+            <label><!-- Professional Services Info --></label>
+            <section>Professional Services Info</section>
+        </sections>
+        <sections>
+            <label><!-- Ship To Information --></label>
+            <section>Ship To Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Web Quote Info --></label>
+            <section>Web Quote Info</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Approved Quote Admin</layout>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Approvals Info --></label>
+            <section>Approvals Info</section>
+        </sections>
+        <sections>
+            <label><!-- Bakbone Japan --></label>
+            <section>Bakbone Japan</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Bill To --></label>
+            <section>Bill To</section>
+        </sections>
+        <sections>
+            <label><!-- Channel Information --></label>
+            <section>Channel Information</section>
+        </sections>
+        <sections>
+            <label><!-- Contracts Information --></label>
+            <section>Contracts Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Discount Information --></label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label><!-- Document Options --></label>
+            <section>Document Options</section>
+        </sections>
+        <sections>
+            <label><!-- End User Information --></label>
+            <section>End User Information</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- Non Standard T&amp;C --></label>
+            <section>Non Standard T&amp;C</section>
+        </sections>
+        <sections>
+            <label><!-- Order Management --></label>
+            <section>Order Management</section>
+        </sections>
+        <sections>
+            <label><!-- Professional Services Info --></label>
+            <section>Professional Services Info</section>
+        </sections>
+        <sections>
+            <label><!-- Ship To Information --></label>
+            <section>Ship To Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Web Quote Info --></label>
+            <section>Web Quote Info</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>CPQ Layout</layout>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Advanced Approvals --></label>
+            <section>Advanced Approvals</section>
+        </sections>
+        <sections>
+            <label><!-- Bakbone Japan --></label>
+            <section>Bakbone Japan</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Bill To --></label>
+            <section>Bill To</section>
+        </sections>
+        <sections>
+            <label><!-- Channel Information --></label>
+            <section>Channel Information</section>
+        </sections>
+        <sections>
+            <label><!-- Contracts Information --></label>
+            <section>Contracts Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Discount Information --></label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label><!-- Document Options --></label>
+            <section>Document Options</section>
+        </sections>
+        <sections>
+            <label><!-- End User Information --></label>
+            <section>End User Information</section>
+        </sections>
+        <sections>
+            <label><!-- Non Standard T&amp;C --></label>
+            <section>Non Standard T&amp;C</section>
+        </sections>
+        <sections>
+            <label><!-- Professional Service Info --></label>
+            <section>Professional Service Info</section>
+        </sections>
+        <sections>
+            <label><!-- Quote Information --></label>
+            <section>Quote Information</section>
+        </sections>
+        <sections>
+            <label><!-- Ship To Information --></label>
+            <section>Ship To Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Web Quote Info --></label>
+            <section>Web Quote Info</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Order Layout</layout>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Approvals Info --></label>
+            <section>Approvals Info</section>
+        </sections>
+        <sections>
+            <label><!-- Bakbone Japan --></label>
+            <section>Bakbone Japan</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Bill To --></label>
+            <section>Bill To</section>
+        </sections>
+        <sections>
+            <label><!-- Channel Information --></label>
+            <section>Channel Information</section>
+        </sections>
+        <sections>
+            <label><!-- Contracts Information --></label>
+            <section>Contracts Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Discount Information --></label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label><!-- Document Options --></label>
+            <section>Document Options</section>
+        </sections>
+        <sections>
+            <label><!-- End User Information --></label>
+            <section>End User Information</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- Non Standard T&amp;C --></label>
+            <section>Non Standard T&amp;C</section>
+        </sections>
+        <sections>
+            <label><!-- Order Management --></label>
+            <section>Order Management</section>
+        </sections>
+        <sections>
+            <label><!-- Professional Services Info --></label>
+            <section>Professional Services Info</section>
+        </sections>
+        <sections>
+            <label><!-- Ship To Information --></label>
+            <section>Ship To Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Web Quote Info --></label>
+            <section>Web Quote Info</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quote Layout</layout>
+        <sections>
+            <label>Zusatztext</label>
+            <section>Additional Text</section>
+        </sections>
+        <sections>
+            <label>Adressinformationen</label>
+            <section>Address Information</section>
+        </sections>
+        <sections>
+            <label>Benutzerdefinierte Links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Rabattinformationen</label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label>Angebotsoptionen</label>
+            <section>Quote Options</section>
+        </sections>
+        <sections>
+            <label>Neuberechnung</label>
+            <section>Recalculating</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Renewals Layout</layout>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Advanced Approvals --></label>
+            <section>Advanced Approvals</section>
+        </sections>
+        <sections>
+            <label><!-- Bakbone Japan --></label>
+            <section>Bakbone Japan</section>
+        </sections>
+        <sections>
+            <label><!-- Bill To --></label>
+            <section>Bill To</section>
+        </sections>
+        <sections>
+            <label><!-- Channel Information --></label>
+            <section>Channel Information</section>
+        </sections>
+        <sections>
+            <label><!-- Comments --></label>
+            <section>Comments</section>
+        </sections>
+        <sections>
+            <label><!-- Contracts Information --></label>
+            <section>Contracts Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Discount Information --></label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label><!-- Document Options --></label>
+            <section>Document Options</section>
+        </sections>
+        <sections>
+            <label><!-- End User Information --></label>
+            <section>End User Information</section>
+        </sections>
+        <sections>
+            <label><!-- Non Standard T&amp;C --></label>
+            <section>Non Standard T&amp;C</section>
+        </sections>
+        <sections>
+            <label><!-- Professional Service Info --></label>
+            <section>Professional Service Info</section>
+        </sections>
+        <sections>
+            <label><!-- Recalculating --></label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Ship To Information --></label>
+            <section>Ship To Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Web Quote Info --></label>
+            <section>Web Quote Info</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Siebel Migrated Quotes</layout>
+        <sections>
+            <label><!-- Additional Info --></label>
+            <section>Additional Info</section>
+        </sections>
+        <sections>
+            <label><!-- Advanced Approvals --></label>
+            <section>Advanced Approvals</section>
+        </sections>
+        <sections>
+            <label><!-- Bakbone Japan --></label>
+            <section>Bakbone Japan</section>
+        </sections>
+        <sections>
+            <label><!-- Bill To --></label>
+            <section>Bill To</section>
+        </sections>
+        <sections>
+            <label><!-- Channel Information --></label>
+            <section>Channel Information</section>
+        </sections>
+        <sections>
+            <label><!-- Comments --></label>
+            <section>Comments</section>
+        </sections>
+        <sections>
+            <label><!-- Contracts Information --></label>
+            <section>Contracts Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Discount Information --></label>
+            <section>Discount Information</section>
+        </sections>
+        <sections>
+            <label><!-- Document Options --></label>
+            <section>Document Options</section>
+        </sections>
+        <sections>
+            <label><!-- End User Information --></label>
+            <section>End User Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recalculating --></label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label><!-- Ship To Information --></label>
+            <section>Ship To Information</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+        <sections>
+            <label><!-- Web Quote Info --></label>
+            <section>Web Quote Info</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Angebotsnummer</nameFieldLabel>
+    <quickActions>
+        <label><!-- Bypass Approval --></label>
+        <name>Bypass_Approval</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Bypass Approval --></label>
+        <name>Bypass_Approval_Lightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Cloud Attachments --></label>
+        <name>Cloud_Attachments</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Case --></label>
+        <name>Create_Case</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Quote Case --></label>
+        <name>Create_Quote_Case</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Get Tax --></label>
+        <name>Get_Tax</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Get VAT --></label>
+        <name>Get_VAT</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Interface Accounts --></label>
+        <name>Interface_Accounts</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Mark Primary --></label>
+        <name>Mark_Primary</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Preview Approval --></label>
+        <name>Preview_Approval</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Preview Approval --></label>
+        <name>Preview_Approval_Lightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Quote Document --></label>
+        <name>Quote_Document</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Recalculate Sales Credits --></label>
+        <name>Recalculate_Sales_Credits</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Revert To Draft --></label>
+        <name>Revert_To_Draft</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Order --></label>
+        <name>SBQQ__CreateOrderLightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Submit For Approval --></label>
+        <name>Submit_For_Approval_Lightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Submit for Processing --></label>
+        <name>Submit_for_Processing</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Web Quote --></label>
+        <name>Web_Quote</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- For quotes in stages Approved by Mgmt,Sent to Customer,Received from Customer, and Pending Order Creation --></description>
+        <label><!-- Approved Quote --></label>
+        <name>Approved_Quote</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Order --></label>
+        <name>Order</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Default record type for CPQ Quotes --></description>
+        <label><!-- Quote --></label>
+        <name>Quote</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Renewal quotes from Siebel --></description>
+        <label><!-- Renewal Quote --></label>
+        <name>Renewal_Quote</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Siebel Migrated Quotes --></label>
+        <name>Siebel_Migrated_Quotes</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- Auto Payment is not applicable when the quote type is Web --></errorMessage>
+        <name>AutoPayment_not_applicable_for_WebQuotes</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You do not have permission to update the Auto Payment in this status. Please contact your administrator. --></errorMessage>
+        <name>Auto_Payment_For_Quote_Stage</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Bill To, Ship To, End User fields cannot be changed when Quote is past Stage 5. --></errorMessage>
+        <name>BT_ST_EU_Cannot_Change_Past_Stage_5</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Bill To Contact must be related to Bill To Account --></errorMessage>
+        <name>BillToContact_RelatedTo_BillToAcc</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Enter Valid Email address --></errorMessage>
+        <name>CPQ_Additional_Email_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Cannot change End User Account once the Quote has been created. --></errorMessage>
+        <name>Cannot_Change_End_User_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Can not change the Company after Quote got approved. Please revert the Status to Draft by clicking &quot;Revert To Draft&quot; before changing the Company. --></errorMessage>
+        <name>Cannot_Change_Legal_Entity_afterApproved</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Sales rep are not allowed to modify comments on the quote. --></errorMessage>
+        <name>Channel_Sales_Rep_Comments</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Sales rep are not allowed to modify payment terms on the quote. --></errorMessage>
+        <name>Channel_Sales_Rep_Payment_Terms</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- End User Contact must be related to End User Account --></errorMessage>
+        <name>EndUserContact_RelatedTo_EndUserAcc</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The End Date must come after the Start Date --></errorMessage>
+        <name>End_Date_Before_Start_Date_Custom</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Invalid format of End User Email. --></errorMessage>
+        <name>End_User_Email</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- When Quote status is set to Under OM Review a hold reason is required --></errorMessage>
+        <name>Hold_Reason_Is_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Internal Comment cannot be more than 255 characters. --></errorMessage>
+        <name>Internal_Comment_Character_Limit</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- This quote has an old quote version that is no longer supported and must be converted or replaced with a new quote. --></errorMessage>
+        <name>Invalid_Quote_Version</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- MSP Client Name is required for Client License --></errorMessage>
+        <name>MSP_Client_Name_is_required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Opportunity stage must be set to 6 or higher before the quote can be submitted for processing --></errorMessage>
+        <name>Opp_Stage_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You do not have permission to override Signature Section on Quote Document. --></errorMessage>
+        <name>Override_Sign_Block_For_Renewals</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You do not have permission to update the payment terms in this status. Please contact your administrator. --></errorMessage>
+        <name>Payment_Terms_Cannot_Updated</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Primary flag on Web Quote cannot be removed since it is already sent to customer. --></errorMessage>
+        <name>PrimaryFlag_cannot_be_reset</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You do not have permission to move the quote status from Under OM Review or Held By OM, please contact order management or a system administrator. --></errorMessage>
+        <name>Quote_Cannot_Change_Hold_Status</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You do not have sufficient privileges to set quote status to Under OM Review or Held By OM, please contact order management or your system administrator --></errorMessage>
+        <name>Quote_Hold_Insufficient_Privileges</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Opportunity, Account, Primary Contact, Status, Bill to Account, End User Account, Bill to Contact and End User Contact are required fields on quote. --></errorMessage>
+        <name>Quote_Mandatory_Fields</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>
+            <!-- Thank you for submitting your order – it is now in the processing queue.
+
+You will be notified once it clears the queue. -->
+        </errorMessage>
+        <name>Quote_On_Hold_for_Manager_Review</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Quote must be approved before setting the status to 5 - Pending Order Creation --></errorMessage>
+        <name>Quote_approved_for_order_creation_status</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Sales rep are not allowed to change the referral percentage. --></errorMessage>
+        <name>Referral_Allowed_For_Reseller_Partner</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Sales rep are not allowed to change the referral amount. --></errorMessage>
+        <name>Referral_Amt_Allow_For_Reseller_Partner</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>
+            <!-- Sales Rep can update this status upon attaching Purchase Order or Updating PO Number for this Quote.
+Please click &quot;Submit for Processing&quot; button to request an exemption. -->
+        </errorMessage>
+        <name>RequiredPOToCreteOrder</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>
+            <!-- Sales Rep can update this status upon receiving Signed Quote from Customer for this Quote.
+Please click &quot;Submit for Processing&quot; button to request an exemption. -->
+        </errorMessage>
+        <name>RequiredSignedQuoteToCreteOrder</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The End Date must come after the Start Date. --></errorMessage>
+        <name>SBQQ__End_Date_Before_Start_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- First Segment Term End Date must fall between Quote Start Date and Quote End Date --></errorMessage>
+        <name>SBQQ__Invalid_First_Segment_Term_End_Date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The subscription term must be a positive number. --></errorMessage>
+        <name>SBQQ__Invalid_Subscription_Term</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Ship to Legal entity cannot be changed when Quote is past Stage 5. --></errorMessage>
+        <name>ST_LE_cant_change_past_stage_5</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Skip Partner Discount Can Be Editable Only When Quote is in Draft Status --></errorMessage>
+        <name>Skip_Partner_Discount_Can_edit_withDraft</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please enter quote start date. --></errorMessage>
+        <name>Start_Date_Required</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- BakBone_Reporting --></label>
+        <name>BakBone_Reporting</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Bypass_Approval --></label>
+        <name>Bypass_Approval</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Calculate_Tax --></label>
+        <name>Calculate_Tax</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Cloud_Attachments --></label>
+        <name>Cloud_Attachments</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Configure_Products --></label>
+        <name>Configure_Products</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Case --></label>
+        <name>Create_Case</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Order --></label>
+        <name>Create_Order</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Edit_Quote --></label>
+        <name>Edit_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Edit_Sales_Credits --></label>
+        <name>Edit_Sales_Credits</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Export_Quote_Lines --></label>
+        <name>Export_Quote_Lines</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Export_to_Excel --></label>
+        <name>Export_to_Excel</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Generate_Document --></label>
+        <name>Generate_Document</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Get_VAT_Info --></label>
+        <name>Get_VAT_Info</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Preview --></label>
+        <name>Preview</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Preview_Approval --></label>
+        <name>Preview_Approval</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Preview_Document --></label>
+        <name>Preview_Document</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Recall_Approval --></label>
+        <name>Recall_Approval</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Revise_Quote --></label>
+        <name>Revise_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Revise_SB_Quote --></label>
+        <name>Revise_SB_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CalculateQuote --></label>
+        <name>SBQQ__CalculateQuote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CloneWithRelated --></label>
+        <name>SBQQ__CloneWithRelated</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CloneWithRelatedClassic --></label>
+        <name>SBQQ__CloneWithRelatedClassic</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CreateOrderFromQuote --></label>
+        <name>SBQQ__CreateOrderFromQuote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- EditLines --></label>
+        <name>SBQQ__EditLines</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- EditLines2 --></label>
+        <name>SBQQ__EditLines2</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GenerateDocument --></label>
+        <name>SBQQ__GenerateDocument</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ImportLines --></label>
+        <name>SBQQ__ImportLines</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- IncludeDocument --></label>
+        <name>SBQQ__IncludeDocument</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ModifyQuoteTerms --></label>
+        <name>SBQQ__ModifyQuoteTerms</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- PreviewDocument --></label>
+        <name>SBQQ__PreviewDocument</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RefreshMultiplePrices --></label>
+        <name>SBQQ__RefreshMultiplePrices</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RefreshPrices --></label>
+        <name>SBQQ__RefreshPrices</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Save_Document --></label>
+        <name>Save_Document</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_for_eSign --></label>
+        <name>Send_for_eSign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Submit_for_Approval --></label>
+        <name>Submit_for_Approval</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Submit_for_Processing --></label>
+        <name>Submit_for_Processing</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unlock_Quote --></label>
+        <name>Unlock_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Update_Siebel --></label>
+        <name>Update_Siebel</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Web_Quote_Email --></label>
+        <name>Web_Quote_Email</name>
+    </webLinks>
+</CustomObjectTranslation>

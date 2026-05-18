@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Specific_Assets</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ASSET.NAME</columns>
+    <columns>ASSET.STATUS</columns>
+    <columns>Days_to_Expiration__c</columns>
+    <columns>ASSET.QUANTITY</columns>
+    <columns>ASSET.IS_COMPETITOR_PRODUCT</columns>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>PRODUCT2.FAMILY_ENUM</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ASSET.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>10/28/2016 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>ASSET.NAME</field>
+        <operation>contains</operation>
+        <value>KOA</value>
+    </filters>
+    <filters>
+        <field>End_User_Contact__c</field>
+        <operation>startsWith</operation>
+        <value>Joe</value>
+    </filters>
+    <label>Specific Assets</label>
+</ListView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_PopulateBillRateOnResourceRequest__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Turn on/off the resource request trigger logic that will populate the Requested Bill Rate field on the resource request based upon the order porduct on the associated product milestone and the standard hours for a resource.</description>
+    <inlineHelpText>Turn on/off the resource request trigger logic that will populate the Requested Bill Rate field on the resource request based upon the order porduct on the associated product milestone and the standard hours for a resource.</inlineHelpText>
+    <label>Populate Bill Rate On Resource Request</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

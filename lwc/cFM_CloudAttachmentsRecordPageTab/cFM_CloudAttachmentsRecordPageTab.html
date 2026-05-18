@@ -1,0 +1,19 @@
+<template>
+    <lightning-card>
+        <div class="slds-var-m-around_medium">      
+            <template if:true={iframeUrl.data}>
+                <iframe src={iframeUrl.data}
+                    scrolling="auto" id="theIframe" width="100%" height="500px">
+                </iframe>
+                <div if:true={manageImages} class="slds-var-m-around_large">
+                    <lightning-input label="Image URL" data-id="image-url" class="slds-var-m-around_medium" onchange={handleUrlChange}></lightning-input> 
+                    <lightning-input label="Alt Text" data-id="alt-tag" class="slds-var-m-around_medium" onchange={handleUrlChange}></lightning-input>
+                    <lightning-input label="Image Tag" value={imageTag} class="slds-var-m-around_medium image-tag" read-only=""></lightning-input>
+                </div>
+            </template>
+            <template if:true={iframeUrl.error}>
+                {iframeUrl.error.data}
+            </template>
+        </div>
+    </lightning-card>
+</template>

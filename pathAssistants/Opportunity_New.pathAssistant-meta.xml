@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>Opportunity - New</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>EC_Customer_Agrees_to_Meeting__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>Next_Step_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Prospect into account lists&lt;/li&gt;&lt;li&gt;Manage leads&lt;/li&gt;&lt;li&gt;Resurface previously stalled projects&lt;/li&gt;&lt;li&gt;Expand relationships across personas&lt;/li&gt;&lt;li&gt;Capture customer interest&lt;/li&gt;&lt;li&gt;Identify preliminary customer goals, business initiatives, and use cases&lt;/li&gt;&lt;li&gt;Conduct initial / preliminary qualification using QP formula&lt;/li&gt;&lt;li&gt;Share a contextual story (reference)&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>01 - Prospecting</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>EC_Customer_Agrees_to_Discovery__c</fieldNames>
+        <fieldNames>EC_Begin_Shaping_VisionMatchd__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>Next_Step_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Deliver Quest/OID capabilities presentation&lt;/li&gt;&lt;li&gt;Uncover &lt;strong&gt;business issue&lt;/strong&gt;, &lt;strong&gt;problems&lt;/strong&gt;, urgency, expected timeline, scope, and ideal solution&lt;/li&gt;&lt;li&gt;Identify environmental aspects including key cloud workloads and initiatives, critical databases, apps, endpoints, etc.&lt;/li&gt;&lt;li&gt;Determine potential business value drivers &amp;amp; technical fits&lt;/li&gt;&lt;li&gt;Identify potential Champion, Technical Decision Maker (TDM) and other key influencers&lt;/li&gt;&lt;li&gt;Create &lt;strong&gt;eValuePrompter&lt;/strong&gt;&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>02 - Qualification</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>EC_Key_Stakeholders_Identified__c</fieldNames>
+        <fieldNames>EC_Customer_Agrees_to_Fit_POC__c</fieldNames>
+        <fieldNames>EC_Initial_Mutual_Plan_Built__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>Next_Step_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Further qualify in/out based on technical and business fit&lt;/li&gt;&lt;li&gt;Identify &lt;strong&gt;value&lt;/strong&gt; metrics and personal motivation&lt;/li&gt;&lt;li&gt;Further uncover:&lt;ul&gt;&lt;li&gt;3x3 with key stakeholders&amp;#39; &lt;strong&gt;power&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;Compelling event(s)&lt;/li&gt;&lt;li&gt;Decision criteria&lt;/li&gt;&lt;li&gt;Decision process&lt;/li&gt;&lt;li&gt;Competition&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;Engage with potential channel partner(s)&lt;/li&gt;&lt;li&gt;Refine &lt;strong&gt;eVP&lt;/strong&gt; reflecting what we know and don’t know about the opp&lt;/li&gt;&lt;li&gt;Conduct tailored demo and/or presentation&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>03 - Discovery</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>EC_Technical_Win_Confirmed__c</fieldNames>
+        <fieldNames>EC_Power_Agrees_to_VisionMatchd__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>Next_Step_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;POC test plan built and delivered&lt;/li&gt;&lt;li&gt;Conduct and complete POC, and certify success with proof points of &lt;strong&gt;solution&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;Identify paper process including any committee involvement&lt;/li&gt;&lt;li&gt;Test champion&lt;/li&gt;&lt;li&gt;Identify and gain access to economic buyer&lt;/li&gt;&lt;li&gt;Build and deliver summary of activity to-date with &lt;strong&gt;Mutual Plan&lt;/strong&gt; for all elements of &lt;strong&gt;eVP&lt;/strong&gt; before delivering initial quote and proposal&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>04 - Evaluation</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>EC_EB_Receives_Proposal__c</fieldNames>
+        <fieldNames>EC_Customer_Articulates_Why_Quest_WhyNow__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>Next_Step_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Refine and deliver final proposal to Champion including all extracts from the eVP demonstrating alignment&lt;/li&gt;&lt;li&gt;Validate Metrics with Economic Buyer&lt;/li&gt;&lt;li&gt;Confirm Paper Process, budget, and engage w/ procurement&lt;/li&gt;&lt;li&gt;Document sequence of events and timeline as part of &lt;strong&gt;Mutual Plan &lt;/strong&gt;&lt;/li&gt;&lt;li&gt;Complete any required security and/or vendor questionnaires, DPA, etc.&lt;/li&gt;&lt;li&gt;Review post-sale processes with customer support &lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>05 - Proposal</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>EC_Customer_Receives_FinalApprovedQuote__c</fieldNames>
+        <fieldNames>EC_PO_Paperwork_Received__c</fieldNames>
+        <fieldNames>NextStep</fieldNames>
+        <fieldNames>Next_Step_Date__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Conduct negotiation of pricing and any custom agreements&lt;/li&gt;&lt;li&gt;Validate customer &amp;amp; partner paperwork processes as ID in &lt;strong&gt;Mutual Plan &lt;/strong&gt;&lt;/li&gt;&lt;li&gt;Confirm customer commitment to timing &amp;amp; understanding of our time-bound incentive(s)&lt;/li&gt;&lt;li&gt;Mark final approved quote as Primary in SFDC and deliver to partner or customer&lt;/li&gt;&lt;li&gt;Execute customer Paper Process&lt;/li&gt;&lt;li&gt;Monitor PO release through the fulfillment source (Channel, Direct) and attach to the Opportunity&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>06 - Negotiation</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;Order Management will process the order when the PO and all required paperwork is received&lt;/li&gt;&lt;li&gt;PO will be matched against Primary quote&lt;/li&gt;&lt;li&gt;Customer and partner details are validated&lt;/li&gt;&lt;li&gt;Opportunity is fully prepped for closure&lt;/li&gt;&lt;li&gt;Oracle processes are initiated and monitored&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>07 - Won &amp; Submitted</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>New</recordTypeName>
+</PathAssistant>

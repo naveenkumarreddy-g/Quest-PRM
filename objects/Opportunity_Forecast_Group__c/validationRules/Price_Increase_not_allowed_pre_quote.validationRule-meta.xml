@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Increase_not_allowed_pre_quote</fullName>
+    <active>false</active>
+    <errorConditionFormula>Opportunity_Lines__c = 0 &amp;&amp; TEXT( ACV_Type__c) = &apos;Price Increase&apos;</errorConditionFormula>
+    <errorDisplayField>ACV_Type__c</errorDisplayField>
+    <errorMessage>Price Increase is not a valid value for pre-quote forecasting.</errorMessage>
+</ValidationRule>

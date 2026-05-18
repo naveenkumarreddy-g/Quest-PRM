@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason__c</fullName>
+    <label>Reason</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Area Code</fullName>
+                <default>false</default>
+                <label>Area Code</label>
+            </value>
+            <value>
+                <fullName>Country</fullName>
+                <default>false</default>
+                <label>Country</label>
+            </value>
+            <value>
+                <fullName>Named Account</fullName>
+                <default>false</default>
+                <label>Named Account</label>
+            </value>
+            <value>
+                <fullName>Not Commercial Lead</fullName>
+                <default>false</default>
+                <label>Not Commercial Lead</label>
+            </value>
+            <value>
+                <fullName>Not Named Account</fullName>
+                <default>false</default>
+                <label>Not Named Account</label>
+            </value>
+            <value>
+                <fullName>Not Public Sector Lead</fullName>
+                <default>false</default>
+                <label>Not Public Sector Lead</label>
+            </value>
+            <value>
+                <fullName>Postal Code</fullName>
+                <default>false</default>
+                <label>Postal Code</label>
+            </value>
+            <value>
+                <fullName>Product Interest</fullName>
+                <default>false</default>
+                <label>Product Interest</label>
+            </value>
+            <value>
+                <fullName>Public Sector Federal Lead</fullName>
+                <default>false</default>
+                <label>Public Sector Federal Lead</label>
+            </value>
+            <value>
+                <fullName>Public Sector SLED Lead</fullName>
+                <default>false</default>
+                <label>Public Sector SLED Lead</label>
+            </value>
+            <value>
+                <fullName>State</fullName>
+                <default>false</default>
+                <label>State</label>
+            </value>
+            <value>
+                <fullName>Attempting Contact</fullName>
+                <default>false</default>
+                <label>Attempting Contact</label>
+            </value>
+            <value>
+                <fullName>Contact made: working</fullName>
+                <default>false</default>
+                <label>Contact made: working</label>
+            </value>
+            <value>
+                <fullName>3x No Contact – keep in DB</fullName>
+                <default>false</default>
+                <label>3x No Contact – keep in DB</label>
+            </value>
+            <value>
+                <fullName>Not Ready to Buy - keep in DB</fullName>
+                <default>false</default>
+                <label>Not Ready to Buy - keep in DB</label>
+            </value>
+            <value>
+                <fullName>Valid Email Only – autorespond</fullName>
+                <default>false</default>
+                <label>Valid Email Only – autorespond</label>
+            </value>
+            <value>
+                <fullName>Needed SupportLink-keep in DB</fullName>
+                <default>false</default>
+                <label>Needed SupportLink-keep in DB</label>
+            </value>
+            <value>
+                <fullName>No Rep or Partner-keep in DB</fullName>
+                <default>false</default>
+                <label>No Rep or Partner-keep in DB</label>
+            </value>
+            <value>
+                <fullName>Partner Research - keep in DB</fullName>
+                <default>false</default>
+                <label>Partner Research - keep in DB</label>
+            </value>
+            <value>
+                <fullName>Student - keep in student DB</fullName>
+                <default>false</default>
+                <label>Student - keep in student DB</label>
+            </value>
+            <value>
+                <fullName>Owns Product – keep in DB</fullName>
+                <default>false</default>
+                <label>Owns Product – keep in DB</label>
+            </value>
+            <value>
+                <fullName>Existing Oppty – keep in DB</fullName>
+                <default>false</default>
+                <label>Existing Oppty – keep in DB</label>
+            </value>
+            <value>
+                <fullName>Contact via Partner-keep in DB</fullName>
+                <default>false</default>
+                <label>Contact via Partner-keep in DB</label>
+            </value>
+            <value>
+                <fullName>Bad Contact Data</fullName>
+                <default>false</default>
+                <label>Bad Contact Data</label>
+            </value>
+            <value>
+                <fullName>Cleanup - no attempted contact</fullName>
+                <default>false</default>
+                <label>Cleanup - no attempted contact</label>
+            </value>
+            <value>
+                <fullName>No Quest potential</fullName>
+                <default>false</default>
+                <label>No Quest potential</label>
+            </value>
+            <value>
+                <fullName>Opportunity Created</fullName>
+                <default>false</default>
+                <label>Opportunity Created</label>
+            </value>
+            <value>
+                <fullName>No Response</fullName>
+                <default>false</default>
+                <label>No Response</label>
+            </value>
+            <value>
+                <fullName>Yes</fullName>
+                <default>false</default>
+                <label>Yes</label>
+            </value>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Very satisfied</fullName>
+                <default>false</default>
+                <label>Very satisfied</label>
+            </value>
+            <value>
+                <fullName>Satisfied</fullName>
+                <default>false</default>
+                <label>Satisfied</label>
+            </value>
+            <value>
+                <fullName>Neutral</fullName>
+                <default>false</default>
+                <label>Neutral</label>
+            </value>
+            <value>
+                <fullName>Somewhat satisfied</fullName>
+                <default>false</default>
+                <label>Somewhat satisfied</label>
+            </value>
+            <value>
+                <fullName>Unsatisfied</fullName>
+                <default>false</default>
+                <label>Unsatisfied</label>
+            </value>
+            <value>
+                <fullName>Product was too difficult</fullName>
+                <default>false</default>
+                <label>Product was too difficult</label>
+            </value>
+            <value>
+                <fullName>Product was too expensive</fullName>
+                <default>false</default>
+                <label>Product was too expensive</label>
+            </value>
+            <value>
+                <fullName>Company Was Sold or Merged or Out of Business</fullName>
+                <default>false</default>
+                <label>Company Was Sold or Merged or Out of Business</label>
+            </value>
+            <value>
+                <fullName>Using alternative solution</fullName>
+                <default>false</default>
+                <label>Using alternative solution</label>
+            </value>
+            <value>
+                <fullName>Account Has No Intention To Renew</fullName>
+                <default>false</default>
+                <label>Account Has No Intention To Renew</label>
+            </value>
+            <value>
+                <fullName>No Feedback Provided</fullName>
+                <default>false</default>
+                <label>No Feedback Provided</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <controllingFieldValue>Accept</controllingFieldValue>
+            <valueName>Attempting Contact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <controllingFieldValue>Accept</controllingFieldValue>
+            <valueName>Contact made: working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Waiting on someone else</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>3x No Contact – keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Waiting on someone else</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Not Ready to Buy - keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Waiting on someone else</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Valid Email Only – autorespond</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Needed SupportLink-keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>No Rep or Partner-keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Partner Research - keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Student - keep in student DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Owns Product – keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Existing Oppty – keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Contact via Partner-keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>No Response</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Yes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>No</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Very satisfied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Satisfied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Neutral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Somewhat satisfied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Unsatisfied</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Product was too difficult</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Product was too expensive</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Company Was Sold or Merged or Out of Business</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Using alternative solution</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>Account Has No Intention To Renew</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Completed</controllingFieldValue>
+            <valueName>No Feedback Provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Area Code</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Country</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Named Account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Not Commercial Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Not Named Account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Not Public Sector Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Postal Code</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Product Interest</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Public Sector Federal Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Public Sector SLED Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deferred</controllingFieldValue>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>State</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Bad Contact Data</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Cleanup - no attempted contact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>No Quest potential</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

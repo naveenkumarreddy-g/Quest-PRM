@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_CheckTimecardHours__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Check that the hours on this timecard exceed the remaining planned hours to bill on the assignment</description>
+    <inlineHelpText>Turn on/off the check that the hours on this timecard exceed the remaining planned hours to bill on the assignment</inlineHelpText>
+    <label>Check Timecard Hours</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

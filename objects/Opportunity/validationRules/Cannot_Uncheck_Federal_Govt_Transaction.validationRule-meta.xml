@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Uncheck_Federal_Govt_Transaction</fullName>
+    <active>true</active>
+    <description>Cannot uncheck the Federal Govt Transaction checkbox on the Opportunity object if the user&apos;s Role does not contact FED.</description>
+    <errorConditionFormula>AND(
+    NOT(CONTAINS($UserRole.Name, &quot;USFED&quot;)), 
+    PRIORVALUE(Federal_Govt_Transaction__c), 
+	NOT(Federal_Govt_Transaction__c),
+    NOT($Profile.Name = &apos;System Administrator&apos; ||
+        $Profile.Name = &apos;Business Sys Admin&apos; ||
+        $Profile.Name = &apos;DAPI&apos; ||
+        $Profile.Name = &apos;IS Administrator&apos; ||
+        $Profile.Name = &apos;Quest Sales Ops&apos; ||
+        $Profile.Name = &apos;Quest Sales Ops Admin&apos;
+	)
+)</errorConditionFormula>
+    <errorMessage>Non-FED reps cannot uncheck the Federal Govt Transaction checkbox</errorMessage>
+</ValidationRule>

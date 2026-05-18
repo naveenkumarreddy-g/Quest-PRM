@@ -1,0 +1,55 @@
+<apex:page applyBodyTag="False" applyHtmlTag="False" showHeader="false"  docType="html-5.0" title="Quote Document Viewer">
+
+	<style>
+		html, body{
+			display: block;
+		}
+	</style>  
+
+	<apex:includeLightning />
+
+	<div id="wrapper">
+	  
+	</div>
+	
+	<script>
+		var uiContext = "{!$User.UITheme}";
+		console.log('uiContext', uiContext);
+		document.addEventListener('lightning__showtoast', event => {
+			sforce.one.showToast(event.toastAttributes);
+		});
+
+		$Lightning.use("c:QuoteDocumentViewApp", function() {
+			$Lightning.createComponent("c:QuoteDocumentViewer",
+				{ 
+					recordId : "{!$CurrentPage.parameters.Id}",
+					quoteId : "{!$CurrentPage.parameters.quoteId}",
+					type : "{!$CurrentPage.parameters.type}", 
+					docId : "{!$CurrentPage.parameters.docId}",
+					agreementId : "{!$CurrentPage.parameters.agreementId}"
+				},
+				"wrapper",
+				function(cmp) {
+					console.log("Comp added", cmp); 
+					$A.eventService.addHandler({
+						event: 'force:navigateToSObject',
+						handler: function (event) {
+							console.log('event ', event);
+
+							var pat = /^Theme4/;
+
+							if (pat.test(uiContext)) {
+								sforce.one.navigateToSObject(event.getParams().recordId);
+							} else if (uiContext == 'Theme3') {
+								window.parent.location = '/' + event.getParams().recordId;
+							} else {
+								console.log("Unsupported theme");
+							}
+						}
+					});
+				}
+			);
+		});
+	</script>
+	
+</apex:page>

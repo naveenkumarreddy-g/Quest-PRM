@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OneLogin_ARR_USD_at_Oppty_Close__c</fullName>
+    <description>s essentially MRR * 12 however due to rounding it may be off so use the MRR formula with the USD Oppty Close fields - EDIT: cannot use the formula because the subscription term is not pulled from the quote line</description>
+    <externalId>false</externalId>
+    <formula>MRR_USD_at_Oppty_Close__c * 12</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>OneLogin ARR in USD at Oppty Close Date (MRR in USD * 12)</inlineHelpText>
+    <label>OneLogin ARR USD (Oppty Close Date)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

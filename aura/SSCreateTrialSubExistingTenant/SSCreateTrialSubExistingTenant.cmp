@@ -1,0 +1,76 @@
+<aura:component controller="SBEvalRequestController" implements="force:appHostable,lightning:isUrlAddressable,lightning:actionOverride,flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global">
+	<aura:html tag="style">
+     .slds-modal__container{
+         max-width: unset !important;
+        width: 90%;
+     }
+    </aura:html>
+    <aura:attribute name="isOpen" type="boolean" default="false" />
+    <aura:attribute name="evalRequestId" type="String"/>
+    <aura:attribute name="offboardedProducts" type="Object[]"/>
+    <aura:attribute name="isVFPage" type="Boolean" default="false"/>
+    <aura:attribute name="IsSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="responseData" type="Object[]" default="[]"/>
+    
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="responseColumns" type="List"/>
+    <aura:attribute name="selectedProducts" type="Object[]"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="{!v.isOpen ? '' : 'slds-hide'}">
+      
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open" style="width: 98%;">
+            <div class="slds-modal__container" style="width: 100%;">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+                       Create Trial Subscription (Existing Tenant)
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1" style="min-height: 240px;">
+
+                            <aura:if isTrue="{! greaterthan(v.responseData.length, 0) }">
+                                <lightning:datatable
+                                        columns="{! v.responseColumns }"
+                                        data="{! v.responseData }"
+                                        keyField="sku"
+                						hideCheckboxColumn="true"/>
+                                <aura:set attribute="else">
+                                	<lightning:datatable
+                                        columns="{! v.columns }"
+                                        data="{! v.offboardedProducts }"
+                                        keyField="productId"
+                                        onrowselection="{! c.updateSelectedText }"/>
+                                </aura:set>
+                            </aura:if>
+
+                            <aura:if isTrue="{! lessthanorequal(v.offboardedProducts.length, 0)}">
+                                <p style="text-align: center; margin-top: 20px; font-size: 14px;">No offboarded products found</p>
+                            </aura:if>
+                            
+                        </div>
+                    </div>
+                </div>
+                <aura:if isTrue="{!v.IsSpinner}">
+                    <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                </aura:if>
+                <footer class="slds-modal__footer" style="{!v.isVFPage ? '' : 'width: 102%;'}">
+                    <aura:if isTrue="{! or(lessthanorequal(v.offboardedProducts.length, 0), greaterthan(v.responseData.length, 0))}">
+                        <button class="slds-button slds-button_neutral" onclick="{!c.closeModal}">Ok</button>
+                        <aura:set attribute="else">
+                            <button class="slds-button slds-button_neutral" onclick="{!c.closeModal}">Cancel</button>
+                    		<button class="slds-button slds-button_brand" onclick="{!c.handleSaveEvalReqExtension}">Save</button>
+                        </aura:set>
+                    </aura:if>
+                    
+                </footer>
+            </div>
+        </section>  
+        <aura:if isTrue="{!v.isVFPage}">
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if> 
+    </div>
+</aura:component>

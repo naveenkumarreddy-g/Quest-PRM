@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Challenge_Business_Need__c</fullName>
+    <label>Challenge/Business Need</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Secure the organization</fullName>
+                <default>false</default>
+                <label>Secure the organization</label>
+            </value>
+            <value>
+                <fullName>Enhance operational efficiencies</fullName>
+                <default>false</default>
+                <label>Enhance operational efficiencies</label>
+            </value>
+            <value>
+                <fullName>Meet compliance/audit requirements</fullName>
+                <default>false</default>
+                <label>Meet compliance/audit requirements</label>
+            </value>
+            <value>
+                <fullName>Prevent breaches</fullName>
+                <default>false</default>
+                <label>Prevent breaches</label>
+            </value>
+            <value>
+                <fullName>Ease digital transformation</fullName>
+                <default>false</default>
+                <label>Ease digital transformation</label>
+            </value>
+            <value>
+                <fullName>Solve for lack of resources</fullName>
+                <default>false</default>
+                <label>Solve for lack of resources</label>
+            </value>
+            <value>
+                <fullName>Leverage data</fullName>
+                <default>false</default>
+                <label>Leverage data</label>
+            </value>
+            <value>
+                <fullName>Improve data-driven decisions</fullName>
+                <default>false</default>
+                <label>Improve data-driven decisions</label>
+            </value>
+            <value>
+                <fullName>Protect valuable data assets</fullName>
+                <default>false</default>
+                <label>Protect valuable data assets</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

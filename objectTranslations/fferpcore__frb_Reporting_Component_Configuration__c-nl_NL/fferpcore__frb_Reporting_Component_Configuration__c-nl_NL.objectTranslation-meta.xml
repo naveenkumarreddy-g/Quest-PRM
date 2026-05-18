@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Configuratie van rapportagecomponenten</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Configuraties van rapportagecomponenten</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Reporting Component Configuration Layout</layout>
+        <sections>
+            <label>Aangepaste koppelingen</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Configuratienaam:</nameFieldLabel>
+    <recordTypes>
+        <description><!-- Used to create a configuration for a multi-lens report component. --></description>
+        <label><!-- Multi-Lens Report --></label>
+        <name>fferpcore__Multi_Lens_Report</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Used to create a configuration for a query filter component. --></description>
+        <label><!-- Query Filter --></label>
+        <name>fferpcore__Query_Filter</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Used to create a configuration for a soft date filter component. --></description>
+        <label><!-- Soft Date Filter --></label>
+        <name>fferpcore__Soft_Date_Filter</name>
+    </recordTypes>
+</CustomObjectTranslation>

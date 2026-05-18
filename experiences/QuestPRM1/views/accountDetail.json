@@ -1,0 +1,46 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "ee218c14-b70f-4f88-8654-206705db4cb6",
+  "label" : "Account Detail",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:quest_Partner_Directory",
+      "id" : "2ef3f285-f6e4-4cb4-8d98-cc5a090cbe65",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "bfd6c475-b204-48ac-8163-22a10c14efc4",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "71ada03a-740b-41c2-bce3-9f4fd2aea322",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "4b0eb7bb-739a-4aa0-ab95-0c5a7b26fd2a",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "Page is using for Partner Directory",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "ce9e8130-f1a4-4d28-959b-78067e55e7bc",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "241b509b-c1d7-48c1-9c29-49ec320b54f1",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-001"
+}

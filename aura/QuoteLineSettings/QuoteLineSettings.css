@@ -1,0 +1,20 @@
+.THIS .slds-tabs_scoped__content {
+    position: absolute;
+    bottom: 0px;
+    top: 42px;
+    left: 0px;
+    right: 0px;
+}
+
+.THIS li[data-tab-value="close"]{
+    position: absolute;
+    right: 0;
+    color: var(--lwc-colorBrand);
+}
+
+.THIS .close-tab .slds-icon_small,
+.THIS .slds-icon-utility-close .slds-icon_small {
+    width: var(--lwc-squareIconXxSmallContent,.875rem) !important;
+    height: var(--lwc-squareIconXxSmallContent,.875rem) !important;
+    line-height: var(--lwc-lineHeightReset,1) !important;
+}

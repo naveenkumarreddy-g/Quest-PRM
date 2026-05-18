@@ -1,0 +1,8 @@
+<apex:page standardController="Opportunity">
+  <apex:form >  
+   <apex:pageBlock > 
+       <apex:pageMessage severity="confirm" escape="false" summary="<b>Success!!</b><br>This Response {!$CurrentPage.parameters.Resp} has been successfully converted into an Opportunity.<br>Opportunity Name is {!$CurrentPage.parameters.OpptyName}.<br>This Opportunity is assigned to {!$CurrentPage.parameters.RVAcc}. {!$CurrentPage.parameters.RVMem}"/>   
+   <apex:detail subject="{!$CurrentPage.parameters.id}" relatedList="true" title="false"/>
+   </apex:pageBlock>    
+ </apex:form>     
+</apex:page>

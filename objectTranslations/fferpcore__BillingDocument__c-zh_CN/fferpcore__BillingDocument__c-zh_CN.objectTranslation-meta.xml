@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>开票凭证</value>
+    </caseValues>
+    <layouts>
+        <layout>Billing Document Layout</layout>
+        <sections>
+            <label>系统信息</label>
+            <section>Address Information</section>
+        </sections>
+        <sections>
+            <label>分析信息</label>
+            <section>Analysis Information</section>
+        </sections>
+        <sections>
+            <label>地址信息</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>文件编号</nameFieldLabel>
+    <quickActions>
+        <label><!-- Refresh Addresses --></label>
+        <name>fferpcore__RefreshAddresses</name>
+    </quickActions>
+    <webLinks>
+        <label><!-- CalculateTax --></label>
+        <name>fferpcore__CalculateTax</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CalculateTaxList --></label>
+        <name>fferpcore__CalculateTaxList</name>
+    </webLinks>
+</CustomObjectTranslation>

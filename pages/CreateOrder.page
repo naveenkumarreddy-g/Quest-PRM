@@ -1,0 +1,15 @@
+<apex:page standardController="SBQQ__Quote__c" extensions="CreateOrderController" action="{!generateOrder}">
+    <apex:sectionHeader title="Create Order from Quote" />
+    <apex:outputPanel >
+       Failed to create order from quote: 
+        <br/>
+        
+
+       <apex:messages /> 
+        
+        <apex:form >
+            <apex:commandButton value="Back" action="{!goBack}"/>
+        </apex:form>
+
+    </apex:outputPanel>
+</apex:page>

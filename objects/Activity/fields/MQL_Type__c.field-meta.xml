@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MQL_Type__c</fullName>
+    <description>CHANNEL-Marketing To Partner = Partner
+CHANNEL-Marketing Thru Partner = Partner End User
+RENEWAL=Renewals Rep
+Sales Rep = Lead with High Score (A,B, or C &quot;1&quot;)
+Sales Qualification = Lead with Lower Score will go to &quot;junior&quot; sales team to be Qualified by Sales.</description>
+    <label>Routing Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales Qualification</fullName>
+                <default>false</default>
+                <label>Sales Qualification</label>
+            </value>
+            <value>
+                <fullName>Sales Rep</fullName>
+                <default>false</default>
+                <label>Sales Rep</label>
+            </value>
+            <value>
+                <fullName>Renewals</fullName>
+                <default>false</default>
+                <label>Renewals</label>
+            </value>
+            <value>
+                <fullName>Partner</fullName>
+                <default>false</default>
+                <label>Partner</label>
+            </value>
+            <value>
+                <fullName>Partner End User</fullName>
+                <default>false</default>
+                <label>Partner End User</label>
+            </value>
+            <value>
+                <fullName>Inquiry</fullName>
+                <default>false</default>
+                <label>Inquiry</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

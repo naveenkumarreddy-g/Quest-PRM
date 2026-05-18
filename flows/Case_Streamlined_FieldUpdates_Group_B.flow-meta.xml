@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>WorkFlowRuleName:- Update Case Age2
+10869 - cannot always fire this on update because for support cases it triggers the closed case edit validation rule.  shouldn&apos;t have a field that just copies value from a formula anyway...use the formula.</description>
+        <name>Check_Case_Age2</name>
+        <label>Check Case Age2</label>
+        <locationX>182</locationX>
+        <locationY>2723</locationY>
+        <defaultConnector>
+            <targetReference>Check_Close_cases_assigned_to_SPAM</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Case_Age2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Case_Age2__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Case_Age_Weekdays__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>isSupportCaseRecordType</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>update_case_age</targetReference>
+            </connector>
+            <label>Update Case Age2</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Workflow Name:- Case: Close cases assigned to SPAM</description>
+        <name>Check_Close_cases_assigned_to_SPAM</name>
+        <label>Check Close cases assigned to SPAM</label>
+        <locationX>182</locationX>
+        <locationY>3023</locationY>
+        <defaultConnector>
+            <targetReference>IsEscalated_Flag_Checked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Close_cases_assigned_to_SPAM</name>
+            <conditionLogic>1 AND (2 OR 3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Owner:Group.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Undeliverable-SPAM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed - Abandoned</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed - Duplicate</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Case_Status</targetReference>
+            </connector>
+            <label>Close cases assigned to SPAM</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:- Email-to-Case AR Response Pending Unchecked</description>
+        <name>Check_Email_to_Case_AR_Response_Pending_Unchecked</name>
+        <label>Check Email-to-Case AR Response Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Check_Email_to_Case_Asset_Info_Pending_Unchecked_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_AR_Response_Is_True</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_AR_Response__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_AR_Response__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Updating_Ar_Date_And_Total_Days</targetReference>
+            </connector>
+            <label>Pending AR Response Is True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowName:- Email-to-Case Asset Info Pending Unchecked 1</description>
+        <name>Check_Email_to_Case_Asset_Info_Pending_Unchecked_1</name>
+        <label>Check Email-to-Case Asset Info Pending Unchecked 1</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Check_Email_to_Case_Completed_Signed_Quote_Pending_Unchecked_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>UpdatingTotalDaysSaved_PendingSince</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Asset_Info__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Asset_Info__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>updating_Total_days_since_and_Pending_since</targetReference>
+            </connector>
+            <label>UpdatingTotalDaysSaved&amp;PendingSince</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:- Email-to-Case Completed Signed Quote Pending Unchecked 1</description>
+        <name>Check_Email_to_Case_Completed_Signed_Quote_Pending_Unchecked_1</name>
+        <label>Check Email-to-Case Completed Signed Quote Pending Unchecked 1</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Check_Email_to_Case_Compliance_Statement_App_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>1 AND ( 2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Completed_Signed_Quote__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Completed_Signed_Quote__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Quote_Pending_Quote_Total_Days</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:-Email-to-Case Compliance Statement/App Pending Unchecked	
+Auto-populates Compliance Statement/App Pending Since with today&apos;s date when Pending Compliance Statement/App checkbox is checked.</description>
+        <name>Check_Email_to_Case_Compliance_Statement_App_Pending_Unchecked</name>
+        <label>Check Email-to-Case Compliance Statement/App Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>Check_Email_to_Case_Corrected_PO_Pending_Unchecked_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Compliance_Statement_Approval__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Compliance_Statement_Approval__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Updating_Statement_App_Pending_and_Saved</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:-Email-to-Case Corrected PO Pending Unchecked 1</description>
+        <name>Check_Email_to_Case_Corrected_PO_Pending_Unchecked_1</name>
+        <label>Check Email-to-Case Corrected PO Pending Unchecked 1</label>
+        <locationX>182</locationX>
+        <locationY>1523</locationY>
+        <defaultConnector>
+            <targetReference>Check_Email_to_Case_Corrected_Quote_Dates_Pending_Unchecked_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Corrected_PO_is_True</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Corrected_PO__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Corrected_PO__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Updating_Corrected_Po_Pending_Since_And_Total_Days_Saved</targetReference>
+            </connector>
+            <label>Pending Corrected PO is True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:-Email-to-Case Corrected Quote Dates Pending Unchecked 1</description>
+        <name>Check_Email_to_Case_Corrected_Quote_Dates_Pending_Unchecked_1</name>
+        <label>Check Email-to-Case Corrected Quote Dates Pending Unchecked 1</label>
+        <locationX>182</locationX>
+        <locationY>1823</locationY>
+        <defaultConnector>
+            <targetReference>Check_Email_to_Case_Countersignature_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Corrected_Quote_Dates_Is_True</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Corrected_Quote_Dates__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Corrected_Quote_Dates__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_the_Corrected_Total_Days_and_Pending_Since</targetReference>
+            </connector>
+            <label>Pending Corrected Quote Dates Is True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:- Email-to-Case Countersignature Pending Unchecked
+Auto-populates Countersignature Pending Since with today&apos;s date when Pending Countersignature checkbox is checked.</description>
+        <name>Check_Email_to_Case_Countersignature_Pending_Unchecked</name>
+        <label>Check Email-to-Case Countersignature Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>2123</locationY>
+        <defaultConnector>
+            <targetReference>Check_SC_Case_POC_Expiration_Date_Last_Updated_Set_Blank_Rule</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Countersignature_is_True</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Countersignature__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Countersignature__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_CounterSignature_pending_Since_and_Total_Quote_days</targetReference>
+            </connector>
+            <label>Pending Countersignature is True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:-SC Case POC Expiration Date Last Updated Set Blank Rule</description>
+        <name>Check_SC_Case_POC_Expiration_Date_Last_Updated_Set_Blank_Rule</name>
+        <label>Check SC Case POC Expiration Date Last Updated Set Blank Rule</label>
+        <locationX>182</locationX>
+        <locationY>2423</locationY>
+        <defaultConnector>
+            <targetReference>Check_Case_Age2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>POCExpirationDateFormula_is_True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>POCExpirationDateFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Updating_POC_Expiration_Date</targetReference>
+            </connector>
+            <label>POCExpirationDateFormula is True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Only update the date if not already set.  if user checks the flag, the date is set, if they uncheck and check again then we don&apos;t want to update.  First date/time sticks.</description>
+        <name>IsEscalated_Flag_Checked</name>
+        <label>IsEscalated Flag Checked</label>
+        <locationX>182</locationX>
+        <locationY>3323</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Update_Date</name>
+            <conditionLogic>(1 or 3) and 2</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.IsEscalated</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsEscalated</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>CheckNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Escalated_Date</targetReference>
+            </connector>
+            <label>Yes - Update Date</label>
+        </rules>
+    </decisions>
+    <description>WorkFlows that are included in this flow
+
+Email-to-Case AR Response Pending Unchecked
+Email-to-Case Asset Info Pending Unchecked 1
+Email-to-Case Completed Signed Quote Pending Unchecked 1
+Email-to-Case Compliance Statement/App Pending Unchecked
+Email-to-Case Corrected PO Pending Unchecked 1
+Email-to-Case Corrected Quote Dates Pending Unchecked 1
+Email-to-Case Countersignature Pending Unchecked
+SC Case POC Expiration Date Last Updated Set Blank Rule
+Update Case Age2
+Close cases assigned to SPAM</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CheckNewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>isSupportCaseRecordType</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( BEGINS( {!$Record.RecordType.DeveloperName} , &quot;SCP_&quot;), true, false)</expression>
+    </formulas>
+    <formulas>
+        <description>SC Case POC Expiration Date Last Updated Set Blank Rule</description>
+        <name>POCExpirationDateFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( ISCHANGED( {!$Record.POC_Expiration_Date__c} ), ISBLANK({!$Record.POC_Expiration_Date__c})  )</expression>
+    </formulas>
+    <interviewLabel>Case : Streamlined FieldUpdates (Group B) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case : Streamlined FieldUpdates (Group B)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>update_case_age</name>
+        <label>update case age</label>
+        <locationX>50</locationX>
+        <locationY>2831</locationY>
+        <connector>
+            <targetReference>Check_Close_cases_assigned_to_SPAM</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Case_Age2__c</field>
+            <value>
+                <elementReference>$Record.Case_Age_Weekdays__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Case_Status</name>
+        <label>Update Case Status</label>
+        <locationX>50</locationX>
+        <locationY>3131</locationY>
+        <connector>
+            <targetReference>IsEscalated_Flag_Checked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Case:Corrected_Quote_Dates_Total_Days_Saved__c
+Case:Countersignature_Pending_Since__c</description>
+        <name>Update_CounterSignature_pending_Since_and_Total_Quote_days</name>
+        <label>Update CounterSignature pending Since and Total Quote days</label>
+        <locationX>50</locationX>
+        <locationY>2231</locationY>
+        <connector>
+            <targetReference>Check_SC_Case_POC_Expiration_Date_Last_Updated_Set_Blank_Rule</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Corrected_Quote_Dates_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Compliance_Statement_App_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Countersignature_Pending_Since__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Only update the date if not already set.  if user checks the flag, the date is set, if they uncheck and check again then we don&apos;t want to update.  First date/time sticks.</description>
+        <name>Update_Escalated_Date</name>
+        <label>Update Escalated Date</label>
+        <locationX>50</locationX>
+        <locationY>3431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Escalated_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Escalated_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Quote_Pending_Quote_Total_Days</name>
+        <label>Update Quote Pending Quote Total Days</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Check_Email_to_Case_Compliance_Statement_App_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Completed_Signed_Quote_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Completed_Signed_Quote_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Completed_Signed_Quote_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Case: Corrected_Quote_Dates_Pending_Since__c
+Case: Corrected_Quote_Dates_Total_Days_Saved__c</description>
+        <name>Update_the_Corrected_Total_Days_and_Pending_Since</name>
+        <label>Update the Corrected Total Days and Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>1931</locationY>
+        <connector>
+            <targetReference>Check_Email_to_Case_Countersignature_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Corrected_Quote_Dates_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Corrected_Quote_Dates_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Corrected_Quote_Dates_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Updating_Ar_Date_And_Total_Days</name>
+        <label>Updating Ar Date And Total Days</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Check_Email_to_Case_Asset_Info_Pending_Unchecked_1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AR_Response_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AR_Response_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.AR_Response_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Case:Corrected PO Total Days Saved
+Case:Corrected PO Pending Since</description>
+        <name>Updating_Corrected_Po_Pending_Since_And_Total_Days_Saved</name>
+        <label>Updating Corrected Po Pending Since And Total Days Saved</label>
+        <locationX>50</locationX>
+        <locationY>1631</locationY>
+        <connector>
+            <targetReference>Check_Email_to_Case_Corrected_Quote_Dates_Pending_Unchecked_1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Corrected_PO_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Corrected_PO_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Corrected_PO_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>POC_Expiration_Date_Last_Updated__c</description>
+        <name>Updating_POC_Expiration_Date</name>
+        <label>Updating POC Expiration Date</label>
+        <locationX>50</locationX>
+        <locationY>2531</locationY>
+        <connector>
+            <targetReference>Check_Case_Age2</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>POC_Expiration_Date_Last_Updated__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Updating_Statement_App_Pending_and_Saved</name>
+        <label>Updating Statement App Pending and Saved</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <connector>
+            <targetReference>Check_Email_to_Case_Corrected_PO_Pending_Unchecked_1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Compliance_Statement_App_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Compliance_Statement_App_Saved__c</field>
+            <value>
+                <elementReference>$Record.Compliance_Statement_App_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Case: Asset Info Total Days Saved
+Case: Asset Info Pending Since</description>
+        <name>updating_Total_days_since_and_Pending_since</name>
+        <label>updating Total days since and Pending since</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>Check_Email_to_Case_Completed_Signed_Quote_Pending_Unchecked_1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Asset_Info_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Asset_Info_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Asset_Info_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Email_to_Case_AR_Response_Pending_Unchecked</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

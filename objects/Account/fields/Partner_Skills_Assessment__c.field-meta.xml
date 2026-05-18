@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Skills_Assessment__c</fullName>
+    <businessStatus>DeprecateCandidate</businessStatus>
+    <label>Partner Skills Assessment</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>PM:Partner Acquisition/Enablement</fullName>
+                <default>false</default>
+                <label>PM:Partner Acquisition/Enablement</label>
+            </value>
+            <value>
+                <fullName>PM:Generate Leads/Customer presentation</fullName>
+                <default>false</default>
+                <label>PM:Generate Leads/Customer presentation</label>
+            </value>
+            <value>
+                <fullName>PM:Technical Qualification</fullName>
+                <default>false</default>
+                <label>PM:Technical Qualification</label>
+            </value>
+            <value>
+                <fullName>PM:Solution Design/Implementation Concept</fullName>
+                <default>false</default>
+                <label>PM:Solution Design/Implementation Concept</label>
+            </value>
+            <value>
+                <fullName>PM:POC/Pilot Project</fullName>
+                <default>false</default>
+                <label>PM:POC/Pilot Project</label>
+            </value>
+            <value>
+                <fullName>PM:Customer Proposal Presentation</fullName>
+                <default>false</default>
+                <label>PM:Customer Proposal Presentation</label>
+            </value>
+            <value>
+                <fullName>PM:Contract Negotiation/Closure</fullName>
+                <default>false</default>
+                <label>PM:Contract Negotiation/Closure</label>
+            </value>
+            <value>
+                <fullName>PM:Solution Implementation</fullName>
+                <default>false</default>
+                <label>PM:Solution Implementation</label>
+            </value>
+            <value>
+                <fullName>PM:1st Level Technical SW support</fullName>
+                <default>false</default>
+                <label>PM:1st Level Technical SW support</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:Partner Acquisition/Enablement</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:Partner Acquisition/Enablement</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:Generate Leads/Customer presentation</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:Generate Leads/Customer presentation</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:Technical Qualification</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:Technical Qualification</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:Solution Design/IMPL Concept</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:Solution Design/IMPL Concept</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:POC/Pilot Project</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:POC/Pilot Project</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:Customer Proposal Presentation</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:Customer Proposal Presentation</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:Contract Negotiation/Closure</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:Contract Negotiation/Closure</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:Solution Implementation</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:Solution Implementation</label>
+            </value>
+            <value>
+                <fullName>Id &amp; Sec Mgmt:1st Level Technical SW support</fullName>
+                <default>false</default>
+                <label>Id &amp; Sec Mgmt:1st Level Technical SW support</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt:Partner Acquisition/Enablement</fullName>
+                <default>false</default>
+                <label>Info Mgmt:Partner Acquisition/Enablement</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt:Generate Leads/Customer presentation</fullName>
+                <default>false</default>
+                <label>Info Mgmt:Generate Leads/Customer presentation</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt:Technical Qualification</fullName>
+                <default>false</default>
+                <label>Info Mgmt:Technical Qualification</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt :Solution Design/Implementation Concept</fullName>
+                <default>false</default>
+                <label>Info Mgmt :Solution Design/Implementation Concept</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt:POC/Pilot Project</fullName>
+                <default>false</default>
+                <label>Info Mgmt:POC/Pilot Project</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt:Customer Proposal Presentation</fullName>
+                <default>false</default>
+                <label>Info Mgmt:Customer Proposal Presentation</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt :Contract Negotiation/Closure</fullName>
+                <default>false</default>
+                <label>Info Mgmt :Contract Negotiation/Closure</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt :Solution Implementation</fullName>
+                <default>false</default>
+                <label>Info Mgmt :Solution Implementation</label>
+            </value>
+            <value>
+                <fullName>Info Mgmt:1st Level Technical SW support</fullName>
+                <default>false</default>
+                <label>Info Mgmt:1st Level Technical SW support</label>
+            </value>
+            <value>
+                <fullName>UEM: Partner Acquisition/Enablement</fullName>
+                <default>false</default>
+                <label>UEM: Partner Acquisition/Enablement</label>
+            </value>
+            <value>
+                <fullName>UEM: Generate Leads/Customer presentation</fullName>
+                <default>false</default>
+                <label>UEM: Generate Leads/Customer presentation</label>
+            </value>
+            <value>
+                <fullName>UEM: Technical Qualification</fullName>
+                <default>false</default>
+                <label>UEM: Technical Qualification</label>
+            </value>
+            <value>
+                <fullName>UEM: Solution Design/Implementation Concept</fullName>
+                <default>false</default>
+                <label>UEM: Solution Design/Implementation Concept</label>
+            </value>
+            <value>
+                <fullName>UEM: POC/Pilot Project</fullName>
+                <default>false</default>
+                <label>UEM: POC/Pilot Project</label>
+            </value>
+            <value>
+                <fullName>UEM: Customer Proposal Presentation</fullName>
+                <default>false</default>
+                <label>UEM: Customer Proposal Presentation</label>
+            </value>
+            <value>
+                <fullName>UEM: Contract Negotiation/Closure</fullName>
+                <default>false</default>
+                <label>UEM: Contract Negotiation/Closure</label>
+            </value>
+            <value>
+                <fullName>UEM: Solution Implementation</fullName>
+                <default>false</default>
+                <label>UEM: Solution Implementation</label>
+            </value>
+            <value>
+                <fullName>UEM: 1st Level Technical SW support</fullName>
+                <default>false</default>
+                <label>UEM: 1st Level Technical SW support</label>
+            </value>
+            <value>
+                <fullName>DP:Partner Acquisition/Enablement</fullName>
+                <default>false</default>
+                <label>DP:Partner Acquisition/Enablement</label>
+            </value>
+            <value>
+                <fullName>DP:Generate Leads/Customer presentation</fullName>
+                <default>false</default>
+                <label>DP:Generate Leads/Customer presentation</label>
+            </value>
+            <value>
+                <fullName>DP:Technical Qualification</fullName>
+                <default>false</default>
+                <label>DP:Technical Qualification</label>
+            </value>
+            <value>
+                <fullName>DP:Solution Design/Implementation Concept</fullName>
+                <default>false</default>
+                <label>DP:Solution Design/Implementation Concept</label>
+            </value>
+            <value>
+                <fullName>DP:POC/Pilot Project</fullName>
+                <default>false</default>
+                <label>DP:POC/Pilot Project</label>
+            </value>
+            <value>
+                <fullName>DP:Customer Proposal Presentation</fullName>
+                <default>false</default>
+                <label>DP:Customer Proposal Presentation</label>
+            </value>
+            <value>
+                <fullName>DP:Contract Negotiation/Closure</fullName>
+                <default>false</default>
+                <label>DP:Contract Negotiation/Closure</label>
+            </value>
+            <value>
+                <fullName>DP:Solution Implementation</fullName>
+                <default>false</default>
+                <label>DP:Solution Implementation</label>
+            </value>
+            <value>
+                <fullName>DP:1st Level Technical SW support</fullName>
+                <default>false</default>
+                <label>DP:1st Level Technical SW support</label>
+            </value>
+            <value>
+                <fullName>1st Level Technical SW support</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>1st Level Technical SW support</label>
+            </value>
+            <value>
+                <fullName>Contract Negotiation/Closure</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Contract Negotiation/Closure</label>
+            </value>
+            <value>
+                <fullName>Customer Proposal Presentation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Customer Proposal Presentation</label>
+            </value>
+            <value>
+                <fullName>Data Protection</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Data Protection</label>
+            </value>
+            <value>
+                <fullName>Generate Leads/Customer presentation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Generate Leads/Customer presentation</label>
+            </value>
+            <value>
+                <fullName>Identity and Security Management</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Identity and Security Management</label>
+            </value>
+            <value>
+                <fullName>Information Management</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Information Management</label>
+            </value>
+            <value>
+                <fullName>KACE</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>KACE</label>
+            </value>
+            <value>
+                <fullName>POC/Pilot Project</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>POC/Pilot Project</label>
+            </value>
+            <value>
+                <fullName>Partner Acquisition/Enablement</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Partner Acquisition/Enablement</label>
+            </value>
+            <value>
+                <fullName>Platform Management</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Platform Management</label>
+            </value>
+            <value>
+                <fullName>Solution Design/Implementation Concept</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Solution Design/Implementation Concept</label>
+            </value>
+            <value>
+                <fullName>Solution Implementation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Solution Implementation</label>
+            </value>
+            <value>
+                <fullName>Technical Qualification</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Technical Qualification</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

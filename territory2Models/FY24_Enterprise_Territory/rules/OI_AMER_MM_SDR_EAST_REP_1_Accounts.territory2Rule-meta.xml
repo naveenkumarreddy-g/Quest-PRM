@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>OI-AMER-MM-SDR-EAST-REP 1 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country_State__c</field>
+        <operation>equals</operation>
+        <value>USA_Alabama,USA_Delaware,USA_Florida,USA_Georgia,USA_Maryland,USA_Mississippi,USA_New Jersey,USA_New York,USA_North Carolina,USA_South Carolina,USA_Virginia,CAN_New Brunswick,CAN_Newfoundland and Labrador,CAN_Northwest territories,CAN_Nova Scotia,CAN_Nunavut,CAN_Prince Edward Island,CAN_Yukon</value>
+    </ruleItems>
+</Territory2Rule>

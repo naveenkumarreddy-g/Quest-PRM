@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>US_Federal__c</fullName>
+    <formula>TEXT(Account_Segment__c) == &apos;US Federal&apos; 
+||
+((TEXT(Type)==&apos;Federal/Central Government&apos; ||  TEXT(Type)==&apos;Government Contractor&apos;)
+&amp;&amp;
+BillingCountry == &apos;United States&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>US Federal</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

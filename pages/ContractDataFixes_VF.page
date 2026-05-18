@@ -1,0 +1,126 @@
+<apex:page id="ContractDataFixes" standardController="Contract"  extensions="ContractDataFix" >
+    
+    <apex:form id="theForm">
+        <apex:pageBlock >
+            <apex:pageMessages ></apex:pageMessages>
+        </apex:pageBlock>
+        
+        <script>
+        function myReloadPage(){ window.location.reload( true );}
+        </script>
+        
+        <apex:actionFunction name="myLinkClick" action="{!myLinkClick}" rerender="theResults, refreshme" immediate="true" oncomplete="myReloadPage();" status="mystatus">
+            <apex:param name="linkSection" assignto="{!linkSection}" value="" />
+            <apex:param name="linkKey" assignto="{!linkKey}" value="" />
+            <apex:param name="linkAction" assignto="{!linkAction}" value="" />
+        </apex:actionFunction>
+        <apex:actionStatus id="mystatus" >
+            <apex:facet name="start">
+                <div style="z-index: 1000; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: black; opacity: 0.25">
+                    
+                </div>
+                <div style="z-index: 1001; text-align: center; vertical-align: middle; position: fixed; top: 50%; left: 50%; padding: 1em; margin: -2em -10em; width: 20em; height: 32px; background: white; border-radius: 5px">
+                    <img src="/img/loading32.gif" style="vertical-align: middle; padding-right: 1em" />
+                    Loading...
+                </div>
+            </apex:facet>
+        </apex:actionStatus>            
+            
+        <apex:OutputPanel rendered="{!showNoSubscriptionsMsg}">
+            No active subscriptions on this contract.
+        </apex:OutputPanel>
+        
+        
+        <br /><br />
+        <apex:outputPanel id="theResults">
+            <p style="font-size: 15px; font-weight: bold;">
+                Contract: {!contractNum}<br/><br/>
+            </p>
+            
+            <apex:repeat value="{!sectionValues}" var="sect">
+                <apex:outputPanel rendered="{!sect.showSection}" id="refreshme">
+                    <apex:pageBlock title="{!sect.name}">
+                        
+                        <apex:repeat value="{!sect.subMapStringKeys}" var="hdr">
+                            <apex:pageBlockTable value="{!sect.subMap[hdr]}" var="hdr2">
+                                
+                                <apex:column value="{!hdr2.recordId}" headerValue="Id" />
+                                <apex:column headerValue="Created">
+                                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                        <apex:param value="{!hdr2.createdDate}" />
+                                    </apex:outputText>
+                                </apex:column>
+                                <apex:column value="{!hdr2.createdBy}" headerValue="By" />
+                                <apex:column headerValue="Modified">
+                                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                        <apex:param value="{!hdr2.modifiedDate}" />
+                                    </apex:outputText>
+                                </apex:column>
+                                <apex:column value="{!hdr2.modifiedBy}" headerValue="By" />
+                                <apex:column value="{!hdr2.subscriptionName}" headerValue="Sub Name" />
+                                <apex:column value="{!hdr2.optionLevel}" headerValue="Option Level" />
+                                <apex:column value="{!hdr2.optionType}" headerValue="Option Type" />
+                                <apex:column value="{!hdr2.subscriptionSKU}" headerValue="Sub SKU" style="background-color: lightblue" />
+                                
+                                <apex:column headerValue="Start Date">
+                                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                        <apex:param value="{!hdr2.startDate}" />
+                                    </apex:outputText>
+                                </apex:column>
+                                <apex:column headerValue="End Date">
+                                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                                        <apex:param value="{!hdr2.endDate}" />
+                                    </apex:outputText>
+                                </apex:column>
+                                
+                                <apex:column value="{!hdr2.parentProduct}" headerValue="Parent Product" style="background-color: lightblue" />
+                                <apex:column value="{!hdr2.productOption}" headerValue="Product Option" />
+                                <apex:column value="{!hdr2.configuredSKU}" headerValue="Configured SKU" />
+                                <apex:column value="{!hdr2.optionalSKU}" headerValue="Optional SKU" />
+                                <apex:column value="{!hdr2.rootId}" headerValue="Root ID" />
+                                
+                                <!--<apex:column value="{!hdr2.primaryAsset}" headerValue="Primary Asset" />-->
+                                <apex:column value="{!hdr2.primaryAssetSKU}" headerValue="Primary Asset SKU" style="background-color: lightblue" />
+                                <apex:column value="{!hdr2.primaryAssetName}" headerValue="Primary Asset Name" />
+                                
+                                <!--<apex:column value="{!hdr2.parentAsset}" headerValue="Parent Asset" />-->
+                                <apex:column value="{!hdr2.parentAssetName}" headerValue="Parent Asset Name" />
+                                <apex:column value="{!hdr2.parentAssetSKU}" headerValue="Parent Asset SKU" style="{!IF(sect.showParentAssetColumns, 'background-color: lightblue', '')}" />
+                            </apex:pageBlockTable>
+                            
+                            <br /><br />
+                            
+                            <apex:outputpanel rendered="{!FIND(hdr, sect.issuesmapkeystring) > 0}">
+                                <apex:repeat value="{!sect.issuesMap[hdr]}" var="issue">
+                                    <apex:outputText style="color:red; font-weight:bold; font-size:12px" value="{!issue}" />
+                                    <br/>
+                                </apex:repeat>
+                                <br/><br/>
+                            </apex:outputpanel>
+                            
+                            <apex:outputpanel rendered="{!FIND(hdr, sect.linksmapkeystring) > 0}" id="thelinkpanel">
+                                <apex:repeat value="{!sect.linksMap[hdr]}" var="theLink">
+                                    {!theLink.preText}
+                                    <apex:outputLink value="javascript:myLinkClick('{!sect.name}', '{!hdr}', '{!theLink.action}');"  >{!theLink.value}</apex:outputLink>
+                                    <br/>
+                                </apex:repeat>
+                                <br/><br/>
+                            </apex:outputpanel>
+                            
+                            <apex:outputpanel rendered="{!FIND(hdr, sect.infomapkeystring) > 0}">
+                                <apex:repeat value="{!sect.infoMap[hdr]}" var="info" >
+                                    <apex:outputText value="{!info}" />
+                                    <br />
+                                </apex:repeat>
+                                <br/><br/>
+                            </apex:outputpanel>
+                            
+                        </apex:repeat>
+                    </apex:pageBlock>
+                    
+                    <br /><br />
+                </apex:outputPanel>
+            </apex:repeat>
+        </apex:outputPanel>
+    </apex:form>        
+</apex:page>

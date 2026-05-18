@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_cancel_PSO_Orders</fullName>
+    <active>true</active>
+    <description>Only System Administrators and Sales Ops users can cancel a PSO Order.</description>
+    <errorConditionFormula>IF( OR(
+$Profile.Name == &apos;System Administrator&apos;,
+$Profile.Name == &apos;Quest Integration Only&apos;,
+$Profile.Name == &apos;Quest Sales Ops&apos;,
+$Profile.Name == &apos;Quest Sales Ops Admin&apos;,
+$Profile.Name == &apos;Quest Sales Ops with Override Forecasts&apos;,
+$Profile.Name == &apos;DAPI&apos;
+)
+,false,
+
+IF( AND(
+RecordType.Name = &apos;PSO Detail&apos;,
+ISCHANGED(Status),
+ISPICKVAL(Status, &apos;11-Cancelled&apos;)
+),
+true,
+false
+)
+)</errorConditionFormula>
+    <errorMessage>Only System Administrators and Sales Ops users can cancel a PSO Order.</errorMessage>
+</ValidationRule>

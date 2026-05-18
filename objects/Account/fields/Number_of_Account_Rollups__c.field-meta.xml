@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Number_of_Account_Rollups__c</fullName>
+    <description>Count of related Account Rollup objects, should either be 0 or 1.</description>
+    <label>Number of Account Rollups</label>
+    <summaryForeignKey>Account_Rollup__c.Account__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

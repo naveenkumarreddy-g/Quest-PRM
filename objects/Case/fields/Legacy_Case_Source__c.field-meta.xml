@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Legacy_Case_Source__c</fullName>
+    <description>Legacy Case Source</description>
+    <inlineHelpText>Case Legacy Source</inlineHelpText>
+    <label>Legacy Case Source</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AppAssure</fullName>
+                <default>false</default>
+                <label>AppAssure</label>
+            </value>
+            <value>
+                <fullName>Sonicwall</fullName>
+                <default>false</default>
+                <label>Sonicwall</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

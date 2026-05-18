@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Oracle_Order_Type_Required_Submit_Oracle</fullName>
+    <active>true</active>
+    <description>Oracle order type value is required to submit to Oracle</description>
+    <errorConditionFormula>AND(NOT(ISNEW()),OR(ISPICKVAL(Status, &apos;Compliance Hold&apos;),ISPICKVAL(Status, &apos;4-Submit to Oracle&apos;)), 
+ISPICKVAL(OracleOrderType__c,&quot;&quot;))</errorConditionFormula>
+    <errorDisplayField>OracleOrderType__c</errorDisplayField>
+    <errorMessage>Oracle order type value is required for the status</errorMessage>
+</ValidationRule>

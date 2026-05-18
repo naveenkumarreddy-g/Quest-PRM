@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Skills gap - Went to a sub because we don&apos;t have the skillset in our FTE pool; 
+Continuity - Sub has already worked with the customer in the past, sales request, amendment; 
+No FTE Available - All FTE skillset in use at the current time; 
+Accelerated Timeline - Customer wants to start sooner than an FTE is available. -->
+    </help>
+    <label><!-- Reason for External Resource Assignment --></label>
+    <name>QSI_Reason_for_External_Resource_Assign__c</name>
+    <picklistValues>
+        <masterLabel>Accelerated Timeline</masterLabel>
+        <translation><!-- Accelerated Timeline  --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Continuity</masterLabel>
+        <translation><!-- Continuity --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>GMS External Resource Assignment</masterLabel>
+        <translation><!-- GMS External Resource Assignment --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>No FTE Available</masterLabel>
+        <translation><!-- No FTE Available --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Skills Gap</masterLabel>
+        <translation><!-- Skills Gap  --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

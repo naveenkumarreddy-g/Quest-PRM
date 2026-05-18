@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsQuoteCloneRunning__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Checked by Quote cloning process to bypass some Quote trigger code and PB overwriting Account/Contact info of Cloned Renewal Quote.</description>
+    <label>IsQuoteCloneRunning</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cost_Center_Function__c</fullName>
+    <description>The field is populated by IS Ops integration.</description>
+    <label>Cost Center Function</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>G&amp;A - Accounting &amp; Finance</fullName>
+                <default>false</default>
+                <label>G&amp;A - Accounting &amp; Finance</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - CEO</fullName>
+                <default>false</default>
+                <label>G&amp;A - CEO</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - Corp Development</fullName>
+                <default>false</default>
+                <label>G&amp;A - Corp Development</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - Corporate Services</fullName>
+                <default>false</default>
+                <label>G&amp;A - Corporate Services</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - Fulfillment</fullName>
+                <default>false</default>
+                <label>G&amp;A - Fulfillment</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - Human Resources</fullName>
+                <default>false</default>
+                <label>G&amp;A - Human Resources</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - Information Services</fullName>
+                <default>false</default>
+                <label>G&amp;A - Information Services</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - Legal</fullName>
+                <default>false</default>
+                <label>G&amp;A - Legal</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - Other</fullName>
+                <default>false</default>
+                <label>G&amp;A - Other</label>
+            </value>
+            <value>
+                <fullName>G&amp;A - Procurement</fullName>
+                <default>false</default>
+                <label>G&amp;A - Procurement</label>
+            </value>
+            <value>
+                <fullName>Marketing</fullName>
+                <default>false</default>
+                <label>Marketing</label>
+            </value>
+            <value>
+                <fullName>R&amp;D</fullName>
+                <default>false</default>
+                <label>R&amp;D</label>
+            </value>
+            <value>
+                <fullName>Sales</fullName>
+                <default>false</default>
+                <label>Sales</label>
+            </value>
+            <value>
+                <fullName>Sales - Admin</fullName>
+                <default>false</default>
+                <label>Sales - Admin</label>
+            </value>
+            <value>
+                <fullName>Sales - Operations</fullName>
+                <default>false</default>
+                <label>Sales - Operations</label>
+            </value>
+            <value>
+                <fullName>Sales - Other</fullName>
+                <default>false</default>
+                <label>Sales - Other</label>
+            </value>
+            <value>
+                <fullName>Sales - Presales</fullName>
+                <default>false</default>
+                <label>Sales - Presales</label>
+            </value>
+            <value>
+                <fullName>Sales - PSO</fullName>
+                <default>false</default>
+                <label>Sales - PSO</label>
+            </value>
+            <value>
+                <fullName>Sales - Renewals</fullName>
+                <default>false</default>
+                <label>Sales - Renewals</label>
+            </value>
+            <value>
+                <fullName>Support</fullName>
+                <default>false</default>
+                <label>Support</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

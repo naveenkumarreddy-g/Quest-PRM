@@ -1,0 +1,68 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "dee964b3-f021-41e4-bfbe-4c99f7fa7a4f",
+  "label" : "Partner Registration",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "11b6778b-648e-4b1a-9284-29cd9c7f7c62",
+          "columns" : [ {
+            "UUID" : "a6496d0f-b34d-4fb9-a5f4-18d821ee88be",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "11b6778b-648e-4b1a-9284-29cd9c7f7c62",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:qST_OnboardingRegistrationForm",
+          "id" : "5bd047eb-2c27-4728-83fd-76e0ac855f1a",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "a6496d0f-b34d-4fb9-a5f4-18d821ee88be",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "142dab65-b314-480b-b998-0747a3e19003",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Partner Registration"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "9b8437ea-56d2-42ff-a5de-d1c9de0b582c",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "9f3f138e-e96d-4209-9854-411382031ca4",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-partner-registration"
+}

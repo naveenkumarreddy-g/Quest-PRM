@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>APJ-ANZ-AUSTRALIA-Northern Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>Australia</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.state_province_desc__c</field>
+        <operation>equals</operation>
+        <value>Australian Capital Territory,New South Wales,Queensland,Northern Territory,ACT,NSW,QLD,NT,NT-Aus</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Named_Account_Teams__c</field>
+        <operation>notContain</operation>
+        <value>Cross-Bu</value>
+    </ruleItems>
+</Territory2Rule>

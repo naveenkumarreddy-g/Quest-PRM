@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Compliance Audit</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Compliance Audits</value>
+    </caseValues>
+    <layouts>
+        <layout>Compliance Audit Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Migration Information --></label>
+            <section>Migration Information</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- Opportunity Information --></label>
+            <section>Opportunity Information</section>
+        </sections>
+        <sections>
+            <label><!-- Progress Tracking Dates --></label>
+            <section>Progress Tracking Dates</section>
+        </sections>
+        <sections>
+            <label><!-- Revenue Information --></label>
+            <section>Revenue Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Compliance Moratorium Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Regular compliance audit --></description>
+        <label><!-- Compliance Audit --></label>
+        <name>Compliance_Audit</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- When an account has a legal legal moratorium - agreed upon with our legal team and the customer - which means that this account cannot be audited, by all BUs or a certain BU/s for a number of years. --></description>
+        <label><!-- Compliance Moratorium --></label>
+        <name>Compliance_Moratorium</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- If the Audit is completed with $0 findings, please remove the Compliance number from the Opportunity record and remove the opportunity from this record. --></errorMessage>
+        <name>Audit_is_completed_with_0_findings</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>
+            <!-- Complexity Scale must be a number 0 thru 5. 
+(0 = Simple thru 5 = Complex) -->
+        </errorMessage>
+        <name>Complexity_must_be_1thru5</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- An opportunity must be defined for this compliance audit before any findings can be added. --></errorMessage>
+        <name>Lock_Findings_when_Opportunity_is_Blank</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Moratorium Start and End Dates are required for this record type. --></errorMessage>
+        <name>Moratorium_Start_and_End_Date_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Nominating Rep cannot be null --></errorMessage>
+        <name>Nominating_Rep_required_on_record_update</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Deferral Period  is required to change the Project Phase to Deferred --></errorMessage>
+        <name>Require_Deferral_Period</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- New_Compliance_Audit --></label>
+        <name>New_Compliance_Audit</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- New_Compliance_Moratorium --></label>
+        <name>New_Compliance_Moratorium</name>
+    </webLinks>
+</CustomObjectTranslation>

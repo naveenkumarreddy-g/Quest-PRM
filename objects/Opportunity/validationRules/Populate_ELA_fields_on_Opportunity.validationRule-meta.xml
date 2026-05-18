@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Populate_ELA_fields_on_Opportunity</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(OR( ISPICKVAL(StageName,&apos;03 - Technical Qualification&apos;) ,ISPICKVAL(StageName,&apos;04 - Evaluation&apos;),ISPICKVAL(StageName,&apos;05 - Negotiation&apos;),ISPICKVAL(StageName,&apos;06 - Approval&apos;),ISPICKVAL(StageName,&apos;07 - Closed Won&apos;),ISPICKVAL(StageName,&apos;08 - Booked&apos;)) , ELA_Deal__c = TRUE, OR( ISPICKVAL(ELA_Status__c,&quot;&quot;) ,ISBLANK( ELA_Expiration_Date__c )) )</errorConditionFormula>
+    <errorMessage>ELA Status and ELA Expiration Date should be populated for an ELA Deal opportunity.</errorMessage>
+</ValidationRule>

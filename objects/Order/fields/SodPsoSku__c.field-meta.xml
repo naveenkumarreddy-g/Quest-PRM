@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SodPsoSku__c</fullName>
+    <label>SodPsoSku</label>
+    <summaryFilterItems>
+        <field>OrderItem.Quote_Line_Type__c</field>
+        <operation>equals</operation>
+        <value>Professional Services, Training</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>OrderItem.Scoping_Required__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>OrderItem.OrderId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

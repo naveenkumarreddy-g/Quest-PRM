@@ -1,0 +1,9 @@
+<apex:page standardController="Case">
+ <apex:form >
+   <apex:pageBlock >
+    
+   <font color="red"><apex:outputtext style="white-space: pre;font-size:20px;" title="ALERT" value="{!Case.Flag__c}" rendered="{!Case.Flag__c<>""}"/></font>
+    
+   </apex:pageBlock>
+ </apex:form>
+ </apex:page>

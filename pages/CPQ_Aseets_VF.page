@@ -1,0 +1,165 @@
+<apex:page standardController="SBQQ__QuoteLine__c" extensions="CPQ_Asset_Controller" sidebar="false" showHeader="false">
+<script>
+    function SaveUpdates(){
+        var qid='{!SBQQ__QuoteLine__c.id}';
+       // alert(qid);
+          window.top.close(); 
+        window.opener.location.href="/"+qid;
+        window.reload();
+        }
+    </script>
+ 
+ <apex:form >
+     <apex:pageMessages id="showmsg"></apex:pageMessages>
+                 
+     <apex:pageBlock >
+         <apex:pageBlockSection id="inputSection" title="Please fill the Search Criteria for More Assets" collapsible="false" >
+             <apex:inputField value="{!ast.Name}" required="false"/>
+             <apex:inputField value="{!ast.Accountid}" required="false"/>
+             <apex:inputField label="Account Name (Full/Partial)" value="{!ast.SerialNumber}" required="false"/>
+             <apex:inputField value="{!ast.Product2Id}" required="false"/>             
+             <apex:inputField value="{!ast.Service_Tag__c}" required="false"/>
+             <apex:inputField value="{!ast.Maint_Start_Date__c}" required="false"/>
+             <apex:inputField value="{!ast.Maint_End_Date__c}" required="false"/>
+             <br/>                                            
+         </apex:pageBlockSection>
+ <center>  <apex:commandButton value="Apply" action="{!searchBy}" rerender="aptb,atb" status="img2" /> 
+    <!--     <apex:commandButton value="Cancel" rerender="aptb,atb"  status="img2" />     -->       </center>
+         <br/>
+          <center> <apex:actionStatus id="img2" startText="Please Wait..."  startStyle="color:green;font-size:125%;font:italic bold 14px Gorgia;">
+                    <apex:facet name="start">
+                        <apex:image id="theImage" value="/img/loading.gif"  width="20" height="20"> 
+                            <h1> Please Wait...</h1>
+                        </apex:image>
+                    </apex:facet> 
+              </apex:actionStatus></center> <br/>
+         <apex:pageBlockButtons >
+             <apex:commandButton value="Assign" status="img2" action="{!assignAssets}" oncomplete="SaveUpdates();"/>
+              <apex:commandButton value="Cancel" status="img2" onclick="SaveUpdates();" />
+         
+         </apex:pageBlockButtons>
+     <apex:pageBlockSection id="aptb" title="Select Assets" collapsible="false" >
+
+            <apex:panelGrid columns="8" styleClass="center" id="pgrid">
+            <apex:commandButton action="{!first}"  value="|<" reRender="aptb,atb"  style="color:blue"/>
+             <apex:commandButton action="{!Prev}" value="< " reRender="aptb,atb"  style="color:blue"/>
+            <apex:commandButton action="{!Next}" value=" >" reRender="aptb,atb"  style="color:blue"/>
+            <apex:commandButton action="{!last}" value=">|" reRender="aptb,atb"  style="color:blue"/>
+            <apex:outputText style="color:blue" >{!(pageNumber * pageSize)+1-pageSize}-{!IF((pageNumber * pageSize)>noOfRecords, noOfRecords,(pageNumber * pageSize))} of {!noOfRecords}</apex:outputText>  &nbsp;  &nbsp; &nbsp;   &nbsp;                        
+             
+     </apex:panelGrid>  <br/> 
+     <b style="color:blue;font-weight: bold">Assigned Assets</b>
+         <apex:pageBlockTable value="{!Assets}" var="item" columns="12" id="astlst" >
+             <apex:column headerValue="Action">
+                 <apex:inputCheckbox id="sel" value="{!item.selected}">
+                   <apex:actionSupport event="onclick" action="{!selectedRecords}" reRender="selasttab"/>
+                   </apex:inputCheckbox>
+             </apex:column>
+      <!--   <apex:column headerValue="Asset Number" value="{!item.asset.Name}"/>action="{!getAssets}  {!IF(sortExpression=='name',IF(sortDirection='ASC','▼','▲'),'')}" -->
+             <apex:column value="{!item.asset.Name}">
+             	<apex:facet name="header">
+                 	<apex:commandLink action="{!sortBy}"  status="img2"  reRender="aptb" value="Asset Name {!IF(sortExp='Name',IF(sortDirection='ASC','▲','▼'),'')}" id="cmdSortAstName" >
+                    	<apex:param value="Name" name="column" assignTo="{!sortExp}" ></apex:param> 
+                        
+                    </apex:commandLink>                                                                                                                          
+                 </apex:facet>
+             </apex:column>/>
+             <apex:column value="{!item.asset.Account.Name}">
+                 <apex:facet name="header">
+                 	<apex:commandLink action="{!sortBy}" reRender="aptb" status="img2" value="Account Name {!IF(sortExp='Account.Name',IF(sortDirection='ASC','▲','▼'),'')}" id="cmdSortActName">
+                        <apex:param value="Account.Name" name="column" assignTo="{!sortExp}" ></apex:param> 
+                     </apex:commandLink>
+                 </apex:facet>                 
+             </apex:column>
+             <apex:column headerValue="Account Site" value="{!item.asset.Account.Site}"/>
+             <apex:column value="{!item.asset.Product2.Name}">
+                 <apex:facet name="header">
+                 	<apex:commandLink action="{!sortBy}" reRender="aptb" status="img2" value="Part Name {!IF(sortExp='Product2.Name',IF(sortDirection='ASC','▲','▼'),'')}" id="cmdSortPartName">
+                        <apex:param value="Product2.Name" name="column" assignTo="{!sortExp}" ></apex:param> 
+                     </apex:commandLink>
+                 </apex:facet>   
+             </apex:column>
+         
+         <apex:column value="{!item.asset.Product_Part_Number__c}">
+             	     <apex:facet name="header">
+                 		<apex:commandLink action="{!sortBy}" reRender="aptb" status="img2" value="Part# {!IF(sortExp='Product_Part_Number__c',IF(sortDirection='ASC','▲','▼'),'')}" id="cmdSortPartNum">
+                        <apex:param value="Product_Part_Number__c" name="column" assignTo="{!sortExp}" ></apex:param> 
+                     </apex:commandLink>
+                 </apex:facet>  
+             </apex:column>
+       <apex:column value="{!item.asset.Quest_Product_Group__c}">
+             	     <apex:facet name="header">
+                 		<apex:commandLink action="{!sortBy}" reRender="aptb" status="img2" value="Product Group {!IF(sortExp='Quest_Product_Group__c',IF(sortDirection='ASC','▲','▼'),'')}" id="cmdSortPartGrp">
+                        <apex:param value="Quest_Product_Group__c" name="column" assignTo="{!sortExp}" ></apex:param> 
+                     </apex:commandLink>
+                 </apex:facet>    	           
+       </apex:column>
+       <apex:column headerValue="Product Description" value="{!item.asset.Product_Description__c}"/> 
+        <!--  <apex:column headerValue="Status" value="{!item.asset.Status}"/> 
+        <apex:column headerValue="Quantity" value="{!item.asset.Quantity}"/>-->
+       <apex:column value="{!item.asset.Service_Tag__c}">
+             	     <apex:facet name="header">
+                 		<apex:commandLink action="{!sortBy}" reRender="aptb" status="img2" value="Service Tag {!IF(sortExp='Service_Tag__c',IF(sortDirection='ASC','▲','▼'),'')}" id="cmdSortservTag">
+                        <apex:param value="Service_Tag__c" name="column" assignTo="{!sortExp}" ></apex:param> 
+                     </apex:commandLink>
+                 </apex:facet>            
+      </apex:column>
+       
+        <apex:column value="{!item.asset.Maint_Start_Date__c}">
+             	     <apex:facet name="header">
+                 		<apex:commandLink action="{!sortBy}" reRender="aptb" status="img2" value="Maint. Start Date {!IF(sortExp='Maint_Start_Date__c',IF(sortDirection='ASC','▲','▼'),'')}" id="cmdSortMaintStart">
+                        <apex:param value="Maint_Start_Date__c" name="column" assignTo="{!sortExp}" ></apex:param> 
+                     </apex:commandLink>
+                 </apex:facet>               
+        </apex:column>
+        <apex:column value="{!item.asset.Maint_End_Date__c}">
+                     	     <apex:facet name="header">
+                 		<apex:commandLink action="{!sortBy}" reRender="aptb" status="img2" value="Maint. End Date {!IF(sortExp='Maint_End_Date__c',IF(sortDirection='ASC','▲','▼'),'')}" id="cmdSortMaintEnd">
+                        <apex:param value="Maint_End_Date__c" name="column" assignTo="{!sortExp}" ></apex:param> 
+                     </apex:commandLink>
+                 </apex:facet> 
+             </apex:column>
+         
+         
+         </apex:pageBlockTable> 
+                   <apex:pageBlocksectionItem >
+        
+             <apex:pageBlockTable value="{!asgnAssetList}" var="item" id="ExistingAssets">
+              <apex:column headerValue="Action">
+              <apex:commandLink value="Del" action="{!DeleteExtAsset}" status="img2" style="color:red;font-family:Times New Roman;font-weight: bold" reRender="aptb,selasttab,ExistingAssets">
+                     <apex:param value="{!item.id}" name="na" assignTo="{!asstDel}"/>
+                      </apex:commandLink>
+             </apex:column>
+             <apex:column headerValue="Name" value="{!item.name}"/>
+             <apex:column headerValue="Part#" value="{!item.Product_Part_Number__c}"/>
+              <apex:column headerValue="Service Tag" value="{!item.Service_Tag__c}"/>
+             
+             
+             </apex:pageBlockTable>
+         
+         </apex:pageBlocksectionItem>
+
+     </apex:pageBlockSection>
+
+    <apex:pageBlockSection title="Selected Assets"  collapsible="false">
+        <apex:pageBlockTable value="{!SelectedAssetList}" var="item" id="selasttab">
+             <apex:column headerValue="Name" value="{!item.Name}"/>
+         <apex:column headerValue="Part#" value="{!item.Product_Part_Number__c}"/>
+           <apex:column headerValue="Service Tag" value="{!item.Service_Tag__c}"/>
+        
+        </apex:pageBlockTable>
+        
+    
+    
+    
+    
+    </apex:pageBlockSection>     
+     
+     
+     
+     
+     
+     </apex:pageBlock>
+
+ 
+ </apex:form></apex:page>

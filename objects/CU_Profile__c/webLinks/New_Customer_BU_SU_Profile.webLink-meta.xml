@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Customer_BU_SU_Profile</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Customer BU/SU Profile</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>/a02/e?CF00Na0000009yQkP={!Account_Plan__c.Name}&amp;CF00Na0000009yQkP_lkid={!Account_Plan__c.Id}&amp;CF00Na0000009yQje={!Account_Plan__c.Account_Name__c}&amp;CF00Na0000009yQje_lkid={!Account_Plan__c.Account_NameId__c}&amp;retURL=%2F{!Account_Plan__c.Id}</url>
+</WebLink>

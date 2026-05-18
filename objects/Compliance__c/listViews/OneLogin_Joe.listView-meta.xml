@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OneLogin_Joe</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Compliance_Manager__c</columns>
+    <columns>Assigned_Auditor__c</columns>
+    <columns>Project_Phase__c</columns>
+    <columns>Nominating_Rep__c</columns>
+    <columns>Nomination_Notes__c</columns>
+    <columns>Compliance_Audit_Findings_OI__c</columns>
+    <columns>Compliance_Audit_Findings_Total__c</columns>
+    <columns>Forecast_Call__c</columns>
+    <columns>Fiscal_Close_Date__c</columns>
+    <columns>Opportunity_Amount__c</columns>
+    <columns>Opportunity__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Account_Global_Geographic_Region__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Compliance__c.Compliance_Audit</value>
+    </filters>
+    <filters>
+        <field>Account__c</field>
+        <operation>contains</operation>
+    </filters>
+    <filters>
+        <field>Nomination_Notes__c</field>
+        <operation>contains</operation>
+        <value>onelogin,one login</value>
+    </filters>
+    <filters>
+        <field>Compliance_Manager__c</field>
+        <operation>contains</operation>
+        <value>joe</value>
+    </filters>
+    <label>OneLogin - Joe</label>
+</ListView>

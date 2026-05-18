@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Documento di fatturazione</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Documenti di fatturazione</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Billing Document Layout</layout>
+        <sections>
+            <label>Informazioni di sistema</label>
+            <section>Address Information</section>
+        </sections>
+        <sections>
+            <label>Informazioni sull&apos;analisi</label>
+            <section>Analysis Information</section>
+        </sections>
+        <sections>
+            <label>Informazioni sull&apos;indirizzo</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Numero del documento</nameFieldLabel>
+    <quickActions>
+        <label><!-- Refresh Addresses --></label>
+        <name>fferpcore__RefreshAddresses</name>
+    </quickActions>
+    <startsWith>Vowel</startsWith>
+    <webLinks>
+        <label><!-- CalculateTax --></label>
+        <name>fferpcore__CalculateTax</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CalculateTaxList --></label>
+        <name>fferpcore__CalculateTaxList</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>EMEA-TEEAM-SSA-DR-REP 3 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>Congo,Democratic Republic of Congo,Libyan Arab Jamahiriya,Somalia,South Sudan,Sudan,Yemen,Zimbabwe</value>
+    </ruleItems>
+</Territory2Rule>

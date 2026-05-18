@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Article_Topics_Count__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>Service Cloud Project:  Count of associated Article Topics.  Could not use a roll up summary as this counted article topics at the knowldege article level and not the knowledge article version level.  Used in Validation rules and managed in apex</description>
+    <externalId>false</externalId>
+    <label>Article Topics Count</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

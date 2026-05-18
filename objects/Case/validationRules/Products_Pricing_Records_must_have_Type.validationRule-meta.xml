@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Products_Pricing_Records_must_have_Type</fullName>
+    <active>true</active>
+    <description>Please ensure that Type is filled in for Products &amp; Pricing Records</description>
+    <errorConditionFormula>RecordType.Id = &quot;012a0000001RJiw&quot;  &amp;&amp;  (ISBLANK(TEXT(Type)))&amp;&amp;  ($User.ProfileId &lt;&gt; &quot;00e30000001HX7V&quot; /*system admin*/ 
+)</errorConditionFormula>
+    <errorMessage>Please ensure that Type is filled in for Products &amp; Pricing Records</errorMessage>
+</ValidationRule>

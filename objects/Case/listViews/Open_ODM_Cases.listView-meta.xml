@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_ODM_Cases</fullName>
+    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>SCP_Support_Product_Name__c</columns>
+    <columns>SCP_Entitlement_Region__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>SCP_Account_Country__c</columns>
+    <columns>OWNER_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SCP_Support_Product_Name__c</field>
+        <operation>equals</operation>
+        <value>On Demand Migration</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Resolution Proposed,Closed</value>
+    </filters>
+    <filters>
+        <field>Case_Owner_Manager__c</field>
+        <operation>contains</operation>
+        <value>Darin MacKenzie,Sharon Murphy,Alvin Leang,Mederic Mausse</value>
+    </filters>
+    <label>Open ODM Cases</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

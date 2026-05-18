@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hardware_Device_Status_Img__c</fullName>
+    <externalId>false</externalId>
+    <formula>IMAGE( 
+CASE( Hardware_Device_Status__c, 
+&quot;Staging&quot;,&quot;/img/s.gif&quot;,
+&quot;Pending Activation&quot;, &quot;/img/msg_icons/confirm16.png&quot;,
+&quot;Error&quot;, &quot;/img/msg_icons/error16.png&quot;, 
+&quot;/img/s.gif&quot;), 
+&quot;/img/s.gif&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Hardware Device Status Img</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>FFR Batch Process</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>false</plural>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>FFR batchprosesser</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>true</plural>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Batch Process Layout</layout>
+        <sections>
+            <label>Tilpassede koblinger</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Jobb status</label>
+            <section>Job Status</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Navn</nameFieldLabel>
+    <webLinks>
+        <label><!-- Run --></label>
+        <name>ffr__Run</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RunJobs --></label>
+        <name>ffr__RunJobs</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source__c</fullName>
+    <description>Defines how the entitlement was created</description>
+    <label>Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sales Order</fullName>
+                <default>false</default>
+                <label>Sales Order</label>
+            </value>
+            <value>
+                <fullName>Hard Fail</fullName>
+                <default>false</default>
+                <label>Hard Fail</label>
+            </value>
+            <value>
+                <fullName>Soft Fail</fullName>
+                <default>false</default>
+                <label>Soft Fail</label>
+            </value>
+            <value>
+                <fullName>Override</fullName>
+                <default>false</default>
+                <label>Override</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

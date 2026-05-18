@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ConvertLead</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Convert</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/apex.js&quot;)}
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;;
+var result = sforce.connection.query(&quot;Select Country__r.Name, Country__c From Lead where Id=&apos;{!Lead.Id}&apos;&quot;);
+var records = result.getArray(&quot;records&quot;);
+if(records.length &gt; 0){
+if(records[0].Country__c == null){
+alert(&quot;Please select a Country.&quot;);
+}
+else if((records[0].Country__r.Name == &quot;United States&quot; || records[0].Country__r.Name == &quot;Canada&quot; ||records[0].Country__r.Name == &quot;Australia&quot; ||records[0].Country__r.Name == &quot;Mexico&quot; ) &amp;&amp; ({!ISBLANK(Lead.City__c)} || {!ISBLANK(Lead.Country__c)} || {!ISBLANK(Lead.State__c)} || {!ISBLANK(Lead.Street__c)})){
+alert(&quot;Please enter City and Street. If your Country is United States, Canada, Mexico or Australia, please also select a State/Province.&quot;);
+}
+else if((records[0].Country__r.Name != &quot;United States&quot; || records[0].Country__r.Name != &quot;Canada&quot; ||records[0].Country__r.Name != &quot;Australia&quot; ||records[0].Country__r.Name != &quot;Mexico&quot; ) &amp;&amp;({!ISBLANK(Lead.City__c)} || {!ISBLANK(Lead.Country__c)} || {!ISBLANK(Lead.Street__c)})){
+alert(&quot;Please enter City and Street. If your Country is United States, Canada, Mexico or Australia, please also select a State/Province.&quot;);
+}
+else{
+var message = sforce.apex.execute(&quot;ValidateAddress&quot;,&quot;validateAddressForLead&quot;, {leadId:&quot;{!Lead.Id}&quot;, profileName:&quot;{!$Profile.Name}&quot;});
+if(message != &apos;SUCCESS&apos;){
+alert(message);
+}
+else{
+window.top.location.href=&apos;/lead/leadconvert.jsp?retURL=%2F{!Lead.Id}&amp;id={!Lead.Id}&amp;cstatus=12&apos;;
+}
+}
+}</url>
+</WebLink>

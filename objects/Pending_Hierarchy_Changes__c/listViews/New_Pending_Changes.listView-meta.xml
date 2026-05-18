@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Pending_Changes</fullName>
+    <columns>NAME</columns>
+    <columns>Status__c</columns>
+    <columns>Account__c</columns>
+    <columns>Account_Site__c</columns>
+    <columns>Account_Country__c</columns>
+    <columns>Account_Type__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Comments__c</columns>
+    <columns>DUNS__c</columns>
+    <columns>Global_Ultimate_DUNS__c</columns>
+    <columns>Global_DUNS_After__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>New</value>
+    </filters>
+    <label>New Pending Changes</label>
+    <language>en_US</language>
+</ListView>

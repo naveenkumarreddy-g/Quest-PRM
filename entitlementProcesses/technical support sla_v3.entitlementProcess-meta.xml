@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntitlementProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <SObjectType>Case</SObjectType>
+    <active>true</active>
+    <entryStartDateField>Case.SCP_Last_Opened_Date_Time__c</entryStartDateField>
+    <exitCriteriaFilterItems>
+        <field>Case.IsClosed</field>
+        <operation>equals</operation>
+        <value>true</value>
+    </exitCriteriaFilterItems>
+    <isVersionDefault>false</isVersionDefault>
+    <milestones>
+        <businessHours>24X7</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>SCP_Case_Complete_Milestone</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFormula>AND(
+            Prior_Priority__c = &apos;24X7&apos;,
+            SCP_Entitlement_Level__c = &apos;Premier&apos;,
+			SLA_Milestone_Completed__c=false,		
+			TEXT(SCP_SLA_Status__c)=&apos;Pending&apos;      
+            )</milestoneCriteriaFormula>
+        <milestoneName>SLA 30 Mins 24X7</milestoneName>
+        <minutesToComplete>30</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SLA_Expired</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>SCP_Case_Complete_Milestone</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFormula>AND(
+           Prior_Priority__c = &apos;Level 1&apos;,
+           SCP_Entitlement_Level__c = &apos;Premier&apos;,
+		        	SLA_Milestone_Completed__c=false,
+	        		TEXT(SCP_SLA_Status__c)=&apos;Pending&apos;
+        	
+    )</milestoneCriteriaFormula>
+        <milestoneName>SLA 30 Mins</milestoneName>
+        <minutesToComplete>30</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SLA_Expired</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <businessHours>24X7</businessHours>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>SCP_Case_Complete_Milestone</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFormula>AND(
+            Prior_Priority__c = &apos;24X7&apos;,
+            SCP_Entitlement_Level__c = &apos;Business Critical&apos;,
+			SLA_Milestone_Completed__c=false,
+			TEXT(SCP_SLA_Status__c)=&apos;Pending&apos;
+            )</milestoneCriteriaFormula>
+        <milestoneName>SLA 60 Mins 24X7</milestoneName>
+        <minutesToComplete>60</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SLA_Expired</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>SCP_Case_Complete_Milestone</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFormula>AND(
+            OR(
+            AND(
+            SCP_Entitlement_Level__c = &apos;Premier&apos;,
+            Prior_Priority__c = &apos;Level 2&apos;
+            ),
+            AND(
+            SCP_Entitlement_Level__c = &apos;Standard&apos;,
+            Prior_Priority__c = &apos;Level 1&apos;
+            ),
+            AND(
+            SCP_Entitlement_Level__c = &apos;Business Critical&apos;,
+            Prior_Priority__c = &apos;Level 1&apos;
+            )																
+            ),
+			SLA_Milestone_Completed__c=false,
+			TEXT(SCP_SLA_Status__c)=&apos;Pending&apos;
+
+            )</milestoneCriteriaFormula>
+        <milestoneName>SLA 60 Mins</milestoneName>
+        <minutesToComplete>60</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SLA_Expired</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>SCP_Case_Complete_Milestone</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFormula>AND(
+            OR(
+            AND(
+            SCP_Entitlement_Level__c = &apos;Premier&apos;,
+            Prior_Priority__c = &apos;Level 3&apos;
+            ),
+            AND(
+            SCP_Entitlement_Level__c = &apos;Standard&apos;,
+            Prior_Priority__c = &apos;Level 2&apos;
+            ),
+            AND(
+            SCP_Entitlement_Level__c = &apos;Business Critical&apos;,
+            Prior_Priority__c = &apos;Level 2&apos;
+            )
+            ),
+				        SLA_Milestone_Completed__c=false,
+            TEXT(SCP_SLA_Status__c)=&apos;Pending&apos;
+            )</milestoneCriteriaFormula>
+        <milestoneName>SLA 120 Mins</milestoneName>
+        <minutesToComplete>120</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SLA_Expired</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>SCP_Case_Complete_Milestone</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFormula>AND(
+            OR(
+            AND(
+            SCP_Entitlement_Level__c = &apos;Premier&apos;,
+            Prior_Priority__c = &apos;Level 4&apos;
+            ),
+            AND(
+            SCP_Entitlement_Level__c = &apos;Standard&apos;,
+            Prior_Priority__c = &apos;Level 3&apos;
+            ),
+            AND(
+            SCP_Entitlement_Level__c = &apos;Business Critical&apos;,
+            Prior_Priority__c = &apos;Level 3&apos;
+            )
+            ),
+			SLA_Milestone_Completed__c=false,
+			TEXT(SCP_SLA_Status__c)=&apos;Pending&apos;
+
+
+            )</milestoneCriteriaFormula>
+        <milestoneName>SLA 240 Mins</milestoneName>
+        <minutesToComplete>240</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SLA_Expired</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <milestones>
+        <isDisplayedOnLinkedEntity>false</isDisplayedOnLinkedEntity>
+        <milestoneCompletionCriteria>
+            <criteriaObjectName>SCP_Case_Complete_Milestone</criteriaObjectName>
+            <criteriaObjectType>Flow</criteriaObjectType>
+        </milestoneCompletionCriteria>
+        <milestoneCriteriaFormula>AND(
+            OR(
+            AND(
+            SCP_Entitlement_Level__c = &apos;Standard&apos;,
+            Prior_Priority__c = &apos;Level 4&apos;
+            ),
+            AND(
+            SCP_Entitlement_Level__c = &apos;Business Critical&apos;,
+            Prior_Priority__c = &apos;Level 4&apos;
+            )
+            ),
+			SLA_Milestone_Completed__c=false,
+					TEXT(SCP_SLA_Status__c)=&apos;Pending&apos;
+            )</milestoneCriteriaFormula>
+        <milestoneName>SLA 720 Mins</milestoneName>
+        <minutesToComplete>720</minutesToComplete>
+        <timeTriggers>
+            <actions>
+                <name>SLA_Expired</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Minutes</workflowTimeTriggerUnit>
+        </timeTriggers>
+        <useCriteriaStartTime>true</useCriteriaStartTime>
+    </milestones>
+    <name>technical support sla</name>
+    <versionMaster>552O800000ClXw5</versionMaster>
+    <versionNumber>3</versionNumber>
+</EntitlementProcess>

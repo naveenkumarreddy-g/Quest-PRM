@@ -1,0 +1,100 @@
+<!--
+ - Created by hmudunuri on 8/4/20.
+ -->
+
+<aura:component description="SBSubmitForApproval" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:availableForFlowScreens" access="global"
+controller="SBSubmitForApprovalCtrl">
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:attribute name="pageSource" type="String" />
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="showRenewalDialog" type="Boolean" />
+    <aura:attribute name="showRecordEdit" type="Boolean" />
+    <aura:attribute name="quote" type="SBQQ__Quote__c" />
+    
+    <!-- boolean attribute to show/hide the spinner -->
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+
+    <aura:if isTrue="{!v.showSpinner}">
+        <lightning:spinner variant="brand" size="large" aura:id="aprSpinner" style="position: initial !important;"/>
+    </aura:if>
+
+  <!--  <article class="slds-card">
+
+        <div class="slds-card__body">-->
+
+            <!-- Body  for the tree grid starts here-->
+            <div>
+                <div class="slds-align_absolute-center" style="height:5rem">
+                </div>
+                <lightning:flow aura:id="flowId" onstatuschange="{!c.handleFlowStatusChange}"/>
+                <aura:if isTrue="{!v.showRenewalDialog}">
+                    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" onload="{!c.handleLoad}">
+                        <div class="slds-modal__container" >
+                            <header class="slds-modal__header">
+                                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close">
+                                    <span class="slds-assistive-text">Close</span>
+                                </button>
+                                <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">PARTIAL RENEWAL</h2>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Is this a partial renewal?</h2>
+                                
+                            </div>
+                            
+                            <footer class="slds-modal__footer">
+                                <button class="slds-button slds-button_neutral" onclick="{! c.triggerApproval }">No</button>
+                                <button class="slds-button slds-button_brand" onclick="{! c.mandateReason }">Yes</button>
+                            </footer>
+                        </div>
+                    </section>
+                   <!-- <div class="slds-backdrop slds-backdrop_open"></div>-->
+
+                </aura:if>
+
+
+                <aura:if isTrue="{!v.showRecordEdit}">
+                    <div>
+                        <lightning:spinner aura:id="mySpinner" />
+                    </div>
+                    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                        <div class="slds-modal__container">
+                            <header class="slds-modal__header">
+                                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close">
+                                    <span class="slds-assistive-text">Close</span>
+                                </button>
+                                <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">PARTIAL RENEWAL REASON</h2>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                <lightning:recordEditForm aura:id="editForm" recordId="{!v.recordId}" objectApiName="SBQQ__Quote__c"  onsuccess="{!c.handleSuccess}" onload="{!c.handleLoad}" >
+                                    <div class="slds-media">
+                                        <div class="slds-media__body">
+                                            <lightning:layout>
+                                            </lightning:layout>
+                                            <lightning:layout multipleRows="false">
+                                                <lightning:layoutItem flexibility="auto" padding="around-small">
+                                                    <lightning:inputField fieldName="Lost_Revenue_Reason__c" required="true"/>
+                                                </lightning:layoutItem>
+                                            </lightning:layout>
+                                            <lightning:layout horizontalAlign="center" class="slds-m-top_large">
+                                                <footer class="slds-modal__footer">
+                                                <lightning:button variant="neutral" label="Cancel" title="Cancel"  onclick="{!c.handleCancel}"/>
+                                                <lightning:button variant="brand" label="Submit" title="Submit" type="submit"/>
+                                                </footer>
+                                            </lightning:layout>
+                                        </div>
+                                    </div>
+                                </lightning:recordEditForm>
+                            </div>
+                        </div>
+                    </section>
+                   <div class="slds-backdrop slds-backdrop_open"></div>
+
+
+
+                </aura:if>
+
+            </div>
+   <!--     </div>
+    </article>-->
+
+</aura:component>

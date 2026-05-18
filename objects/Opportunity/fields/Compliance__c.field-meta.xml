@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Compliance__c</fullName>
+    <description>Compliance Deal indicator</description>
+    <inlineHelpText>This opportunity is related to any type of engagement with the customer that has utilized the term “compliance” or “audit” as a method of engagement.</inlineHelpText>
+    <label>Compliance</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Compliance Assist</fullName>
+                <default>false</default>
+                <label>Compliance Assist</label>
+            </value>
+            <value>
+                <fullName>Compliance Self-Audit</fullName>
+                <default>false</default>
+                <label>Compliance Self-Audit</label>
+            </value>
+            <value>
+                <fullName>Compliance Formal-Audit</fullName>
+                <default>false</default>
+                <label>Compliance Formal-Audit</label>
+            </value>
+            <value>
+                <fullName>Sales Engagement</fullName>
+                <default>false</default>
+                <label>Sales Engagement</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

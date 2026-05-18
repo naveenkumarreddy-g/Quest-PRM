@@ -1,0 +1,278 @@
+<apex:page >
+<html>
+<style type="text/css">
+table {
+    font-size:20px;
+    font:100% Verdana, Arial, Helvetica, sans-serif;
+    width:90%;
+    border-collapse:collapse;
+    margin:1em 0;
+    
+}
+th, td {
+    text-align:left;
+    padding:.2em;
+    border:1px solid #fff;
+}
+th {
+    background:#0085C2;
+    font-family:Verdana, Arial, Helvetica, sans-serif;
+    color:#fff;
+    line-height:40px;
+}
+td {
+    background:#B4D1E9;
+    font-family:Verdana, Arial, Helvetica, sans-serif;
+    font-size:14px;
+    
+}
+a:link {
+    text-decoration:none;
+}
+a:visited {
+    text-decoration:none;
+}
+a:hover {
+    text-decoration:underline;
+    color:#FFF;
+}
+a:active {
+    text-decoration:underline;
+}
+</style>
+<table align="center" style="margin-left: auto; margin-right: auto;">
+  <tr>
+    <th width="50%"><strong>Standard SF Objects</strong></th>
+    <th width="50%"><strong>Territory Management</strong></th> 
+  </tr>
+  <tr>
+    <td ><a href="/001" target="_blank">Account</a></td>
+   <!--  <td ><a href="/a0l" target="_blank">Email Criterias</a></td> -->
+  </tr>
+  <tr>
+    <td ><a href="/02i" target="_blank">Asset</a></td>
+  <!--  <td ><a href="/a1y" target="_blank">Domain Criterias</a></td> -->
+  </tr>
+  <tr>
+    <td ><a href="/701" target="_blank">Campaign</a></td>
+ <!--   <td ><a href="/apex/NamedAccountFullRealignment?sfdc.tabName=01r30000000bZJF" target="_blank">Named Account Realignment</a></td> -->
+  </tr>
+  <tr>
+    <td ><a href="/500" target="_blank">Case</a></td>
+  <!--  <td ><a href="/a0q" target="_blank">Named Account Rules</a></td>
+  </tr>
+  <tr>
+    <td ><a href="/003" target="_blank">Contact</a></td>
+ <!--   <td ><a href="/a0s" target="_blank">Product Criterias</a></td>-->
+  </tr>
+  <tr>
+    <td ><a href="/800" target="_blank">Contract</a></td>
+    <td ><a href="/a0t" target="_blank">Product Groups</a></td>
+  </tr>
+  <tr>
+    <td ><a href="/00Q" target="_blank">Lead</a></td>
+    <td ><a href="/a0v" target="_blank">Product Interests</a></td>
+  </tr>
+  <tr>
+    <td ><a href="/006" target="_blank">Opportunity</a></td>
+    <td ><a href="/a0z" target="_blank">Territory</a></td>
+  </tr>
+  <tr>
+    <td ><a href="/01s" target="_blank">Pricebook</a></td>
+  <!--  <td ><a href="/a0d" target="_blank">Territory Field Maps</a></td>-->
+  </tr>
+  <tr>
+    <td><a href="/01t" target="_blank">Product</a></td>
+ <!--   <td ><a href="/a10" target="_blank">User Product Groups</a></td>-->
+  </tr>
+  <tr>
+    <td ><a href="/501" target="_blank">Solution</a></td>
+    <td><a href="/a0v" target="_blank"></a></td>
+  </tr>
+  <tr>
+    <td ><a href="/00T" target="_blank">Task</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/005" target="_blank">User</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td >&nbsp;</td>
+    <td><a href="/a0n" target="_blank"></a></td>
+  </tr>
+  <tr>
+    <td >&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <th><span ><strong>Additional Custom Objects</strong></span></th>
+    <th>&nbsp;</th>
+  </tr>
+  <tr>
+ <!--   <td ><a href="/a0e" target="_blank">Account Group Product Group</a></td>-->
+    <td ><a href="/a1E" target="_blank">Opportunity Partners</a></td>
+    </tr>
+  <tr>
+<!--    <td ><a href="/a0f" target="_blank">Account Groups</a></td>-->
+    <td ><a href="/a02" target="_blank">Plan Member</a></td>
+    </tr>
+  <tr>
+ <!--   <td ><a href="/a03" target="_blank">Account Plan</a></td>-->
+    <td ><a href="/a13" target="_blank">Pricebook Entry</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a0A" target="_blank">Assessment</a></td>
+    <td ><a href="/a07" target="_blank">Process</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a0h" target="_blank">Asset Partner</a></td>
+    <td ><a href="/a0u" target="_blank">Product Hierarchy</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a15" target="_blank">Canned Comment</a></td>
+    <td ><a href="/a0w" target="_blank">QuestActivityAssignment</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a1F" target="_blank">Certifications</a></td>
+    <td ><a href="/a11" target="_blank">Quote</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a0j" target="_blank">Competitor</a></td>
+    <td ><a href="/a1G">Reference</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a00" target="_blank">Customer Bu/SU Profile</a></td>
+    <td ><a href="/a04" target="_blank">Related Opportunity</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a1I" target="_blank">Deal Reg Line Item</a></td>
+    <td ><a href="/a0C" target="_blank">Req to Scenario</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a1M" target="_blank">Dialer Query</a></td>
+    <td ><a href="/a27" target="_blank">Response Assignment History</a></td>
+  </tr>
+  <tr>
+    <td ><a href="/a1K" target="_blank">Dialer Query Attendee</a></td>
+    <td ><a href="/a0B" target="_blank">Scenarios</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a1L" target="_blank">Dialer Query Item</a></td>
+    <td ><a href="/a08" target="_blank">Requirement</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a23" target="_blank">File Format</a></td>
+    <td ><a href="/a1w" target="_blank">Response MQLs</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a06" target="_blank">Issue</a></td>
+    <td ><a href="/a0B" target="_blank">Scenario</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a01">IT Organizaiton</a></td>
+    <td ><a href="/a1P" target="_blank">Seek Initiative</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a0o" target="_blank">Master Account Criteria</a></td>
+    <td ><a href="/a1N" target="_blank">Seek Initiative Attendee</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a0p" target="_blank">Name Criteria</a></td>
+    <td ><a href="/a1O" target="_blank">Seek Initiative Item</a></td>
+    </tr>
+  <tr>
+    <td ><a href="/a0r" target="_blank">Non-Core Line Item</a></td>
+    <td >&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a0o" target="_blank"></a></td>
+    <td >&nbsp;</td>
+  </tr>
+  <tr>
+    <td >&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <th >System Administration</th>
+    <th>&nbsp;</th>
+  </tr>
+  <tr>
+    <td> <a href="/a25" target="_blank">Area Codes</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a0i" target="_blank">CastIron Error Log</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a0Y" target="_blank">ChildRelation</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a0k" target="_blank">Country</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a1u" target="_blank">D40 Mappings</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a0m" target="_blank">Error Log</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a19" target="_blank">Field Analysis</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a1C" target="_blank">Field Statistic</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a1A" target="_blank">Field Trip</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a1R" target="_blank">isDialerConfig</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a0n" target="_blank">LastRun Times</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a1H" target="_blank">Notes &amp; Attachments/MDFDocument</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a0y" target="_blank">State</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a1M" target="_blank">Temp Srowids</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a14" target="_blank">TerrritoryDebugging</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a1S" target="_blank">User Contact Sync Settings</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td ><a href="/a1Q" target="_blank">User Status Log</a></td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td >&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td >&nbsp;</td>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+</html>
+</apex:page>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>R&amp;D Collaboration Request</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>SCP_R_D_Collaboration_Request_Group</publicGroup>
+        </publicGroups>
+        <users>
+            <user>r&amp;d.qa@quest.com.uat</user>
+            <user>87288@quest.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Collaboration_Request__c</sobjectType>
+    </queueSobject>
+</Queue>

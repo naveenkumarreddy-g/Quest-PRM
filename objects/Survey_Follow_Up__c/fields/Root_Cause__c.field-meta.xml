@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Root_Cause__c</fullName>
+    <label>Root Cause</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agent Response Time</fullName>
+                <default>false</default>
+                <label>Agent Response Time</label>
+            </value>
+            <value>
+                <fullName>Agent Resolution Time</fullName>
+                <default>false</default>
+                <label>Agent Resolution Time</label>
+            </value>
+            <value>
+                <fullName>Agent Communication</fullName>
+                <default>false</default>
+                <label>Agent Communication</label>
+            </value>
+            <value>
+                <fullName>Agent Technical Knowledge</fullName>
+                <default>false</default>
+                <label>Agent Technical Knowledge</label>
+            </value>
+            <value>
+                <fullName>Agent Solution Quality</fullName>
+                <default>false</default>
+                <label>Agent Solution Quality</label>
+            </value>
+            <value>
+                <fullName>Licensing Issue</fullName>
+                <default>false</default>
+                <label>Licensing Issue</label>
+            </value>
+            <value>
+                <fullName>Product Quality</fullName>
+                <default>false</default>
+                <label>Product Quality</label>
+            </value>
+            <value>
+                <fullName>Product Documentation</fullName>
+                <default>false</default>
+                <label>Product Documentation</label>
+            </value>
+            <value>
+                <fullName>Product Lifecycle (EOL, Obsolescence, PM)</fullName>
+                <default>false</default>
+                <label>Product Lifecycle (EOL, Obsolescence, PM)</label>
+            </value>
+            <value>
+                <fullName>R&amp;D Delays</fullName>
+                <default>false</default>
+                <label>R&amp;D Delays</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Survey Error</fullName>
+                <default>false</default>
+                <label>Survey Error</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Google_News__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&quot;http://www.google.com/news?&amp;q=&apos;&quot; &amp; Name &amp; &quot;&apos;&quot; &amp; &quot;&amp;btnG=Search+News&quot;, &quot;Google News&quot;, &quot;_blank&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Google News</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Name_Length</fullName>
+    <active>true</active>
+    <description>Because of the integration with Siebel, Account Name cannot be more than 50 characters.</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c  &amp;&amp; 
+ $Setup.Validation_Rule_Switch__c.Global_Switch__c  &amp;&amp; 
+(LEN( Name ) &gt; 50 &amp;&amp;  NOT($Profile.Name = &apos;Quest Integration Only&apos;|| $Profile.Name = &apos;System Administrator&apos;||
+$Profile.Name = &apos;DAPI&apos;|| $User.Alias=&apos;autoproc&apos; || $User.Alias=&apos;autocln&apos;))</errorConditionFormula>
+    <errorDisplayField>CurrencyIsoCode</errorDisplayField>
+    <errorMessage>Account Name cannot be more than 50 characters.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,95 @@
+<apex:page standardController="Sales_Rep_Configuration__c" extensions="SalesRep_Transfer" sidebar="false">
+	<style>  
+		.hideDropdown select{
+		visibility: hidden !important;
+		display: none !important;
+		}
+		
+	</style>
+	
+	
+	
+	<apex:form id="frm">
+		<apex:pagemessages ></apex:pagemessages>
+		<apex:pageBlock >
+			<apex:pagemessages ></apex:pagemessages>
+			<apex:pageBlockButtons location="top">
+				<apex:commandButton value="Submit" style="color:blue" action="{!submit}" reRender="rerenderScript" status="img1" oncomplete="overRide();"  />
+				<apex:commandButton value="Cancel" style="color:blue" onclick="closeWindow()"/>
+				<apex:actionStatus id="img1" startText="Please Wait..."  startStyle="color:green;font-size:125%;font:italic bold 14px Gorgia;">
+					<apex:facet name="start">
+						<apex:image id="theImage" value="/img/loading.gif"  width="20" height="20"> 
+							Please Wait...&nbsp;&nbsp;&nbsp;
+						</apex:image>
+					</apex:facet> 
+				</apex:actionStatus>  
+			</apex:pageBlockButtons>            
+			<!--<apex:actionFunction name="overRideMethod" action="{!overRideSalesRepConfig}"/>-->
+			<apex:pageBlockSection columns="1">
+				
+				<apex:inputField styleClass="hideDropdown" value="{!Sales_Rep_Configuration__c.Sales_Rep_Name__c}">
+					<apex:actionsupport event="onselect" action="{!SearchSrc}" rerender="frm" />
+				</apex:inputField>
+				
+				
+			</apex:pageBlockSection>
+			
+			<apex:outputPanel id="showSRC" rendered="{!showSrc}" > 
+				<input type="radio" name="tpa" checked="checked">
+				<apex:actionsupport action="{!SalesConfig}" event="onmouseout" reRender="">
+					<apex:param assignTo="{!SalesConfigSelectedId}" value="None" name="SelectSalesconfig"/>
+				</apex:actionsupport>
+				
+			</input> &nbsp; <font color="blue"> <Strong> Create a New SRC </Strong> </font>
+			<apex:pageblocktable value="{!listSearchSRC}" var="c" id="pb1">
+				<apex:column >
+					
+					
+					
+					<input type="radio" name="tpa">
+					<apex:actionSupport action="{!SalesConfig}" event="onclick" reRender="">
+						<apex:param assignTo="{!SalesConfigSelectedId}" value="{!c.sr.Id}" name="SelectSalesconfig"/>
+					</apex:actionsupport>
+				</input>
+			</apex:column>
+			<apex:column value="{!c.sr.name}"/>
+			<apex:column value="{!c.sr.Assignment_Object__c}"/>
+			<apex:column value="{!c.sr.MQL_Type__c}"/>
+			<apex:column value="{!c.sr.Territory__c}"/>
+			<apex:column value="{!c.sr.Rollup_Business_Units__c	}"/>
+			<apex:column value="{!c.sr.Rollup_Products_NonPrimary__c	}"/>
+			<apex:column value="{!c.sr.Rollup_Products_Primary__c	}"/>
+			
+			
+		</apex:pageblocktable>
+	</apex:outputpanel>  
+	
+</apex:pageBlock>
+
+</apex:form>
+<apex:outputPanel id="rerenderScript">
+	<script>
+	function overRide()
+	{
+		var error ="{!error}";
+		if(error=='true')
+		{
+			alert('User cannot be blank or cannot be transferred for same User');
+		}
+		else
+		{                 
+			newPage ='{!newURL}';
+			try
+			{                                         
+				window.opener.location.href=newPage;
+			} catch (err) {}
+			window.top.close();                   
+		}
+	}
+	
+	function closeWindow() {            
+		window.top.close();  
+	}
+	</script>
+</apex:outputPanel>
+</apex:page>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rebilled__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This field is set when being rebilled, the source opportunity is set to true to indicate that a specific opportunity is/has been rebilled. 
+
+This field is set by internal process and should no be placed on a layout.</description>
+    <label>Rebilled</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

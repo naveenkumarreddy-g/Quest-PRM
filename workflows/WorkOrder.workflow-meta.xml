@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>FSL_Work_Order_Approval_Alert</fullName>
+        <description>FSL - Work Order Approval Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_Email_Templates/Work_Order_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Work_Order_Approval_Request_Recalled</fullName>
+        <description>FSL - Work Order Approval Request Recalled</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_Email_Templates/Work_Order_Approval_Request_Recalled</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Work_Order_Approval_Request_Submitted</fullName>
+        <description>FSL - Work Order Approval Request Submitted</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_Email_Templates/Work_Order_Approval_Request_Submitted</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Work_Order_Rejection_Alert</fullName>
+        <description>FSL - Work Order Rejection Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_Email_Templates/Work_Order_Rejected</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Status_Approved_for_Scheduling</fullName>
+        <field>Status</field>
+        <literalValue>Approved for Scheduling</literalValue>
+        <name>Status - Approved for Scheduling</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_Cannot_Complete</fullName>
+        <field>Status</field>
+        <literalValue>Cannot Complete</literalValue>
+        <name>Status - Cannot Complete</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_In_Progress</fullName>
+        <field>Status</field>
+        <literalValue>In Progress</literalValue>
+        <name>Status - In Progress</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_Pending_Approval</fullName>
+        <field>Status</field>
+        <literalValue>Pending Approval</literalValue>
+        <name>Status - Pending Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Submitted_for_Approval_Flag_False</fullName>
+        <field>Submitted_for_Approval_Flag__c</field>
+        <literalValue>0</literalValue>
+        <name>Submitted for Approval Flag - False</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Submitted_for_Approval_Flag_True</fullName>
+        <description>Set Submitted for Approval Flag to True.</description>
+        <field>Submitted_for_Approval_Flag__c</field>
+        <literalValue>1</literalValue>
+        <name>Submitted for Approval Flag - True</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_the_Subject_Line_of_a_WO</fullName>
+        <description>Updates the work type name and the service territory into the subject field when the record is created or updated</description>
+        <field>Subject</field>
+        <formula>WorkType.Name 
+&amp;&quot; - &quot;&amp; 
+ServiceTerritory.Name</formula>
+        <name>Update the Subject Line of a WO</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Update the Subject field</fullName>
+        <actions>
+            <name>Update_the_Subject_Line_of_a_WO</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>WorkOrder.WorkOrderNumber</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>Updates the work type name and the service territory into the subject field when the record is created or updated</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

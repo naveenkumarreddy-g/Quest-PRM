@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Coverage_Area_equals_to_100</fullName>
+    <active>true</active>
+    <description>When selecting Coverage Area as &quot;Global&quot; percentage between Regions must be equal to 100%</description>
+    <errorConditionFormula>AND(
+ISPICKVAL( Coverage_Area__c, &quot;Global&quot;), 
+OR(ISNULL(APJ__c),ISNULL(EMEA__c),ISNULL(LATAM__c),ISNULL(NAM__c),
+((APJ__c+EMEA__c+LATAM__c+NAM__c)&lt;&gt;1)))</errorConditionFormula>
+    <errorMessage>When selecting Coverage Area as &quot;Global&quot; percentage between Regions must be equal to 100%</errorMessage>
+</ValidationRule>

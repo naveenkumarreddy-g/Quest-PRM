@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opt_In_Required__c</fullName>
+    <description>Has Canadian Contact Opted - In</description>
+    <externalId>false</externalId>
+    <formula>IF(
+OR( Country__r.Name = &quot;Canada&quot; &amp;&amp; Email_Opt_in__c = False, AND(ISBLANK(Country__r.Name),Account_Country__c=&apos;a0k30000001Ga7o&apos;)), 
+IMAGE(&quot;/servlet/servlet.FileDownload?file=01514000003Jxjc&quot;, &quot;Opt-In Required&quot;), 
+IMAGE(&quot;/servlet/servlet.FileDownload?file=01514000003Jxjh&quot;, &quot;Not Required&quot;)
+)</formula>
+    <inlineHelpText>If this indicator is displaying a YES, please read the script below in the Opt-in section word for word exactly as written. The customer contact must answer with a definitive “YES” in order for you to record a “YES” in SFDC.</inlineHelpText>
+    <label>Opt-In Required?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

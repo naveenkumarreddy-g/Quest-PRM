@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Article_Version_Must_Be_A_Draft</fullName>
+    <active>true</active>
+    <description>If the article version must be a draft to add an article topic</description>
+    <errorConditionFormula>NOT(ISPICKVAL(Article__r.PublishStatus,&apos;Draft&apos;))</errorConditionFormula>
+    <errorMessage>Article Topics cannot be added to published article versions.  Article version must be a draft</errorMessage>
+</ValidationRule>

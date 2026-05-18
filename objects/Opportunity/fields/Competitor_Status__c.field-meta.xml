@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Competitor_Status__c</fullName>
+    <defaultValue>&quot;No Competition&quot;</defaultValue>
+    <label>Competitor Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Competition Identified</fullName>
+                <default>false</default>
+                <label>Competition Identified</label>
+            </value>
+            <value>
+                <fullName>No Competition</fullName>
+                <default>false</default>
+                <label>No Competition</label>
+            </value>
+            <value>
+                <fullName>To Be Determined</fullName>
+                <default>false</default>
+                <label>To Be Determined</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

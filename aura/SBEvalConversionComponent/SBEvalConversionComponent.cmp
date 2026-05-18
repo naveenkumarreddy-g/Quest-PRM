@@ -1,0 +1,226 @@
+<aura:component description="SBEvalConversionComponent" >
+
+    <!-- Component attributes -->
+    <aura:attribute name="evals" type="object" access="global"/>
+    <aura:attribute name="originalEvals" type="object" access="global"/>
+    <aura:attribute name="evalsConverted" type="object" access="global" />
+    <aura:attribute name ="opportunity" type="Opportunity" access="global" default= "{ sobjectType: 'Opportunity' }" />
+    <aura:attribute type="object" name="selectedEntitlements" access="global" />
+    <aura:attribute name="hideNewQuoteBtn" type="Boolean" access="global" default="false"/>
+    <aura:attribute name="NoEval" type="Boolean" default="false"/>
+    
+    <!-- Event based attributes -->
+    <aura:registerEvent name="evalConversionDestroyEvent" type="c:SBEvalConversionDestroyEvent"/>
+    <aura:registerEvent name="evalConversionNetNewQuoteEvent" type="c:SBEvalConversionNetNewQuoteEvent"/>
+    <aura:registerEvent name="evalConversionSearchEvent" type="c:SBEvalConversionSearchEvent"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <!-- Search -->
+    <aura:attribute name="issearching" type="Boolean" default="false"/>
+    <aura:attribute name="searchTerm" type="String" default=""/>
+    <aura:handler name="change"  value="{!v.searchTerm}" action="{!c.handleEvalChangeSearch}" />
+    <aura:handler name="change"  value="{!v.evals}" action="{!c.handleEvalRecordChange}" />
+
+    <aura:attribute name="IsSpinner" type="Boolean" default="false"/>
+
+    <!--style to incraee width-->
+    <aura:html tag="style">
+        .slds-modal__container{
+            max-width: 90rem !important;
+            width:90% !important;
+        }
+        .slds-modal__content{
+            min-height: 350px;
+            max-height: 500px;
+        }
+        .slds-modal__close{
+            display:none;
+        }
+    </aura:html>
+
+    <div style="height:640px">
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium"
+                 aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container" style="width: 100%;display:block !important;">
+
+                <!-- Modal Header Starts here -->
+                <header class="slds-modal__header">
+                    <div class="demo-only" style="padding:0.5rem;background:#16325c">
+                        <div class="slds-text-heading_small slds-text-color_inverse">SELECT EVALS/TRIALS</div>
+                    </div>
+                    <button class="slds-button slds-button--icon-inverse slds-modal__close slds-modal__close1" onclick="{!c.hideModal}">
+                        <lightning:icon iconName="utility:close" size="small" variant="bare"/>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </header>
+                <!-- Modal Header Ends here -->
+
+                <!-- Modal body starts here -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="height: 23rem;max-height: auto;position: relative;top: 0%;max-height: fit-content;">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_4-of-12">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col">
+                                    <div class="slds-p-left_medium slds-p-bottom_small" onkeyup="{! c.handleSearchKeyUp }">
+                                        <lightning:input
+                                            aura:id="evalSearch"
+                                            name="searchEvalByEmail"
+                                            label="Search Eval/Trial By Email"
+                                            type="search"
+                                            isLoading="{! v.issearching }"
+                                            value="{!v.searchTerm}"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="slds-col search-button-container">
+                                    <lightning:buttonIcon iconName="utility:search"  variant="border-filled" 
+                                        alternativeText="Search" title="Search" onclick="{!c.handleEvalSearch}" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <aura:if isTrue="{! v.NoEval}">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_12-of-12"> 
+                                <div style="font-size: 1.5rem;text-align: center;padding-top: 3rem;"> No Eval Found</div>
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    <aura:iteration items="{!v.evals}" var="wrap">
+                        <article class="slds-box" >
+                            <h2 class="slds-card__header-title">
+                                <span class="slds-badge" style="background-color:#b0c4df">
+                                    SERIAL NUMBER : {!wrap.entSerialNumber}
+                                </span>
+                                <span class="slds-badge" style="background-color:#b0c4df">
+                                    TENANT # : {!wrap.entTenantId}
+                                </span>
+                                <span class="slds-badge" style="background-color:#b0c4df">
+                                    ACCOUNT : {!wrap.entAccountName}
+                                </span>
+                                <span class="slds-badge" style="background-color:#b0c4df">
+                                    CONTACT : {!wrap.entContactName}
+                                </span>
+                            </h2>
+                            <table class="slds-table slds-table--bordered slds-table--cell-buffer">
+                                <thead>
+                                <tr class="slds-text-title--caps">
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="SKU">SKU</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Description">Description</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Eval">Eval#</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Eval Status">Eval Status</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Subscription">Subscription</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Qty">Qty</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Start Date">Start Date</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="End Date">End Date</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Select">Select</div>
+                                    </th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr></tr>
+                                <aura:iteration items="{!wrap.evalModels}" var="evalModel">
+                                    <tr>
+                                        <td data-label="Product Code">
+                                            <div class="slds-truncate">
+                                                {!evalModel.productCode}
+                                            </div>
+                                        </td>
+                                        <td data-label="Product Code">
+                                            <div class="slds-truncate" 
+                                                 style="max-width: 250px; white-space: break-spaces; 
+                                                        word-break: break-word; word-wrap: break-word;">
+                                                {!evalModel.productDescription}
+                                            </div>
+                                        </td>
+                                        <td data-label="Name">
+                                            <div class="slds-truncate">
+                                                {!evalModel.evalRequestName}
+                                            </div>
+                                        </td>
+                                        <td data-label="Eval Status">
+                                            <div class="slds-truncate">
+                                                {!evalModel.evalRequestStatus}
+                                            </div>
+                                        </td>
+                                        <td data-label="Subscription">
+                                            <div class="slds-truncate">
+                                                <a href="{! '/' + evalModel.subscriptionId}" target="_blank"> {!evalModel.subscriptionName} </a>
+                                            </div>
+                                        </td>
+                                        <td data-label="Last Name">
+                                            <div class="slds-truncate">
+                                                {!evalModel.quantity}
+                                            </div>
+                                        </td>
+                                        <td data-label="Quantity">
+                                            <div class="slds-truncate">
+                                                <ui:outputDate value="{! evalModel.startDate}"
+                                                               format="MM/dd/yyyy"/>
+                                            </div>
+                                        </td>
+                                        <td data-label="Start Date">
+                                            <div class="slds-truncate"  >
+                                                <ui:outputDate value="{! evalModel.endDate}"
+                                                               format="MM/dd/yyyy"/>
+                                            </div>
+                                        </td>
+                                        <td data-label="Start Date">
+                                            <div class="slds-truncate">
+                                                <lightning:input   disabled="false" type="checkbox" value=""
+                                                                   name="{! wrap.entSerialNumber + '-' + evalModel.id}" onchange="{!c.handleCheckboxChange}"/>
+                                                <input type="hidden" value=""
+                                                       data-selectedEntitlementId="{!evalModel.id}"
+                                                       data-selectedCheckbox="{!evalModel.selectedEntitlement}"
+                                                       data-selectedSerialNumber="{!wrap.entSerialNumber}"
+                                                       id="{! wrap.entSerialNumber + '-' + evalModel.id}" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </aura:iteration>
+                                </tbody>
+                            </table>
+                            <div align="right">
+                                <button data-selectedId = "{!wrap.entSerialNumber}" class="slds-button slds-button_brand" onclick="{!c.handleSelectedEntitlements}">Convert To Paid Subscription</button>
+                            </div>
+                        </article>
+                    </aura:iteration>
+                </div>
+                <aura:if isTrue="{!v.IsSpinner}">
+                    <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                </aura:if>
+                <!-- Modal body Ends Starts here -->
+
+                <!-- Modal Footer Starts here -->
+                <footer class="slds-modal__footer">
+                    <div class="slds-align_absolute-center"> <!--  style="height:5rem" -->
+                        <button class="slds-button slds-button_brand" disabled="{!v.hideNewQuoteBtn}" onclick="{!c.createNewQuote}">Create Net New Quote</button>
+                        &nbsp;
+                        <button class="slds-button slds-button_destructive" onclick="{!c.hideModal}">Cancel</button>
+                    </div>
+                </footer>
+                <!-- Modal Footer Starts here -->
+            </div>
+        </section>
+    </div>
+</aura:component>

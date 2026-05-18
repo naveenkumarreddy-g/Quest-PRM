@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Olayın durumunu görüntüler.</help>
+    <label><!-- Status --></label>
+    <name>fferpcore__Status__c</name>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation>Bekliyor</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Error)</masterLabel>
+        <translation>İşlendi (Hata)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Skipped)</masterLabel>
+        <translation>İşlendi (Atlandı)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Success)</masterLabel>
+        <translation>İşlendi (Başarılı)</translation>
+    </picklistValues>
+</CustomFieldTranslation>

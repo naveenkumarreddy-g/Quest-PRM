@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Demo_Request</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Demo Request</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/00T/e?who_id={!Case.ContactId}&amp;what_id={!Case.Id}&amp;RecordType=012a0000001RSyb&amp;00Na000000BAJOw={!Case.Demo_Request_Date_ToBeDelete__c}&amp;tsk5=Product Demo&amp;tsk12=Not Started&quot;&amp;retURL=%2F{!Case.Id}</url>
+</WebLink>

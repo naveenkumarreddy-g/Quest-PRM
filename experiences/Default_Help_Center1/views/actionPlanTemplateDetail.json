@@ -1,0 +1,121 @@
+{
+  "appPageId" : "9fc13e6c-1e4a-4d4a-a597-b66010b13d1a",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "405b0da9-4bfd-4716-b0d8-bccc319bc3ec",
+  "label" : "Action Plan Template Detail",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "runtime_industries_actionplan:highlightsPanel",
+      "id" : "ac73cfe8-f305-43ae-9b49-66fe4feb7300",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fa2c9655-9116-4f4d-b23a-265785eea8e4",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "tabsetConfig" : {
+          "UUID" : "08d31ebc-6796-476a-b357-c7dcb1de91aa",
+          "activeTab" : "tab1",
+          "tabs" : [ {
+            "UUID" : "01aa7fa3-3c3f-4d0d-8327-67f4cf4b17c4",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ {
+              "attributes" : { },
+              "fqn" : "runtime_industries_actionplan:taskManager"
+            }, {
+              "attributes" : { },
+              "fqn" : "runtime_industries_actionplan:checklistItemManager"
+            } ],
+            "tabKey" : "tab1",
+            "tabName" : "Items"
+          }, {
+            "UUID" : "5e7a2013-9422-450a-b3e7-63623f488f8c",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ {
+              "attributes" : { },
+              "fqn" : "forceCommunity:recordDetail"
+            } ],
+            "tabKey" : "tab2",
+            "tabName" : "Details"
+          } ],
+          "useOverflowMenu" : false
+        }
+      },
+      "componentName" : "forceCommunity:tabset",
+      "id" : "08d31ebc-6796-476a-b357-c7dcb1de91aa",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "fieldSelection" : [ ]
+          },
+          "componentName" : "runtime_industries_actionplan:taskManager",
+          "id" : "85c2e694-9ec9-4898-833e-7292b578745e",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : { },
+          "componentName" : "runtime_industries_actionplan:checklistItemManager",
+          "id" : "ad3e47e5-4157-45c7-9537-743b388c5be6",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "01aa7fa3-3c3f-4d0d-8327-67f4cf4b17c4",
+        "regionLabel" : "Items",
+        "regionName" : "tab1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "recordId" : "{!recordId}"
+          },
+          "componentName" : "forceCommunity:recordDetail",
+          "id" : "2737c5ee-afb7-450e-bda7-4d7c97b101da",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "5e7a2013-9422-450a-b3e7-63623f488f8c",
+        "regionLabel" : "Details",
+        "regionName" : "tab2",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e1b8b087-2326-4515-a2be-3f2c7c97902c",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "dc2e9bd4-410d-4e1d-9cb5-b9c22fa26eaf",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "d86663bd-8491-4f14-80f4-5bfd217b894d",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "797cd8ee-76a8-44c1-abaf-c9dd94903ef9",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-0PR"
+}

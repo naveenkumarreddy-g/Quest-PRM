@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Whenever the entitlement changes or the Account(s) Changes, or the support product, the flow recalculates the SCP Support Region</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>accountCountryFormula</name>
+        <dataType>String</dataType>
+        <expression>IF( ISBLANK( {!$Record.Account.BillingCountry} ) &amp;&amp; {!$Record.Account.Country__c} != null,
+{!$Record.Account.Country__r.Name},
+{!$Record.Account.BillingCountry} )</expression>
+    </formulas>
+    <formulas>
+        <description>Calculated value of scp support region</description>
+        <name>SCPSupportRegionValue</name>
+        <dataType>String</dataType>
+        <expression>IF(
+	AND(
+		{!accountCountryFormula} &lt;&gt; null,
+		OR(
+			{!accountCountryFormula} = &apos;China&apos;,
+			{!accountCountryFormula} = &apos;Hong Kong&apos;,
+			{!accountCountryFormula} = &apos;Taiwan&apos;
+		),
+	   {!$Record.SCP_Support_Product__r.Support_Queue__c} = &apos;Shareplex&apos;
+	),
+	IF(
+		ISPICKVAL({!$Record.SCP_Entitlement_Region__c}, &apos;ALL&apos;),
+		&apos;SharePlex Chinese All&apos;,
+		IF(
+			ISPICKVAL({!$Record.SCP_Entitlement_Region__c}, &apos;APAC&apos;),
+			&apos;SharePlex Chinese&apos;,
+			&apos;&apos;
+		)
+	),
+	IF(
+		AND(
+			{!accountCountryFormula} &lt;&gt; null,
+			{!accountCountryFormula}= &apos;Japan&apos;
+		),
+		IF(
+			ISPICKVAL({!$Record.SCP_Entitlement_Region__c}, &apos;ALL&apos;),
+			&apos;Japanese All&apos;,
+			IF(
+				ISPICKVAL({!$Record.SCP_Entitlement_Region__c}, &apos;Japan&apos;),
+				&apos;Japanese&apos;,
+				&apos;&apos;
+			)
+		),
+		IF(
+			AND(
+				{!accountCountryFormula} &lt;&gt; null,
+				{!accountCountryFormula} = &apos;Korea, Republic of&apos;,
+				{!$Record.SCP_Support_Product__r.Support_Queue__c} = &apos;Shareplex&apos;
+			),
+			IF(
+				ISPICKVAL({!$Record.SCP_Entitlement_Region__c}, &apos;ALL&apos;),
+				&apos;SharePlex Korean All&apos;,
+				IF(
+					ISPICKVAL({!$Record.SCP_Entitlement_Region__c}, &apos;APAC&apos;),
+					&apos;SharePlex Korean&apos;,
+					&apos;&apos;
+				)
+			),
+			&apos;&apos;
+		)
+	)
+)</expression>
+    </formulas>
+    <interviewLabel>SCP - Case - Set SCP Support Region {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCP - Case - Set SCP Support Region</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Set SCP Support Region Value</description>
+        <name>Set_SCP_Support_Region_Value</name>
+        <label>Set SCP Support Region Value</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>SCP_Support_Region__c</field>
+            <value>
+                <elementReference>SCPSupportRegionValue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_SCP_Support_Region_Value</targetReference>
+        </connector>
+        <filterLogic>4 AND (1 OR 2 OR 3)</filterLogic>
+        <filters>
+            <field>SCP_Entitlement_Region__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_Support_Product__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SCP_RecordType_DeveloperName__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SCP_Technical_Support</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

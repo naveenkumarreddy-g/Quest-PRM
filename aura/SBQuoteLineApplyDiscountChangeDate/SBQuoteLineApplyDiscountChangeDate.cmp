@@ -1,0 +1,116 @@
+<aura:component controller="SBQuoteLineBulkActionController" implements="lightning:isUrlAddressable">
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:workspaceAPI aura:id="workspace"/>
+
+    <aura:attribute name="productId" type="String" access="global"/>
+    <aura:attribute name="quoteId" type="String" access="global"/>
+    <aura:attribute name="quoteLineId" type="String" access="global"/>
+    <aura:attribute name="quoteNumber" type="String" access="global"/>
+
+    <aura:attribute name="IsSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="gridColumns" type="List" access="PRIVATE" />
+    <aura:attribute name="gridData" type="Object" access="PRIVATE" />
+    <aura:attribute name="gridExpandedRows" type="List" access="PRIVATE" />
+    <aura:attribute name="currentExpandedRows" type="String" />
+    <aura:attribute name="selectedRows" type="list" default="[]" />
+
+    <aura:attribute name="discountValue" type="String" default=""/>
+    <aura:attribute name="discountType" type="String" default="%"/>
+
+    <aura:attribute name="startDate" type="String"/>
+    <aura:attribute name="endDate" type="String"/>
+
+    <aura:attribute name="offset" type="Integer" access="global" default="0"/>
+    <aura:attribute name="gridDataTemp" type="List" access="PRIVATE" default="[]" />
+    
+    <aura:attribute name="processedRecords" type="Integer" access="global" default="0"/>
+    
+
+    <div class="slds-grid slds-wrap slds-p-top_x-small" style="background: white;height:100vh;">
+        <div class="slds-col slds-size_12-of-12">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-1">
+                    <div class="header-title">
+                       Update Quote Lines (Dates/Discounts) <span style="font-size: 18px;"> (#{!v.quoteNumber}) </span>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_5-of-12">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-1">
+                            <div style="max-width: fit-content;
+                                        padding-left: 3rem;
+                                        float: right;
+                                        padding-top: 1rem;">
+                                <div style="display: inline-block;">
+                                    <lightning:input type="text" name="discount" label="Discount" value="{!v.discountValue}" formatter="percent"/>
+                                </div>
+                                <div style="display: inline-block;">
+                                    <lightning:select name="discountType" label="Type" value="{!v.discountType}">
+                                        <option value="percent">%</option>
+                                        <option value="amount">USD</option>
+                                    </lightning:select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-size_2-of-12">
+                    <div class="divider">
+
+                    </div>
+                </div>
+                <div class="slds-size_5-of-12">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size_1-of-1">
+                            <div style="display: inline-block;max-width: fit-content;padding-left: 3rem;padding-top: 1rem;">
+                                <lightning:input type="date" value="{!v.startDate}" name="startDate" label="Enter Start Dates" />
+                            </div>
+                            <div style="display: inline-block;max-width: fit-content;padding-left: 3rem;padding-top: 1rem;">
+                                <lightning:input type="date" value="{!v.endDate}" name="endDate" label="Enter End Dates" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_small">
+                <div class="slds-size_1-of-1">
+                   
+                    <div class="slds-m-top_x-small table-container" style="height: 54vh;overflow:auto;">
+                        <div class="slds-p-around_medium lgc-bg">
+                            <lightning:treeGrid
+                                aura:id="treeGrid"
+                                columns="{! v.gridColumns }"
+                                data="{! v.gridData }"
+                                expandedRows="{! v.gridExpandedRows }"
+                                keyField="id"
+                                onrowselection="{! c.onSelected }"
+                            />
+                        </div>
+                        <aura:if isTrue="{!v.IsSpinner}">
+                            <lightning:spinner variant="brand" aura:id="sldsspinner" />
+                        </aura:if>
+                    </div>
+                    
+                </div>
+            </div>  
+        </div>
+    </div>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-size_1-of-1">
+            <div class="footer-container">
+                <button class="slds-button slds-button_neutral" onclick="{!c.handleApplyDiscountAndDateBack}">Cancel</button>
+                <!--
+                    <button class="slds-button slds-button_brand" onclick="{!c.handleApplyDiscount}">Apply Discount On Selected Quote lines</button>
+                    <button class="slds-button slds-button_brand" onclick="{!c.handleApplyDate}">Apply Date on Selected Quote lines</button>
+                -->
+                <button class="slds-button slds-button_brand" onclick="{!c.handleBulkUpdate}">Save</button>
+
+            </div>
+        </div>
+    </div>
+
+</aura:component>

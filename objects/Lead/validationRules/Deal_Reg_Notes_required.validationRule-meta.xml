@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Reg_Notes_required</fullName>
+    <active>true</active>
+    <description>Deal registration notes field is required in order to convert the lead by channel ops team.</description>
+    <errorConditionFormula>AND(TEXT(Status)=&apos;EDQ Qualification&apos;, rvpe__RVAccount__c &lt;&gt; Null,  ISBLANK( TEXT(DLTTYPE__c )) )</errorConditionFormula>
+    <errorDisplayField>DLTTYPE__c</errorDisplayField>
+    <errorMessage>Please fill in the Deal Registration Notes before Lead conversion is automated.</errorMessage>
+</ValidationRule>

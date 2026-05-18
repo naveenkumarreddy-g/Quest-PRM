@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Merge_Leads</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Merge Leads</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/apex.js&quot;)} 
+
+var result = sforce.connection.query(&quot;Select Id, Profile_Id__c from User where Id=&apos;{!User.Id}&apos;&quot;); 
+records = result.getArray(&quot;records&quot;); 
+var record = records[0].Profile_Id__c; 
+
+if(record == &apos;00e30000001b9BF&apos; || record == &apos;00e30000001bAPn&apos; || record == &apos;00e30000001HX7V&apos; ) 
+{ 
+var res = confirm(&quot;You will be merging Leads for Prospect that meet the follow criteria: \n1) Status in NEW and ACCEPT \n2) Created in last 270 days \n3) Same email address \nThis operation may take some time. If you have more than 10,000 thousand records that meet the criteria the opration will fail. \n \nClick Ok to Proceed.&quot;) 
+//alert(res); 
+if(res == true) 
+{ 
+var sURL = unescape(window.location.pathname); 
+url = document.location.href; 
+var s = 1; 
+if(s==0) 
+{ 
+var message = sforce.apex.execute(&quot;LeadMergeHelper&quot;,&quot;mergeLeads&quot;,{}); 
+} 
+
+document.location.href = url; 
+} 
+} 
+else 
+{ 
+alert(&quot;Merge in this view is restricted to Sales Operations users.&quot;); 
+}</url>
+</WebLink>

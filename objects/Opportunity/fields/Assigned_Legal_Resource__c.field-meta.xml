@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assigned_Legal_Resource__c</fullName>
+    <description>ideally this would be handled similar to the MetadataService_PopulatePicklist function that populates account team field with product group records as they&apos;re created / deleted.  We will get too many requests to modify this picklist as his team changes and it would be easier with a flag on user records saying to include here or not then manage metadata programmatically.  But this is a quick deploy.</description>
+    <label>Assigned Legal Resource</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Catherine-Ann Counihan</fullName>
+                <default>false</default>
+                <label>Catherine-Ann Counihan</label>
+            </value>
+            <value>
+                <fullName>Catherine Welch</fullName>
+                <default>false</default>
+                <label>Catherine Welch</label>
+            </value>
+            <value>
+                <fullName>Christiane Dayan</fullName>
+                <default>false</default>
+                <label>Christiane Dayan</label>
+            </value>
+            <value>
+                <fullName>Damon Young</fullName>
+                <default>false</default>
+                <label>Damon Young</label>
+            </value>
+            <value>
+                <fullName>David Younker</fullName>
+                <default>false</default>
+                <label>David Younker</label>
+            </value>
+            <value>
+                <fullName>Douglas Wakeman</fullName>
+                <default>false</default>
+                <label>Douglas Wakeman</label>
+            </value>
+            <value>
+                <fullName>Fei Yun Tham</fullName>
+                <default>false</default>
+                <label>Fei Yun Tham</label>
+            </value>
+            <value>
+                <fullName>Jessica Felix</fullName>
+                <default>false</default>
+                <label>Jessica Felix</label>
+            </value>
+            <value>
+                <fullName>Joshua Lewis</fullName>
+                <default>false</default>
+                <label>Joshua Lewis</label>
+            </value>
+            <value>
+                <fullName>Laurie Evans</fullName>
+                <default>false</default>
+                <label>Laurie Evans</label>
+            </value>
+            <value>
+                <fullName>Marc Cajozzo</fullName>
+                <default>false</default>
+                <label>Marc Cajozzo</label>
+            </value>
+            <value>
+                <fullName>Matt Goldberg</fullName>
+                <default>false</default>
+                <label>Matt Goldberg</label>
+            </value>
+            <value>
+                <fullName>Melanie Kacerek</fullName>
+                <default>false</default>
+                <label>Melanie Kacerek</label>
+            </value>
+            <value>
+                <fullName>Mike Peevey</fullName>
+                <default>false</default>
+                <label>Mike Peevey</label>
+            </value>
+            <value>
+                <fullName>Oliver Blechschmidt</fullName>
+                <default>false</default>
+                <label>Oliver Blechschmidt</label>
+            </value>
+            <value>
+                <fullName>Racheal Fitzgerald</fullName>
+                <default>false</default>
+                <label>Racheal Fitzgerald</label>
+            </value>
+            <value>
+                <fullName>Ruma Basuri</fullName>
+                <default>false</default>
+                <label>Ruma Basuri</label>
+            </value>
+            <value>
+                <fullName>Scott Johnston</fullName>
+                <default>false</default>
+                <label>Scott Johnston</label>
+            </value>
+            <value>
+                <fullName>Tiffany Joseph</fullName>
+                <default>false</default>
+                <label>Tiffany Joseph</label>
+            </value>
+            <value>
+                <fullName>Todd Hanna</fullName>
+                <default>false</default>
+                <label>Todd Hanna</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

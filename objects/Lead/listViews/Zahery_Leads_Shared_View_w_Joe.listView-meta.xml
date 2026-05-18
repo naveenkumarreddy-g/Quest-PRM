@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Zahery_Leads_Shared_View_w_Joe</fullName>
+    <columns>Product_Interest__c</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>City__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>SLA_Icon__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New,SAL,Nurture,Converted</value>
+    </filters>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>notEqual</operation>
+        <value>Cognism,Linkedin Sales Navigator,Sales Prospecting List,ZoomInfo</value>
+    </filters>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>equals</operation>
+        <value>Attend - Webcast,Chat - Inquiry,Chat - Lead,Download - Case Study,Download - eBook,Download - Trial,Request - Demo,Request - Quote,Request - Trial,SaaS Trial,Virtual Trial</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATE</field>
+        <operation>equals</operation>
+        <value>IL,IA,WI</value>
+    </filters>
+    <filters>
+        <field>Product_Interest__c</field>
+        <operation>contains</operation>
+        <value>Safeguard,Identity Manager,One Identity,One Login,Active Roles,Authentication Services,Privilege Manager,Syslog,Activeroles</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>notEqual</operation>
+        <value>Esamuel,Hflank,Jbaggott,Tslowins</value>
+    </filters>
+    <label>Zahery Leads Shared View w/Joe</label>
+    <sharedTo>
+        <role>QST_OI_AMER_CENTRAL_REP</role>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,10 @@
+<apex:component controller="SurveyInvitationController" access="global">
+    <apex:attribute name="invitationId" description="Survey Invitation Id" type="id" assignTo="{!inviteId}"/>
+        
+    <strong>Case Number:</strong> {!theCase.CaseNumber}<br/>
+    <strong>Subject:</strong> {!theCase.Subject}<br/>
+    <strong>Product:</strong> {!theCase.SupportProductName}<br/>
+    <strong>Close Date:</strong> {!theCase.ClosedDate}<br/>
+    <strong>Employee Name:</strong> {!theCase.OwnerName}<br/>
+    
+</apex:component>

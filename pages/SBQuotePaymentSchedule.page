@@ -1,0 +1,72 @@
+<apex:page controller="SBQuotePaymentScheduleController" action="{!loadPaymentSchedule}" showHeader="false" sidebar="false" cache="false" contentType="text/xml">
+    
+    <apex:outputPanel rendered="{!showPaymentSchedules}" layout="none">
+        <block>
+            
+            <block>
+               
+                <block>
+                    
+                    <table table-layout="fixed" width="100%" border-bottom-style="solid">
+                       <table-header>
+                           <table-row border="1" background-color="#fb4f14">
+                               <table-cell display-align="center" padding="5" border="1">
+                                   <block text-align="left">
+                                   		Billing Date
+                                   </block>
+                               </table-cell>
+                               <table-cell display-align="center" padding="5" border="1">
+                                   <block text-align="right">
+                                   	Payment Amount
+                                   </block>
+                               </table-cell>
+                           </table-row>
+                        </table-header>
+                        <table-body>
+                            <apex:repeat var="quotePaymentSchedule" value="{!quotePaymentScheduleList}">
+                                <table-row border="1">
+                                    <table-cell display-align="center" padding="5" border="1">
+                                        <block text-align="left">
+                                            <apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                                <apex:param value="{!quotePaymentSchedule.paymentDate}" /> 
+                                            </apex:outputText>
+                                        </block>
+                                    </table-cell>
+                                    <table-cell display-align="center" padding="5" border="1">
+                                        <block text-align="right">
+                                            
+                                            <apex:outputPanel rendered="{!quotePaymentSchedule.showDecimals}" layout="none">
+												<apex:outputText value="{0, number,  ###,###,##0.00}">
+													{!quotePaymentSchedule.paymentCurrency} <apex:param value="{!quotePaymentSchedule.paymentAmount}" />
+												</apex:outputText>	
+											</apex:outputPanel>
+													
+
+											<apex:outputPanel rendered="{!!(quotePaymentSchedule.showDecimals)}" layout="none">
+												<apex:outputText value="{0, number,  ###,###,##0}">
+													{!quotePaymentSchedule.paymentCurrency} <apex:param value="{!quotePaymentSchedule.paymentAmount}" />
+                                         		</apex:outputText>	
+											</apex:outputPanel>
+                                            
+                                           
+                                            
+                                        </block>
+                                    </table-cell>
+                                </table-row>
+                            </apex:repeat>
+                        </table-body>
+                    </table>
+                    
+                </block>
+                <block><apex:outputText value="The Payment schedule presented above is exclusive of Taxes. All applicable taxes will be stated on the invoice. Dates indicated above are example dates and do not necessarily reflect the actual Billing Dates. Billing Dates will vary based on when the Quote is booked as an Order. Any Usage SKUs will be billed in addition to the Payment schedule above."/></block>
+            </block>
+           
+        </block>
+        
+    </apex:outputPanel>
+     <apex:outputPanel rendered="{!NOT(ISNULL(usageSKUMessage))}" layout="none">
+        <apex:outputText value="{!usageSKUMessage}"/>
+    </apex:outputPanel>
+   
+    
+</apex:page>

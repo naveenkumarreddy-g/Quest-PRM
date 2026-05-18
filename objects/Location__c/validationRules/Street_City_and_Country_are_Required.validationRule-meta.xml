@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Street_City_and_Country_are_Required</fullName>
+    <active>true</active>
+    <description>Q2C P2 - custom address street city &amp; country were required on page layout. Moving to billing address but individual billing fields cannot be made required on page layout.</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c &amp;&amp;
+$Setup.Validation_Rule_Switch__c.Global_Switch__c &amp;&amp;
+OR(ISBLANK(Street__c), ISBLANK(City__c), ISBLANK(Country__c)) &amp;&amp;
+NOT($Profile.Name = &apos;System Administrator&apos; || $Profile.Name = &apos;Quest Integration Only&apos; || $User.Alias=&apos;autoproc&apos; || $Profile.Name = &apos;DAPI&apos; || $User.Alias=&apos;autocln&apos;)</errorConditionFormula>
+    <errorMessage>Street, City and Country are required fields. If you have a value in the Country field, please make sure that the value is the Country Name not the Country Code.</errorMessage>
+</ValidationRule>

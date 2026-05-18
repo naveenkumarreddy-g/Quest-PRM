@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OID_Churn__c</fullName>
+    <description>OID:  Churn based on Available To Renew - Renewal Booking.</description>
+    <formula>IF(
+    OID_ATR__c - OID_Renewal_Booking__c &gt; 0, 
+    OID_ATR__c - OID_Renewal_Booking__c, 
+    0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>OID: Churn based on Available To Renew - Renewal Booking.</inlineHelpText>
+    <label>OID - Churn</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

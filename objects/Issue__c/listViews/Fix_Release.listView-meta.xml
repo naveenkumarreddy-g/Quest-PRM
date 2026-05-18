@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fix_Release</fullName>
+    <columns>NAME</columns>
+    <columns>Summary__c</columns>
+    <columns>Assigned_To__c</columns>
+    <columns>Helpdesk_Reference__c</columns>
+    <columns>Project__c</columns>
+    <columns>Project_Phase__c</columns>
+    <columns>Severity__c</columns>
+    <columns>Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Issue__c.Sales_Tracker</value>
+    </filters>
+    <filters>
+        <field>Project__c</field>
+        <operation>equals</operation>
+        <value>Fix Release</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>New,Open,Reopen</value>
+    </filters>
+    <label>Fix Release</label>
+</ListView>

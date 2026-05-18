@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bookings_Value_Copy__c</fullName>
+    <description>Need a currency field not a formula field for rollup, for oppty splits.  copying formula field value to currency via trigger/flow</description>
+    <label>Bookings Value Copy</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Currency</type>
+</CustomField>

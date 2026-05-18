@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Error_Reason__c</fullName>
+    <description>Used to give insight into Rebill Cases:  What caused the need for the Rebill?</description>
+    <inlineHelpText>Used to give insight into Rebill Cases:  What caused the need for the Rebill?</inlineHelpText>
+    <label>Error Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>AR requested Write-Off</fullName>
+                <default>false</default>
+                <label>AR requested Write-Off</label>
+            </value>
+            <value>
+                <fullName>Asset Issue</fullName>
+                <default>false</default>
+                <label>Asset Issue</label>
+            </value>
+            <value>
+                <fullName>Auto Renew Cancellation</fullName>
+                <default>false</default>
+                <label>Auto Renew Cancellation</label>
+            </value>
+            <value>
+                <fullName>Auto Renew Correction</fullName>
+                <default>false</default>
+                <label>Auto Renew Correction</label>
+            </value>
+            <value>
+                <fullName>BT/ST/EU Account</fullName>
+                <default>false</default>
+                <label>BT/ST/EU Account</label>
+            </value>
+            <value>
+                <fullName>Currency/Value</fullName>
+                <default>false</default>
+                <label>Currency/Value</label>
+            </value>
+            <value>
+                <fullName>Duplicate Invoice</fullName>
+                <default>false</default>
+                <label>Duplicate Invoice</label>
+            </value>
+            <value>
+                <fullName>Incorrect Delivery Method (mostly relevant for only APJ)</fullName>
+                <default>false</default>
+                <label>Incorrect Delivery Method (mostly relevant for only APJ)</label>
+            </value>
+            <value>
+                <fullName>Internal System Issue</fullName>
+                <default>false</default>
+                <label>Internal System Issue</label>
+            </value>
+            <value>
+                <fullName>Maintenance Dates</fullName>
+                <default>false</default>
+                <label>Maintenance Dates</label>
+            </value>
+            <value>
+                <fullName>Other (Please enter reason in Internal Comments)</fullName>
+                <default>false</default>
+                <label>Other (Please enter reason in Internal Comments)</label>
+            </value>
+            <value>
+                <fullName>Payment Terms</fullName>
+                <default>false</default>
+                <label>Payment Terms</label>
+            </value>
+            <value>
+                <fullName>Prepaid Invoice</fullName>
+                <default>false</default>
+                <label>Prepaid Invoice</label>
+            </value>
+            <value>
+                <fullName>Product Issues (caused by system)</fullName>
+                <default>false</default>
+                <label>Product Issues (caused by system)</label>
+            </value>
+            <value>
+                <fullName>Quest/OI Entity</fullName>
+                <default>false</default>
+                <label>Quest/OI Entity</label>
+            </value>
+            <value>
+                <fullName>SKU/Quantity</fullName>
+                <default>false</default>
+                <label>SKU/Quantity</label>
+            </value>
+            <value>
+                <fullName>Straight Cancellation</fullName>
+                <default>false</default>
+                <label>Straight Cancellation</label>
+            </value>
+            <value>
+                <fullName>Tax/VAT</fullName>
+                <default>false</default>
+                <label>Tax/VAT</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

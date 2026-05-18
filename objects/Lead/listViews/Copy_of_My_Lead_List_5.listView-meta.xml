@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_My_Lead_List_5</fullName>
+    <columns>RV_Member_Email__c</columns>
+    <columns>rvpe__RVAccount__c</columns>
+    <columns>FULL_NAME</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Out_of_SLA__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>8/1/2023 12:00 AM</value>
+    </filters>
+    <label>Lead Activity Metrics</label>
+</ListView>

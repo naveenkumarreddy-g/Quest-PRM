@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>if_stage_01_cant_change_record_type</fullName>
+    <active>true</active>
+    <description>Opportunity Record type cannot be changed if it not in Prospect status</description>
+    <errorConditionFormula>(PRIORVALUE( RecordTypeId )  &lt;&gt;  RecordTypeId)  
+&amp;&amp; 
+   (OR(RecordTypeId = &apos;012RP000001udED&apos; /*New*/   ,RecordTypeId = &apos;01214000001Ft59&apos; /*Renewal*/ ))  /*Record IDs pulled from PROD*/
+&amp;&amp; 
+  (OR(PRIORVALUE(RecordTypeId)  = &apos;01230000000v9NO&apos;,PRIORVALUE(RecordTypeId)  = &apos;01230000000v9NP&apos;))
+  &amp;&amp; 
+ NOT(ISPICKVAL(StageName,&apos;01 - Prospecting&apos;))
+&amp;&amp;
+NOT( 
+OR( 
+$Profile.Name = &apos;SNWL Profile&apos;, 
+$Profile.Name = &apos;SPR Rebates Profile&apos;,
+$Profile.Name = &apos;Business Sys Admin&apos;,
+$Profile.Name = &apos;System Administrator&apos;))</errorConditionFormula>
+    <errorMessage>Only System Administrator can change the Record Type.</errorMessage>
+</ValidationRule>

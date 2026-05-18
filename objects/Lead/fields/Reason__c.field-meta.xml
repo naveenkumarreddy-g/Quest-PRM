@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason__c</fullName>
+    <label>Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status</controllingField>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>3x No Contact – keep in DB</fullName>
+                <color>#B6E32E</color>
+                <default>false</default>
+                <label>3x No Contact – keep in DB</label>
+            </value>
+            <value>
+                <fullName>Area Code</fullName>
+                <color>#0B6FCE</color>
+                <default>false</default>
+                <label>Area Code</label>
+            </value>
+            <value>
+                <fullName>Attempting Contact</fullName>
+                <color>#F96FB7</color>
+                <default>false</default>
+                <label>Attempting Contact</label>
+            </value>
+            <value>
+                <fullName>Bad Contact Data</fullName>
+                <color>#A53711</color>
+                <default>false</default>
+                <label>Bad Contact Data</label>
+            </value>
+            <value>
+                <fullName>Bad Phone</fullName>
+                <default>false</default>
+                <label>Bad Phone</label>
+            </value>
+            <value>
+                <fullName>Cleanup</fullName>
+                <default>false</default>
+                <label>Cleanup</label>
+            </value>
+            <value>
+                <fullName>Cleanup - no attempted contact</fullName>
+                <color>#66E9BD</color>
+                <default>false</default>
+                <label>Cleanup - no attempted contact</label>
+            </value>
+            <value>
+                <fullName>Contact made: working</fullName>
+                <color>#2F5D85</color>
+                <default>false</default>
+                <label>Contact made: working</label>
+            </value>
+            <value>
+                <fullName>Contact via Partner-keep in DB</fullName>
+                <color>#F3D904</color>
+                <default>false</default>
+                <label>Contact via Partner-keep in DB</label>
+            </value>
+            <value>
+                <fullName>Country</fullName>
+                <color>#78C953</color>
+                <default>false</default>
+                <label>Country</label>
+            </value>
+            <value>
+                <fullName>Direct Forecast in place with Quest</fullName>
+                <default>false</default>
+                <label>Direct Forecast in place with Quest</label>
+            </value>
+            <value>
+                <fullName>Does not meet threshold requirements</fullName>
+                <default>false</default>
+                <label>Does not meet threshold requirements</label>
+            </value>
+            <value>
+                <fullName>Duplicate Lead</fullName>
+                <default>false</default>
+                <label>Duplicate Lead</label>
+            </value>
+            <value>
+                <fullName>Duplicate of Your Existing Opportunity</fullName>
+                <default>false</default>
+                <label>Duplicate of Your Existing Opportunity</label>
+            </value>
+            <value>
+                <fullName>Existing Oppty</fullName>
+                <color>#A845DC</color>
+                <default>false</default>
+                <label>Existing Oppty</label>
+            </value>
+            <value>
+                <fullName>Insufficient Data to Process registration request</fullName>
+                <default>false</default>
+                <label>Insufficient Data to Process registration request</label>
+            </value>
+            <value>
+                <fullName>Less Than $500M in Revenue</fullName>
+                <default>false</default>
+                <label>Less Than $500M in Revenue</label>
+            </value>
+            <value>
+                <fullName>Named Account</fullName>
+                <color>#E27001</color>
+                <default>false</default>
+                <label>Named Account</label>
+            </value>
+            <value>
+                <fullName>Needed SupportLink-keep in DB</fullName>
+                <color>#EFAE73</color>
+                <default>false</default>
+                <label>Needed SupportLink-keep in DB</label>
+            </value>
+            <value>
+                <fullName>No Quest potential</fullName>
+                <color>#419249</color>
+                <default>false</default>
+                <label>No Quest potential</label>
+            </value>
+            <value>
+                <fullName>No Rep or Partner-keep in DB</fullName>
+                <color>#57F17C</color>
+                <default>false</default>
+                <label>No Rep or Partner-keep in DB</label>
+            </value>
+            <value>
+                <fullName>Not Commercial Lead</fullName>
+                <color>#A845DC</color>
+                <default>false</default>
+                <label>Not Commercial Lead</label>
+            </value>
+            <value>
+                <fullName>Not Interested</fullName>
+                <default>false</default>
+                <label>Not Interested</label>
+            </value>
+            <value>
+                <fullName>Not Named Account</fullName>
+                <color>#F3D904</color>
+                <default>false</default>
+                <label>Not Named Account</label>
+            </value>
+            <value>
+                <fullName>Not Public Sector Lead</fullName>
+                <color>#A53711</color>
+                <default>false</default>
+                <label>Not Public Sector Lead</label>
+            </value>
+            <value>
+                <fullName>Not Ready to Buy - keep in DB</fullName>
+                <color>#AFCADF</color>
+                <default>false</default>
+                <label>Not Ready to Buy - keep in DB</label>
+            </value>
+            <value>
+                <fullName>Not Supported by Deal Registration program</fullName>
+                <default>false</default>
+                <label>Not Supported by Deal Registration program</label>
+            </value>
+            <value>
+                <fullName>Open Bid/RFP in place - no deal registration available</fullName>
+                <default>false</default>
+                <label>Open Bid/RFP in place - no deal registration available</label>
+            </value>
+            <value>
+                <fullName>Opportunity Created</fullName>
+                <color>#0B24BE</color>
+                <default>false</default>
+                <label>Opportunity Created</label>
+            </value>
+            <value>
+                <fullName>Owns Product – keep in DB</fullName>
+                <color>#E27001</color>
+                <default>false</default>
+                <label>Owns Product – keep in DB</label>
+            </value>
+            <value>
+                <fullName>Partner Research - keep in DB</fullName>
+                <color>#0B6FCE</color>
+                <default>false</default>
+                <label>Partner Research - keep in DB</label>
+            </value>
+            <value>
+                <fullName>Postal Code</fullName>
+                <color>#66E9BD</color>
+                <default>false</default>
+                <label>Postal Code</label>
+            </value>
+            <value>
+                <fullName>Product Interest</fullName>
+                <color>#0B24BE</color>
+                <default>false</default>
+                <label>Product Interest</label>
+            </value>
+            <value>
+                <fullName>Public Sector Federal Lead</fullName>
+                <color>#419249</color>
+                <default>false</default>
+                <label>Public Sector Federal Lead</label>
+            </value>
+            <value>
+                <fullName>Public Sector SLED Lead</fullName>
+                <color>#B6E32E</color>
+                <default>false</default>
+                <label>Public Sector SLED Lead</label>
+            </value>
+            <value>
+                <fullName>Reassign to Partner</fullName>
+                <default>false</default>
+                <label>Reassign to Partner</label>
+            </value>
+            <value>
+                <fullName>Registered to Another Partner</fullName>
+                <default>false</default>
+                <label>Registered to Another Partner</label>
+            </value>
+            <value>
+                <fullName>Researching Phase</fullName>
+                <default>false</default>
+                <label>Researching Phase</label>
+            </value>
+            <value>
+                <fullName>State</fullName>
+                <color>#641CCF</color>
+                <default>false</default>
+                <label>State</label>
+            </value>
+            <value>
+                <fullName>Student - keep in student DB</fullName>
+                <color>#78C953</color>
+                <default>false</default>
+                <label>Student - keep in student DB</label>
+            </value>
+            <value>
+                <fullName>Unresponsive</fullName>
+                <default>false</default>
+                <label>Unresponsive</label>
+            </value>
+            <value>
+                <fullName>Valid Email Only – autorespond</fullName>
+                <color>#8F6429</color>
+                <default>false</default>
+                <label>Valid Email Only – autorespond</label>
+            </value>
+            <value>
+                <fullName>Vendor Qualified</fullName>
+                <default>false</default>
+                <label>Vendor Qualified</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Partner</controllingFieldValue>
+            <valueName>Reassign to Partner</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nurture</controllingFieldValue>
+            <valueName>Bad Phone</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nurture</controllingFieldValue>
+            <valueName>Cleanup</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nurture</controllingFieldValue>
+            <valueName>Researching Phase</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Nurture</controllingFieldValue>
+            <valueName>Unresponsive</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Area Code</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Country</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Less Than $500M in Revenue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Named Account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Not Commercial Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Not Named Account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Not Public Sector Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Postal Code</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Product Interest</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Public Sector Federal Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>Public Sector SLED Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reassign</controllingFieldValue>
+            <valueName>State</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>3x No Contact – keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Bad Contact Data</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Cleanup - no attempted contact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Contact via Partner-keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Direct Forecast in place with Quest</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Does not meet threshold requirements</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Duplicate Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Duplicate of Your Existing Opportunity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Existing Oppty</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Insufficient Data to Process registration request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Needed SupportLink-keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>No Quest potential</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>No Rep or Partner-keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Not Interested</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Not Ready to Buy - keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Not Supported by Deal Registration program</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Open Bid/RFP in place - no deal registration available</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Owns Product – keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Partner Research - keep in DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Registered to Another Partner</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Student - keep in student DB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reject</controllingFieldValue>
+            <valueName>Valid Email Only – autorespond</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAL</controllingFieldValue>
+            <valueName>Attempting Contact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAL</controllingFieldValue>
+            <valueName>Contact made: working</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAL</controllingFieldValue>
+            <valueName>Vendor Qualified</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SamlSsoConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <identityLocation>SubjectNameId</identityLocation>
+    <identityMapping>Username</identityMapping>
+    <issuer>https://OLDsts.windows.net/91c369b5-1c9e-439c-989c-1867ec606603/</issuer>
+    <loginUrl>https://login.microsoftonline.com/91c369b5-1c9e-439c-989c-1867ec606603/saml2</loginUrl>
+    <logoutUrl>https://login.microsoftonline.com/common/wsfederation?wa=wsignout1.0</logoutUrl>
+    <name>Migrated SAML Config</name>
+    <oauthTokenEndpoint>https://questsoftware--prmrev.sandbox.my.salesforce.com/services/oauth2/token?so=00DVA00000BcVQZ</oauthTokenEndpoint>
+    <redirectBinding>true</redirectBinding>
+    <requestSignatureMethod>0</requestSignatureMethod>
+    <salesforceLoginUrl>https://questsoftware--prmrev.sandbox.my.salesforce.com?so=00DVA00000BcVQZ</salesforceLoginUrl>
+    <samlEntityId>https://OLDquestsoftware.my.salesforce.com</samlEntityId>
+    <samlVersion>SAML2_0</samlVersion>
+    <useConfigRequestMethod>false</useConfigRequestMethod>
+    <useSameDigestAlgoForSigning>false</useSameDigestAlgoForSigning>
+    <userProvisioning>false</userProvisioning>
+    <validationCert>MIIC8DCCAdigAwIBAgIQVK4EGaowC4RAwT+j5OXzLjANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0xNzA0MDgwMjI0NTBaFw0yMDA0MDgwMjI0NDhaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv8rQHPlHH/UCIMcY1lMpjXN96mDO3XJROPlm46G7YqD1X8cROu4VM41/EWNSCPdG5xPcAzC1VTgx7dhAk/q9gCPGnYHCb8yx4YCMQC8OTy9vXNoAJM965EFILeelKlqujJg+n1CgLv0MxxO9MkCsT5anrsGop3rlipAf6miSwTxpyzMWr5JP9yqbqlX5DTefiwzAIJODq0i/5rxdAZNFnqPTPP9EBK8MUaND7tljxoEj+uZOOvciCZCUHeiLtmSDQon73JtFhft3zsa+K7OHSKIxKngMlC/Qjp2ot9DTrTwSEuwAOcthYdHScPjxqj+Qhe8UA9ctPxnCg5jG+Qq6/QIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQCM2ShgFim5m7b4Qn6BJckNiUVC0KDvsinsQqKU92WVbibQfPAk7g9SRImZ65dvFaKg3QM0LDry6pHFHagmjxQq4S2ZJfpaesSBqL3V8DmO8hKz3vi+BOdk4dKKearXD/Vjlp8W2Z+8MHZ5RqPCMqHCPZNgzgwwK4igXgReE3lolnRXAPxp+gVTrMh8ja3VWuEmv6twcVYAtCbMK2M91Tt6+gMzIW+btPclBQvBxlIHQwga3pYE69arzykmIgjCeiOcvTIbqIaTTxWKdOE4VxbThEDcx3UaGUhm7gQu6PIGYzGOsYhK5o0kU6ckWOFxL457sfbm7whPixpeeZO+y9lS</validationCert>
+</SamlSsoConfig>

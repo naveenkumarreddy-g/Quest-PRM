@@ -1,0 +1,13 @@
+<template>
+	<lightning-card title="Account Planning Dashboard">
+		<template lwc:if={isAppVisible}>
+			<iframe src={url} width="100%" height="1300px" frameborder="0"></iframe>
+		</template>
+		<template lwc:else>
+			<div class="slds-p-around_x-small">
+				<lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+				<span class="slds-p-left_xx-small slds-text-color_error">You do not have permission to access this page, please contact your administrator</span>
+			</div>
+		</template>
+	</lightning-card>
+</template>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TMAN_Score__c</fullName>
+    <externalId>false</externalId>
+    <formula>4*(CASE(Timeline__c, &quot;0 - No specific timeline has been established&quot;, 0, 
+&quot;2 - Prospect plans to place order this quarter&quot;, 2, 
+&quot;1 - Has a general time line to implement solution&quot;, 1, 
+&quot;3 - Prospect has committed to conclude procurement this quarter&quot;, 3, 
+&quot;4 - Prospect has a requirement to implement a solution this quarter&quot;, 4, 
+&quot;5 - Customer must place order or will lose access to funds&quot;, 5,0)) + 
+3*(case(Money__c, &quot;0 - Funding yet to be identified and secured&quot;,0, 
+&quot;1 - General software funds available but not yet secured&quot;,1, 
+&quot;2 - Software funds specific to a budgeted project are available but not secured&quot;,2, 
+&quot;3 - Funds secured and price and value established&quot;,3, 
+&quot;4 - Quotation Sent, reviewed and negotiating&quot;,4, 
+&quot;5 - Final quotation sent, reviewed and accepted&quot;,5,0)) + 
+5*(case(Authority__c, &quot;0 - One way discussions w/ Champion&quot;,0, 
+&quot;1 - Champion and $DM person known but $DM has not yet agreed to sales process&quot;, 1, 
+&quot;2 - Sales process agreed by Champion/$DM&quot;, 2, 
+&quot;3 - Most parties known/accessible but timing/process unclear&quot;,3, 
+&quot;4 - Requirements to be proven, most parties known/accessible, relationships good, process/timing generally understood&quot;,4, 
+&quot;5 - Requirements met and proven, all parties known/accessible, relationships excellent, process/timing known and agreed to&quot;,5,0)) + 
+8*(case(Need__c, &quot;0 - General interest&quot;,0, 
+&quot;1 - Needs identified&quot;,1, 
+&quot;2 - Prospect actively looking for a solution &quot;, 2, 
+&quot;3 - Specific project to address active problem and management agrees problem must be solved&quot;, 3, 
+&quot;4 - Pending POC/Tech Eval should be able to meet prospect requirements&quot;,4, 
+&quot;5 - Successful POC/Tech Eval met all prospect requirements&quot;,5,0))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>TMAN Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

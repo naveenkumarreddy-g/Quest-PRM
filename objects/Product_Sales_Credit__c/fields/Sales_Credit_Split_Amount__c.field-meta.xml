@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sales_Credit_Split_Amount__c</fullName>
+    <formula>CASE( ACV_Type__c , 
+&quot;New&quot;,            Sales_Credit_Split__c * Quote_Line__r.ACV_New__c , 
+&quot;Upsell&quot;,         Sales_Credit_Split__c * Quote_Line__r.ACV_Upsell__c, 
+&quot;Cross Sell&quot;,     Sales_Credit_Split__c * Quote_Line__r.ACV_Cross_Sell__c , 
+&quot;Price Increase&quot;, Sales_Credit_Split__c * Quote_Line__r.ACV_Price_Increase__c , 
+&quot;Renewal&quot;,        Sales_Credit_Split__c * Quote_Line__r.ACV_Renewal__c , 
+0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Sales Credit Split Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

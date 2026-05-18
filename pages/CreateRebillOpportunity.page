@@ -1,0 +1,14 @@
+<apex:page standardController="Opportunity" extensions="CreateRebillController" action="{!generateRebillOpportunity}" lightningstylesheets="true">
+    <apex:sectionHeader title="Create Rebill Opportunity"/>
+    <apex:outputPanel >
+        Failed to create rebill opportunity:
+        <br/>
+
+        <apex:messages />
+    
+        <apex:form >
+            <apex:commandButton value="Back" action="{!goBack}"/>
+        </apex:form>
+
+    </apex:outputPanel>
+</apex:page>

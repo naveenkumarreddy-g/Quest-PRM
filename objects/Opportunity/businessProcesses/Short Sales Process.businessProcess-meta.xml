@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Short Sales Process</fullName>
+    <description>Use this option when:  The deal is under $5k, or… the Sales cycle is less than 30 days, or… the Deal came in from a partner PO, or… the Deal is a support renewal.</description>
+    <isActive>true</isActive>
+    <values>
+        <fullName>10 - Cancelled</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Closed Lost</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

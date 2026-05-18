@@ -1,0 +1,155 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global" controller="SBUpdateContactOnOrderController">
+    
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 100rem !important;
+        width:50% !important;
+        height : auto;
+       
+        }
+        .modal-body{ 
+     height : 40vh !important; 
+     max-height: 40vh !important; 
+   } 
+ 
+    </aura:html>    
+    <!-- Order Id attribute -->
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="orderId" type="Id" />
+    <aura:attribute name="order" type="Order" default="{'sobjectType':'Order','Bill_To_Contact__c': '', 'End_User_Contact__c': ''}"/>
+    
+    <aura:attribute name="endUserContactName" type="String" />
+    <aura:attribute name="endUserContactEmail" type="String" />
+    <aura:attribute name="endUserContact" type="Id" />
+    <aura:attribute name="billToContactName" type="String" />
+    <aura:attribute name="billToContactEmail" type="String" />
+    <aura:attribute name="billToContact" type="Id" />
+    <aura:attribute name="tabId" type="String" default="UpdateEmail"/>
+    <aura:attribute name="billToContactEmailNew" type="String" />
+    <aura:attribute name="endUserContactEmailNew" type="String" />
+    <!-- onload event handler -->
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    
+    <!-- boolean attribute to show/hide the spinner -->
+    <aura:attribute name="showSpinner" type="boolean" default="true"/>
+    
+    <aura:if isTrue="{!v.showSpinner}">
+        <lightning:spinner variant="brand" size="large" aura:id="aprSpinner" style="position: initial !important;"/>
+        <aura:set attribute="else">
+        	<div style="height: 250px; display: flex; width: 100%; align-items: center; justify-content: center; flex-direction: column;">
+            	<lightning:tabset aura:id="tabs" selectedTabId="{!v.tabId}">
+                	<lightning:tab label="Change Contact" id="ChangeContact">
+                        <div class="row" style="width: 100%">        
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_6-of-12">
+                                    <p class="acc-title" style="font-weight: bold; font-size: 14px; padding-bottom: 10px;">End User contact</p>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_12-of-12">
+                                            <p class="acc-title" style="font-weight: bold; font-size: 12px; padding-bottom: 10px;">Existing :</p>
+                                            <div style="padding-left: 20px; padding-bottom: 15px;">
+                                                <a href="{!'/'+v.endUserContact}" target="_blank" class="acc-title">{!v.endUserContactName}</a>
+                                                <p class="acc-title">{!v.endUserContactEmail}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_12-of-12">
+                                            <p class="acc-title" style="font-weight: bold; font-size: 12px; padding-bottom: 10px;">Contact To be updated to :</p>
+                                            <lightning:recordEditForm objectApiName="Order" recordId="{!v.orderId}">
+                                                <div class="slds-grid slds-wrap">
+                                                    <div class="slds-col slds-size_1-of-1 contact-search">
+                                                        <lightning:inputField  fieldName="Ship_To_Contact__c" value="{!v.order.End_User_Contact__c}" /> 
+                                                    </div>
+                                                </div>
+                                            </lightning:recordEditForm>
+                                        </div>
+                                    </div>
+                                </div> 
+                                <div class="slds-col slds-size_6-of-12">
+                                    <p class="acc-title" style="font-weight: bold; font-size: 14px; padding-bottom: 10px;">Bill to contact</p>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_12-of-12">
+                                            <p class="acc-title" style="font-weight: bold; font-size: 12px; padding-bottom: 10px;">Existing :</p>
+                                            <div style="padding-left: 20px; padding-bottom: 15px;">
+                                                <a href="{!'/'+v.billToContact}" target="_blank" class="acc-title">{!v.billToContactName}</a>
+                                                <p class="acc-title">{!v.billToContactEmail}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_12-of-12">
+                                            <p class="acc-title" style="font-weight: bold; font-size: 12px; padding-bottom: 10px;">Contact To be updated to :</p>
+                                            <lightning:recordEditForm objectApiName="Order" recordId="{!v.orderId}">
+                                                <div class="slds-grid slds-wrap">
+                                                    <div class="slds-col slds-size_1-of-1 contact-search">
+                                                        <lightning:inputField  fieldName="Bill_To_Contact__c" value="{!v.order.Bill_To_Contact__c}" /> 
+                                                    </div>
+                                                </div>
+                                            </lightning:recordEditForm>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>
+                    </lightning:tab>
+                    <lightning:tab label="Update Contact Email" id="UpdateEmail">
+                        <div class="row" style="width: 100%">        
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_6-of-12">
+                                    <p class="acc-title" style="font-weight: bold; font-size: 14px; padding-bottom: 10px;">End User contact</p>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_12-of-12">
+                                            <p class="acc-title" style="font-weight: bold; font-size: 12px; padding-bottom: 10px;">Existing :</p>
+                                            <div style="padding-left: 20px; padding-bottom: 15px;">
+                                                <a href="{!'/'+v.endUserContact}" target="_blank" class="acc-title">{!v.endUserContactName}</a>
+                                                <p class="acc-title">{!v.endUserContactEmail}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_12-of-12">
+                                            <p class="acc-title" style="font-weight: bold; font-size: 12px; padding-bottom: 10px;">Email To be updated to :</p>
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_1-of-1 contact-search slds-p-right_large">
+                                                    <lightning:input type="email" name="endUserContactEmailNew" value="{!v.endUserContactEmailNew}" /> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> 
+                                <div class="slds-col slds-size_6-of-12">
+                                    <p class="acc-title" style="font-weight: bold; font-size: 14px; padding-bottom: 10px;">Bill to contact</p>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_12-of-12">
+                                            <p class="acc-title" style="font-weight: bold; font-size: 12px; padding-bottom: 10px;">Existing :</p>
+                                            <div style="padding-left: 20px; padding-bottom: 15px;">
+                                                <a href="{!'/'+v.billToContact}" target="_blank" class="acc-title">{!v.billToContactName}</a>
+                                                <p class="acc-title">{!v.billToContactEmail}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_12-of-12">
+                                            <p class="acc-title" style="font-weight: bold; font-size: 12px; padding-bottom: 10px;">Email To be updated to :</p>
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_1-of-1 contact-search slds-p-right_large">
+                                                    <lightning:input type="email" name="billToContactEmailNew" value="{!v.billToContactEmailNew}" /> 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>
+                    </lightning:tab>
+                </lightning:tabset>
+            </div>
+            <div class="modal-footer slds-modal__footer slds-size_2-of-2" style="margin-top:15px;">
+                <lightning:button variant="neutral" name='Cancel' label='Cancel' onclick='{!c.handleConfirmDialogNo}'/>
+                <lightning:button variant="brand" name='Finish' label='Continue' onclick='{!c.handleConfirmDialogYes}'/>
+            </div>
+        </aura:set>
+    </aura:if>
+    
+    
+</aura:component>

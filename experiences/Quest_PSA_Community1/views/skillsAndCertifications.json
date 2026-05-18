@@ -1,0 +1,46 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "cecc443d-a676-4ddd-8a56-b166464c9c7a",
+  "label" : "Skills and Certifications",
+  "regions" : [ {
+    "id" : "d53e4fee-1173-498e-9e63-9e0bfe3c4251",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "pse:rm_manageSkillCertificationsContainer",
+      "id" : "5d450e1e-eb79-4e0e-9a5b-e076e2ed2bab",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c8bb56d4-7471-4757-8d5b-28d06fe21b36",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "61e94786-af2f-435d-b74f-06b28e491553",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Skills and Certifications"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "ce4cbfa9-cb8a-494c-bf8d-99ac0871e298",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "586180ac-67e6-41ce-a6dc-189404bb0d89",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-skills-and-certifications"
+}

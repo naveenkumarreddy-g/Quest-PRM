@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Specific_Partner_Lookup</fullName>
+    <columns>NAME</columns>
+    <columns>Partner_Account__c</columns>
+    <columns>End_User_Account__c</columns>
+    <columns>Comments__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Partner_Account__c</field>
+        <operation>equals</operation>
+        <value>COMTURE CORP</value>
+    </filters>
+    <label>Specific Partner Lookup</label>
+</ListView>

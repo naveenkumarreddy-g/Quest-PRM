@@ -1,0 +1,72 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "caff5db6-2e9c-45bc-9dd5-51c0381f5778",
+  "label" : "Home PM",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<h1 style=\"text-align: center;\"><b style=\"color: rgb(30, 36, 67); font-size: 28px;\">Welcome to PSA Community!</b></h1><p style=\"text-align: center;\"><span style=\"font-size: 20px;\">Review Projects, Budgets, and enter Time and Expenses.</span></p><p> </p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "3a5b8e59-af69-4e91-8e6b-5a7094a9c7d2",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0f601769-1bac-4872-91b0-ca141e1ac4be",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "bannerBackgroundColor" : "",
+        "bannerPosition" : "top",
+        "bannerSizePercent" : 35,
+        "borderRadius" : 20,
+        "boxShadow" : true,
+        "haveBanner" : false,
+        "iconBackgroundColor" : "rgb(255,255,255)",
+        "iconSize" : "medium",
+        "noImageColor" : "rgb(212, 212, 212)",
+        "overlay" : "rgba(0,0,0,0.01)",
+        "templateType" : "default",
+        "tileMenuEditor" : "Navigation_Menu_PMs",
+        "titleColor" : "",
+        "titleFontSize" : "medium",
+        "titleHorizontalAlign" : "center"
+      },
+      "componentName" : "community_navigation:tileMenu",
+      "id" : "5654601a-53e2-4c2d-b146-fe8fd19a677e",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ad49b39f-3985-409d-8dab-01766072cb29",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "bf0ed4a7-7deb-4a72-a0dd-0ce9dec3a90f",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "deb58b85-7fec-488e-bcde-2880fea6355b",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fb97edd0-1271-47bb-b2ed-f02b971ec57d",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

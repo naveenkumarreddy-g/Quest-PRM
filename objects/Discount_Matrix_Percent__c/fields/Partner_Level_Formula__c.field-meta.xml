@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Level_Formula__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (Partner_Level__c = &quot;All Partners No Accreditation&quot;, &quot;No Accreditation&quot;,  
+IF (begins( Partner_Level__c, &quot;PSO Select&quot;), UPPER( Partner_Level__c),
+Partner_Level__c
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Partner Level Formula</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

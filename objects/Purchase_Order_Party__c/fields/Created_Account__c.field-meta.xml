@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Created_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>q2c2 if the party comes in with no match and a new account is created, store the newly created account here. if the flow fails later it will just pick this up and not try to create it again.</description>
+    <label>Created Account</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Purchase Order Parties (Created Account)</relationshipLabel>
+    <relationshipName>POCreatedAccount</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

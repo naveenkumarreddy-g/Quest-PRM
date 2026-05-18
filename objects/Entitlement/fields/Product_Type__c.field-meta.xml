@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Type__c</fullName>
+    <label>Product Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>HARDWARE</fullName>
+                <default>false</default>
+                <label>HARDWARE</label>
+            </value>
+            <value>
+                <fullName>LICENSE/MAINTENANCE</fullName>
+                <default>false</default>
+                <label>LICENSE/MAINTENANCE</label>
+            </value>
+            <value>
+                <fullName>LICENSE/PPM</fullName>
+                <default>false</default>
+                <label>LICENSE/PPM</label>
+            </value>
+            <value>
+                <fullName>MAINTENANCE RENEWAL</fullName>
+                <default>false</default>
+                <label>MAINTENANCE RENEWAL</label>
+            </value>
+            <value>
+                <fullName>TERM LICENSE/MAINTENANCE</fullName>
+                <default>false</default>
+                <label>TERM LICENSE/MAINTENANCE</label>
+            </value>
+            <value>
+                <fullName>PREPAID CONSULTING</fullName>
+                <default>false</default>
+                <label>PREPAID CONSULTING</label>
+            </value>
+            <value>
+                <fullName>LICENSE ONLY</fullName>
+                <default>false</default>
+                <label>LICENSE ONLY</label>
+            </value>
+            <value>
+                <fullName>MAINTENANCE ONLY</fullName>
+                <default>false</default>
+                <label>MAINTENANCE ONLY</label>
+            </value>
+            <value>
+                <fullName>OTHER</fullName>
+                <default>false</default>
+                <label>OTHER</label>
+            </value>
+            <value>
+                <fullName>Add-on</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Add-on</label>
+            </value>
+            <value>
+                <fullName>Primary</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Primary</label>
+            </value>
+            <value>
+                <fullName>Support</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Support</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

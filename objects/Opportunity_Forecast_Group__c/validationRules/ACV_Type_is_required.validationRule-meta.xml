@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACV_Type_is_required</fullName>
+    <active>false</active>
+    <description>Activate this after back-fill of existing records</description>
+    <errorConditionFormula>ISBLANK( TEXT( ACV_Type__c ))</errorConditionFormula>
+    <errorDisplayField>ACV_Type__c</errorDisplayField>
+    <errorMessage>ACV Type is required.</errorMessage>
+</ValidationRule>

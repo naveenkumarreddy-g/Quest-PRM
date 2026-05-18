@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>Lead - Clear Last Assignment Error {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Clear Last Assignment Error</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Original Workflow on Responses:  
+
+Rule Name	Response - Clear Last Assignment Error
+Evaluation Criteria	Evaluate the rule when a record is created, and every time it&apos;s edited
+Description	Clear Last Assignment Error on responses when ownership changes to SF DAPI or Unassigned Queue
+Rule Criteria	AND(
+ISCHANGED( OwnerId )
+,OR(OwnerId = &apos;005a000000912Fg&apos;,OwnerId = &apos;00G30000001oe3Q&apos;)
+, Last_Assignment_Error__c = &apos;Operation Successful.&apos;
+)
+
+Owner IDs correspond to the SF DAPI user and the &quot;Unassigned Queue&quot;.  The job on ALVSFDW02 looks for records to process with either of these owners, record type = MQL, Status = MQL / Pending Queue / SAL, and Last Assignment Error is empty.</description>
+        <name>Clear_Last_Assignment_Error</name>
+        <label>Clear Last Assignment Error</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Last_Assignment_Error__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Clear_Last_Assignment_Error</targetReference>
+        </connector>
+        <filterLogic>((1 AND (2 OR 3)) or (5 and (6 OR 7)))  AND 4</filterLogic>
+        <filters>
+            <field>OwnerId</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>OwnerId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>005a000000912Fg</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>OwnerId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>00G30000001oe3Q</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Last_Assignment_Error__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Operation Successful.</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Last_Assignment_Error__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Domain_Assignment_Result__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Try Geo</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Domain_Assignment_Result__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Try Domain Geo</stringValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

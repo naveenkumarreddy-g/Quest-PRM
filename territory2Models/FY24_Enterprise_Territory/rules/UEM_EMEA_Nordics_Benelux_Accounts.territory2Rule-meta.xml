@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>UEM-EMEA-Nordics-Benelux Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>Denmark, Faroe Islands, Finland, Greenland, Iceland, Norway, Svalbard and Jan Mayen Islands, Sweden,Belgium,Netherlands,Luxembourg</value>
+    </ruleItems>
+</Territory2Rule>

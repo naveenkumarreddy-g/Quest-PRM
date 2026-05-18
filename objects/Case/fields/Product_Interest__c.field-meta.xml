@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Interest__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Denise Bader requested this field to track issues types by Product Interest.  August 04, 2014</description>
+    <inlineHelpText>Use in addition to Product BU for more specific reporting</inlineHelpText>
+    <label>Product Interest</label>
+    <referenceTo>Product_Interest__c</referenceTo>
+    <relationshipLabel>Cases</relationshipLabel>
+    <relationshipName>Cases</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Book_Exception_Active</fullName>
+    <active>true</active>
+    <description>Prevent manually checking auto book when there is an exception detected</description>
+    <errorConditionFormula>AND(
+  NOT( $Permission.Override_Auto_Book_Exception ),
+  ISCHANGED( Auto_Book__c ),
+  Auto_Book__c = true,
+  Auto_Book_Exception__c = true
+)</errorConditionFormula>
+    <errorDisplayField>Auto_Book__c</errorDisplayField>
+    <errorMessage>You do not have the permission to override the auto booking exception rules, please contact your system administrator</errorMessage>
+</ValidationRule>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>SCP_Collaboration_Request_48_Hour_Reminder_R_D</fullName>
+        <description>SCP Collaboration Request 48 Hour Reminder (R&amp;D)</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>SCP_R_D_Collaboration_Request_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Collaboration_Request_48_Hr_Reminder</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_48_Hour_Reminder_R_D_Notification_DL</fullName>
+        <description>SCP Collaboration Request 48 Hour Reminder (R&amp;D Notification DL)</description>
+        <protected>false</protected>
+        <recipients>
+            <field>R_D_Notification_DL__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Collaboration_Request_48_Hr_Reminder</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_48_Hour_Reminder_R_D_Notification_DL_OI_Security_Team</fullName>
+        <ccEmails>ask-security@oneidentity.com</ccEmails>
+        <description>SCP Collaboration Request 48 Hour Reminder (R&amp;D Notification DL) - OI Security Team</description>
+        <protected>false</protected>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Collaboration_Request_48_Hr_Reminder</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_48_Hour_Reminder_R_D_OI_Security_Team</fullName>
+        <ccEmails>ask-security@oneidentity.com</ccEmails>
+        <description>SCP Collaboration Request 48 Hour Reminder (R&amp;D) - OI Security Team</description>
+        <protected>false</protected>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Collaboration_Request_48_Hr_Reminder</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_48_Hour_Reminder_TPS</fullName>
+        <description>SCP Collaboration Request 48 Hour Reminder (TPS)</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>SCP_TPS_Collaboration_Request_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Collaboration_Request_48_Hr_Reminder</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Closed</fullName>
+        <description>SCP Collaboration Request Closed</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Closed_Collab_Request_VF_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Created_R_D</fullName>
+        <description>SCP Collaboration Request Created (R&amp;D)</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>SCP_R_D_Collaboration_Request_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_New_Collab_Request_VF_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Created_R_D_Notification_DL</fullName>
+        <description>SCP Collaboration Request Created (R&amp;D Notification DL)</description>
+        <protected>false</protected>
+        <recipients>
+            <field>R_D_Notification_DL__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_New_Collab_Request_VF_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Created_R_D_Notification_DL_OI_Security_Team</fullName>
+        <ccEmails>ask-security@oneidentity.com</ccEmails>
+        <description>SCP Collaboration Request Created (R&amp;D Notification DL) - OI Security Team</description>
+        <protected>false</protected>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_New_Collab_Request_VF_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Created_R_D_OI_Security_Team</fullName>
+        <ccEmails>ask-security@oneidentity.com</ccEmails>
+        <description>SCP Collaboration Request Created (R&amp;D) - OI Security Team</description>
+        <protected>false</protected>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_New_Collab_Request_VF_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Created_TPS</fullName>
+        <description>SCP Collaboration Request Created (TPS)</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>SCP_TPS_Collaboration_Request_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_New_Collab_Request_VF_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Updated_R_D</fullName>
+        <description>SCP Collaboration Request Updated (R&amp;D)</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>SCP_R_D_Collaboration_Request_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Updated_Collaboration_Request</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Updated_R_D_Notification_DL</fullName>
+        <description>SCP Collaboration Request Updated (R&amp;D Notification DL)</description>
+        <protected>false</protected>
+        <recipients>
+            <field>R_D_Notification_DL__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Updated_Collaboration_Request</template>
+    </alerts>
+    <alerts>
+        <fullName>SCP_Collaboration_Request_Updated_TPS</fullName>
+        <description>SCP Collaboration Request Updated (TPS)</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>SCP_TPS_Collaboration_Request_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>SCP_VF_Templates/SCP_Updated_Collaboration_Request</template>
+    </alerts>
+</Workflow>

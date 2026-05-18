@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transaction_Source__c</fullName>
+    <description>Source where this transaction (Trial, Buy, Amend, Renew) is initiated. Possible values &quot;Quest Website&quot;, &quot;Product&quot; (self-service options), CPQ</description>
+    <label>Transaction Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Quest Website</fullName>
+                <default>false</default>
+                <label>Quest Website</label>
+            </value>
+            <value>
+                <fullName>Product (self-service options)</fullName>
+                <default>false</default>
+                <label>Product (self-service options)</label>
+            </value>
+            <value>
+                <fullName>CPQ</fullName>
+                <default>false</default>
+                <label>CPQ</label>
+            </value>
+            <value>
+                <fullName>Internal Eval Request Creation</fullName>
+                <default>false</default>
+                <label>Internal Eval Request Creation</label>
+            </value>
+            <value>
+                <fullName>Self-Service</fullName>
+                <default>false</default>
+                <label>Self-Service</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

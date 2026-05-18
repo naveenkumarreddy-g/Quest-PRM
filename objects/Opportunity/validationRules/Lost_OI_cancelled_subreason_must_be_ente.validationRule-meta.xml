@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lost_OI_cancelled_subreason_must_be_ente</fullName>
+    <active>true</active>
+    <description>When the &quot;Customer Cancellation (One Identity Use Only)&quot; reason is chosen under the &quot;Lost/Cancelled Reason&quot; field, display a Lost/Cancelled Sub Reason that is required for the account manager to populate. CRMEHMT-1319</description>
+    <errorConditionFormula>AND(
+NOT($Profile.Name == &apos;System Administrator&apos;),
+NOT($Profile.Name == &apos;Quest Integration Only&apos;),
+ISPICKVAL(Lost_Reason__c,&apos;Customer Cancellation (One Identity Use Only)&apos;),
+ISBLANK(TEXT(( Lost_Cancelled_Sub_Reason__c)))
+)</errorConditionFormula>
+    <errorMessage>When the &quot;Customer Cancellation (One Identity Use Only)&quot; reason is chosen under the &quot;Lost/Cancelled Reason&quot; field, please enter a &quot;Lost/Cancelled Sub Reason&quot; as well</errorMessage>
+</ValidationRule>

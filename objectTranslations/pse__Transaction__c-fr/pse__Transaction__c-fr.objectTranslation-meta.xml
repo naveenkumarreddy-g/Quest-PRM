@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Transaction</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Transactions</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Transaction Layout</layout>
+        <sections>
+            <label>Informations sur les devises</label>
+            <section>Currency Information</section>
+        </sections>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Information</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Région, pratique et groupe</label>
+            <section>Region, Practice, and Group</section>
+        </sections>
+        <sections>
+            <label>Informations système</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Numéro de transaction</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- Transactions must have an Effective Date. --></errorMessage>
+        <name>pse__Transactions_must_have_an_Effective_Date</name>
+    </validationRules>
+</CustomObjectTranslation>

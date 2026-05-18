@@ -1,0 +1,29 @@
+<template>
+    <div class="slds-col slds-grid slds-grid_vertical slds-nowrap">
+        <div class="slds-p-vertical_x-small slds-p-horizontal_large slds-shrink-none slds-theme_shade">
+            <div onkeyup={handleKeyUp}>
+                <lightning-input
+                    id="enter-search"
+                    name="enter-search"
+                    type="search"
+                    label="Filter Asset list"
+                    variant="label-hidden"></lightning-input>
+            </div>
+            <div class="slds-text-title slds-m-top_x-small" aria-live="polite">0 Item(s) Selected</div>
+        </div>
+        
+        <div class="slds-scrollable slds-grow">
+            <div class="slds-scrollable_none">
+                <lightning-datatable 
+                    data={data}
+                    columns={columns}
+                    key-field="Id"
+                    max-row-selection='1'
+                    selectedrow={selectedRow}
+                    onrowselection={handleRowSelection}>
+                </lightning-datatable>
+            </div>
+        </div>
+    </div>
+ 
+</template>

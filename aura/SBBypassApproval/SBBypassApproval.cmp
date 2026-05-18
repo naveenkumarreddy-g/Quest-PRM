@@ -1,0 +1,7 @@
+<aura:component description="SBBypassApproval" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:availableForFlowScreens" access="global">
+    
+    <c:SBSubmitForApproval pageSource='BypassApproval' recordId='{!v.recordId}'></c:SBSubmitForApproval>
+
+    <aura:attribute name="recordId" type="Id" />
+    
+</aura:component>

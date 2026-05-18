@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Michael_s_Activity_Cadence_History</fullName>
+    <columns>LEAD.STATUS</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Product_Group__c</columns>
+    <columns>Product_Family__c</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>Campaign__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>2/1/2024 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Reject,Return to Marketing</value>
+    </filters>
+    <filters>
+        <field>Lead_Owner_ID__c</field>
+        <operation>equals</operation>
+        <value>Michael Alexander</value>
+    </filters>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>notEqual</operation>
+        <value>Cognism,Sales Prospecting List,ZoomInfo</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New,SAL</value>
+    </filters>
+    <label>Michael&apos;s FY25 Inbound Leads</label>
+    <sharedTo>
+        <role>QST_IM_AMER_NATIONAL_EAST_REP</role>
+    </sharedTo>
+</ListView>

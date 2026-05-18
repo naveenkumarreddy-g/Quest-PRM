@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Collaboration Request</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Collaboration Requests</value>
+    </caseValues>
+    <layouts>
+        <layout>Collaboration Request Layout</layout>
+        <sections>
+            <label><!-- Case Details --></label>
+            <section>Case Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- Resolution Details --></label>
+            <section>Resolution Details</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Log Internal Activity --></label>
+        <name>SCP_Log_Internal_Activity_Collab_Req</name>
+    </quickActions>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Cannot create a new CR tied to a Closed Case --></errorMessage>
+        <name>Closed_Case</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- External Tracking Id is required for any known issue requests --></errorMessage>
+        <name>External_Tracking_ID_Required</name>
+    </validationRules>
+</CustomObjectTranslation>

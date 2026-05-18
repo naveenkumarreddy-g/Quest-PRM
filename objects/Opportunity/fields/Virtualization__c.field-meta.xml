@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Virtualization__c</fullName>
+    <label>Virtualization</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>VMWare</fullName>
+                <default>false</default>
+                <label>VMWare</label>
+            </value>
+            <value>
+                <fullName>Hyper-V</fullName>
+                <default>false</default>
+                <label>Hyper-V</label>
+            </value>
+            <value>
+                <fullName>Xen</fullName>
+                <default>false</default>
+                <label>Xen</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

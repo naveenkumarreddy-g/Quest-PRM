@@ -1,0 +1,213 @@
+<template>
+    <div class="qst-root">
+
+        <!-- ── HEADER ── -->
+        <header class="qst-header">
+            <div class="qst-header-inner">
+
+                <!-- Logo + Brand -->
+                <div class="qst-header-brand">
+                    <div class="qst-logo-icon">
+                        <div class="qst-logo-sq qst-logo-sq-white"></div>
+                        <div class="qst-logo-sq qst-logo-sq-orange"></div>
+                    </div>
+                    <span class="qst-logo-name">Quest</span>
+                    <span class="qst-logo-divider">|</span>
+                    <span class="qst-logo-sub">Partner Circle</span>
+                </div>
+
+                <!-- Nav Links -->
+                <nav class="qst-nav">
+                    <a href="#" class="qst-nav-link">Program</a>
+                    <a href="#" class="qst-nav-link">Build / Sell / Serve</a>
+                    <a href="#" class="qst-nav-link">Resources</a>
+                </nav>
+
+                <!-- CTAs -->
+                <div class="qst-header-ctas">
+                    <button class="qst-hdr-btn-login" onclick={handleLogin}>Log In</button>
+                    <button class="qst-hdr-btn-join" onclick={handleJoinPartner}>Join as a Partner</button>
+                </div>
+
+            </div>
+            <!-- Bottom accent line -->
+            <div class="qst-header-accent"></div>
+        </header>
+
+        <!-- ── SECTION 1: BANNER ── -->
+        <section class="qst-banner">
+            <div class="qst-banner-dots"></div>
+
+            <!-- Left Content -->
+            <div class="qst-banner-left">
+                <p class="qst-eyebrow">Quest Partner Program</p>
+                <div class="qst-accent-row">
+                    <div class="qst-accent-line"></div>
+                    <div>
+                        <h1 class="qst-h1">Build. Sell. Serve.<br/>Grow with Quest.</h1>
+                    </div>
+                </div>
+                <p class="qst-sub">
+                    One partner program designed to help you create solutions, win
+                    customers, and deliver ongoing value.
+                </p>
+                <div class="qst-btns">
+                    <button class="qst-btn-primary" onclick={handleJoinPartner}>
+                        Join as a Partner
+                    </button>
+                    <button class="qst-btn-secondary" onclick={handleLogin}>
+                        Log In
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Asset Library Image -->
+            <div class="qst-banner-right">
+                <img
+                    src={bannerImageUrl}
+                    alt="Lifecycle, not silos"
+                    class="qst-banner-img"
+                />
+            </div>
+        </section>
+
+        <!-- ── SECTION 2: BUILD SELL SERVE ── -->
+        <section class="qst-bss">
+            <div class="qst-bss-head">
+                <h2 class="qst-bss-title">Build. Sell. Serve.</h2>
+                <p class="qst-bss-desc">
+                    A connected partner lifecycle for creating solutions, winning
+                    customers, and delivering ongoing value.
+                </p>
+            </div>
+
+            <div class="qst-card">
+                <!-- Gradient top bar -->
+                <div class="qst-grad-bar"></div>
+
+                <!-- Connector row -->
+                <div class="qst-connector-row">
+                    <div class="qst-node qst-node-blue">
+                        <div class="qst-node-inner qst-node-inner-blue"></div>
+                    </div>
+                    <div class="qst-line qst-line-1"></div>
+                    <div class="qst-node qst-node-mid">
+                        <div class="qst-node-inner qst-node-inner-mid"></div>
+                    </div>
+                    <div class="qst-line qst-line-2"></div>
+                    <div class="qst-node qst-node-orange">
+                        <div class="qst-node-inner qst-node-inner-orange"></div>
+                    </div>
+                </div>
+
+                <!-- Steps grid -->
+                <div class="qst-steps">
+
+                    <!-- Build -->
+                    <div class="qst-step qst-step-border">
+                        <div class="qst-icon-wrap qst-icon-shadow-blue">
+                            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="6" y="17" width="21" height="21" rx="3" fill="#2196F3"/>
+                                <rect x="20" y="28" width="17" height="17" rx="3" fill="#0d1b4b"/>
+                                <rect x="29" y="12" width="15" height="15" rx="3" fill="#E8420A"/>
+                            </svg>
+                        </div>
+                        <div class="qst-step-body">
+                            <h3 class="qst-step-title">Build</h3>
+                            <p class="qst-step-desc">
+                                Create differentiated solutions with APIs, integrations,
+                                and technical resources designed for speed.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sell -->
+                    <div class="qst-step qst-step-border">
+                        <div class="qst-icon-wrap qst-icon-shadow-mid">
+                            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="10" y1="43" x2="33" y2="19" stroke="#2196F3" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="23" y1="37" x2="46" y2="13" stroke="#E8420A" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="qst-step-body">
+                            <h3 class="qst-step-title">Sell</h3>
+                            <p class="qst-step-desc">
+                                Accelerate deals with co-selling support, marketplace
+                                access, and go-to-market programs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Serve -->
+                    <div class="qst-step">
+                        <div class="qst-icon-wrap qst-icon-shadow-orange">
+                            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="15" cy="33" r="7" fill="#2196F3"/>
+                                <circle cx="28" cy="27" r="7" fill="#E8420A"/>
+                                <circle cx="41" cy="33" r="7" fill="#8BC34A"/>
+                                <circle cx="28" cy="27" r="3" fill="#0d1b4b"/>
+                            </svg>
+                        </div>
+                        <div class="qst-step-body">
+                            <h3 class="qst-step-title">Serve</h3>
+                            <p class="qst-step-desc">
+                                Deliver ongoing value with tools, insights, and support
+                                that deepen customer relationships.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer callout -->
+                <div class="qst-card-footer">
+                    <p class="qst-card-footer-text">
+                        Everything you need across the full partner lifecycle&mdash;built into one unified program.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECTION 3: DESIGNED FOR PARTNERS ── -->
+        <section class="qst-dfp">
+            <div class="qst-dfp-inner">
+
+                <!-- Left -->
+                <div class="qst-dfp-left">
+                    <h2 class="qst-dfp-h2">
+                        Designed for the way partners move from idea to customer impact
+                    </h2>
+                    <p class="qst-dfp-p">
+                        The public entry point stays focused: join the program, sign in,
+                        or understand how Quest supports the full lifecycle before
+                        authentication.
+                    </p>
+                </div>
+
+                <!-- Right: Create / Win / Expand cards -->
+                <div class="qst-dfp-cards">
+                    <template for:each={lifecycleCards} for:item="card">
+                        <div key={card.label} class="qst-dfp-card">
+                            <p class="qst-dfp-card-title">{card.label}</p>
+                            <p class="qst-dfp-card-sub">{card.sub}</p>
+                        </div>
+                    </template>
+                </div>
+
+            </div>
+
+            <!-- PRM Constraints box -->
+            <div class="qst-prm">
+                <p class="qst-prm-title">Experience Cloud PRM constraints</p>
+                <p class="qst-prm-body">
+                    Public unauthenticated page: no partner-specific data, no
+                    authenticated portal nav, LWR-safe layout, SLDS-compatible spacing,
+                    accessible contrast, and CTAs routed to Partner Registration and
+                    Login. Mobile stacks Build, Sell, Serve vertically while preserving
+                    connector order.
+                </p>
+            </div>
+        </section>
+
+    </div>
+</template>

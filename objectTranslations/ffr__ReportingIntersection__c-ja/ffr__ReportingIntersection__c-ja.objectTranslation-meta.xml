@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>交差点の報告</value>
+    </caseValues>
+    <layouts>
+        <layout>Reporting Intersection Layout</layout>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>交差点の詳細の報告</label>
+            <section>Reporting Intersection Detail</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>交差点名</nameFieldLabel>
+    <recordTypes>
+        <description><!-- Use this record type to add an intersection with a data range total calculation. --></description>
+        <label><!-- Calculated Column with Data Range Total --></label>
+        <name>ffr__CalculatedColumnWithDataRangeTotal</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Use this record type to add an intersection with a row calculation. --></description>
+        <label><!-- Calculated Column with Row Calculation --></label>
+        <name>ffr__CalculatedColumnWithRowCalculation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Use this record type to add an intersection with a subtotal calculation. --></description>
+        <label><!-- Calculated Column with Subtotal --></label>
+        <name>ffr__CalculatedColumnWithSubtotal</name>
+    </recordTypes>
+</CustomObjectTranslation>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Development_Category__c</fullName>
+    <description>Development Category</description>
+    <label>Development Category</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>OOTB</fullName>
+                <default>false</default>
+                <label>OOTB</label>
+            </value>
+            <value>
+                <fullName>Config</fullName>
+                <default>false</default>
+                <label>Config</label>
+            </value>
+            <value>
+                <fullName>Code</fullName>
+                <default>false</default>
+                <label>Code</label>
+            </value>
+            <value>
+                <fullName>Workflow</fullName>
+                <default>false</default>
+                <label>Workflow</label>
+            </value>
+            <value>
+                <fullName>Standard Reporting</fullName>
+                <default>false</default>
+                <label>Standard Reporting</label>
+            </value>
+            <value>
+                <fullName>Interface</fullName>
+                <default>false</default>
+                <label>Interface</label>
+            </value>
+            <value>
+                <fullName>Data Migration</fullName>
+                <default>false</default>
+                <label>Data Migration</label>
+            </value>
+            <value>
+                <fullName>To Be Discussed</fullName>
+                <default>false</default>
+                <label>To Be Discussed</label>
+            </value>
+            <value>
+                <fullName>SFDC Rep</fullName>
+                <default>false</default>
+                <label>SFDC Rep</label>
+            </value>
+            <value>
+                <fullName>N/A</fullName>
+                <default>false</default>
+                <label>N/A</label>
+            </value>
+            <value>
+                <fullName>GAP - Outside</fullName>
+                <default>false</default>
+                <label>GAP - Outside</label>
+            </value>
+            <value>
+                <fullName>Configuration</fullName>
+                <default>false</default>
+                <label>Configuration</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

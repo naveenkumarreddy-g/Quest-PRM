@@ -1,0 +1,121 @@
+{
+  "appPageId" : "ed86c612-0bb3-4720-8619-d87316afd0f9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "ba30c836-ace0-4723-9959-da4c7223163c",
+  "label" : "Action Plan Detail",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "399fbe63-590f-4020-b449-b90b0a43a065",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "3ac24d78-670e-43d5-99b8-6ec3cbfc956b",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "tabsetConfig" : {
+          "UUID" : "14dad8fc-b791-46e3-8c2e-f861854844c4",
+          "activeTab" : "tab1",
+          "tabs" : [ {
+            "UUID" : "d97ce05f-2a9f-4381-ba50-030c57664ff3",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ {
+              "attributes" : { },
+              "fqn" : "runtime_industries_actionplan:itemListCard"
+            }, {
+              "attributes" : { },
+              "fqn" : "runtime_industries_actionplan:itemListCardDCI"
+            } ],
+            "tabKey" : "tab1",
+            "tabName" : "Items"
+          }, {
+            "UUID" : "4a909b11-3497-4fbf-b31d-7f2f244d8a95",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ {
+              "attributes" : { },
+              "fqn" : "forceCommunity:recordDetail"
+            } ],
+            "tabKey" : "tab2",
+            "tabName" : "Details"
+          } ],
+          "useOverflowMenu" : false
+        }
+      },
+      "componentName" : "forceCommunity:tabset",
+      "id" : "14dad8fc-b791-46e3-8c2e-f861854844c4",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "runtime_industries_actionplan:itemListCard",
+          "id" : "b31a8a00-d5d0-4274-8d17-ef73aed66ebb",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : { },
+          "componentName" : "runtime_industries_actionplan:itemListCardDCI",
+          "id" : "0d2e3b67-1a1d-4210-bc3f-32ec256daa28",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "d97ce05f-2a9f-4381-ba50-030c57664ff3",
+        "regionLabel" : "Items",
+        "regionName" : "tab1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "recordId" : "{!recordId}"
+          },
+          "componentName" : "forceCommunity:recordDetail",
+          "id" : "e7e9fb05-4c5b-441a-8226-b3ea3a389b8b",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "4a909b11-3497-4fbf-b31d-7f2f244d8a95",
+        "regionLabel" : "Details",
+        "regionName" : "tab2",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f47ad9fe-6d8b-4f71-b790-43bec0fe05bb",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ad3c41f5-ba1a-4653-808d-2a14dfd5d31d",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "cb13aacf-5518-4169-b743-d78887a0bb14",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a38c2a8a-a07c-4ee0-839e-dc5e960abf42",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-07r"
+}

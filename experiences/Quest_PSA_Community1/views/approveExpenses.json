@@ -1,0 +1,75 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "8a3d6943-0c3a-41ce-8be7-41d824466e67",
+  "label" : "Approve Expenses",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "3e78970e-7738-4af0-8c01-62ebf7cfcda3",
+          "columns" : [ {
+            "UUID" : "79a13ae6-070f-480a-b2d0-226249ead481",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "3e78970e-7738-4af0-8c01-62ebf7cfcda3",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "allowReassign" : false,
+            "fieldSetApiName" : "",
+            "gridHeight" : 400,
+            "requestChunkSize" : 400,
+            "sObjectApiName" : "pse__Expense_Report__c",
+            "title" : ""
+          },
+          "componentName" : "pse:ma_massApproval",
+          "id" : "43f5b986-3ea0-453a-bbe7-c9ac2b6edf2a",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "79a13ae6-070f-480a-b2d0-226249ead481",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5ae47454-64bf-474d-9f9b-2034f7725163",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Approve Expenses"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "005e6ed3-1da0-40bd-97f3-9dc060eda5a2",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4c05faca-7a2d-4c14-9fc2-93ace270e59b",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-approve-expenses"
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Merge_Decision__c</fullName>
+    <label>Merge Decision</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Merge</fullName>
+                <default>false</default>
+                <label>Merge</label>
+            </value>
+            <value>
+                <fullName>Survivor</fullName>
+                <default>false</default>
+                <label>Survivor</label>
+            </value>
+            <value>
+                <fullName>Inactivate</fullName>
+                <default>false</default>
+                <label>Inactivate</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

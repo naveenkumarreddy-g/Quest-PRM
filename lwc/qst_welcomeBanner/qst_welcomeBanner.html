@@ -1,0 +1,21 @@
+<template>
+    <div class="main-container">
+    <!-- Hidden for guest / unauthenticated users -->
+    <template if:true={shouldRender}>
+        <div class="banner-wrapper">
+            <div class="banner-content">
+
+                <!-- Heading -->
+                <h1 class="banner-heading">{greeting}</h1>
+
+                <!-- Partner tier badge (static — data wired later) -->
+                <span class="tier-badge">{partnerTier}</span>
+
+                <!-- Renewal date (static — data wired later) -->
+                <p class="renewal-text">{renewalDate}</p>
+
+            </div>
+        </div>
+    </template>
+    </div>
+</template>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Phase_Active__c</fullName>
+    <description>CRMEHMT-223 changing the &quot;active&quot; project phases so updatinga ll references to use this formula field rather than list out the active phases across setup.  need to keep old values in case they don&apos;t migrate records to new values</description>
+    <formula>TEXT(Project_Phase__c) = &quot;Approved&quot; ||
+TEXT(Project_Phase__c) = &quot;Notified&quot; ||
+TEXT(Project_Phase__c) = &quot;Data Collection&quot; ||
+TEXT(Project_Phase__c) = &quot;Negotiate&quot; ||
+
+TEXT(Project_Phase__c) = &quot;Identify&quot; ||
+TEXT(Project_Phase__c) = &quot;Discover&quot; ||
+TEXT(Project_Phase__c) = &quot;Evaluate&quot; ||
+TEXT(Project_Phase__c) = &quot;Create&quot;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Project Phase - Active</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

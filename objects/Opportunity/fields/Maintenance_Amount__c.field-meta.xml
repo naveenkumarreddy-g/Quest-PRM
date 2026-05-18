@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Maintenance_Amount__c</fullName>
+    <description>Q2C field to sum up maintenance products on oppty.  In place of old roll-up field this is calculated in the trigger since it also needs to be editable when no quote is attached and no oppty products.</description>
+    <inlineHelpText>Calculated field based on Forecast Groups, which are either entered manually when no Quote exists or derived from Quote Lines.</inlineHelpText>
+    <label>Maintenance Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

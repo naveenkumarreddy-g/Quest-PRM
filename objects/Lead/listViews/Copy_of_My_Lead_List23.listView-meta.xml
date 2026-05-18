@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_My_Lead_List23</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>TOTAL_ACTIVITY_30DAYS</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>Campaign__c</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Out_of_SLA__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Lead_Owner_ID__c</field>
+        <operation>equals</operation>
+        <value>Seth Prevost</value>
+    </filters>
+    <label>Foglight Cadence A - Leads Seth &amp; Markus</label>
+    <sharedTo>
+        <roleAndSubordinatesInternal>QST_IM_AMER_NATIONAL_CENTRAL_REP</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>QST_ISM_AMER_BDR_REP</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

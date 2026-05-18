@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Miscellaneous_Campaigns</fullName>
+    <columns>CAMPAIGN.NAME</columns>
+    <columns>CAMPAIGN.START_DATE</columns>
+    <columns>CAMPAIGN.END_DATE</columns>
+    <columns>CAMPAIGN.STATUS</columns>
+    <columns>CAMPAIGN.NUM_LEADS</columns>
+    <columns>Oasis_Created_By__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Tactic_Code__c</field>
+        <operation>contains</operation>
+        <value>ecard-</value>
+    </filters>
+    <filters>
+        <field>Oasis_Created_By__c</field>
+        <operation>equals</operation>
+        <value>PROD\coconnel</value>
+    </filters>
+    <label>Miscellaneous Campaigns</label>
+</ListView>

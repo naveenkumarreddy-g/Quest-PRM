@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Testimonial</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>New Testimonial</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/lightning/o/Testimonials__c/new?defaultFieldValues=AccountName__c={!Case_Study__c.Account_ID__c},Contact_Lookup__c={!Case_Study__c.Contact_ID__c},Reference__c={!Case_Study__c.Reference_ID__c},Case_Study__c={!Case_Study__c.Id}</url>
+</WebLink>

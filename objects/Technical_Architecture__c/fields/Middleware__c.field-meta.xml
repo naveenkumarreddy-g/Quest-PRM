@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Middleware__c</fullName>
+    <label>Middleware</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>.Net</fullName>
+                <default>false</default>
+                <label>.Net</label>
+            </value>
+            <value>
+                <fullName>IBM MQ</fullName>
+                <default>false</default>
+                <label>IBM MQ</label>
+            </value>
+            <value>
+                <fullName>MS MQ</fullName>
+                <default>false</default>
+                <label>MS MQ</label>
+            </value>
+            <value>
+                <fullName>Open Source</fullName>
+                <default>false</default>
+                <label>Open Source</label>
+            </value>
+            <value>
+                <fullName>Tibco</fullName>
+                <default>false</default>
+                <label>Tibco</label>
+            </value>
+            <value>
+                <fullName>Weblogic</fullName>
+                <default>false</default>
+                <label>Weblogic</label>
+            </value>
+            <value>
+                <fullName>Websphere</fullName>
+                <default>false</default>
+                <label>Websphere</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ScriptLogic_Leads</fullName>
+    <columns>Legacy_Source__c</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Lead_Source_del__c</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Product_Group__c</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Type__c</columns>
+    <columns>SF_18_Digit_Id__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Legacy_Source__c</field>
+        <operation>equals</operation>
+        <value>ScriptLogic</value>
+    </filters>
+    <label>ScriptLogic Leads</label>
+    <language>en_US</language>
+</ListView>

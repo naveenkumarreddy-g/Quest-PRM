@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>ByPass_SCP_Validation_Rules</name>
+    </customPermissions>
+    <description>Used to denote a user to bypass all Validation Rules made by Service Cloud Project</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>SCP ByPass Validation Rules</label>
+</PermissionSet>

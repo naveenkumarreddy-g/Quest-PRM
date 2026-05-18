@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPQ_Quote</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>CPQ Quote</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/apex.js&quot;)} 
+
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;; 
+if(&apos;{!Opportunity.Siebel_Row_Id__c}&apos;==&quot;&quot;){ 
+alert(&apos;This Oppty is not in sync with siebel, Please try after 5 min !!&apos;); 
+}else{ 
+
+var result = sforce.connection.query(&quot;Select Partner_Role__c, Opportunity__c, Id From Opportunity_Partners__c where Opportunity__c =&apos;{!Opportunity.Id}&apos;&quot;); 
+var records = result.getArray(&quot;records&quot;); 
+var flag = true; 
+if(&apos;{!Opportunity.StageName}&apos;==&apos;08 - Booked&apos;){ 
+flag = false; 
+alert(&quot;A Quote cannot be created once the Sales Stage is 08 - Booked.&quot;); 
+} 
+else if(&apos;{!Opportunity.Competitor_Status__c}&apos;==&apos;&apos;){ 
+flag = false; 
+alert(&quot;Competitor Status is required before creating a Quote.&quot;); 
+} 
+else if(&apos;{!Opportunity.Channel_Involvement__c }&apos;==&apos;&apos;){ 
+flag = false; 
+alert(&quot;Channel Status is required before creating a Quote.&quot;); 
+} 
+else if({!ISBLANK( User.Siebel_UserName__c )}){ 
+flag = false; 
+alert(&quot;Unable to create a Quote at this time as Siebel UserName is not available for current User.&quot;); 
+} 
+else if((&apos;{!Opportunity.Channel_Involvement__c}&apos; == &apos;No Channel Involved&apos;) &amp;&amp; (records.length!=0)){ 
+flag = false; 
+alert(&quot;Please change Channel Status to Channel Identified OR Remove selected Partner(s)&quot;); 
+} 
+else if((records.length ==0) &amp;&amp; (&apos;{!Opportunity.Channel_Involvement__c}&apos;==&apos;Channel Identified&apos;)){ 
+flag=false; 
+alert(&quot;Atleast one partner should be added if Channel Status is Channel Identified&quot;); 
+} 
+else if(&apos;{!Opportunity.Channel_Involvement__c}&apos;==&apos;Channel Identified&apos;){ 
+var length = records.length-1; 
+for(i=0;i&lt;=length;i++){ 
+if((records[i].Partner_Role__c == &apos;Managed Service Provider&apos;) &amp;&amp; (&apos;{!Opportunity.Service_Account__c}&apos; == &apos;&apos;)){ 
+flag = false; 
+alert(&quot;As one of Partner has role specified as &apos;Managed Service Provider&apos;,Service Account field on the Opportunity is required.&quot;); 
+} 
+} 
+} 
+if(&apos;{!Opportunity.Competitor_Status__c}&apos;==&apos;Competition Identified&apos;){ 
+var result = sforce.connection.query(&quot;Select Opportunity__c, Id From Competitor__C where Opportunity__c =&apos;{!Opportunity.Id}&apos;&quot;); 
+var records = result.getArray(&quot;records&quot;); 
+if(records.length == 0) 
+{ 
+flag=false; 
+alert(&quot;Atleast one Competitor should be added if Competitor Status is Competition Identified&quot;); 
+} 
+}
+
+
+// Additional validation for at least one primary contact - DSG383093 
+if(flag != false){ 
+var result = sforce.connection.query(&quot;SELECT ContactId FROM OpportunityContactRole WHERE OpportunityId =&apos;{!Opportunity.Id}&apos; and IsPrimary = true&quot;); 
+var records = result.getArray(&quot;records&quot;);
+if(records.length != 0) 
+{ 
+// And the primary contact belongs to the oppty account
+var result = sforce.connection.query(&quot;SELECT AccountId FROM Contact Where Id = &apos;&quot; + records[0].ContactId + &quot;&apos; and AccountId =&apos;{!Opportunity.AccountId}&apos;&quot;); 
+var records = result.getArray(&quot;records&quot;);
+}
+
+if(records.length == 0) 
+{ 
+flag=false; 
+alert(&quot;Before submitting a quote a contact role must be marked primary and must be a contact listed on this opportunity&apos;s account.&quot;); 
+} 
+} 
+// -DSG383093
+ 
+if(flag){ 
+this.value = &apos;Processing.....&apos;; 
+this.disabled=true; 
+//this.style.color =&apos;Red&apos;; 
+//this.setAttribute(&quot;class&quot;,&quot;btnDisabled&quot;) ; 
+//Calling webservice &quot;GenerateQuote&quot; 
+var message = sforce.apex.execute(&quot;GenerateQuote&quot;,&quot;createQuote&quot;, {opptyId:&quot;{!Opportunity.Id}&quot;, method:&quot;CPQQuote&quot;}); 
+
+window.open(&apos;/apex/OpenCreateQuotePopup?id={!Opportunity.Id}&amp;message=&apos;+message,&apos;window1&apos;, &apos;width=400, height=120, left=300, top=300, resizable=no, scrollbars=1&apos;); 
+window.location.reload(); 
+} 
+}</url>
+</WebLink>

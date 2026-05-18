@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Unit__c</fullName>
+    <label>Business Unit</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Data Protection and Unified Endpoint Management</fullName>
+                <default>false</default>
+                <label>Data Protection and Unified Endpoint Management</label>
+            </value>
+            <value>
+                <fullName>Identity and Security Management</fullName>
+                <default>false</default>
+                <label>Identity and Security Management</label>
+            </value>
+            <value>
+                <fullName>Information Management</fullName>
+                <default>false</default>
+                <label>Information Management</label>
+            </value>
+            <value>
+                <fullName>NON-DSG</fullName>
+                <default>false</default>
+                <label>NON-DSG</label>
+            </value>
+            <value>
+                <fullName>Platform Management</fullName>
+                <default>false</default>
+                <label>Platform Management</label>
+            </value>
+            <value>
+                <fullName>All</fullName>
+                <default>false</default>
+                <label>All</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,122 @@
+.THIS{
+    height: 100%;
+    background-color: #FFF;
+    font-family: 'Salesforce Sans','Open Sans',Arial,sans-serif;
+    font-size: 14px;
+    color: #16325C;
+    border-color: #d8dde6;
+}
+.THIS .editor-wrapper{
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+    width: calc(100% + (0.75rem * 2));
+    height: calc(100% + (0.75rem * 2));
+    margin: calc(-1 * var(--lwc-templateGutters,0.75rem));
+    background-color: var(--lwc-cardColorBackground,rgb(255, 255, 255));
+    position: relative;
+    padding-top: var(--sds-c-card-spacing-block-start, var(--sds-c-card-spacing-block, 0));
+    padding-right: var(--sds-c-card-spacing-inline-end, var(--sds-c-card-spacing-inline, 0));
+    padding-bottom: var(--sds-c-card-spacing-block-end, var(--sds-c-card-spacing-block, 0));
+    padding-left: var(--sds-c-card-spacing-inline-start, var(--sds-c-card-spacing-inline, 0));
+    background: var(--sds-c-card-color-background, var(--lwc-cardColorBackground,rgb(255, 255, 255)));
+    border-width: var(--sds-c-card-sizing-border, var(--lwc-borderWidthThin,1px));
+    border-style: solid;
+    border-color: var(--sds-c-card-color-border, var(--lwc-cardColorBorder,rgb(221, 219, 218)));
+    border-radius: var(--sds-c-card-radius-border, var(--lwc-borderRadiusMedium,0.25rem));
+    background-clip: padding-box;
+    box-shadow: var(--sds-c-card-shadow, var(--lwc-cardShadow,0 2px 2px 0 rgba(0, 0, 0, 0.10)));
+    color: var(--sds-c-card-text-color);
+}
+
+.THIS .editor-container {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.THIS .app-header {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.THIS .app-line-editor-container{
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    height: 100%;
+    background-color: #FFF;
+}
+
+.THIS .app-line-editor {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    height: inherit;
+    flex-direction: column;
+}
+
+.THIS .slds-page-header{
+    border: none !important;
+    padding: var(--lwc-varSpacingVerticalMedium,1.1rem) var(--lwc-varSpacingHorizontalMedium,1.1rem) !important;
+    border-bottom: var(--lwc-borderWidthThin,1px) solid var(--lwc-pageHeaderColorBorder,rgb(221, 219, 218)) !important; 
+    border-radius: 0px !important;
+    background: var(--lwc-pageHeaderColorBackground,rgb(243, 242, 242)) !important;
+    background-clip: padding-box !important;
+    box-shadow: none !important;
+    
+}
+
+.THIS .header-title {
+    font-family: "Salesforce Sans", Arial, sans-serif;
+    font-size: 22px;
+    height: 16.25px;
+    line-height: normal;
+    color: rgb(81, 79, 77);
+    text-align: center;
+}
+
+.THIS .footer-container{
+    position: fixed;
+    bottom: 0;
+    background: aliceblue;
+    width: 98%;
+    padding: 10px;
+    text-align: right;
+    z-index: 100000;
+}
+
+.THIS .validation-msg{
+    font-size: 2rem;
+    text-align: center;
+    padding-top: 8%;
+}
+
+.THIS .divider{
+    width: 1px;
+    height: 3.5rem;
+    background: lightgray;
+    /* position: absolute; */
+    margin: auto;
+    margin-top: 1rem;
+}
+
+
+
+.THIS .spinner-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #fff;
+    opacity: .8;
+    z-index: 10001;
+}
+
+.THIS .slds-table {
+    font-size:smaller !important;
+}

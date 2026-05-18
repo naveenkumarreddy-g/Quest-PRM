@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Group__c</fullName>
+    <label>Product Group</label>
+    <required>false</required>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Active Roles</fullName>
+                <default>false</default>
+                <label>Active Roles</label>
+            </value>
+            <value>
+                <fullName>Archive Manager</fullName>
+                <default>false</default>
+                <label>Archive Manager</label>
+            </value>
+            <value>
+                <fullName>Change Auditor</fullName>
+                <default>false</default>
+                <label>Change Auditor</label>
+            </value>
+            <value>
+                <fullName>ControlPoint</fullName>
+                <default>false</default>
+                <label>ControlPoint</label>
+            </value>
+            <value>
+                <fullName>Foglight</fullName>
+                <default>false</default>
+                <label>Foglight</label>
+            </value>
+            <value>
+                <fullName>Foglight Cloud (Sample)</fullName>
+                <default>false</default>
+                <label>Foglight Cloud (Sample)</label>
+            </value>
+            <value>
+                <fullName>KACE</fullName>
+                <default>false</default>
+                <label>KACE</label>
+            </value>
+            <value>
+                <fullName>NetVault</fullName>
+                <default>false</default>
+                <label>NetVault</label>
+            </value>
+            <value>
+                <fullName>QoreStor</fullName>
+                <default>false</default>
+                <label>QoreStor</label>
+            </value>
+            <value>
+                <fullName>SharePlex</fullName>
+                <default>false</default>
+                <label>SharePlex</label>
+            </value>
+            <value>
+                <fullName>Subscription</fullName>
+                <default>false</default>
+                <label>Subscription</label>
+            </value>
+            <value>
+                <fullName>test</fullName>
+                <default>false</default>
+                <label>test</label>
+            </value>
+            <value>
+                <fullName>Toad</fullName>
+                <default>false</default>
+                <label>Toad</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

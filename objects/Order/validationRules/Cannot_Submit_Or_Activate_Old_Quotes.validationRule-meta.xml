@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Submit_Or_Activate_Old_Quotes</fullName>
+    <active>true</active>
+    <description>Quotes with old version cannot be submitted to oracle or activate/contracted</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  SBQQ__Quote__r.Version__c &lt;&gt;  $Setup.Q2C_Settings__c.Current_Quote_Version__c,
+  OR(
+    AND(
+      ISCHANGED(Status),
+      OR(
+        ISPICKVAL(Status, &apos;Compliance Hold&apos;),
+        ISPICKVAL(Status, &apos;Activated&apos;),
+        ISPICKVAL(Status, &apos;4-Submit to Oracle&apos;),
+        ISPICKVAL(Status, &apos;10-Completed&apos;)
+      )
+    ),
+    AND(
+      ISCHANGED(SBQQ__Contracted__c),
+      SBQQ__Contracted__c=true
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>This order contains a quote version that is no longer supported and cannot be submitted to oracle. The quote must be converted to the latest version to continue.</errorMessage>
+</ValidationRule>

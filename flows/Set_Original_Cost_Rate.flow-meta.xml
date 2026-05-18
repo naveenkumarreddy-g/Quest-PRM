@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>51.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Cost_Rate_Double_Time</name>
+        <label>Set Cost Rate Double Time</label>
+        <locationX>578</locationX>
+        <locationY>959</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.pse__Cost_Rate_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CalculateCostDoubleTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Timecard</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Cost_Rate_Regular</name>
+        <label>Set Cost Rate Regular</label>
+        <locationX>50</locationX>
+        <locationY>959</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.pse__Cost_Rate_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.QSI_Original_Cost_Rate__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Timecard</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Cost_Rate_Time_Half</name>
+        <label>Set Cost Rate Time &amp; Half</label>
+        <locationX>314</locationX>
+        <locationY>959</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.pse__Cost_Rate_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CalculateCostRateTimeAndHalf</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Timecard</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Original_Cost_Rate</name>
+        <label>Set Original Cost Rate</label>
+        <locationX>314</locationX>
+        <locationY>623</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.QSI_Original_Cost_Rate__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.pse__Cost_Rate_Amount__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Rate_Type</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Project_Billing_Type</name>
+        <label>Check Project Billing Type</label>
+        <locationX>776</locationX>
+        <locationY>383</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Billing_Type_Time_And_Materials</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.QSI_Rate_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.QSI_Rate_Type__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>If_Original_Cost_Rate</targetReference>
+            </connector>
+            <label>Is Billing Type Time And Materials</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Rate_Type</name>
+        <label>Check Rate Type</label>
+        <locationX>446</locationX>
+        <locationY>839</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Rate_Type_Regular</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.QSI_Rate_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Regular</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Cost_Rate_Regular</targetReference>
+            </connector>
+            <label>Is Rate Type &apos;Regular&apos;</label>
+        </rules>
+        <rules>
+            <name>Is_Rate_Type_Time_Half</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.QSI_Rate_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Time &amp; Half</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Cost_Rate_Time_Half</targetReference>
+            </connector>
+            <label>Is Rate Type &apos;Time &amp; Half&apos;</label>
+        </rules>
+        <rules>
+            <name>Is_Rate_Type_Double_Time</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.QSI_Rate_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Double Time</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Cost_Rate_Double_Time</targetReference>
+            </connector>
+            <label>Is Rate Type &apos;Double Time&apos;</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>If_Original_Cost_Rate</name>
+        <label>Is Original Cost Rate NULL</label>
+        <locationX>446</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Check_Rate_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Original_Cost_Rate_Is_NULL</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.QSI_Original_Cost_Rate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Original_Cost_Rate</targetReference>
+            </connector>
+            <label>Original Cost Rate Is NULL</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>CalculateCostDoubleTime</name>
+        <dataType>Number</dataType>
+        <expression>2 * {!$Record.QSI_Original_Cost_Rate__c}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>CalculateCostRateTimeAndHalf</name>
+        <dataType>Number</dataType>
+        <expression>1.5 * {!$Record.QSI_Original_Cost_Rate__c}</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>Set Original Cost Rate {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Set Original Cost Rate</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Timecard</name>
+        <label>Update Timecard</label>
+        <locationX>446</locationX>
+        <locationY>1175</locationY>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>658</locationX>
+        <locationY>57</locationY>
+        <connector>
+            <targetReference>Check_Project_Billing_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>pse__Billable__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>pse__Timecard_Header__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

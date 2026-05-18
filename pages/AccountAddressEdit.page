@@ -1,0 +1,97 @@
+<apex:page extensions="AccountAddressEditController"  standardController="Account" id="editPage">  
+ <apex:form id="form">
+    <apex:pageBlock id="AddressPageBlock">
+      <apex:pageBlockButtons location="bottom">
+        <apex:commandButton value="Save" action="{!saveAccAddress}"/>
+        <!-- <apex:commandButton value="Save & New" onclick="saveAndNewAccountJs();saveAccountAddressJs('NewEdit');"/>  -->
+        <apex:commandButton value="Cancel" action="{!cancel}"/>
+      </apex:pageBlockButtons>
+      
+      <apex:pageBlockSection id="pbs" columns="2" title="{!accList.Name} - Address Information " collapsible="false" >
+      <apex:pageBlockSectionItem />
+        <apex:pageBlockSectionItem >
+        	<apex:actionStatus stopText="" id="copyStatus">
+		    	<apex:facet name="start">
+			   	&nbsp;<img src="/img/loading.gif" />
+				</apex:facet>
+            </apex:actionStatus>      
+            <apex:commandLink value="Copy Address 1 to Address 2" status="copyStatus" action="{!copyAddress}" reRender="pbs"/>
+        </apex:pageBlockSectionItem>
+         <apex:pageBlockSectionItem >
+           <apex:outputText > Address 1 </apex:outputText>
+          <apex:inputTextarea value="{!accList.BillingStreet}" id="add1"/>
+         </apex:pageBlockSectionItem>
+         
+         <apex:pageBlockSectionItem >
+          <apex:outputText >  Address 2 </apex:outputText>
+          <apex:inputTextarea value="{!accList.ShippingStreet}" id="add2"/>
+         </apex:pageBlockSectionItem>
+         
+         <apex:pageBlockSectionItem >
+           <apex:outputText > Address 1 City </apex:outputText>
+          <apex:inputText value="{!accList.BillingCity}" id="addCity1"/>
+         </apex:pageBlockSectionItem> 
+
+         <apex:pageBlockSectionItem >
+           <apex:outputText > Address 2 City </apex:outputText> 
+           <apex:inputText value="{!accList.ShippingCity}" id="addCity2"/>
+         </apex:pageBlockSectionItem>   
+         
+         <apex:pageBlockSectionItem >
+          <apex:outputText >Address 1 Country  </apex:outputText>
+          <apex:outputPanel >
+          <apex:selectList size="1" value="{!selectedBillingCountry}" id="addCountry1">
+            <apex:actionSupport event="onchange" action="{!selectRelatedStates}" status="billingStatus" reRender="state1"/>
+            <apex:selectOptions value="{!Countries}"></apex:selectOptions>
+          </apex:selectList> 
+           <apex:actionStatus stopText="" id="billingStatus">
+					<apex:facet name="start">
+						&nbsp;<img src="/img/loading.gif" />
+					</apex:facet>
+           </apex:actionStatus>
+         </apex:outputPanel>
+         </apex:pageBlockSectionItem>  
+         
+         <apex:pageBlockSectionItem >
+          <apex:outputText > Address 2 Country  </apex:outputText>
+          <apex:outputPanel >  
+          <apex:selectList size="1" value="{!selectedShippingCountry}" id="addCountry2">
+            <apex:actionSupport event="onchange" action="{!selectRelatedStates}" status="shippingStatus" reRender="state2"/>
+            <apex:selectOptions value="{!countries}"></apex:selectOptions>
+          </apex:selectList> 
+          <apex:actionStatus stopText="" id="shippingStatus">
+					<apex:facet name="start">
+						&nbsp;<img src="/img/loading.gif" />
+					</apex:facet>
+         </apex:actionStatus>
+         </apex:outputPanel>
+         </apex:pageBlockSectionItem>
+         
+         <apex:pageBlockSectionItem >
+          <apex:outputText > Address 1 State  </apex:outputText> 
+          <apex:selectList size="1" value="{!selectedBillingState}" id="state1">
+            <apex:selectOptions value="{!BillingStates}" id="sta"></apex:selectOptions>
+          </apex:selectList> 
+         </apex:pageBlockSectionItem> 
+         
+         <apex:pageBlockSectionItem >
+          <apex:outputText > Address 2 State </apex:outputText>   
+          <apex:selectList size="1" value="{!selectedShippingState}" id="state2">
+            <apex:selectOptions value="{!ShippingStates}"></apex:selectOptions>
+          </apex:selectList> 
+         </apex:pageBlockSectionItem>
+          
+         <apex:pageBlockSectionItem >
+            <apex:outputText > Address 1 Zip/Postal Code </apex:outputText>
+          <apex:inputText value="{!accList.BillingPostalCode}" id="addZip1"/>
+         </apex:pageBlockSectionItem> 
+          
+         <apex:pageBlockSectionItem >
+            <apex:outputText > Address 2 Zip/Postal Code  </apex:outputText>      
+            <apex:inputText value="{!accList.ShippingPostalCode}" id="addZip2"/>
+        </apex:pageBlockSectionItem>  
+
+      </apex:pageBlockSection>
+    </apex:pageBlock>
+  </apex:form>
+</apex:page>

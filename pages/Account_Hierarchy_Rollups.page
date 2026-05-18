@@ -1,0 +1,489 @@
+<apex:page sidebar="false" showHeader="false" controller="AccountHierarchyRollups_Controller" action="{!runCalcOnDemand}" >
+    <head>
+        <style type="text/CSS">
+            
+            td.labelCell {
+            vertical-align: bottom;
+            border-bottom: 1px solid #D3D3D3;
+            text-align:right;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            padding-left: 25px;
+            padding-right: 25px;
+            font-weight: bold;
+            }
+            
+            td.dataCell {
+            vertical-align: bottom;
+            border-bottom: 1px solid #D3D3D3;
+            text-align:left;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            padding-left: 5px;
+            padding-right: 5px;
+            }
+            
+            td.dataCellSkinny {
+            vertical-align: bottom;
+            border-bottom: 1px solid #D3D3D3;
+            text-align:left;
+            }
+            
+        </style>
+    </head>
+    <body>
+        
+        
+        <apex:form id="theForm" >
+            
+            <br />
+            <apex:outputPanel id="CalcPanel" layout="block" style="background-color: {!IF($User.UIThemeDisplayed = 'Theme2', '#F3F3EC', 'white')};">
+                
+                <apex:actionStatus id="saveStatus">
+                    <apex:facet name="stop">
+                        <apex:commandButton styleclass="alt button" action="{!runCalcOnDemand}" value="Refresh" rendered="{!NOT(ShowErrMsg)}" rerender="CalcPanel" status="saveStatus"/>
+                    </apex:facet>
+                    <apex:facet name="start" >
+                        <apex:commandButton styleclass="alt button" value="Processing..." disabled="true" />
+                    </apex:facet>
+                </apex:actionStatus>
+                <apex:outputText value="{!ErrorMsg}"  rendered="{!ShowErrMsg}" />
+                
+            </apex:outputPanel> 
+            <apex:outputPanel rendered="{!multiCurrency}"><br />
+                USD amounts on this page were calculated using the Opportunity Amount times the exchange rate active as of the 
+                Opportunity Close Date.  USD Amounts on the<br />
+                Opportunity tab (when displayed in parentheses) are calculated using the exchange rate active as of today.  For more
+                information please refer to <a href="/servlet/servlet.FileDownload?file={!documentID}">this document</a>.<br />
+            </apex:outputPanel>
+            <apex:OutputPanel >
+                <br />
+                "Won" opportunities includes Stage values 07 - Won &amp; Submitted and 08 - Closed-Won. &nbsp;Rollups are currently being calculated in a weekly batch job.<br />
+                Please click the Refresh button then refresh your browser to see the most current information.<br /><br/>
+                <table >
+                    <tr><td colspan="3" style="font-weight: bold;">Account Statistics for the current account and its subordinates:</td>
+                        <td colspan="3" style="font-weight: bold;">Account Statistics for the current account (with the star):</td>
+                    </tr>
+                    <tr><td colspan="6" class="labelCell">&nbsp;</td></tr>
+                    
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Accounts" value="Aggregate Number of Accounts" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Accounts" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Accounts}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell">&nbsp;</td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Assets" value="Aggregate Number of Assets" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Assets" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Assets}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Assets" value="Number of Assets" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Assets" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Assets}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Compliance_Audits" value="Aggregate Number of Compliance Audits" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Compliance_Audits" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Compliance_Audits}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Compliance_Audits" value="Number of Compliance Audits" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Compliance_Audits" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Compliance_Audits}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Contacts" value="Aggregate Number of Contacts" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Contacts" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Contacts}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Contacts" value="Number of Contacts" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Contacts" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Contacts}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Open_Cases" value="Aggregate Number of Open Cases" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Open_Cases" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Open_Cases}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Open_Cases" value="Number of Open Cases" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Open_Cases" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Open_Cases}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td colspan="6" class="labelCell">&nbsp;</td></tr>
+                    
+                    
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Open_Opps" value="Aggregate Number of Open Opps" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Open_Opps" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Open_Opps}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Open_Opps" value="Number of Open Opps" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Open_Opps" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Open_Opps}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Open_Opps_USD" value="Aggregate Amount Open Opps" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Open_Opps_USD" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Open_Opps_USD}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Open_Opps_MC" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Open_Opps_MC}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Open_Opps_USD" value="Amount of Open Opps" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Open_Opps_USD" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Open_Opps_USD}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Open_Opps_MC" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Open_Opps_MC}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Won_Opps" value="Aggregate Number of Won Opps" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Won_Opps" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Won_Opps}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Won_Opps" value="Number of Won Opps" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Won_Opps" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Won_Opps}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Won_Opps_USD" value="Aggregate Amount Won Opps" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Won_Opps_USD" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Won_Opps_USD}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Won_Opps_MC" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Won_Opps_MC}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Won_Opps_USD" value="Amount of Won Opps" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Won_Opps_USD" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Won_Opps_USD}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Won_Opps_MC" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Won_Opps_MC}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td colspan="6" class="labelCell">&nbsp;</td></tr>
+                    
+                    
+                    
+                    
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Open_Opps_DPK" value="Aggregate Number of Open Opps - DPK" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Open_Opps_DPK" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Open_Opps_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Open_Opps_DPK" value="Number of Open Opps - DPK" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Open_Opps_DPK" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Open_Opps_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Open_Opps_USD_DPK" value="Aggregate Amount Open Opps - DPK" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Open_Opps_USD_DPK" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Open_Opps_USD_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Open_Opps_MC_DPK" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Open_Opps_MC_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Open_Opps_USD_DPK" value="Amount of Open Opps - DPK" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Open_Opps_USD_DPK" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Open_Opps_USD_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Open_Opps_MC_DPK" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Open_Opps_MC_DPK}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Won_Opps_DPK" value="Aggregate Number of Won Opps - DPK" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Won_Opps_DPK" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Won_Opps_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Won_Opps_DPK" value="Number of Won Opps - DPK" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Won_Opps_DPK" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Won_Opps_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Won_Opps_USD_DPK" value="Aggregate Amount Won Opps - DPK" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Won_Opps_USD_DPK" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Won_Opps_USD_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Won_Opps_MC_DPK" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Won_Opps_MC_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Won_Opps_USD_DPK" value="Amount of Won Opps - DPK" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Won_Opps_USD_DPK" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Won_Opps_USD_DPK}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Won_Opps_MC_DPK" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Won_Opps_MC_DPK}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td colspan="6" class="labelCell">&nbsp;</td></tr>
+                    
+                    
+                    
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Open_Opps_IM" value="Aggregate Number of Open Opps - IM" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Open_Opps_IM" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Open_Opps_IM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Open_Opps_IM" value="Number of Open Opps - IM" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Open_Opps_IM" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Open_Opps_IM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Open_Opps_USD_IM" value="Aggregate Amount Open Opps - IM" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Open_Opps_USD_IM" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Open_Opps_USD_IM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Open_Opps_MC_IM" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Open_Opps_MC_IM}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Open_Opps_USD_IM" value="Amount of Open Opps - IM" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Open_Opps_USD_IM" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Open_Opps_USD_IM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Open_Opps_MC_IM" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Open_Opps_MC_IM}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Won_Opps_IM" value="Aggregate Number of Won Opps - IM" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Won_Opps_IM" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Won_Opps_IM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Won_Opps_IM" value="Number of Won Opps - IM" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Won_Opps_IM" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Won_Opps_IM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Won_Opps_USD_IM" value="Aggregate Amount Won Opps - IM" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Won_Opps_USD_IM" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Won_Opps_USD_IM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Won_Opps_MC_IM" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Won_Opps_MC_IM}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Won_Opps_USD_IM" value="Amount of Won Opps - IM" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Won_Opps_USD_IM" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Won_Opps_USD_IM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Won_Opps_MC_IM" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Won_Opps_MC_IM}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td colspan="6" class="labelCell">&nbsp;</td></tr>
+                    
+                    
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Open_Opps_OI" value="Aggregate Number of Open Opps - OI" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Open_Opps_OI" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Open_Opps_OI}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Open_Opps_OI" value="Number of Open Opps - OI" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Open_Opps_OI" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Open_Opps_OI}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Open_Opps_USD_OI" value="Aggregate Amount Open Opps - OI" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Open_Opps_USD_OI" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Open_Opps_USD_OI}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Open_Opps_MC_OI" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Open_Opps_MC_OI}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Open_Opps_USD_OI" value="Amount of Open Opps - OI" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Open_Opps_USD_OI" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Open_Opps_USD_OI}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Open_Opps_MC_OI" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Open_Opps_MC_OI}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Won_Opps_OI" value="Aggregate Number of Won Opps - OI" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Won_Opps_OI" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Won_Opps_OI}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Won_Opps_OI" value="Number of Won Opps - OI" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Won_Opps_OI" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Won_Opps_OI}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Won_Opps_USD_OI" value="Aggregate Amount Won Opps - OI" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Won_Opps_USD_OI" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Won_Opps_USD_OI}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Won_Opps_MC_OI" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Won_Opps_MC_OI}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Won_Opps_USD_OI" value="Amount of Won Opps - OI" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Won_Opps_USD_OI" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Won_Opps_USD_OI}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Won_Opps_MC_OI" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Won_Opps_MC_OI}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td colspan="6" class="labelCell">&nbsp;</td></tr>
+                    
+                    
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Open_Opps_PM" value="Aggregate Number of Open Opps - PM" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Open_Opps_PM" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Open_Opps_PM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Open_Opps_PM" value="Number of Open Opps - PM" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Open_Opps_PM" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Open_Opps_PM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Open_Opps_USD_PM" value="Aggregate Amount Open Opps - PM" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Open_Opps_USD_PM" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Open_Opps_USD_PM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Open_Opps_MC_PM" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Open_Opps_MC_PM}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Open_Opps_USD_PM" value="Amount of Open Opps - PM" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Open_Opps_USD_PM" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Open_Opps_USD_PM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Open_Opps_MC_PM" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Open_Opps_MC_PM}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Won_Opps_PM" value="Aggregate Number of Won Opps - PM" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Won_Opps_PM" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Won_Opps_PM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Won_Opps_PM" value="Number of Won Opps - PM" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Won_Opps_PM" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Won_Opps_PM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Won_Opps_USD_PM" value="Aggregate Amount Won Opps - PM" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Won_Opps_USD_PM" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Won_Opps_USD_PM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Won_Opps_MC_PM" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Won_Opps_MC_PM}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Won_Opps_USD_PM" value="Amount of Won Opps - PM" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Won_Opps_USD_PM" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Won_Opps_USD_PM}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Won_Opps_MC_PM" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Won_Opps_MC_PM}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td colspan="6" class="labelCell">&nbsp;</td></tr>
+                    
+                    
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Open_Opps_Other" value="Aggregate Number of Open Opps - Other" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Open_Opps_Other" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Open_Opps_Other}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Open_Opps_Other" value="Number of Open Opps - Other" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Open_Opps_Other" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Open_Opps_Other}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Open_Opps_USD_Other" value="Aggregate Amount Open Opps - Other" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Open_Opps_USD_Other" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Open_Opps_USD_Other}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Open_Opps_MC_Other" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Open_Opps_MC_Other}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Open_Opps_USD_Other" value="Amount of Open Opps - Other" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Open_Opps_USD_Other" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Open_Opps_USD_Other}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Open_Opps_MC_Other" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Open_Opps_MC_Other}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Num_Won_Opps_Other" value="Aggregate Number of Won Opps - Other" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Num_Won_Opps_Other" value="{0,number,###,##0}">
+                            <apex:param value="{!Aggregate_Num_Won_Opps_Other}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                        <td class="labelCell"><apex:outputLabel for="Num_Won_Opps_Other" value="Number of Won Opps - Other" /></td>
+                        <td class="dataCell"><apex:outputText id="Num_Won_Opps_Other" value="{0,number,###,##0}">
+                            <apex:param value="{!Num_Won_Opps_Other}"/>
+                            </apex:outputText></td>
+                        <td class="dataCellSkinny">&nbsp;</td>
+                    </tr>
+                    <tr><td class="labelCell"><apex:outputLabel for="Aggregate_Won_Opps_USD_Other" value="Aggregate Amount Won Opps - Other" /></td>
+                        <td class="dataCell"><apex:outputText id="Aggregate_Won_Opps_USD_Other" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Aggregate_Won_Opps_USD_Other}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Aggregate_Won_Opps_MC_Other" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Aggregate_Won_Opps_MC_Other}"/>
+                            </apex:outputText></td>
+                        <td class="labelCell"><apex:outputLabel for="Amt_Won_Opps_USD_Other" value="Amount of Won Opps - Other" /></td>
+                        <td class="dataCell"><apex:outputText id="Amt_Won_Opps_USD_Other" value="{0,number,USD ###,##0.00}">
+                            <apex:param value="{!Amt_Won_Opps_USD_Other}"/>
+                            </apex:outputText></td>
+                        <td class="dataCell"><apex:outputLabel value="{!theCurrency}" rendered="{!multiCurrency}"/>
+                            <apex:outputText id="Amt_Won_Opps_MC_Other" value="{0,number, ###,##0.00}" rendered="{!multiCurrency}">
+                                <apex:param value="{!Amt_Won_Opps_MC_Other}"/>
+                            </apex:outputText></td>
+                    </tr>
+                    <tr><td colspan="6" class="labelCell">&nbsp;</td></tr>
+                    
+                    
+                </table>            
+                
+            </apex:OutputPanel>
+        
+        </apex:form>
+        
+    </body>
+</apex:page>

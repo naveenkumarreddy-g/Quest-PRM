@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Uniques_Valued_by_Prospect__c</fullName>
+    <label>Uniques Valued by Prospect</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Corruption Detection</fullName>
+                <default>false</default>
+                <label>Corruption Detection</label>
+            </value>
+            <value>
+                <fullName>Off-host Processing</fullName>
+                <default>false</default>
+                <label>Off-host Processing</label>
+            </value>
+            <value>
+                <fullName>Replay Live</fullName>
+                <default>false</default>
+                <label>Replay Live</label>
+            </value>
+            <value>
+                <fullName>Universal Application Portability</fullName>
+                <default>false</default>
+                <label>Universal Application Portability</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

@@ -1,0 +1,34 @@
+<apex:page controller="checkDuplicates">
+<apex:form >
+<apex:pageBlock >
+<apex:pageblockSection >
+<apex:pageblockSectionItem >
+<apex:pageBlockTable value="{!accounts}" var="acc" id="table">
+<apex:column >
+<apex:inputCheckbox value="{!acc.selected}" id="chk" ></apex:inputCheckbox>
+</apex:column>
+<apex:column headerValue="Account Name">
+<apex:outputLabel value="{!acc.acc.Name}"/>
+</apex:column>
+</apex:pageBlockTable>
+</apex:pageblockSectionItem>
+</apex:pageblockSection>
+<apex:pageblockSection >
+<apex:pageblockSectionItem >
+<apex:pageBlockTable value="{!contacts}" var="con" id="table1">
+<apex:column >
+<apex:inputCheckbox value="{!con.selected}" />
+</apex:column>
+<apex:column headerValue="Contact Name">
+<apex:outputLabel value="{!con.con.Name}"/>
+</apex:column>
+</apex:pageBlockTable>
+</apex:pageblockSectionItem>
+</apex:pageblockSection>
+<apex:pageBlockButtons >
+<apex:commandButton value="Continue with creation of new Account/Contact"/>
+<apex:commandButton value="Continue with Selected Account/Contact"><apex:actionSupport action="{!processWithExistingData}" event="onclick" reRender="table,table1"/></apex:commandButton>
+</apex:pageBlockButtons>
+</apex:pageBlock>
+</apex:form> 
+</apex:page>

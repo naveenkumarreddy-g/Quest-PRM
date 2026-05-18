@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Segmentation__c</fullName>
+    <description>This field is populated based upon the Revenue Volume from the Global Ultimate Account related to this account.</description>
+    <externalId>false</externalId>
+    <formula>IF(NOT(ISBLANK(TEXT( Account_Segmentation_Override__c ))), TEXT(Account_Segmentation_Override__c ),
+
+IF(ISPICKVAL(D_B_Global_Ultimate_Sales_USD_Override__c,&quot;0 - 500,000,000&quot;), &quot;SMB&quot;,
+IF(ISPICKVAL(D_B_Global_Ultimate_Sales_USD_Override__c,&quot;500,000,001 - 750,000,000&quot;), &quot;Commercial&quot;,
+IF(ISPICKVAL(D_B_Global_Ultimate_Sales_USD_Override__c,&quot;750,000,001 - 1,000,000,000&quot;), &quot;Commercial&quot;,
+IF(ISPICKVAL(D_B_Global_Ultimate_Sales_USD_Override__c,&quot;1,000,000,001 - 5,000,000,000&quot;), &quot;Enterprise&quot;,
+IF(ISPICKVAL(D_B_Global_Ultimate_Sales_USD_Override__c,&quot;5,000,000,001 - 10,000,000,000&quot;), &quot;Strategic&quot;,
+IF(ISPICKVAL(D_B_Global_Ultimate_Sales_USD_Override__c,&quot;10,000,000,001 +&quot;), &quot;Strategic&quot;,
+
+IF(ISBLANK(D_B_Global_Ultimate_Account2__c), &quot;SMB&quot;,
+IF(D_B_Global_Ultimate_Account2__r.Fins_yearlyRevenue_value__c &gt;= 5000000000, &quot;Strategic&quot;,
+IF(D_B_Global_Ultimate_Account2__r.Fins_yearlyRevenue_value__c &gt;= 1000000000, &quot;Enterprise&quot;,
+IF(D_B_Global_Ultimate_Account2__r.Fins_yearlyRevenue_value__c &gt;= 100000000, &quot;Commercial&quot;,
+IF(D_B_Global_Ultimate_Account2__r.Fins_yearlyRevenue_value__c &lt; 100000000, &quot;SMB&quot;,
+&quot;SMB&quot;)))
+)))
+))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>This is a formula that will be calculated based upon either the Account Segmentation Override field, or the D&amp;B Sales Volume (USD) of the Global Ultimate Account related to the account.</inlineHelpText>
+    <label>Account Segment</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

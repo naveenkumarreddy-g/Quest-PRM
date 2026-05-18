@@ -1,0 +1,76 @@
+<aura:component controller="SBPriceBookEntryStageNewRecord" implements="force:appHostable,lightning:isUrlAddressable,lightning:actionOverride,flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global">
+    <lightning:navigation aura:id="navService"/>
+    <aura:handler name="init" value="{! this }" action="{! c.init }"/>
+    <aura:attribute name="allListId" type="String"/>
+    <aura:attribute name="isModalSpinner" type="Boolean"/>
+    <aura:attribute name="isModalOpen" type="Boolean" default="false"/>
+    <aura:attribute name="isMainModalOpen" type="Boolean" default="true"/>
+    <aura:attribute name="tableData" type="List" default="[]"/>
+    <aura:attribute name="formdata" type="Object" default="{}"/>
+    <aura:attribute name="tableColumns" type="List" default="[{ label: 'Change By', fieldName: 'changedBy', type: 'text',sortable:true},
+                                                    { label: 'To Price', fieldName: 'toPrice', type: 'text',sortable:true},
+                                                    { label: 'Changed On', fieldName: 'changeDate', type: 'date-local',sortable:true},
+                                                    { label: 'Status', fieldName: 'status', type: 'text',sortable:true}]"/>
+    <aura:if isTrue="{!v.isMainModalOpen}">   
+    	<div class="slds-m-around_xx-large">
+            <!-- Modal/Popup Box starts here-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <aura:if isTrue="{!v.isModalSpinner}">
+                            <lightning:spinner alternativeText="Loading" size="large" />
+                        </aura:if>
+                        <lightning:card iconName="custom:custom19" title="Create Pricebook Entry Staging">
+                            <div class="slds-p-left_large slds-p-right_medium">
+                                <lightning:recordEditForm aura:id="priceRuleRecordForm"
+                                                          onsubmit="{!c.checkForDuplicates}" 
+                                                          objectApiName="Pricebook_Entry_Stage__c">
+                                    <lightning:inputField fieldName="Effective_Start_Date__c" required="true"/>
+                                    <lightning:inputField fieldName="Product__c" required="true"/>
+                                    <lightning:inputField fieldName="Price_Book__c" required="true"/>
+                                    <lightning:inputField fieldName="price__c" required="true"/>
+                                    <lightning:inputField fieldName="CurrencyIsoCode" required="true"/>
+                                    <div style="display: flex; justify-items: flex-end;">
+                                        <lightning:button class="slds-m-top_small" label="Cancel" onclick="{!c.closeModel}"/>
+                                        <lightning:button variant="brand" class="slds-m-top_small" type="submit" label="Save"/>
+                                    </div>
+                                </lightning:recordEditForm>
+                            </div>
+                        </lightning:card>
+                        
+                        
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!v.isModalOpen}">
+        <div style="z-index: 1000;">
+        	<section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <article class="slds-card">
+                            <div class="slds-card__body slds-card__body_inner">
+                                <p>Price for the product with effective start date of {!v.formdata.Effective_Start_Date__c} was updated today by:</p>
+                                <div style="height: 350px; overflow-y: auto;">
+                                    <lightning:datatable data="{! v.tableData }"
+                                                         keyField="id"
+                                                         columns="{! v.tableColumns }"
+                                                         hideCheckboxColumn="true"/>
+                                </div>
+                            </div>
+                        </article>
+    
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick="{!c.closeModel}">Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick="{!c.onContinueAnywayClicked}">Continue Anyway</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </aura:if>
+</aura:component>

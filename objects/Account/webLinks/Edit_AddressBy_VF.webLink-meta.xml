@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Edit_AddressBy_VF</fullName>
+    <availability>online</availability>
+    <description>Open custom VF page to edit account address</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Edit Address</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>try{
+  	// Scontrol: Address_Edit_Account 
+ 	// 00bQ0000000ML27 is Account&apos;s Edit Address button Id and need to change after deployment if its different
+ 	
+ 	//var mywin=window.open(&apos;/servlet/servlet.Integration?scontrolCaching=1&amp;lid=00bQ0000000ML27&amp;eid={!Account.Id}&amp;ic=1&apos;,&apos;windowname1&apos;, &apos;width=800, height=300, left=200, top=200, resizable=no, scrollbars=1&apos;);
+   /* var mywin=window.open(&apos;/apex/AccountAddressEdit?id={!Account.Id}&apos;,&apos;windowname1&apos;, &apos;width=800, height=320, left=200, top=200, resizable=no, scrollbars=1&apos;);
+	mywin.focus();*/
+    window.location = &apos;/apex/AccountAddressEdit?id={!Account.Id}&apos;;
+}
+  catch(e){
+  //  alert(e);
+}</url>
+</WebLink>

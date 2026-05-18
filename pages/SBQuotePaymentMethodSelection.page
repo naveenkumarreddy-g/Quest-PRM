@@ -1,0 +1,39 @@
+<apex:page id="SBQuotePaymentMethodSelectionPage" applyBodyTag="False" applyHtmlTag="False" showHeader="false"  docType="html-5.0" title="Partial Delete Quote Line">
+    <head><title>Partial Quote Line Delete</title></head>
+    <style>
+        html, body{
+        	height: 100%;
+        	width: 100%
+        }
+        #mainWrapper{
+        	height: 100%
+        }
+    </style>    
+    <apex:includeLightning />
+    <div style="height: 100%;">
+        <div id="mainWrapper"/> 
+
+        <script>
+        var userContext = "{!$User.UITheme}";
+            $Lightning.use("c:SBQuotePaymentMethodSelectionApp", function() {
+                $Lightning.createComponent(
+                    "c:SBQuotePaymentMethodSelection",
+                    {
+                        quoteId:"{!$CurrentPage.parameters.quoteId}",
+                    },
+                    "mainWrapper",
+                    function(cmp) {
+                        $A.eventService.addHandler({
+                            event: 'force:closeQuickAction',
+                            handler: function(event) {
+                               window.history.back();
+                            }
+                        });
+                	}
+                );
+            });
+        </script>
+    </div>
+    
+        
+</apex:page>

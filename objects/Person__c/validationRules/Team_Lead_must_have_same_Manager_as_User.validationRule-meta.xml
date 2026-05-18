@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Team_Lead_must_have_same_Manager_as_User</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+$Profile.Name &lt;&gt; &quot;System Administrator&quot;,
+NOT(ISBLANK(Manager__c)),
+NOT(ISBLANK(Team_Lead__c)),
+Manager__c &lt;&gt; Team_Lead__r.Manager__c
+)</errorConditionFormula>
+    <errorMessage>Team Lead must have same Manager as User</errorMessage>
+</ValidationRule>

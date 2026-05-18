@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Indica si el tipo de problema que se creará la tarea del proyecto como en Jira es un problema estándar o un tipo de problema de subtarea. Después de seleccionar un valor, debe seleccionar un tipo de problema de Jira.</help>
+    <label><!-- Jira Issue Type Category --></label>
+    <name>pse__Jira_Issue_Type_Category__c</name>
+    <picklistValues>
+        <masterLabel>Standard Issue Type</masterLabel>
+        <translation>Tipo de problema estándar</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sub-Task Issue Type</masterLabel>
+        <translation>Tipo de problema de subtarea</translation>
+    </picklistValues>
+</CustomFieldTranslation>

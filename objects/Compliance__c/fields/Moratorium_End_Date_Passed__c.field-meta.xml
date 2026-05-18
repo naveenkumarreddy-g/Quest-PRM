@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Moratorium_End_Date_Passed__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Alert on account needs to clar when the end date has passed.  I can&apos;t check TODAY() in the rollup summary because it doesn&apos;t take a formula.  I can&apos;t use a formula field on the filter either has to be an actual data field.  Will use a time based workflow to set this field after end date has passed.</description>
+    <label>Moratorium End Date Passed</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

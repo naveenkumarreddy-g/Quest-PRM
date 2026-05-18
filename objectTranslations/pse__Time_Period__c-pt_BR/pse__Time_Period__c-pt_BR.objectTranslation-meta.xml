@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Período de tempo</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Períodos de tempo</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Time Period Layout</layout>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Em formação</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Informação do sistema</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome do período de tempo</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Time Period may not end before it starts --></errorMessage>
+        <name>pse__Time_Period_may_not_end_before_it_starts</name>
+    </validationRules>
+</CustomObjectTranslation>

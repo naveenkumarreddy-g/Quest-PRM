@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Physical_Appliance_Type_Under_900__c</fullName>
+    <description>Column N in Rules Spreadsheet</description>
+    <label>Physical Appliance Type Under 900</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>K1100 Physical Appliance</fullName>
+                <default>false</default>
+                <label>K1100 Physical Appliance</label>
+            </value>
+            <value>
+                <fullName>K1200 Physical Appliance</fullName>
+                <default>false</default>
+                <label>K1200 Physical Appliance</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

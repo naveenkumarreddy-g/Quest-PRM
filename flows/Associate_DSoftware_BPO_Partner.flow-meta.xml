@@ -1,0 +1,1044 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <processMetadataValues>
+            <name>ActionCallType</name>
+            <value>
+                <stringValue>flow</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>flowSelection</name>
+            <value>
+                <stringValue>Do Nothing</stringValue>
+            </value>
+        </processMetadataValues>
+        <name>myRule_1_A1</name>
+        <label>Exit</label>
+        <locationX>100</locationX>
+        <locationY>200</locationY>
+        <actionName>Do_Nothing</actionName>
+        <actionType>flow</actionType>
+        <nameSegment>Do_Nothing</nameSegment>
+    </actionCalls>
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <processMetadataValues>
+            <name>index</name>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </processMetadataValues>
+        <name>myDecision</name>
+        <label>myDecision</label>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myDecision2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>default</defaultConnectorLabel>
+        <rules>
+            <name>myRule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <processMetadataValues>
+                    <name>inputDataType</name>
+                    <value>
+                        <stringValue>Boolean</stringValue>
+                    </value>
+                </processMetadataValues>
+                <processMetadataValues>
+                    <name>leftHandSideReferenceTo</name>
+                    <value>
+                        <stringValue>Purchase_Order__c</stringValue>
+                    </value>
+                </processMetadataValues>
+                <processMetadataValues>
+                    <name>leftHandSideType</name>
+                    <value>
+                        <stringValue>ID</stringValue>
+                    </value>
+                </processMetadataValues>
+                <processMetadataValues>
+                    <name>operatorDataType</name>
+                    <value>
+                        <stringValue>String</stringValue>
+                    </value>
+                </processMetadataValues>
+                <processMetadataValues>
+                    <name>rightHandSideType</name>
+                    <value>
+                        <stringValue>Boolean</stringValue>
+                    </value>
+                </processMetadataValues>
+                <leftValueReference>myVariable_current.Purchase_Order_Id__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>Skip for EDI Opportunities</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <processMetadataValues>
+            <name>index</name>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </processMetadataValues>
+        <name>myDecision2</name>
+        <label>myDecision2</label>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myDecision4</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>default</defaultConnectorLabel>
+        <rules>
+            <name>myRule_3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_myRule_3</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_3_A1</targetReference>
+            </connector>
+            <label>Account Country in DSoft region?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <processMetadataValues>
+            <name>index</name>
+            <value>
+                <numberValue>2.0</numberValue>
+            </value>
+        </processMetadataValues>
+        <name>myDecision4</name>
+        <label>myDecision4</label>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>default</defaultConnectorLabel>
+        <rules>
+            <name>myRule_5</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_myRule_5</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_5_A1</targetReference>
+            </connector>
+            <label>RV Account in DSoft region?</label>
+        </rules>
+    </decisions>
+    <description>Automatically add D Soft as a BPO Partner in Opportunities in specific Countries</description>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>AND(
+NOT(ISBLANK([Opportunity].AccountId) ),
+
+NOT(ISBLANK([Opportunity].Account.Country__c ) ),
+
+NOT(ISBLANK([Opportunity].Account.Country__c.Name) ),
+
+CASE(UPPER([Opportunity].Account.Country__c.Name), 
+&quot;UNITED ARAB EMIRATES&quot;, 1, 
+&quot;QATAR&quot;, 1,
+&quot;KUWAIT&quot;, 1,
+&quot;TOGO&quot;, 1,
+&quot;OMAN&quot;, 1,
+&quot;YEMEN&quot;, 1,
+&quot;EGYPT&quot;, 1,
+&quot;JORDAN&quot;, 1,
+&quot;IRAQ&quot;, 1,
+&quot;LIBYAN ARAB JAMAHIRIYA&quot;, 1,
+&quot;PALESTINIAN TERRITORY,OCCUPIED&quot;, 1,
+&quot;LEBANON&quot;, 1,
+&quot;TURKEY&quot;, 1,
+&quot;MOROCCO&quot;, 1,
+&quot;ALGERIA&quot;, 1,
+&quot;TUNISIA&quot;, 1,
+&quot;BENIN&quot;, 1,
+&quot;BURKINA FASO&quot;, 1,
+&quot;CAMEROON&quot;, 1,
+&quot;CENTRAL AFRICAN REPUBLIC&quot;, 1,
+&quot;CHAD&quot;, 1,
+&quot;CONGO&quot;, 1,
+&quot;COTE D&apos;IVOIRE&quot;, 1,
+&quot;EQUATORIAL GUINEA&quot;, 1,
+&quot;GABON&quot;, 1,
+&quot;GAMBIA&quot;, 1,
+&quot;GUINEA&quot;, 1,
+&quot;GUINEA-BISSAU&quot;, 1,
+&quot;LIBERIA&quot;, 1,
+&quot;MALI&quot;, 1,
+&quot;MAURITANIA&quot;, 1,
+&quot;NIGER&quot;, 1,
+&quot;SENEGAL&quot;, 1,
+&quot;SIERRA LEONE&quot;, 1,
+&quot;WESTERN SAHARA&quot;, 1,
+&quot;DEMOCRATIC REPUBLIC OF CONGO&quot;, 1,
+&quot;NIGERIA&quot;, 1,
+&quot;GHANA&quot;, 1,
+&quot;ANGOLA&quot;, 1,
+&quot;BOTSWANA&quot;, 1,
+&quot;BURUNDI&quot;, 1,
+&quot;CAPE VERDE&quot;, 1,
+&quot;COMOROS&quot;, 1,
+&quot;DJIBOUTI&quot;, 1,
+&quot;ERITREA&quot;, 1,
+&quot;ETHIOPIA&quot;, 1,
+&quot;KENYA&quot;, 1,
+&quot;LESOTHO&quot;, 1,
+&quot;MADAGASCAR&quot;, 1,
+&quot;MALAWI&quot;, 1,
+&quot;MAURITIUS&quot;, 1,
+&quot;MAYOTTE&quot;, 1,
+&quot;MOZAMBIQUE&quot;, 1,
+&quot;NAMIBIA&quot;, 1,
+&quot;REUNION&quot;, 1,
+&quot;RWANDA&quot;, 1,
+&quot;SAO TOME AND PRINCIPE&quot;, 1,
+&quot;SEYCHELLES&quot;, 1,
+&quot;SOMALIA&quot;, 1,
+&quot;SOUTH SUDAN&quot;, 1,
+&quot;SWAZILAND&quot;, 1,
+&quot;TANZANIA, UNITED REPUBLIC OF&quot;, 1,
+&quot;UGANDA&quot;, 1,
+&quot;ZAMBIA&quot;, 1,
+&quot;ZIMBABWE&quot;, 1,
+&quot;SAUDI ARABIA&quot;, 1,
+&quot;ALBANIA&quot;, 1,
+&quot;BAHRAIN&quot;, 1,
+&quot;BOSNIA AND HERZEGOVINA&quot;, 1,
+&quot;BULGARIA&quot;, 1,
+&quot;CROATIA&quot;, 1,
+&quot;CYPRUS&quot;, 1,
+&quot;CZECH REPUBLIC&quot;, 1,
+&quot;ESTONIA&quot;, 1,
+&quot;GREECE&quot;, 1,
+&quot;HUNGARY&quot;, 1,
+&quot;LATVIA&quot;, 1,
+&quot;LITHUANIA&quot;, 1,
+&quot;MACEDONIA&quot;, 1,
+&quot;MONTENEGRO&quot;, 1,
+&quot;ROMANIA&quot;, 1,
+&quot;SERBIA&quot;, 1,
+&quot;SLOVAKIA&quot;, 1,
+&quot;SLOVENIA&quot;, 1,
+&quot;POLAND&quot;, 1,
+&quot;MALTA&quot;, 1,
+&quot;SUDAN&quot;, 1,
+&quot;BOSNIA AND HERZEGOVINA&quot;, 1,
+0) = 1
+)</stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_myRule_3</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+NOT(ISBLANK({!myVariable_current.AccountId}) ),
+
+NOT(ISBLANK({!myVariable_current.Account.Country__c} ) ),
+
+NOT(ISBLANK({!myVariable_current.Account.Country__r.Name}) ),
+
+CASE(UPPER({!myVariable_current.Account.Country__r.Name}), 
+&quot;UNITED ARAB EMIRATES&quot;, 1, 
+&quot;QATAR&quot;, 1,
+&quot;KUWAIT&quot;, 1,
+&quot;TOGO&quot;, 1,
+&quot;OMAN&quot;, 1,
+&quot;YEMEN&quot;, 1,
+&quot;EGYPT&quot;, 1,
+&quot;JORDAN&quot;, 1,
+&quot;IRAQ&quot;, 1,
+&quot;LIBYAN ARAB JAMAHIRIYA&quot;, 1,
+&quot;PALESTINIAN TERRITORY,OCCUPIED&quot;, 1,
+&quot;LEBANON&quot;, 1,
+&quot;TURKEY&quot;, 1,
+&quot;MOROCCO&quot;, 1,
+&quot;ALGERIA&quot;, 1,
+&quot;TUNISIA&quot;, 1,
+&quot;BENIN&quot;, 1,
+&quot;BURKINA FASO&quot;, 1,
+&quot;CAMEROON&quot;, 1,
+&quot;CENTRAL AFRICAN REPUBLIC&quot;, 1,
+&quot;CHAD&quot;, 1,
+&quot;CONGO&quot;, 1,
+&quot;COTE D&apos;IVOIRE&quot;, 1,
+&quot;EQUATORIAL GUINEA&quot;, 1,
+&quot;GABON&quot;, 1,
+&quot;GAMBIA&quot;, 1,
+&quot;GUINEA&quot;, 1,
+&quot;GUINEA-BISSAU&quot;, 1,
+&quot;LIBERIA&quot;, 1,
+&quot;MALI&quot;, 1,
+&quot;MAURITANIA&quot;, 1,
+&quot;NIGER&quot;, 1,
+&quot;SENEGAL&quot;, 1,
+&quot;SIERRA LEONE&quot;, 1,
+&quot;WESTERN SAHARA&quot;, 1,
+&quot;DEMOCRATIC REPUBLIC OF CONGO&quot;, 1,
+&quot;NIGERIA&quot;, 1,
+&quot;GHANA&quot;, 1,
+&quot;ANGOLA&quot;, 1,
+&quot;BOTSWANA&quot;, 1,
+&quot;BURUNDI&quot;, 1,
+&quot;CAPE VERDE&quot;, 1,
+&quot;COMOROS&quot;, 1,
+&quot;DJIBOUTI&quot;, 1,
+&quot;ERITREA&quot;, 1,
+&quot;ETHIOPIA&quot;, 1,
+&quot;KENYA&quot;, 1,
+&quot;LESOTHO&quot;, 1,
+&quot;MADAGASCAR&quot;, 1,
+&quot;MALAWI&quot;, 1,
+&quot;MAURITIUS&quot;, 1,
+&quot;MAYOTTE&quot;, 1,
+&quot;MOZAMBIQUE&quot;, 1,
+&quot;NAMIBIA&quot;, 1,
+&quot;REUNION&quot;, 1,
+&quot;RWANDA&quot;, 1,
+&quot;SAO TOME AND PRINCIPE&quot;, 1,
+&quot;SEYCHELLES&quot;, 1,
+&quot;SOMALIA&quot;, 1,
+&quot;SOUTH SUDAN&quot;, 1,
+&quot;SWAZILAND&quot;, 1,
+&quot;TANZANIA, UNITED REPUBLIC OF&quot;, 1,
+&quot;UGANDA&quot;, 1,
+&quot;ZAMBIA&quot;, 1,
+&quot;ZIMBABWE&quot;, 1,
+&quot;SAUDI ARABIA&quot;, 1,
+&quot;ALBANIA&quot;, 1,
+&quot;BAHRAIN&quot;, 1,
+&quot;BOSNIA AND HERZEGOVINA&quot;, 1,
+&quot;BULGARIA&quot;, 1,
+&quot;CROATIA&quot;, 1,
+&quot;CYPRUS&quot;, 1,
+&quot;CZECH REPUBLIC&quot;, 1,
+&quot;ESTONIA&quot;, 1,
+&quot;GREECE&quot;, 1,
+&quot;HUNGARY&quot;, 1,
+&quot;LATVIA&quot;, 1,
+&quot;LITHUANIA&quot;, 1,
+&quot;MACEDONIA&quot;, 1,
+&quot;MONTENEGRO&quot;, 1,
+&quot;ROMANIA&quot;, 1,
+&quot;SERBIA&quot;, 1,
+&quot;SLOVAKIA&quot;, 1,
+&quot;SLOVENIA&quot;, 1,
+&quot;POLAND&quot;, 1,
+&quot;MALTA&quot;, 1,
+&quot;SUDAN&quot;, 1,
+&quot;BOSNIA AND HERZEGOVINA&quot;, 1,
+0) = 1
+)</expression>
+    </formulas>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>AND(
+NOT(ISBLANK([Opportunity].rvpe__RVAccount__c ) ),
+
+NOT(ISBLANK([Opportunity].rvpe__RVAccount__c.rvpe__Country__c)),
+
+ CASE(UPPER([Opportunity].rvpe__RVAccount__c.rvpe__Country__c),  
+&quot;UNITED ARAB EMIRATES&quot;, 1, 
+&quot;QATAR&quot;, 1,
+&quot;KUWAIT&quot;, 1,
+&quot;TOGO&quot;, 1,
+&quot;OMAN&quot;, 1,
+&quot;YEMEN&quot;, 1,
+&quot;EGYPT&quot;, 1,
+&quot;JORDAN&quot;, 1,
+&quot;IRAQ&quot;, 1,
+&quot;LIBYAN ARAB JAMAHIRIYA&quot;, 1,
+&quot;PALESTINIAN TERRITORY,OCCUPIED&quot;, 1,
+&quot;LEBANON&quot;, 1,
+&quot;TURKEY&quot;, 1,
+&quot;MOROCCO&quot;, 1,
+&quot;ALGERIA&quot;, 1,
+&quot;TUNISIA&quot;, 1,
+&quot;BENIN&quot;, 1,
+&quot;BURKINA FASO&quot;, 1,
+&quot;CAMEROON&quot;, 1,
+&quot;CENTRAL AFRICAN REPUBLIC&quot;, 1,
+&quot;CHAD&quot;, 1,
+&quot;CONGO&quot;, 1,
+&quot;COTE D&apos;IVOIRE&quot;, 1,
+&quot;EQUATORIAL GUINEA&quot;, 1,
+&quot;GABON&quot;, 1,
+&quot;GAMBIA&quot;, 1,
+&quot;GUINEA&quot;, 1,
+&quot;GUINEA-BISSAU&quot;, 1,
+&quot;LIBERIA&quot;, 1,
+&quot;MALI&quot;, 1,
+&quot;MAURITANIA&quot;, 1,
+&quot;NIGER&quot;, 1,
+&quot;SENEGAL&quot;, 1,
+&quot;SIERRA LEONE&quot;, 1,
+&quot;WESTERN SAHARA&quot;, 1,
+&quot;DEMOCRATIC REPUBLIC OF CONGO&quot;, 1,
+&quot;NIGERIA&quot;, 1,
+&quot;GHANA&quot;, 1,
+&quot;ANGOLA&quot;, 1,
+&quot;BOTSWANA&quot;, 1,
+&quot;BURUNDI&quot;, 1,
+&quot;CAPE VERDE&quot;, 1,
+&quot;COMOROS&quot;, 1,
+&quot;DJIBOUTI&quot;, 1,
+&quot;ERITREA&quot;, 1,
+&quot;ETHIOPIA&quot;, 1,
+&quot;KENYA&quot;, 1,
+&quot;LESOTHO&quot;, 1,
+&quot;MADAGASCAR&quot;, 1,
+&quot;MALAWI&quot;, 1,
+&quot;MAURITIUS&quot;, 1,
+&quot;MAYOTTE&quot;, 1,
+&quot;MOZAMBIQUE&quot;, 1,
+&quot;NAMIBIA&quot;, 1,
+&quot;REUNION&quot;, 1,
+&quot;RWANDA&quot;, 1,
+&quot;SAO TOME AND PRINCIPE&quot;, 1,
+&quot;SEYCHELLES&quot;, 1,
+&quot;SOMALIA&quot;, 1,
+&quot;SOUTH SUDAN&quot;, 1,
+&quot;SWAZILAND&quot;, 1,
+&quot;TANZANIA, UNITED REPUBLIC OF&quot;, 1,
+&quot;UGANDA&quot;, 1,
+&quot;ZAMBIA&quot;, 1,
+&quot;ZIMBABWE&quot;, 1,
+&quot;SAUDI ARABIA&quot;, 1,
+&quot;ALBANIA&quot;, 1,
+&quot;BAHRAIN&quot;, 1,
+&quot;BOSNIA AND HERZEGOVINA&quot;, 1,
+&quot;BULGARIA&quot;, 1,
+&quot;CROATIA&quot;, 1,
+&quot;CYPRUS&quot;, 1,
+&quot;CZECH REPUBLIC&quot;, 1,
+&quot;ESTONIA&quot;, 1,
+&quot;GREECE&quot;, 1,
+&quot;HUNGARY&quot;, 1,
+&quot;LATVIA&quot;, 1,
+&quot;LITHUANIA&quot;, 1,
+&quot;MACEDONIA&quot;, 1,
+&quot;MONTENEGRO&quot;, 1,
+&quot;ROMANIA&quot;, 1,
+&quot;SERBIA&quot;, 1,
+&quot;SLOVAKIA&quot;, 1,
+&quot;SLOVENIA&quot;, 1,
+&quot;POLAND&quot;, 1,
+&quot;MALTA&quot;, 1,
+&quot;SUDAN&quot;, 1,
+&quot;BOSNIA AND HERZEGOVINA&quot;, 1,
+0) = 1
+)</stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_myRule_5</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+NOT(ISBLANK({!myVariable_current.rvpe__RVAccount__c} ) ),
+
+NOT(ISBLANK({!myVariable_current.rvpe__RVAccount__r.rvpe__Country__c})),
+
+ CASE(UPPER({!myVariable_current.rvpe__RVAccount__r.rvpe__Country__c}),  
+&quot;UNITED ARAB EMIRATES&quot;, 1, 
+&quot;QATAR&quot;, 1,
+&quot;KUWAIT&quot;, 1,
+&quot;TOGO&quot;, 1,
+&quot;OMAN&quot;, 1,
+&quot;YEMEN&quot;, 1,
+&quot;EGYPT&quot;, 1,
+&quot;JORDAN&quot;, 1,
+&quot;IRAQ&quot;, 1,
+&quot;LIBYAN ARAB JAMAHIRIYA&quot;, 1,
+&quot;PALESTINIAN TERRITORY,OCCUPIED&quot;, 1,
+&quot;LEBANON&quot;, 1,
+&quot;TURKEY&quot;, 1,
+&quot;MOROCCO&quot;, 1,
+&quot;ALGERIA&quot;, 1,
+&quot;TUNISIA&quot;, 1,
+&quot;BENIN&quot;, 1,
+&quot;BURKINA FASO&quot;, 1,
+&quot;CAMEROON&quot;, 1,
+&quot;CENTRAL AFRICAN REPUBLIC&quot;, 1,
+&quot;CHAD&quot;, 1,
+&quot;CONGO&quot;, 1,
+&quot;COTE D&apos;IVOIRE&quot;, 1,
+&quot;EQUATORIAL GUINEA&quot;, 1,
+&quot;GABON&quot;, 1,
+&quot;GAMBIA&quot;, 1,
+&quot;GUINEA&quot;, 1,
+&quot;GUINEA-BISSAU&quot;, 1,
+&quot;LIBERIA&quot;, 1,
+&quot;MALI&quot;, 1,
+&quot;MAURITANIA&quot;, 1,
+&quot;NIGER&quot;, 1,
+&quot;SENEGAL&quot;, 1,
+&quot;SIERRA LEONE&quot;, 1,
+&quot;WESTERN SAHARA&quot;, 1,
+&quot;DEMOCRATIC REPUBLIC OF CONGO&quot;, 1,
+&quot;NIGERIA&quot;, 1,
+&quot;GHANA&quot;, 1,
+&quot;ANGOLA&quot;, 1,
+&quot;BOTSWANA&quot;, 1,
+&quot;BURUNDI&quot;, 1,
+&quot;CAPE VERDE&quot;, 1,
+&quot;COMOROS&quot;, 1,
+&quot;DJIBOUTI&quot;, 1,
+&quot;ERITREA&quot;, 1,
+&quot;ETHIOPIA&quot;, 1,
+&quot;KENYA&quot;, 1,
+&quot;LESOTHO&quot;, 1,
+&quot;MADAGASCAR&quot;, 1,
+&quot;MALAWI&quot;, 1,
+&quot;MAURITIUS&quot;, 1,
+&quot;MAYOTTE&quot;, 1,
+&quot;MOZAMBIQUE&quot;, 1,
+&quot;NAMIBIA&quot;, 1,
+&quot;REUNION&quot;, 1,
+&quot;RWANDA&quot;, 1,
+&quot;SAO TOME AND PRINCIPE&quot;, 1,
+&quot;SEYCHELLES&quot;, 1,
+&quot;SOMALIA&quot;, 1,
+&quot;SOUTH SUDAN&quot;, 1,
+&quot;SWAZILAND&quot;, 1,
+&quot;TANZANIA, UNITED REPUBLIC OF&quot;, 1,
+&quot;UGANDA&quot;, 1,
+&quot;ZAMBIA&quot;, 1,
+&quot;ZIMBABWE&quot;, 1,
+&quot;SAUDI ARABIA&quot;, 1,
+&quot;ALBANIA&quot;, 1,
+&quot;BAHRAIN&quot;, 1,
+&quot;BOSNIA AND HERZEGOVINA&quot;, 1,
+&quot;BULGARIA&quot;, 1,
+&quot;CROATIA&quot;, 1,
+&quot;CYPRUS&quot;, 1,
+&quot;CZECH REPUBLIC&quot;, 1,
+&quot;ESTONIA&quot;, 1,
+&quot;GREECE&quot;, 1,
+&quot;HUNGARY&quot;, 1,
+&quot;LATVIA&quot;, 1,
+&quot;LITHUANIA&quot;, 1,
+&quot;MACEDONIA&quot;, 1,
+&quot;MONTENEGRO&quot;, 1,
+&quot;ROMANIA&quot;, 1,
+&quot;SERBIA&quot;, 1,
+&quot;SLOVAKIA&quot;, 1,
+&quot;SLOVENIA&quot;, 1,
+&quot;POLAND&quot;, 1,
+&quot;MALTA&quot;, 1,
+&quot;SUDAN&quot;, 1,
+&quot;BOSNIA AND HERZEGOVINA&quot;, 1,
+0) = 1
+)</expression>
+    </formulas>
+    <interviewLabel>Associate_DSoftware_BPO_Partner-2_InterviewLabel</interviewLabel>
+    <label>Associate DSoftware BPO Partner</label>
+    <processMetadataValues>
+        <name>ObjectType</name>
+        <value>
+            <stringValue>Opportunity</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>ObjectVariable</name>
+        <value>
+            <elementReference>myVariable_current</elementReference>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OldObjectVariable</name>
+        <value>
+            <elementReference>myVariable_old</elementReference>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>TriggerType</name>
+        <value>
+            <stringValue>onCreateOnly</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Workflow</processType>
+    <recordCreates>
+        <name>myRule_3_A1</name>
+        <label>Associate DSoftware BPO</label>
+        <locationX>300</locationX>
+        <locationY>200</locationY>
+        <connector>
+            <targetReference>myRule_3_A2</targetReference>
+        </connector>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>ID</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Opportunity</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Reference</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Opportunity__c</field>
+            <value>
+                <elementReference>myVariable_current.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Partner Role</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Partner_Role__c</field>
+            <value>
+                <stringValue>BPO Partner</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>ID</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Partner</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue>Account</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>ID</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Partners__c</field>
+            <value>
+                <stringValue>0011400001Zo0Dw</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Boolean</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Primary</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Boolean</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Primary__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity_Partners__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>myRule_5_A1</name>
+        <label>Associate DSoftware BPO</label>
+        <locationX>500</locationX>
+        <locationY>200</locationY>
+        <connector>
+            <targetReference>myRule_5_A2</targetReference>
+        </connector>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>ID</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Opportunity</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Reference</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Opportunity__c</field>
+            <value>
+                <elementReference>myVariable_current.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Partner Role</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Partner_Role__c</field>
+            <value>
+                <stringValue>BPO Partner</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>ID</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Partner</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue>Account</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>ID</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Partners__c</field>
+            <value>
+                <stringValue>0011400001Zo0Dw</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Boolean</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Primary</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Boolean</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Primary__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity_Partners__c</object>
+    </recordCreates>
+    <recordUpdates>
+        <processMetadataValues>
+            <name>evaluationType</name>
+            <value>
+                <stringValue>always</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>extraTypeInfo</name>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>isChildRelationship</name>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>reference</name>
+            <value>
+                <stringValue>[Opportunity]</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>referenceTargetField</name>
+        </processMetadataValues>
+        <name>myRule_3_A2</name>
+        <label>Update Channel status</label>
+        <locationX>300</locationX>
+        <locationY>300</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <processMetadataValues>
+                <name>implicit</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </processMetadataValues>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>myVariable_current.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Channel Status</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Channel_Involvement__c</field>
+            <value>
+                <stringValue>Channel Identified</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <processMetadataValues>
+            <name>evaluationType</name>
+            <value>
+                <stringValue>always</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>extraTypeInfo</name>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>isChildRelationship</name>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>reference</name>
+            <value>
+                <stringValue>[Opportunity]</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>referenceTargetField</name>
+        </processMetadataValues>
+        <name>myRule_5_A2</name>
+        <label>update channel status</label>
+        <locationX>500</locationX>
+        <locationY>300</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <processMetadataValues>
+                <name>implicit</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </processMetadataValues>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>myVariable_current.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Channel Status</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Channel_Involvement__c</field>
+            <value>
+                <stringValue>Channel Identified</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <startElementReference>myDecision</startElementReference>
+    <status>Active</status>
+    <variables>
+        <name>myVariable_current</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <name>myVariable_old</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+</Flow>

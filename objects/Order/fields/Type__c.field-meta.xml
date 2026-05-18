@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>License</fullName>
+                <default>false</default>
+                <label>License</label>
+            </value>
+            <value>
+                <fullName>Professional Service</fullName>
+                <default>false</default>
+                <label>Professional Service</label>
+            </value>
+            <value>
+                <fullName>SAAS Only</fullName>
+                <default>false</default>
+                <label>SAAS Only</label>
+            </value>
+            <value>
+                <fullName>Subscription Only</fullName>
+                <default>false</default>
+                <label>Subscription Only</label>
+            </value>
+            <value>
+                <fullName>SHO</fullName>
+                <default>false</default>
+                <label>SHO</label>
+            </value>
+            <value>
+                <fullName>Hybrid</fullName>
+                <default>false</default>
+                <label>Hybrid</label>
+            </value>
+            <value>
+                <fullName>PSO</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>PSO</label>
+            </value>
+            <value>
+                <fullName>SAAS</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>SAAS</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

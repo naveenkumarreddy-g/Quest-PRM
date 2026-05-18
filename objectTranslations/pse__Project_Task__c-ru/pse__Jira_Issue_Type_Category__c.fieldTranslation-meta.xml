@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Указывает, какой тип задачи будет создана задача проекта, как в Jira: стандартная задача или тип задачи подзадачи. После выбора значения вы должны выбрать тип проблемы Jira.</help>
+    <label><!-- Jira Issue Type Category --></label>
+    <name>pse__Jira_Issue_Type_Category__c</name>
+    <picklistValues>
+        <masterLabel>Standard Issue Type</masterLabel>
+        <translation>Стандартный тип выпуска</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sub-Task Issue Type</masterLabel>
+        <translation>Тип проблемы подзадачи</translation>
+    </picklistValues>
+</CustomFieldTranslation>

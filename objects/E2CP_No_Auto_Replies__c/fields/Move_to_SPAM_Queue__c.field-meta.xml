@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Move_to_SPAM_Queue__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Don&apos;t want to block case creation entirely in case we make a mistake on an email, so redirect to the SPAM queue</description>
+    <label>Move to SPAM Queue</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,24 @@
+<apex:component controller="PSOCustomerSurvey_ProjectController" access="global">
+    <apex:attribute name="projId" type="String" description="Id of the PSO Project" assignTo="{!projectId}"/>
+    <apex:attribute name="internal" type="Boolean" description="Fields for internal response notification or external invitation" assignTo="{!isInternal}"/>
+    
+    <apex:outputText rendered="{!isInternal}"><strong>{!$Label.PSO_Survey_Email_Invite_Body_CustomerDetails}</strong><br/></apex:outputText>
+    
+    <table cellspacing = "5" style="font-family:Arial,sans-serif;font-size:12px;color:#53565A; padding-bottom:10px;">
+        <apex:repeat value="{!Project}" var="p">
+            <tr><td width="25%">{!$Label.PSO_Survey_Email_Invite_Body_ProjectId}</td><td>{!p.projectNum}</td></tr>
+            <tr><td>{!$Label.PSO_Survey_Email_Invite_Body_Account}</td><td>{!p.account}</td></tr>
+            <tr><td>{!$Label.PSO_Survey_Email_Invite_Body_PrimaryContact}</td><td>{!p.contact}</td></tr>
+            <tr><td>{!$Label.PSO_Survey_Email_Invite_Body_ProjectManager}</td><td>{!p.manager}</td></tr>
+            <apex:outputPanel rendered="{!!isInternal}">
+                <tr><td>{!$Label.PSO_Survey_Email_Invite_Body_ClosedDate}</td><td><apex:outputText value="{0, date, MMMM d','  yyyy}">
+                    <apex:param value="{!p.endDate}" /> 
+                    </apex:outputText></td>
+                </tr>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!isInternal}">
+                <tr><td>{!$Label.PSO_Survey_Email_Invite_Body_ProjectRegion}</td><td>{!p.region}</td></tr>
+            </apex:outputPanel>
+        </apex:repeat>        
+    </table>
+</apex:component>

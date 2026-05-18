@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_Opportunity</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Create Opportunity</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/006/e?retURL=%2F{!NULLVALUE(Contact.Id, Account.Id)}&amp;accid={!Account.Id}&amp;conid={!Contact.Id} &amp;opp6={!Contact.LeadSource}&amp;lookupcmpgn=1&amp;opp3={! $User.FirstName}+{! $User.LastName}+{!Account.Name}&amp;opp9={!(IF(Month(TODAY())=6,(DATE(YEAR(TODAY()),12,31)),
+IF(Month(TODAY())&lt;6,(DATE(YEAR(TODAY()),MONTH(TODAY())+7,1)-1),
+(DATE(YEAR(TODAY()) + 1, MONTH(TODAY()) - 5,1)-1)))) }&amp;00N30000006bFgM={!Task.Id}</url>
+</WebLink>

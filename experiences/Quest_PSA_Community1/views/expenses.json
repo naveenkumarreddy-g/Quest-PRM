@@ -1,0 +1,83 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "c26eacbb-ddf5-4078-90b5-8037e1551067",
+  "label" : "Expenses",
+  "regions" : [ {
+    "id" : "af1ca4e1-d205-4e4c-89ab-42280fb873f2",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "height" : "600",
+        "pageName" : "pse__ExpenseEntry",
+        "recordId" : ""
+      },
+      "componentName" : "forceCommunity:visualforcePage",
+      "id" : "a0512c7f-697d-4a32-9674-4455e99c029d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "enableInlineEdit" : true,
+        "filterName" : "My_Expense_Reports",
+        "layout" : "FULL",
+        "pageSize" : 10,
+        "scope" : "pse__Expense_Report__c",
+        "showActionBar" : true,
+        "showChartsPanel" : true,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "aa300bc7-1af0-42f5-9f93-14d24098fb65",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "height" : "600",
+        "pageName" : "pse__ManageERToApprove",
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:visualforcePage",
+      "id" : "9634bfca-f5f1-40db-baec-52d4bf2960b5",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "98ecb2af-c470-4288-9fc5-dbeef613af50",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "0373a4fd-8ce9-4fea-b20a-5a1253ffed44",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Expenses"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "13bf6c0a-189d-43ba-8148-2e0355fdf369",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "34dc2b5a-0b23-4dd3-9f8c-87bc263763f6",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-expenses"
+}

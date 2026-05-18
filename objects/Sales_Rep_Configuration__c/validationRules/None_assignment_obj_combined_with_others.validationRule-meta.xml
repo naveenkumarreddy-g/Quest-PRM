@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>None_assignment_obj_combined_with_others</fullName>
+    <active>true</active>
+    <errorConditionFormula>PICKLISTCOUNT( Assignment_Object__c ) &gt; 1 &amp;&amp;
+INCLUDES( Assignment_Object__c, &quot;None&quot;)</errorConditionFormula>
+    <errorDisplayField>Assignment_Object__c</errorDisplayField>
+    <errorMessage>&quot;None&quot; cannot be combined with other values for Assignment Object.</errorMessage>
+</ValidationRule>

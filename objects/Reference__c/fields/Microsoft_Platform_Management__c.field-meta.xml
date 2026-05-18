@@ -1,0 +1,941 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Microsoft_Platform_Management__c</fullName>
+    <label>Microsoft Platform Management</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>3RD PARTY SOFTWARE (LEGACY) -BT</fullName>
+                <default>false</default>
+                <label>3RD PARTY SOFTWARE (LEGACY) -BT</label>
+            </value>
+            <value>
+                <fullName>ACTIVE ADMINISTRATOR</fullName>
+                <default>false</default>
+                <label>ACTIVE ADMINISTRATOR</label>
+            </value>
+            <value>
+                <fullName>ACTIVE DIRECTORY MANAGEMENT</fullName>
+                <default>false</default>
+                <label>ACTIVE DIRECTORY MANAGEMENT</label>
+            </value>
+            <value>
+                <fullName>ACTIVE DIRECTORY MIGRATION</fullName>
+                <default>false</default>
+                <label>ACTIVE DIRECTORY MIGRATION</label>
+            </value>
+            <value>
+                <fullName>ACTIVEENFORCE</fullName>
+                <default>false</default>
+                <label>ACTIVEENFORCE</label>
+            </value>
+            <value>
+                <fullName>ACTIVE ROLES SIM PSO</fullName>
+                <default>false</default>
+                <label>ACTIVE ROLES SIM PSO</label>
+            </value>
+            <value>
+                <fullName>ADMINISTRATOR FOR OFFICE 365</fullName>
+                <default>false</default>
+                <label>ADMINISTRATOR FOR OFFICE 365</label>
+            </value>
+            <value>
+                <fullName>AKONIX HARDWARE</fullName>
+                <default>false</default>
+                <label>AKONIX HARDWARE</label>
+            </value>
+            <value>
+                <fullName>ARCHIVE MANAGER</fullName>
+                <default>false</default>
+                <label>ARCHIVE MANAGER</label>
+            </value>
+            <value>
+                <fullName>ARCHIVE MANAGER - MTLX</fullName>
+                <default>false</default>
+                <label>ARCHIVE MANAGER - MTLX</label>
+            </value>
+            <value>
+                <fullName>ARCHIVE MIGRATOR FOR NOTES -BT</fullName>
+                <default>false</default>
+                <label>ARCHIVE MIGRATOR FOR NOTES -BT</label>
+            </value>
+            <value>
+                <fullName>ARCHIVE SHUTTLE</fullName>
+                <default>false</default>
+                <label>ARCHIVE SHUTTLE</label>
+            </value>
+            <value>
+                <fullName>ASSET MANAGER</fullName>
+                <default>false</default>
+                <label>ASSET MANAGER</label>
+            </value>
+            <value>
+                <fullName>AUDITING FOR SAP</fullName>
+                <default>false</default>
+                <label>AUDITING FOR SAP</label>
+            </value>
+            <value>
+                <fullName>AUTOPILOT</fullName>
+                <default>false</default>
+                <label>AUTOPILOT</label>
+            </value>
+            <value>
+                <fullName>AUTOPILOT  -BT</fullName>
+                <default>false</default>
+                <label>AUTOPILOT  -BT</label>
+            </value>
+            <value>
+                <fullName>AVAILABILITY MANAGER FOR EXCHANGE</fullName>
+                <default>false</default>
+                <label>AVAILABILITY MANAGER FOR EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>AVAILABILITY SUITE</fullName>
+                <default>false</default>
+                <label>AVAILABILITY SUITE</label>
+            </value>
+            <value>
+                <fullName>BACKUP</fullName>
+                <default>false</default>
+                <label>BACKUP</label>
+            </value>
+            <value>
+                <fullName>CHANGEAUDITOR FOR AD</fullName>
+                <default>false</default>
+                <label>CHANGEAUDITOR FOR AD</label>
+            </value>
+            <value>
+                <fullName>CHANGE AUDITOR FOR AD QUERIES</fullName>
+                <default>false</default>
+                <label>CHANGE AUDITOR FOR AD QUERIES</label>
+            </value>
+            <value>
+                <fullName>CHANGEAUDITOR FOR DEFENDER</fullName>
+                <default>false</default>
+                <label>CHANGEAUDITOR FOR DEFENDER</label>
+            </value>
+            <value>
+                <fullName>CHANGEAUDITOR FOR EMC</fullName>
+                <default>false</default>
+                <label>CHANGEAUDITOR FOR EMC</label>
+            </value>
+            <value>
+                <fullName>CHANGEAUDITOR FOR EXCHANGE</fullName>
+                <default>false</default>
+                <label>CHANGEAUDITOR FOR EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>CHANGEAUDITOR FOR FILE SYSTEMS</fullName>
+                <default>false</default>
+                <label>CHANGEAUDITOR FOR FILE SYSTEMS</label>
+            </value>
+            <value>
+                <fullName>CHANGE AUDITOR FOR FLUIDFS</fullName>
+                <default>false</default>
+                <label>CHANGE AUDITOR FOR FLUIDFS</label>
+            </value>
+            <value>
+                <fullName>CHANGE AUDITOR FOR LOGON ACTIVITY</fullName>
+                <default>false</default>
+                <label>CHANGE AUDITOR FOR LOGON ACTIVITY</label>
+            </value>
+            <value>
+                <fullName>CHANGEAUDITOR FOR NETAPP</fullName>
+                <default>false</default>
+                <label>CHANGEAUDITOR FOR NETAPP</label>
+            </value>
+            <value>
+                <fullName>CHANGEAUDITOR FOR SHAREPOINT</fullName>
+                <default>false</default>
+                <label>CHANGEAUDITOR FOR SHAREPOINT</label>
+            </value>
+            <value>
+                <fullName>CHANGE AUDITOR FOR SKYPE FOR BUSINESS</fullName>
+                <default>false</default>
+                <label>CHANGE AUDITOR FOR SKYPE FOR BUSINESS</label>
+            </value>
+            <value>
+                <fullName>CHANGEAUDITOR FOR SQL</fullName>
+                <default>false</default>
+                <label>CHANGEAUDITOR FOR SQL</label>
+            </value>
+            <value>
+                <fullName>CHANGE AUDITOR THREAT DETECTION</fullName>
+                <default>false</default>
+                <label>CHANGE AUDITOR THREAT DETECTION</label>
+            </value>
+            <value>
+                <fullName>CHANGEBASE APPTRACKER</fullName>
+                <default>false</default>
+                <label>CHANGEBASE APPTRACKER</label>
+            </value>
+            <value>
+                <fullName>CHANGEBASE BROWSER COMPATIBILITY</fullName>
+                <default>false</default>
+                <label>CHANGEBASE BROWSER COMPATIBILITY</label>
+            </value>
+            <value>
+                <fullName>CHANGEBASE PROFESSIONAL</fullName>
+                <default>false</default>
+                <label>CHANGEBASE PROFESSIONAL</label>
+            </value>
+            <value>
+                <fullName>CHANGEBASE STANDARD</fullName>
+                <default>false</default>
+                <label>CHANGEBASE STANDARD</label>
+            </value>
+            <value>
+                <fullName>CHANGEBASE ULTIMATE</fullName>
+                <default>false</default>
+                <label>CHANGEBASE ULTIMATE</label>
+            </value>
+            <value>
+                <fullName>CLOUD COMMANDER</fullName>
+                <default>false</default>
+                <label>CLOUD COMMANDER</label>
+            </value>
+            <value>
+                <fullName>CMT -BT</fullName>
+                <default>false</default>
+                <label>CMT -BT</label>
+            </value>
+            <value>
+                <fullName>COEXISTENCE MANAGER FOR GROUPWISE</fullName>
+                <default>false</default>
+                <label>COEXISTENCE MANAGER FOR GROUPWISE</label>
+            </value>
+            <value>
+                <fullName>COEXISTENCE MANAGER FOR NOTES</fullName>
+                <default>false</default>
+                <label>COEXISTENCE MANAGER FOR NOTES</label>
+            </value>
+            <value>
+                <fullName>COLLABORATION SERVICES</fullName>
+                <default>false</default>
+                <label>COLLABORATION SERVICES</label>
+            </value>
+            <value>
+                <fullName>CONTENT MATRIX</fullName>
+                <default>false</default>
+                <label>CONTENT MATRIX</label>
+            </value>
+            <value>
+                <fullName>CONTENT MIGRATOR FOR SHAREPOINT</fullName>
+                <default>false</default>
+                <label>CONTENT MIGRATOR FOR SHAREPOINT</label>
+            </value>
+            <value>
+                <fullName>CONTROLPOINT</fullName>
+                <default>false</default>
+                <label>CONTROLPOINT</label>
+            </value>
+            <value>
+                <fullName>DIAGNOSTIC MANAGER</fullName>
+                <default>false</default>
+                <label>DIAGNOSTIC MANAGER</label>
+            </value>
+            <value>
+                <fullName>DIRECTORYANALYZER</fullName>
+                <default>false</default>
+                <label>DIRECTORYANALYZER</label>
+            </value>
+            <value>
+                <fullName>DIRECTORY SYNC PRO - AD -BT</fullName>
+                <default>false</default>
+                <label>DIRECTORY SYNC PRO - AD -BT</label>
+            </value>
+            <value>
+                <fullName>DIRECTORY SYNC PRO - NOTES -BT</fullName>
+                <default>false</default>
+                <label>DIRECTORY SYNC PRO - NOTES -BT</label>
+            </value>
+            <value>
+                <fullName>DIRECTORYTROUBLESHOOTER</fullName>
+                <default>false</default>
+                <label>DIRECTORYTROUBLESHOOTER</label>
+            </value>
+            <value>
+                <fullName>E-LEARNING -BT</fullName>
+                <default>false</default>
+                <label>E-LEARNING -BT</label>
+            </value>
+            <value>
+                <fullName>EMAIL MIGRATOR</fullName>
+                <default>false</default>
+                <label>EMAIL MIGRATOR</label>
+            </value>
+            <value>
+                <fullName>ENTERPRISE REPORTER 4 AD</fullName>
+                <default>false</default>
+                <label>ENTERPRISE REPORTER 4 AD</label>
+            </value>
+            <value>
+                <fullName>ENTERPRISE REPORTER 4 EXCHANGE</fullName>
+                <default>false</default>
+                <label>ENTERPRISE REPORTER 4 EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>ENTERPRISE REPORTER 4 FSA</fullName>
+                <default>false</default>
+                <label>ENTERPRISE REPORTER 4 FSA</label>
+            </value>
+            <value>
+                <fullName>ENTERPRISE REPORTER 4 SQL SVR</fullName>
+                <default>false</default>
+                <label>ENTERPRISE REPORTER 4 SQL SVR</label>
+            </value>
+            <value>
+                <fullName>ENTERPRISE REPORTER 4 WINDOWS</fullName>
+                <default>false</default>
+                <label>ENTERPRISE REPORTER 4 WINDOWS</label>
+            </value>
+            <value>
+                <fullName>ENTERPRISE REPORTER FOR OFFICE 365</fullName>
+                <default>false</default>
+                <label>ENTERPRISE REPORTER FOR OFFICE 365</label>
+            </value>
+            <value>
+                <fullName>ENTERPRISE REPORTER SUITE</fullName>
+                <default>false</default>
+                <label>ENTERPRISE REPORTER SUITE</label>
+            </value>
+            <value>
+                <fullName>ESSENTIALS</fullName>
+                <default>false</default>
+                <label>ESSENTIALS</label>
+            </value>
+            <value>
+                <fullName>ESSENTIALS - MIG</fullName>
+                <default>false</default>
+                <label>ESSENTIALS - MIG</label>
+            </value>
+            <value>
+                <fullName>EVNEARSYNC</fullName>
+                <default>false</default>
+                <label>EVNEARSYNC</label>
+            </value>
+            <value>
+                <fullName>EXCHANGE MANAGEMENT</fullName>
+                <default>false</default>
+                <label>EXCHANGE MANAGEMENT</label>
+            </value>
+            <value>
+                <fullName>EXCHANGE MIGRATION</fullName>
+                <default>false</default>
+                <label>EXCHANGE MIGRATION</label>
+            </value>
+            <value>
+                <fullName>EXCHANGE MIGRATION WIZARD</fullName>
+                <default>false</default>
+                <label>EXCHANGE MIGRATION WIZARD</label>
+            </value>
+            <value>
+                <fullName>EXPERT ANALYTICS - MICROSOFT 365 -BT</fullName>
+                <default>false</default>
+                <label>EXPERT ANALYTICS - MICROSOFT 365 -BT</label>
+            </value>
+            <value>
+                <fullName>EXPERT INTEGRATOR -BT</fullName>
+                <default>false</default>
+                <label>EXPERT INTEGRATOR -BT</label>
+            </value>
+            <value>
+                <fullName>FASTLANE DEVELOPER</fullName>
+                <default>false</default>
+                <label>FASTLANE DEVELOPER</label>
+            </value>
+            <value>
+                <fullName>FASTLANE MIGRATOR</fullName>
+                <default>false</default>
+                <label>FASTLANE MIGRATOR</label>
+            </value>
+            <value>
+                <fullName>FASTLANE REPORTER</fullName>
+                <default>false</default>
+                <label>FASTLANE REPORTER</label>
+            </value>
+            <value>
+                <fullName>FILE SYSTEM AUDITOR</fullName>
+                <default>false</default>
+                <label>FILE SYSTEM AUDITOR</label>
+            </value>
+            <value>
+                <fullName>GPOADMIN</fullName>
+                <default>false</default>
+                <label>GPOADMIN</label>
+            </value>
+            <value>
+                <fullName>GROUP POLICY MANAGER</fullName>
+                <default>false</default>
+                <label>GROUP POLICY MANAGER</label>
+            </value>
+            <value>
+                <fullName>GROUPWISE MIGRATOR FOR EXCHANGE</fullName>
+                <default>false</default>
+                <label>GROUPWISE MIGRATOR FOR EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>INTEGRATION FOR NOTES -BT</fullName>
+                <default>false</default>
+                <label>INTEGRATION FOR NOTES -BT</label>
+            </value>
+            <value>
+                <fullName>INTRUST</fullName>
+                <default>false</default>
+                <label>INTRUST</label>
+            </value>
+            <value>
+                <fullName>INTRUST FOR ACTIVE DIRECTORY</fullName>
+                <default>false</default>
+                <label>INTRUST FOR ACTIVE DIRECTORY</label>
+            </value>
+            <value>
+                <fullName>INTRUST FOR EXCHANGE</fullName>
+                <default>false</default>
+                <label>INTRUST FOR EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>INTRUST FOR FILE ACCESS</fullName>
+                <default>false</default>
+                <label>INTRUST FOR FILE ACCESS</label>
+            </value>
+            <value>
+                <fullName>KNOWLEDGE PORTAL REPORT PACK FOR COBIT</fullName>
+                <default>false</default>
+                <label>KNOWLEDGE PORTAL REPORT PACK FOR COBIT</label>
+            </value>
+            <value>
+                <fullName>KNOWLEDGE PORTAL REPORT PK 4 BS ISO/IEC</fullName>
+                <default>false</default>
+                <label>KNOWLEDGE PORTAL REPORT PK 4 BS ISO/IEC</label>
+            </value>
+            <value>
+                <fullName>MAIL ATTENDER -BT</fullName>
+                <default>false</default>
+                <label>MAIL ATTENDER -BT</label>
+            </value>
+            <value>
+                <fullName>MAILBOX SHUTTLE</fullName>
+                <default>false</default>
+                <label>MAILBOX SHUTTLE</label>
+            </value>
+            <value>
+                <fullName>MESSAGESTATS</fullName>
+                <default>false</default>
+                <label>MESSAGESTATS</label>
+            </value>
+            <value>
+                <fullName>MESSAGESTATS REPORT PACK</fullName>
+                <default>false</default>
+                <label>MESSAGESTATS REPORT PACK</label>
+            </value>
+            <value>
+                <fullName>METALOGIX MANAGEMENT HISTORIC</fullName>
+                <default>false</default>
+                <label>METALOGIX MANAGEMENT HISTORIC</label>
+            </value>
+            <value>
+                <fullName>METAVIS -BT</fullName>
+                <default>false</default>
+                <label>METAVIS -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATION FOR DOMINO -BT</fullName>
+                <default>false</default>
+                <label>MIGRATION FOR DOMINO -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATION FOR MICROSOFT -BT</fullName>
+                <default>false</default>
+                <label>MIGRATION FOR MICROSOFT -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATION MANAGER FOR ACTIVE DIRECTORY</fullName>
+                <default>false</default>
+                <label>MIGRATION MANAGER FOR ACTIVE DIRECTORY</label>
+            </value>
+            <value>
+                <fullName>MIGRATION MANAGER FOR EMAIL ARCHIVES</fullName>
+                <default>false</default>
+                <label>MIGRATION MANAGER FOR EMAIL ARCHIVES</label>
+            </value>
+            <value>
+                <fullName>MIGRATION MANAGER FOR ENTERPRISE SOCIAL</fullName>
+                <default>false</default>
+                <label>MIGRATION MANAGER FOR ENTERPRISE SOCIAL</label>
+            </value>
+            <value>
+                <fullName>MIGRATION MANAGER FOR EXCHANGE</fullName>
+                <default>false</default>
+                <label>MIGRATION MANAGER FOR EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>MIGRATION MANAGER FOR EXCHANGE INTRAORG</fullName>
+                <default>false</default>
+                <label>MIGRATION MANAGER FOR EXCHANGE INTRAORG</label>
+            </value>
+            <value>
+                <fullName>MIGRATION MANAGER FOR PSTS</fullName>
+                <default>false</default>
+                <label>MIGRATION MANAGER FOR PSTS</label>
+            </value>
+            <value>
+                <fullName>MIGRATION MANAGER FOR PSTS ENTERPRISE</fullName>
+                <default>false</default>
+                <label>MIGRATION MANAGER FOR PSTS ENTERPRISE</label>
+            </value>
+            <value>
+                <fullName>MIGRATION MANAGER FOR SHAREPOINT</fullName>
+                <default>false</default>
+                <label>MIGRATION MANAGER FOR SHAREPOINT</label>
+            </value>
+            <value>
+                <fullName>MIGRATION SUITE FOR SHAREPOINT</fullName>
+                <default>false</default>
+                <label>MIGRATION SUITE FOR SHAREPOINT</label>
+            </value>
+            <value>
+                <fullName>MIGRATOR EXPRESS FOR EXCHANGE -BT</fullName>
+                <default>false</default>
+                <label>MIGRATOR EXPRESS FOR EXCHANGE -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATOR FOR NOTES -BT</fullName>
+                <default>false</default>
+                <label>MIGRATOR FOR NOTES -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATOR PRO FOR ACTIVE DIRECTORY -BT</fullName>
+                <default>false</default>
+                <label>MIGRATOR PRO FOR ACTIVE DIRECTORY -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATOR PRO FOR EXCHANGE -BT</fullName>
+                <default>false</default>
+                <label>MIGRATOR PRO FOR EXCHANGE -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATOR PRO FOR EXCHANGE - INTERORG -BT</fullName>
+                <default>false</default>
+                <label>MIGRATOR PRO FOR EXCHANGE - INTERORG -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATOR PRO FOR EXCHANGE - INTRAORG -BT</fullName>
+                <default>false</default>
+                <label>MIGRATOR PRO FOR EXCHANGE - INTRAORG -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATOR PRO FOR EXCHANGE - O365 -BT</fullName>
+                <default>false</default>
+                <label>MIGRATOR PRO FOR EXCHANGE - O365 -BT</label>
+            </value>
+            <value>
+                <fullName>MIGRATOR PRO FOR EXCHANGE - PF -BT</fullName>
+                <default>false</default>
+                <label>MIGRATOR PRO FOR EXCHANGE - PF -BT</label>
+            </value>
+            <value>
+                <fullName>MPM COMPLIANCE</fullName>
+                <default>false</default>
+                <label>MPM COMPLIANCE</label>
+            </value>
+            <value>
+                <fullName>NDS MIGRATOR</fullName>
+                <default>false</default>
+                <label>NDS MIGRATOR</label>
+            </value>
+            <value>
+                <fullName>NOTES MIGRATOR FOR EXCHANGE</fullName>
+                <default>false</default>
+                <label>NOTES MIGRATOR FOR EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>NOTES MIGRATOR FOR SHRPNT</fullName>
+                <default>false</default>
+                <label>NOTES MIGRATOR FOR SHRPNT</label>
+            </value>
+            <value>
+                <fullName>NOVA</fullName>
+                <default>false</default>
+                <label>NOVA</label>
+            </value>
+            <value>
+                <fullName>ON DEMAND ADMINISTRATION</fullName>
+                <default>false</default>
+                <label>ON DEMAND ADMINISTRATION</label>
+            </value>
+            <value>
+                <fullName>ON DEMAND AUDIT</fullName>
+                <default>false</default>
+                <label>ON DEMAND AUDIT</label>
+            </value>
+            <value>
+                <fullName>ON DEMAND GOVERNANCE FOR CONTENT</fullName>
+                <default>false</default>
+                <label>ON DEMAND GOVERNANCE FOR CONTENT</label>
+            </value>
+            <value>
+                <fullName>ON DEMAND GOVERNANCE FOR HYBRID ACTIVE DIRECTORY</fullName>
+                <default>false</default>
+                <label>ON DEMAND GOVERNANCE FOR HYBRID ACTIVE DIRECTORY</label>
+            </value>
+            <value>
+                <fullName>ON DEMAND GROUP MANAGEMENT</fullName>
+                <default>false</default>
+                <label>ON DEMAND GROUP MANAGEMENT</label>
+            </value>
+            <value>
+                <fullName>ON DEMAND LICENSE MANAGEMENT</fullName>
+                <default>false</default>
+                <label>ON DEMAND LICENSE MANAGEMENT</label>
+            </value>
+            <value>
+                <fullName>ON DEMAND MIGRATION</fullName>
+                <default>false</default>
+                <label>ON DEMAND MIGRATION</label>
+            </value>
+            <value>
+                <fullName>ONDEMAND MIGRATION FOR EMAIL</fullName>
+                <default>false</default>
+                <label>ONDEMAND MIGRATION FOR EMAIL</label>
+            </value>
+            <value>
+                <fullName>ON DEMAND RECOVERY</fullName>
+                <default>false</default>
+                <label>ON DEMAND RECOVERY</label>
+            </value>
+            <value>
+                <fullName>PM MLX OVERHEAD</fullName>
+                <default>false</default>
+                <label>PM MLX OVERHEAD</label>
+            </value>
+            <value>
+                <fullName>POWER365 INTEGRATION -BT</fullName>
+                <default>false</default>
+                <label>POWER365 INTEGRATION -BT</label>
+            </value>
+            <value>
+                <fullName>POWER365 INTEGRATION - COEXISTENCE -BT</fullName>
+                <default>false</default>
+                <label>POWER365 INTEGRATION - COEXISTENCE -BT</label>
+            </value>
+            <value>
+                <fullName>POWER365 INTEGRATION PRO -BT</fullName>
+                <default>false</default>
+                <label>POWER365 INTEGRATION PRO -BT</label>
+            </value>
+            <value>
+                <fullName>POWER365 INTEGRATION PRO - COEXISTENCE -BT</fullName>
+                <default>false</default>
+                <label>POWER365 INTEGRATION PRO - COEXISTENCE -BT</label>
+            </value>
+            <value>
+                <fullName>POWER365 MIGRATIONÂ FOR AD -BT</fullName>
+                <default>false</default>
+                <label>POWER365 MIGRATIONÂ FOR AD -BT</label>
+            </value>
+            <value>
+                <fullName>POWER365 MIGRATION -BT</fullName>
+                <default>false</default>
+                <label>POWER365 MIGRATION -BT</label>
+            </value>
+            <value>
+                <fullName>POWER365 MIGRATION - ONE DRIVE DATA PACK -BT</fullName>
+                <default>false</default>
+                <label>POWER365 MIGRATION - ONE DRIVE DATA PACK -BT</label>
+            </value>
+            <value>
+                <fullName>POWER365 MIGRATION - ONE DRIVE ONLY -BT</fullName>
+                <default>false</default>
+                <label>POWER365 MIGRATION - ONE DRIVE ONLY -BT</label>
+            </value>
+            <value>
+                <fullName>POWER365 MIGRATION - TEAMS ONLY -BT</fullName>
+                <default>false</default>
+                <label>POWER365 MIGRATION - TEAMS ONLY -BT</label>
+            </value>
+            <value>
+                <fullName>PREMIER SUPPORT</fullName>
+                <default>false</default>
+                <label>PREMIER SUPPORT</label>
+            </value>
+            <value>
+                <fullName>PST FLIGHT DECK</fullName>
+                <default>false</default>
+                <label>PST FLIGHT DECK</label>
+            </value>
+            <value>
+                <fullName>QUEST CENTRAL FOR WINDOWS</fullName>
+                <default>false</default>
+                <label>QUEST CENTRAL FOR WINDOWS</label>
+            </value>
+            <value>
+                <fullName>RECOVERY MANAGER FOR AD</fullName>
+                <default>false</default>
+                <label>RECOVERY MANAGER FOR AD</label>
+            </value>
+            <value>
+                <fullName>RECOVERY MANAGER FOR AD DISASTER</fullName>
+                <default>false</default>
+                <label>RECOVERY MANAGER FOR AD DISASTER</label>
+            </value>
+            <value>
+                <fullName>RECOVERY MANAGER FOR AD DISASTER RECOVER</fullName>
+                <default>false</default>
+                <label>RECOVERY MANAGER FOR AD DISASTER RECOVER</label>
+            </value>
+            <value>
+                <fullName>RECOVERY MANAGER FOR AD FOREST</fullName>
+                <default>false</default>
+                <label>RECOVERY MANAGER FOR AD FOREST</label>
+            </value>
+            <value>
+                <fullName>RECOVERY MANAGER FOR EXCHANGE</fullName>
+                <default>false</default>
+                <label>RECOVERY MANAGER FOR EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>RECOVERY MANAGER FOR SHAREPOINT</fullName>
+                <default>false</default>
+                <label>RECOVERY MANAGER FOR SHAREPOINT</label>
+            </value>
+            <value>
+                <fullName>REINSTATEMENT OF MAINT MLX</fullName>
+                <default>false</default>
+                <label>REINSTATEMENT OF MAINT MLX</label>
+            </value>
+            <value>
+                <fullName>REINSTATEMENT OF MAINT MPM</fullName>
+                <default>false</default>
+                <label>REINSTATEMENT OF MAINT MPM</label>
+            </value>
+            <value>
+                <fullName>REPLICATOR</fullName>
+                <default>false</default>
+                <label>REPLICATOR</label>
+            </value>
+            <value>
+                <fullName>REPORTER</fullName>
+                <default>false</default>
+                <label>REPORTER</label>
+            </value>
+            <value>
+                <fullName>REPORTER CONFIGURATION BASELINING</fullName>
+                <default>false</default>
+                <label>REPORTER CONFIGURATION BASELINING</label>
+            </value>
+            <value>
+                <fullName>SCL ACTIVE ADMINISTRATOR</fullName>
+                <default>false</default>
+                <label>SCL ACTIVE ADMINISTRATOR</label>
+            </value>
+            <value>
+                <fullName>SCL ASSET MANAGER</fullName>
+                <default>false</default>
+                <label>SCL ASSET MANAGER</label>
+            </value>
+            <value>
+                <fullName>SCL DATA MIGRATION SOLUTION</fullName>
+                <default>false</default>
+                <label>SCL DATA MIGRATION SOLUTION</label>
+            </value>
+            <value>
+                <fullName>SCL ENTERPRISE SECURITY REPORTER</fullName>
+                <default>false</default>
+                <label>SCL ENTERPRISE SECURITY REPORTER</label>
+            </value>
+            <value>
+                <fullName>SCL FILE SERVER MANAGEMENT</fullName>
+                <default>false</default>
+                <label>SCL FILE SERVER MANAGEMENT</label>
+            </value>
+            <value>
+                <fullName>SCL SECURE COPY</fullName>
+                <default>false</default>
+                <label>SCL SECURE COPY</label>
+            </value>
+            <value>
+                <fullName>SCL SECURITY EXPLORER</fullName>
+                <default>false</default>
+                <label>SCL SECURITY EXPLORER</label>
+            </value>
+            <value>
+                <fullName>SCL SERVER MGMT SOLUTION</fullName>
+                <default>false</default>
+                <label>SCL SERVER MGMT SOLUTION</label>
+            </value>
+            <value>
+                <fullName>SCL SMALL BUSINESS VALUE PACK</fullName>
+                <default>false</default>
+                <label>SCL SMALL BUSINESS VALUE PACK</label>
+            </value>
+            <value>
+                <fullName>SECURE COPY</fullName>
+                <default>false</default>
+                <label>SECURE COPY</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER EXCHANGE</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER FILE &amp; PRINT</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER FILE &amp; PRINT</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER FILESVR</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER FILESVR</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER SHRPT</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER SHRPT</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER SQLSVR</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER SQLSVR</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER STANDARD</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER STANDARD</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER SVCS</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER SVCS</label>
+            </value>
+            <value>
+                <fullName>SECURITY EXPLORER WRKSTN</fullName>
+                <default>false</default>
+                <label>SECURITY EXPLORER WRKSTN</label>
+            </value>
+            <value>
+                <fullName>SELF-SERVICE ARCHIVE MIGRATOR -BT</fullName>
+                <default>false</default>
+                <label>SELF-SERVICE ARCHIVE MIGRATOR -BT</label>
+            </value>
+            <value>
+                <fullName>SENSITIVE CONTENT MANAGER</fullName>
+                <default>false</default>
+                <label>SENSITIVE CONTENT MANAGER</label>
+            </value>
+            <value>
+                <fullName>SHAREGATE -BT</fullName>
+                <default>false</default>
+                <label>SHAREGATE -BT</label>
+            </value>
+            <value>
+                <fullName>SHAREPOINT</fullName>
+                <default>false</default>
+                <label>SHAREPOINT</label>
+            </value>
+            <value>
+                <fullName>SITE ADMINISTRATOR FOR SHAREPOINT</fullName>
+                <default>false</default>
+                <label>SITE ADMINISTRATOR FOR SHAREPOINT</label>
+            </value>
+            <value>
+                <fullName>SMART -BT</fullName>
+                <default>false</default>
+                <label>SMART -BT</label>
+            </value>
+            <value>
+                <fullName>SPECTEROPS BLOODHOUND</fullName>
+                <default>false</default>
+                <label>SPECTEROPS BLOODHOUND</label>
+            </value>
+            <value>
+                <fullName>SPOTLIGHT ON ACTIVE DIRECTORY</fullName>
+                <default>false</default>
+                <label>SPOTLIGHT ON ACTIVE DIRECTORY</label>
+            </value>
+            <value>
+                <fullName>SPOTLIGHT ON EXCHANGE</fullName>
+                <default>false</default>
+                <label>SPOTLIGHT ON EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>SPOTLIGHT ON MESSAGING</fullName>
+                <default>false</default>
+                <label>SPOTLIGHT ON MESSAGING</label>
+            </value>
+            <value>
+                <fullName>SPOTLIGHT ON WINDOWS</fullName>
+                <default>false</default>
+                <label>SPOTLIGHT ON WINDOWS</label>
+            </value>
+            <value>
+                <fullName>STORAGEPOINT</fullName>
+                <default>false</default>
+                <label>STORAGEPOINT</label>
+            </value>
+            <value>
+                <fullName>STORAGE STE FOR WINDOWS</fullName>
+                <default>false</default>
+                <label>STORAGE STE FOR WINDOWS</label>
+            </value>
+            <value>
+                <fullName>TANGO</fullName>
+                <default>false</default>
+                <label>TANGO</label>
+            </value>
+            <value>
+                <fullName>TEC PASSES</fullName>
+                <default>false</default>
+                <label>TEC PASSES</label>
+            </value>
+            <value>
+                <fullName>TRANSPONDER</fullName>
+                <default>false</default>
+                <label>TRANSPONDER</label>
+            </value>
+            <value>
+                <fullName>UCCS - ANALYTICS</fullName>
+                <default>false</default>
+                <label>UCCS - ANALYTICS</label>
+            </value>
+            <value>
+                <fullName>UCCS - DIAGNOSTICS</fullName>
+                <default>false</default>
+                <label>UCCS - DIAGNOSTICS</label>
+            </value>
+            <value>
+                <fullName>UCCS - EXCHANGE</fullName>
+                <default>false</default>
+                <label>UCCS - EXCHANGE</label>
+            </value>
+            <value>
+                <fullName>UCCS - LYNC</fullName>
+                <default>false</default>
+                <label>UCCS - LYNC</label>
+            </value>
+            <value>
+                <fullName>WEB PARTS FOR SHAREPOINT</fullName>
+                <default>false</default>
+                <label>WEB PARTS FOR SHAREPOINT</label>
+            </value>
+            <value>
+                <fullName>WINDOWS MIGRATION</fullName>
+                <default>false</default>
+                <label>WINDOWS MIGRATION</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

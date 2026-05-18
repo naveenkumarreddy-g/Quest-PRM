@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_User_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Twin Field for Subs/Quote Line</description>
+    <label>End User Account</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Assets (End User Account)</relationshipLabel>
+    <relationshipName>Assets2</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

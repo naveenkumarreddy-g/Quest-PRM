@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>VSA Opportunity Assessment</label>
+    <recordTypeVisibilities>
+        <recordType>vsa__Opportunity_Assessment__c.vsa__Full_Assessment</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>vsa__Opportunity_Assessment__c.vsa__Quick_Assessment</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+</PermissionSet>

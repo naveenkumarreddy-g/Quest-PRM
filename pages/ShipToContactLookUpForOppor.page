@@ -1,0 +1,6 @@
+<apex:page standardController="Opportunity" docType="html-5.0" showHeader="false" extensions="OpportunityLookupController"
+           applyBodyTag="false" applyHtmlTag="false">
+      <c:LookupComponent ReloadUrl="{!redirectUrl}" RecordId="{!Opportunity.Id}" 
+                       AccountId="{!Opportunity.Ship_To_Account__c}"
+                       ObjectName="Opportunity" FieldName="Ship_To_Contact__c" DisplayFieldName="Ship To Contact"/>
+</apex:page>

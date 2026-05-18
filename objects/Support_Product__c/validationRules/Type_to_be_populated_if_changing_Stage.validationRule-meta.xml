@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_to_be_populated_if_changing_Stage</fullName>
+    <active>true</active>
+    <description>When product stage is set tp Full Support, Limited Support or End of Support, Type is required</description>
+    <errorConditionFormula>NOT( $Permission.ByPass_SCP_Validation_Rules ) &amp;&amp;
+(
+TEXT(Type__c) == NULL &amp;&amp; 
+(TEXT(Stage__c) == &apos;Full Support&apos; || TEXT(Stage__c) == &apos;Limited Support&apos; || TEXT(Stage__c) == &apos;End Of Support&apos;)
+)</errorConditionFormula>
+    <errorDisplayField>Type__c</errorDisplayField>
+    <errorMessage>When product stage is set tp Full Support, Limited Support or End of Support, Type is required</errorMessage>
+</ValidationRule>

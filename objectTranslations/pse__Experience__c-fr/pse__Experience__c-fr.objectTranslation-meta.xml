@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Vivre</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Expériences</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Experience Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de l’expérience</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- You must select either an assignment or a project task assignment but not both. --></errorMessage>
+        <name>pse__Experience_May_Not_Have_Multiple_Targets</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You must select an assignment or a project task assignment. --></errorMessage>
+        <name>pse__Experience_Must_Have_At_Least_One_Target</name>
+    </validationRules>
+</CustomObjectTranslation>

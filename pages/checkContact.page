@@ -1,0 +1,17 @@
+<apex:page standardController="Opportunity" extensions="checkContactController" action="{!redirectToOpp}">
+<apex:messages />
+<apex:form >
+	<apex:pageBlock mode="edit" rendered="{!if(ISBLANK($CurrentPage.parameters.conid), true, false)}">
+		<apex:pageBlockButtons location="bottom">
+			<apex:commandButton action="{!redirectToContactTab}" value="Redirect To Contact Tab" />
+		</apex:pageBlockButtons><br/><br/>
+		
+				
+			<apex:outputText >
+				Contact is not associated with Opportunity. Please create Opportunity through Contact's related List.
+			</apex:outputText>
+		<apex:pageBlockSection >
+		</apex:pageBlockSection>
+	</apex:pageBlock>
+</apex:form>s
+</apex:page>

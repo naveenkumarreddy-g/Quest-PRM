@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Case</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Case - SCP Licensing Case</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Type</fieldNames>
+        <fieldNames>SubType__c</fieldNames>
+        <fieldNames>SCP_Requester_Type__c</fieldNames>
+        <fieldNames>SCP_Support_Product__c</fieldNames>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;The following fields must be filled out in order to move the case to Resolution Proposed.&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Closed</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Type</fieldNames>
+        <fieldNames>SubType__c</fieldNames>
+        <fieldNames>SCP_Requester_Type__c</fieldNames>
+        <fieldNames>SCP_Support_Product__c</fieldNames>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;The following fields must be filled out in order to move the case to Resolution Proposed.&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Resolution Proposed</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>SCP_Licensing</recordTypeName>
+</PathAssistant>

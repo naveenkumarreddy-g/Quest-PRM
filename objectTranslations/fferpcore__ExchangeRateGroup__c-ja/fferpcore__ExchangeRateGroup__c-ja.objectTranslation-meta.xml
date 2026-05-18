@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>為替レートグループ</value>
+    </caseValues>
+    <layouts>
+        <layout>Exchange Rate Group Layout</layout>
+        <sections>
+            <label>利用可能なレート通貨</label>
+            <section>Available Rate Currencies</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>為替レートグループの詳細</label>
+            <section>Exchange Rate Group Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>為替レートグループ名</nameFieldLabel>
+    <webLinks>
+        <label><!-- ErpCurrenciesRedirect --></label>
+        <name>fferpcore__ErpCurrenciesRedirect</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ExchangeRateHistoryRedirect --></label>
+        <name>fferpcore__ExchangeRateHistoryRedirect</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ExchangeRatesRedirect --></label>
+        <name>fferpcore__ExchangeRatesRedirect</name>
+    </webLinks>
+</CustomObjectTranslation>

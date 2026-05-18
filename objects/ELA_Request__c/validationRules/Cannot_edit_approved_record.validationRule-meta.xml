@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_edit_approved_record</fullName>
+    <active>true</active>
+    <description>Only Deal Desk can edit an approved record</description>
+    <errorConditionFormula>ISPICKVAL( Approval_Status__c, &quot;Approved&quot;) 
+&amp;&amp; 
+
+NOT( 
+$Profile.Name = &quot;Quest Sales/Deal Review&quot; ||
+$Profile.Name = &quot;System Administrator&quot; || 
+$Profile.Name = &quot;DAPI&quot; || 
+$Profile.Name = &quot;Quest Integration Only&quot; || 
+$User.Alias = &quot;autoproc&quot; || 
+$User.Alias = &quot;autocln&quot;
+)</errorConditionFormula>
+    <errorMessage>Only Deal Desk users can modify an approved ELA Request record.</errorMessage>
+</ValidationRule>

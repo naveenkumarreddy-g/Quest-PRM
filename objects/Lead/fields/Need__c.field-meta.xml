@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Need__c</fullName>
+    <label>Need</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Urgent Need</fullName>
+                <default>false</default>
+                <label>Urgent Need</label>
+            </value>
+            <value>
+                <fullName>Intermediate Need</fullName>
+                <default>false</default>
+                <label>Intermediate Need</label>
+            </value>
+            <value>
+                <fullName>No Urgent Need</fullName>
+                <default>false</default>
+                <label>No Urgent Need</label>
+            </value>
+            <value>
+                <fullName>Immediate Need</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Immediate Need</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

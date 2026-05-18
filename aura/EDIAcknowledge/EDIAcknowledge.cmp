@@ -1,0 +1,55 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId" access="global" controller="EDIHelper">
+    <aura:attribute name="view" type="string" default="spinner"/>
+
+    <aura:attribute name="purchaseOrderRecord" type="Object"/>
+    <aura:attribute name="recordLoadError" type="String"/>
+    <aura:attribute name="errorMessage" type="String"/>    
+
+    <aura:attribute name="quoteId" type="String"/>
+    <aura:attribute name="genHeader" type="String"/>
+    <aura:attribute name="genStatus" type="String"/>
+    <aura:attribute name="genBatchStatus" type="String"/>
+    <aura:attribute name="genStep" type="String" default="0"/>
+    <aura:attribute name="genError" type="Boolean" default="false"/>
+
+	<aura:attribute name="progress" type="Integer" default="0"/>
+    <aura:attribute name="apexJob" type="AsyncApexJob"/>
+    <force:recordData aura:id="recordLoader" recordId="{!v.recordId}" targetFields="{!v.purchaseOrderRecord}" targetError="{!v.recordLoadError}" recordUpdated="{! c.handlePODataloaded }"
+        fields="Status__c, Validation_Passed__c, Line_Review_Done__c, Party_Match_Done__c, Opty_Review_Done__c, Opportunity__c, Quote__c, Quote_Line_Count__c " />
+
+    <div class="container">
+        <div aura:id="spinner-view" class="view active">
+            <div class="spinnerContainer">
+                <lightning:spinner alternativeText="Loading" size="medium" />
+            </div>
+        </div>
+        <div aura:id="generate-view" class="view">
+            <div class="slds-text-heading_medium gen-header">{!v.genHeader}</div>
+            <lightning:progressIndicator currentStep="{!v.genStep}" type="base" hasError="{!v.genError}" variant="base">
+                <lightning:progressStep label="Validate" value="1"/>
+                <lightning:progressStep label="Create Accounts and Contacts" value="2"/>
+                <lightning:progressStep label="Create Opportunity" value="3"/>
+                <lightning:progressStep label="Create Quote" value="4"/>
+                <lightning:progressStep label="Add Quote Lines" value="5"/>
+
+
+                <lightning:progressStep label="Check for PSO" value="6"/>
+                <lightning:progressStep label="Add Sales Credits" value="7"/>
+                <lightning:progressStep label="Update Purchase Order Status" value="8"/>
+                <lightning:progressStep label="Success!" value="9"/>
+
+            </lightning:progressIndicator>
+
+            <div aura:id="gen-status" class="slds-text-color_success slds-text-align_center gen-status ">{!v.genStatus}</div>
+            <div aura:id="gen-batchstatus" class="slds-text-color_success slds-text-align_center gen-status ">{!v.genBatchStatus}</div>
+            <div aura:id="gen-spinner" class="gen-spinner">
+                <lightning:spinner alternativeText="Loading" size="medium" />
+            </div>
+        </div>
+
+
+        <div aura:id="error-view" class="view">
+            <div class="slds-text-color_error slds-text-heading_small">{!v.errorMessage}</div>
+        </div>
+    </div>
+</aura:component>

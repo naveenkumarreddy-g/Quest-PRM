@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Classification__c</fullName>
+    <description>partner record type gets &quot;partner&quot;, eventually a trial record type will get &quot;trial&quot;, the rest is determined based on prior sales or prior contract</description>
+    <externalId>false</externalId>
+    <formula>IF( RecordType.DeveloperName = &apos;Trial_Account&apos;, &apos;Trial&apos;,
+IF( RecordType.DeveloperName = &apos;Partner_Account_Record_Type&apos;, &apos;Partner&apos;,
+IF( ISNULL( Most_Recent_Sale__c) &amp;&amp; ISNULL( Most_Recent_Renewal_Date__c), &apos;Prospect&apos;,
+IF( (NOT( ISNULL( Most_Recent_Sale__c )) &amp;&amp; Most_Recent_Sale__c &gt;= ADDMONTHS(TODAY(), -60) ) || 
+    (NOT( ISNULL( Most_Recent_Renewal_Date__c )) &amp;&amp; Most_Recent_Renewal_Date__c &gt;= ADDMONTHS(TODAY(), -60)), &apos;Customer&apos;,
+    &apos;Attrited&apos;
+)
+)
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Trial: A business entity that have not provided enough information to be considered a placeholder account. 
+Prospect (default): A business entity that we have never sold anything to i.e. net new customer. 
+Customer: A business entity that we have sold something to (and Billed To) and is buying from us on a recurring basis.
+Attrited: A former Customer Account who is no longer buying from us on a recurring basis. 
+Partner: An account will be partner only if the record type is Partner too.</inlineHelpText>
+    <label>Account Classification</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

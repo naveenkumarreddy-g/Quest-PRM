@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>51.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_License</name>
+        <label>Set License</label>
+        <locationX>565</locationX>
+        <locationY>623</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Family</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>License</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Maintenance</name>
+        <label>Set Maintenance</label>
+        <locationX>570</locationX>
+        <locationY>309</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Family</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Maintenance</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Professional_Service</name>
+        <label>Set Professional Service</label>
+        <locationX>566</locationX>
+        <locationY>440</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Family</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Professional Services</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Define_Product_Type</name>
+        <label>Define Product Type</label>
+        <locationX>172</locationX>
+        <locationY>306</locationY>
+        <defaultConnector>
+            <targetReference>Set_License</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Maintenance</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsMaintenance</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Maintenance</targetReference>
+            </connector>
+            <label>Is Maintenance</label>
+        </rules>
+        <rules>
+            <name>Is_PSO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsProfessionalService</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Professional_Service</targetReference>
+            </connector>
+            <label>Is PSO</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>IsMaintenance</name>
+        <dataType>Boolean</dataType>
+        <expression>OR (RIGHT({!$Record.ProductCode}, 3) = &apos;-PS&apos;,
+RIGHT({!$Record.ProductCode}, 3) = &apos;-KS&apos;,
+RIGHT({!$Record.ProductCode}, 3) = &apos;-CS&apos;,
+RIGHT({!$Record.ProductCode}, 3) = &apos;-TS&apos;,
+CONTAINS({!$Record.ProductCode}, &quot;-PS-&quot;),
+CONTAINS({!$Record.ProductCode}, &quot;-KS-&quot;),
+CONTAINS({!$Record.ProductCode}, &quot;-CS-&quot;),
+CONTAINS({!$Record.ProductCode}, &quot;-TS-&quot;) 
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsProfessionalService</name>
+        <dataType>Boolean</dataType>
+        <expression>OR (RIGHT({!$Record.ProductCode}, 3) = &apos;-PP&apos;,
+RIGHT({!$Record.ProductCode}, 3) = &apos;-CO&apos;,
+CONTAINS({!$Record.ProductCode}, &quot;-PP-&quot;),
+CONTAINS({!$Record.ProductCode}, &quot;-CO-&quot;),
+RIGHT({!$Record.ProductCode}, 3) = &apos;-FF&apos;,
+RIGHT({!$Record.ProductCode}, 3) = &apos;-TR&apos;
+)</expression>
+    </formulas>
+    <interviewLabel>Set Default Product Family {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Product - Set Default Product Family</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Define_Product_Type</targetReference>
+        </connector>
+        <object>Product2</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

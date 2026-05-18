@@ -1,0 +1,20 @@
+<apex:page StandardController="rvpe__RVMember__c" extensions="SendRVMemberToNetExamController" action="{!SendRVMemberToNetExam}">  
+  
+    <script>
+        function alertResult() {
+                 alert("{!result}");
+           history.back();           
+        }
+         function showToast() {
+            sforce.one.showToast({
+                "title": "Info!",
+                "message": "{!result}",
+                "type": "Info"
+            });
+             history.back();
+        }
+    </script>
+     <apex:form >
+        <apex:outputText value="{!callfunc}" escape="false"></apex:outputText>
+    </apex:form>
+</apex:page>

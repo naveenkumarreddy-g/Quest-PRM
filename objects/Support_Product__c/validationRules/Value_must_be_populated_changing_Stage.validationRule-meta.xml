@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Value_must_be_populated_changing_Stage</fullName>
+    <active>true</active>
+    <description>This value must be populated if changing the product stage to Full Support, Limited Support or End of Support</description>
+    <errorConditionFormula>NOT( $Permission.ByPass_SCP_Validation_Rules ) &amp;&amp;
+(
+TEXT(Portal_Functionality__c) == NULL &amp;&amp; (TEXT(Stage__c) == &apos;Full Support&apos; || TEXT(Stage__c) == &apos;Limited Support&apos; || TEXT(Stage__c) == &apos;End Of Support&apos;)
+)</errorConditionFormula>
+    <errorDisplayField>Portal_Functionality__c</errorDisplayField>
+    <errorMessage>When the product stage is set to Full Support, Limited Support or End of Support, Portal functionality is required</errorMessage>
+</ValidationRule>

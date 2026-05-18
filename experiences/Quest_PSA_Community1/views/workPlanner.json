@@ -1,0 +1,93 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "ff26e815-873d-4832-8065-59a4ca0a8af4",
+  "label" : "Work Planner",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "1501ad8f-fca6-4d59-8417-df8796e23598",
+          "columns" : [ {
+            "UUID" : "5445f1f1-cece-4a4d-8689-2f2ab5664c17",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "1501ad8f-fca6-4d59-8417-df8796e23598",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "assignmentCustomFiltersFieldSet" : "NONE",
+            "assignmentDetailsFieldSetName" : "NONE",
+            "assignmentDetailsTasksFieldSetName" : "NONE",
+            "assignmentFieldSetName" : "NONE",
+            "cloneResourceRequestFieldSetName" : "NONE",
+            "contactCardCustomFieldsFieldSetName" : "NONE",
+            "contactCardShowAvailabilityInHours" : false,
+            "contactCardShowLoggedHours" : false,
+            "contactCardShowResourceRequests" : true,
+            "createResourceRequestFieldSetName" : "NONE",
+            "disableScheduleDateAmendments" : false,
+            "height" : 500,
+            "hideCloneAssignmentAction" : false,
+            "hideCloneResourceRequestAction" : false,
+            "hideCreateAssignmentButton" : false,
+            "hideCreateResourceRequestButton" : false,
+            "hideSwapSplitAssignmentAction" : false,
+            "hideSwapSplitResourceRequestAction" : false,
+            "projectCustomFiltersFieldSet" : "NONE",
+            "projectDetailsFieldSetName" : "NONE",
+            "resourceCustomFiltersFieldSet" : "NONE",
+            "resourceRequestCustomFiltersFieldSet" : "NONE",
+            "resourceRequestDetailsFieldSetName" : "NONE",
+            "resourceRequestFieldSetName" : "NONE"
+          },
+          "componentName" : "pse:rmwp_communityWorkPlanner",
+          "id" : "6e064ae7-f9a7-4655-8eca-4d790b20de2f",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "5445f1f1-cece-4a4d-8689-2f2ab5664c17",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d2aa320d-0311-4878-b73e-d1a870e97474",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Work Planner"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "4584b83d-2317-498d-8042-36f022fc3dee",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "1b77fcf8-815c-411e-b3f9-fb022f183919",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-work-planner"
+}

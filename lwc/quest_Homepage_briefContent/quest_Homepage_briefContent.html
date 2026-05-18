@@ -1,0 +1,146 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 01-09-2025
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class="home-section">
+        <div class="image-heading image-heading-text pt-40 pb-40">
+            <div class="container">
+                <div class="row ">
+                    <div class="col-xs-12">
+                        <p class="home-section-content">
+                            {labels.midContent}
+                        </p>
+                    </div>
+                </div>
+                <div class="row pt-40">
+                    <div class="image-content-container first-image-content-container">
+                        <div class="image-box">
+                            <img src={NetworkQuestUrl} alt="">
+                        </div>
+                        <h5 class="image-title">{labels.Program1Title}</h5>
+                        <span>{labels.Program1Content}</span>
+                    </div>
+                    <div class="image-content-container">
+                        <div class="image-box">
+                            <img src={GPSFixedQuestUrl} alt="">
+                        </div>
+                        <h5 class="image-title">{labels.Program2Title}</h5>
+                        <span>{labels.Program2Content}</span>
+                    </div>
+                    <div class="image-content-container">
+                        <div class="image-box">
+                            <img src={CertificateQuestUrl} alt="">
+                        </div>
+                        <h5 class="image-title">{labels.Program3Title}</h5>
+                        <span>{labels.Program3Content}</span>
+                    </div>
+                    <div class="image-content-container last-image-content-container">
+                        <div class="image-box">
+                            <img src={DealQuestUrl} alt="">
+                        </div>
+                        <h5 class="image-title">{labels.Program4Title}</h5>
+                        <span>{labels.Program4Content}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="home_stats">
+        <div class="container">
+            <div class="stat-row">
+                <div class="stats-boxes">
+                    <div class="stat-box stat-1">
+                        <h4>90%</h4>
+                        <p>{labels.Stat1Content}</p>
+                    </div>
+                    <div class="stat-box stat-2">
+                        <h4>11k</h4>
+                        <p>{labels.Stat2Content}</p>
+                    </div>
+                    <div class="stat-box stat-3">
+                        <h4>18k</h4>
+                        <p>{labels.Stat3Content}</p>
+                    </div>
+                    <div class="stat-box stat-4">
+                        <h4>4M+</h4>
+                        <p>{labels.Stat4Content}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quest-partners-programs">
+        <div class="container partners-container">
+            <div class="programs-row">
+                <div class="partner-box-container">
+                    <div class="partner-box">
+                        <h4>{labels.ApplyNowBtn}</h4>
+
+                        <p>{labels.PartnerBox1Content}</p>
+
+                        <div class="partner-box-cta">
+                            <a class="btn btn-orange" href="/questpartnerportal/s/partner-application" target="_self">{labels.ApplyNowBtn}</a>
+                        </div>
+                    </div>
+
+                    <div class="partner-box">
+                        <h4>{labels.MspBtn}</h4>
+
+                        <p>{labels.PartnerBox2Content}</p>
+
+                        <div class="partner-box-cta">
+                            <a class="btn btn-orange" href="https://www.quest.com/msp/" target="_self">{labels.MspBtn}</a>
+                        </div>
+                    </div>
+
+                    <div class="partner-box">
+                        <h4>{labels.FindPartnerBtn}</h4>
+
+                        <p>{labels.PartnerBox3Content}</p>
+
+                        <div class="partner-box-cta">
+                            <a class="btn btn-orange" href="/questpartnerportal/s/partner-locator" target="_self">{labels.FindPartnerBtn}</a>
+                        </div>
+                    </div>
+
+                    <div class="partner-box">
+                        <h4>{labels.SignInBtn}</h4>
+
+                        <p>{labels.PartnerBox4Content}</p>
+
+                        <div class="partner-box-cta">
+                            <a class="btn btn-orange" href="/questpartnerportal/s/login" target="_self">{labels.SignInBtn}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quest-customers">
+        <div class="body-logos pb-40">
+            <div class="container">
+                <div>
+                    <h3>{labels.BrandTitle}</h3>
+                </div>
+
+                <div class="row ">
+                    <div class="customer-logo-flex">
+                        <div class="customer-logo col-xs-6 col-sm-2"><img class="img-responsive" src={AmericanExpresstUrl}></div>
+
+                        <div class="customer-logo col-xs-6 col-sm-2"><img class="img-responsive" src={BarclaysUrl}></div>
+
+                        <div class="customer-logo col-xs-6 col-sm-2"><img class="img-responsive" src={FordUrl}></div>
+
+                        <div class="customer-logo col-xs-6 col-sm-2"><img class="img-responsive" src={ToyotaUrl}></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

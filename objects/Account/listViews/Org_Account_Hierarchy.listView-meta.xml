@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Org_Account_Hierarchy</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.SITE</columns>
+    <columns>Account_Segmentation__c</columns>
+    <columns>Top_Level_Account__c</columns>
+    <columns>ACCOUNT.ADDRESS1_STREET</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>ACCOUNT.ADDRESS1_COUNTRY</columns>
+    <columns>D_B_Global_Ultimate_DUNS__c</columns>
+    <columns>D_B_Domestic_Ultimate_DUNS__c</columns>
+    <columns>D_B_Domestic_Ultimate_Employee_Range__c</columns>
+    <columns>D_B_Domestic_Ultimate_Sales_USD_Range__c</columns>
+    <columns>Account_Classification__c</columns>
+    <columns>Most_Recent_Renewal_Date__c</columns>
+    <columns>Most_Recent_Oppty_Close_Dt__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Org_Account_Hierarchy</label>
+</ListView>

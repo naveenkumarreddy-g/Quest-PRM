@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Etiqueta local</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Etiquetas locais</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Locale Label Layout</layout>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome do rótulo</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Name cannot contain spaces --></errorMessage>
+        <name>appirio_core__Check_Spaces</name>
+    </validationRules>
+</CustomObjectTranslation>

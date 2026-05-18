@@ -1,0 +1,994 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Condições que determinam o pagamento dos itens nessa cotação.</help>
+    <label><!-- Payment Terms --></label>
+    <name>SBQQ__PaymentTerms__c</name>
+    <picklistValues>
+        <masterLabel>0/30-Jan-14</masterLabel>
+        <translation><!-- 0/30-Jan-14 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>0m ramp 12m ARS</masterLabel>
+        <translation><!-- 0m ramp 12m ARS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>0m ramp 36m ARS</masterLabel>
+        <translation><!-- 0m ramp 36m ARS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>0mth ramp 12m</masterLabel>
+        <translation><!-- 0mth ramp 12m --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>1/10NET30</masterLabel>
+        <translation><!-- 1/10NET30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>1/30NET45</masterLabel>
+        <translation><!-- 1/30NET45 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>1/60NET60</masterLabel>
+        <translation><!-- 1/60NET60 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>10 Mthly Pmts</masterLabel>
+        <translation><!-- 10 Mthly Pmts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>10 of 3rd Mth</masterLabel>
+        <translation><!-- 10 of 3rd Mth --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>10m rmp 12m ARS</masterLabel>
+        <translation><!-- 10m rmp 12m ARS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>10mth ramp 12m</masterLabel>
+        <translation><!-- 10mth ramp 12m --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>12 Mthly Pmts</masterLabel>
+        <translation><!-- 12 Mthly Pmts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>120/210/300/390</masterLabel>
+        <translation><!-- 120/210/300/390 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>12mth ramp 12m</masterLabel>
+        <translation><!-- 12mth ramp 12m --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>15 of 3rd Mth</masterLabel>
+        <translation><!-- 15 of 3rd Mth --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>15 of 4th Mth</masterLabel>
+        <translation><!-- 15 of 4th Mth --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>15close End M2</masterLabel>
+        <translation><!-- 15close End M2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>15close End M2B</masterLabel>
+        <translation><!-- 15close End M2B --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>15close End M3</masterLabel>
+        <translation><!-- 15close End M3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>15close End M3B</masterLabel>
+        <translation><!-- 15close End M3B --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>1st of M4</masterLabel>
+        <translation><!-- 1st of M4 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>1st of M5</masterLabel>
+        <translation><!-- 1st of M5 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>2% 10 Days</masterLabel>
+        <translation><!-- 2% 10 Days --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>2% Net 15</masterLabel>
+        <translation><!-- 2% Net 15 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>2/10NET30</masterLabel>
+        <translation><!-- 2/10NET30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>2/15NET30</masterLabel>
+        <translation><!-- 2/15NET30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>20close 10 M3</masterLabel>
+        <translation><!-- 20close 10 M3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>20close 10ofM3B</masterLabel>
+        <translation><!-- 20close 10ofM3B --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>20close End M2</masterLabel>
+        <translation><!-- 20close End M2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>20close End M2B</masterLabel>
+        <translation><!-- 20close End M2B --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>20close End M3</masterLabel>
+        <translation><!-- 20close End M3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>20close End M3B</masterLabel>
+        <translation><!-- 20close End M3B --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>25th of M2</masterLabel>
+        <translation><!-- 25th of M2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>29th of M1</masterLabel>
+        <translation><!-- 29th of M1 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>29th of M2</masterLabel>
+        <translation><!-- 29th of M2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30 days EOM</masterLabel>
+        <translation><!-- 30 days EOM --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/120/210/300</masterLabel>
+        <translation><!-- 30/120/210/300 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/120/480</masterLabel>
+        <translation><!-- 30/120/480 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/185/550/916</masterLabel>
+        <translation><!-- 30/185/550/916 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/193/558/924</masterLabel>
+        <translation><!-- 30/193/558/924 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/365/730</masterLabel>
+        <translation><!-- 30/365/730 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/395/760</masterLabel>
+        <translation><!-- 30/395/760 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/395/760/1125</masterLabel>
+        <translation><!-- 30/395/760/1125 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/4m Annu 5yr</masterLabel>
+        <translation><!-- 30/4m Annu 5yr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/60</masterLabel>
+        <translation><!-- 30/60 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/60/90</masterLabel>
+        <translation><!-- 30/60/90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>30/90/180/270</masterLabel>
+        <translation><!-- 30/90/180/270 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>3m ramp 12m ARS</masterLabel>
+        <translation><!-- 3m ramp 12m ARS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>3mth ramp 12m</masterLabel>
+        <translation><!-- 3mth ramp 12m --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>45/135/225</masterLabel>
+        <translation><!-- 45/135/225 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>5 Mthly Pmts</masterLabel>
+        <translation><!-- 5 Mthly Pmts --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>5 of 3th Mth</masterLabel>
+        <translation><!-- 5 of 3th Mth --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>5 of 4th Mth</masterLabel>
+        <translation><!-- 5 of 4th Mth --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>5m ramp 12m ARS</masterLabel>
+        <translation><!-- 5m ramp 12m ARS --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>5mth ramp 12m</masterLabel>
+        <translation><!-- 5mth ramp 12m --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>5mth ramp 36m</masterLabel>
+        <translation><!-- 5mth ramp 36m --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>60/365/730</masterLabel>
+        <translation><!-- 60/365/730 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>7/30-1/2</masterLabel>
+        <translation><!-- 7/30-1/2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>9/2 Annu 5yr</masterLabel>
+        <translation><!-- 9/2 Annu 5yr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>90/180/270/360</masterLabel>
+        <translation><!-- 90/180/270/360 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>90/360/720</masterLabel>
+        <translation><!-- 90/360/720 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ABI 60/425/790</masterLabel>
+        <translation><!-- ABI 60/425/790 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CNA 30/1125</masterLabel>
+        <translation><!-- CNA 30/1125 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CUS TERM 4INS A</masterLabel>
+        <translation><!-- CUS TERM 4INS A --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>CVS 30/395/760</masterLabel>
+        <translation><!-- CVS 30/395/760 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Credit Card</masterLabel>
+        <translation><!-- Credit Card --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>D Net 30</masterLabel>
+        <translation><!-- D Net 30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>D Net 45</masterLabel>
+        <translation><!-- D Net 45 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>D Net 60</masterLabel>
+        <translation><!-- D Net 60 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>D Net 90</masterLabel>
+        <translation><!-- D Net 90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DFS Net 30</masterLabel>
+        <translation><!-- DFS Net 30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DFS Net 45</masterLabel>
+        <translation><!-- DFS Net 45 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DFS Net 60</masterLabel>
+        <translation><!-- DFS Net 60 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>DFS Net 90</masterLabel>
+        <translation><!-- DFS Net 90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Due on receipt</masterLabel>
+        <translation>Vence ao receber</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ENE 30/454/819</masterLabel>
+        <translation><!-- ENE 30/454/819 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ENE 60/516/882</masterLabel>
+        <translation><!-- ENE 60/516/882 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>EXCHANGE</masterLabel>
+        <translation><!-- EXCHANGE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>End of 3rd Mth</masterLabel>
+        <translation><!-- End of 3rd Mth --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>End of 4th Mth</masterLabel>
+        <translation><!-- End of 4th Mth --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>End of Nxt Mth</masterLabel>
+        <translation><!-- End of Nxt Mth --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>HNE 30/90</masterLabel>
+        <translation><!-- HNE 30/90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>IMMEDIATE</masterLabel>
+        <translation><!-- IMMEDIATE --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>LOC</masterLabel>
+        <translation><!-- LOC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mth12m delay30</masterLabel>
+        <translation><!-- Mth12m delay30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mth12m delay60</masterLabel>
+        <translation><!-- Mth12m delay60 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mth12m delay90</masterLabel>
+        <translation><!-- Mth12m delay90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mth24m delay30</masterLabel>
+        <translation><!-- Mth24m delay30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mth30m delay30</masterLabel>
+        <translation><!-- Mth30m delay30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Mth6m delay30</masterLabel>
+        <translation><!-- Mth6m delay30 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30Qtr3Y</masterLabel>
+        <translation><!-- N30Qtr3Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A3PCT</masterLabel>
+        <translation><!-- N30_A3PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A3PCT5Y</masterLabel>
+        <translation><!-- N30_A3PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A4PCT</masterLabel>
+        <translation><!-- N30_A4PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A4PCT5Y</masterLabel>
+        <translation><!-- N30_A4PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A5PCT</masterLabel>
+        <translation><!-- N30_A5PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A5PCT5Y</masterLabel>
+        <translation><!-- N30_A5PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A6PCT</masterLabel>
+        <translation><!-- N30_A6PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A6PCT5Y</masterLabel>
+        <translation><!-- N30_A6PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A7PCT</masterLabel>
+        <translation><!-- N30_A7PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A7PCT5Y</masterLabel>
+        <translation><!-- N30_A7PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A8PCT</masterLabel>
+        <translation><!-- N30_A8PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A8PCT5Y</masterLabel>
+        <translation><!-- N30_A8PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A9PCT</masterLabel>
+        <translation><!-- N30_A9PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A9PCT3Y_QTR</masterLabel>
+        <translation><!-- N30_A9PCT3Y_QTR --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A9PCT4Y</masterLabel>
+        <translation><!-- N30_A9PCT4Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_A9PCT5Y</masterLabel>
+        <translation><!-- N30_A9PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N30_Q2157956</masterLabel>
+        <translation><!-- N30_Q2157956 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A3PCT</masterLabel>
+        <translation><!-- N45_A3PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A3PCT5Y</masterLabel>
+        <translation><!-- N45_A3PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A4PCT</masterLabel>
+        <translation><!-- N45_A4PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A4PCT5Y</masterLabel>
+        <translation><!-- N45_A4PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A5PCT</masterLabel>
+        <translation><!-- N45_A5PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A5PCT5Y</masterLabel>
+        <translation><!-- N45_A5PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A6PCT</masterLabel>
+        <translation><!-- N45_A6PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A6PCT5Y</masterLabel>
+        <translation><!-- N45_A6PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A7PCT</masterLabel>
+        <translation><!-- N45_A7PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A7PCT5Y</masterLabel>
+        <translation><!-- N45_A7PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A8PCT</masterLabel>
+        <translation><!-- N45_A8PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A8PCT5Y</masterLabel>
+        <translation><!-- N45_A8PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A9PCT</masterLabel>
+        <translation><!-- N45_A9PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N45_A9PCT5Y</masterLabel>
+        <translation><!-- N45_A9PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60/425</masterLabel>
+        <translation><!-- N60/425 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60/425/790_U1</masterLabel>
+        <translation><!-- N60/425/790_U1 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60Qtr3Y</masterLabel>
+        <translation><!-- N60Qtr3Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A3PCT</masterLabel>
+        <translation><!-- N60_A3PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A3PCT5Y</masterLabel>
+        <translation><!-- N60_A3PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A4PCT</masterLabel>
+        <translation><!-- N60_A4PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A4PCT5Y</masterLabel>
+        <translation><!-- N60_A4PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A5PCT</masterLabel>
+        <translation><!-- N60_A5PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A5PCT5Y</masterLabel>
+        <translation><!-- N60_A5PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A6PCT</masterLabel>
+        <translation><!-- N60_A6PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A6PCT5Y</masterLabel>
+        <translation><!-- N60_A6PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A7PCT</masterLabel>
+        <translation><!-- N60_A7PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A7PCT5Y</masterLabel>
+        <translation><!-- N60_A7PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A8PCT</masterLabel>
+        <translation><!-- N60_A8PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A8PCT5Y</masterLabel>
+        <translation><!-- N60_A8PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A9PCT</masterLabel>
+        <translation><!-- N60_A9PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N60_A9PCT5Y</masterLabel>
+        <translation><!-- N60_A9PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A3PCT5Y</masterLabel>
+        <translation><!-- N90_A3PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A4PCT5Y</masterLabel>
+        <translation><!-- N90_A4PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A5PCT</masterLabel>
+        <translation><!-- N90_A5PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A5PCT5Y</masterLabel>
+        <translation><!-- N90_A5PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A6PCT5Y</masterLabel>
+        <translation><!-- N90_A6PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A7PCT5Y</masterLabel>
+        <translation><!-- N90_A7PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A8PCT5Y</masterLabel>
+        <translation><!-- N90_A8PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A9PCT</masterLabel>
+        <translation><!-- N90_A9PCT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_A9PCT5Y</masterLabel>
+        <translation><!-- N90_A9PCT5Y --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>N90_Q-2205195</masterLabel>
+        <translation><!-- N90_Q-2205195 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 120</masterLabel>
+        <translation><!-- Net 120 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 120/428</masterLabel>
+        <translation><!-- Net 120/428 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 15</masterLabel>
+        <translation>15 dias corridos</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 150</masterLabel>
+        <translation><!-- Net 150 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 180</masterLabel>
+        <translation><!-- Net 180 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 270</masterLabel>
+        <translation><!-- Net 270 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30</masterLabel>
+        <translation>30 dias corridos</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30 Annu 5yr</masterLabel>
+        <translation><!-- Net 30 Annu 5yr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30 Net 180</masterLabel>
+        <translation><!-- Net 30 Net 180 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30/120</masterLabel>
+        <translation><!-- Net 30/120 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30/150</masterLabel>
+        <translation><!-- Net 30/150 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30/180</masterLabel>
+        <translation><!-- Net 30/180 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30/190</masterLabel>
+        <translation><!-- Net 30/190 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30/365/730</masterLabel>
+        <translation><!-- Net 30/365/730 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30/395</masterLabel>
+        <translation><!-- Net 30/395 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30/395/760</masterLabel>
+        <translation><!-- Net 30/395/760 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 30/Net 180</masterLabel>
+        <translation><!-- Net 30/Net 180 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 35</masterLabel>
+        <translation><!-- Net 35 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 365</masterLabel>
+        <translation><!-- Net 365 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 40</masterLabel>
+        <translation><!-- Net 40 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 40/405/770</masterLabel>
+        <translation><!-- Net 40/405/770 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 42</masterLabel>
+        <translation><!-- Net 42 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 45</masterLabel>
+        <translation>45 dias corridos</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 45 Annu 5yr</masterLabel>
+        <translation><!-- Net 45 Annu 5yr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 45/410/775</masterLabel>
+        <translation><!-- Net 45/410/775 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 50</masterLabel>
+        <translation><!-- Net 50 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 55</masterLabel>
+        <translation><!-- Net 55 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 60</masterLabel>
+        <translation>60 dias corridos</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 60 Annu 5yr</masterLabel>
+        <translation><!-- Net 60 Annu 5yr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 60/360/720</masterLabel>
+        <translation><!-- Net 60/360/720 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 60/425</masterLabel>
+        <translation><!-- Net 60/425 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 60/425/790</masterLabel>
+        <translation><!-- Net 60/425/790 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 62</masterLabel>
+        <translation><!-- Net 62 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 65</masterLabel>
+        <translation><!-- Net 65 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 70</masterLabel>
+        <translation><!-- Net 70 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 75</masterLabel>
+        <translation><!-- Net 75 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 85</masterLabel>
+        <translation><!-- Net 85 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 90</masterLabel>
+        <translation>90 dias corridos</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 90/270</masterLabel>
+        <translation><!-- Net 90/270 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 90/455</masterLabel>
+        <translation><!-- Net 90/455 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 90/455/820</masterLabel>
+        <translation><!-- Net 90/455/820 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net 95</masterLabel>
+        <translation><!-- Net 95 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net30/1125/1490</masterLabel>
+        <translation><!-- Net30/1125/1490 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net30/Annu 3yr</masterLabel>
+        <translation><!-- Net30/Annu 3yr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net30/Annu 5yr</masterLabel>
+        <translation><!-- Net30/Annu 5yr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net30/Annu 7yr</masterLabel>
+        <translation><!-- Net30/Annu 7yr --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Net60/1155/1520</masterLabel>
+        <translation><!-- Net60/1155/1520 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PDS 30/395/760</masterLabel>
+        <translation><!-- PDS 30/395/760 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PP/CC</masterLabel>
+        <translation><!-- PP/CC --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PP/CK</masterLabel>
+        <translation><!-- PP/CK --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>PP/WT</masterLabel>
+        <translation><!-- PP/WT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Prepaid</masterLabel>
+        <translation><!-- Prepaid --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 10JAN(5Y)</masterLabel>
+        <translation><!-- QST 10JAN(5Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 10M/NET45</masterLabel>
+        <translation><!-- QST 10M/NET45 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 120/303/485</masterLabel>
+        <translation><!-- QST 120/303/485 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 15DEC(4Y)</masterLabel>
+        <translation><!-- QST 15DEC(4Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 15SEP(3Y)</masterLabel>
+        <translation><!-- QST 15SEP(3Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 1SEP(4Y)</masterLabel>
+        <translation><!-- QST 1SEP(4Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 28SEP(5Y)</masterLabel>
+        <translation><!-- QST 28SEP(5Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 30/395/760</masterLabel>
+        <translation><!-- QST 30/395/760 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 30SEP(3Y)</masterLabel>
+        <translation><!-- QST 30SEP(3Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 31AUG (4Y)</masterLabel>
+        <translation><!-- QST 31AUG (4Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 31DEC(3Y)</masterLabel>
+        <translation><!-- QST 31DEC(3Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 31JUL (3Y)</masterLabel>
+        <translation><!-- QST 31JUL (3Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 31OCT(3Y)</masterLabel>
+        <translation><!-- QST 31OCT(3Y) --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 51/133/323</masterLabel>
+        <translation><!-- QST 51/133/323 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 60/272</masterLabel>
+        <translation><!-- QST 60/272 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST 90/365/730</masterLabel>
+        <translation><!-- QST 90/365/730 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST CUS 300/350</masterLabel>
+        <translation><!-- QST CUS 300/350 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST CUS TM2</masterLabel>
+        <translation><!-- QST CUS TM2 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST CUS TM3</masterLabel>
+        <translation><!-- QST CUS TM3 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>QST CUS TM4</masterLabel>
+        <translation><!-- QST CUS TM4 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr12m delay120</masterLabel>
+        <translation><!-- Qtr12m delay120 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr12m delay150</masterLabel>
+        <translation><!-- Qtr12m delay150 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr18m delay90</masterLabel>
+        <translation><!-- Qtr18m delay90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr24m delay90</masterLabel>
+        <translation><!-- Qtr24m delay90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr24mdelay120</masterLabel>
+        <translation><!-- Qtr24mdelay120 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr27m delay90</masterLabel>
+        <translation><!-- Qtr27m delay90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr30m delay120</masterLabel>
+        <translation><!-- Qtr30m delay120 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr36 54/96/126</masterLabel>
+        <translation><!-- Qtr36 54/96/126 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr36m delay120</masterLabel>
+        <translation><!-- Qtr36m delay120 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr36m delay150</masterLabel>
+        <translation><!-- Qtr36m delay150 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr36m delay210</masterLabel>
+        <translation><!-- Qtr36m delay210 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr36m delay90</masterLabel>
+        <translation><!-- Qtr36m delay90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr48m delay135</masterLabel>
+        <translation><!-- Qtr48m delay135 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr48m delay3m</masterLabel>
+        <translation><!-- Qtr48m delay3m --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr48m delay455</masterLabel>
+        <translation><!-- Qtr48m delay455 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr48m delay90</masterLabel>
+        <translation><!-- Qtr48m delay90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr54m delay90</masterLabel>
+        <translation><!-- Qtr54m delay90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr60m D120n45</masterLabel>
+        <translation><!-- Qtr60m D120n45 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr60m D120n45B</masterLabel>
+        <translation><!-- Qtr60m D120n45B --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr60m delay120</masterLabel>
+        <translation><!-- Qtr60m delay120 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr60m delay90</masterLabel>
+        <translation><!-- Qtr60m delay90 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Qtr6m delay120</masterLabel>
+        <translation><!-- Qtr6m delay120 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SWG 30/337</masterLabel>
+        <translation><!-- SWG 30/337 --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>SmartEnRamp</masterLabel>
+        <translation><!-- SmartEnRamp --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>TSI PYMT</masterLabel>
+        <translation><!-- TSI PYMT --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>YBS Annual/4YR</masterLabel>
+        <translation><!-- YBS Annual/4YR --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

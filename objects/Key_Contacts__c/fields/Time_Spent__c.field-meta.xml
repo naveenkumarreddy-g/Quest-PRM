@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Time_Spent__c</fullName>
+    <inlineHelpText>Brief = We have met
+
+Multiple = We have had solid conversations with this person.
+
+In-Depth = Those solid conversations occur on a regular basis</inlineHelpText>
+    <label>Time Spent</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Contact</fullName>
+                <default>false</default>
+                <label>No Contact</label>
+            </value>
+            <value>
+                <fullName>Brief Contact</fullName>
+                <default>false</default>
+                <label>Brief Contact</label>
+            </value>
+            <value>
+                <fullName>Multiple Contacts</fullName>
+                <default>false</default>
+                <label>Multiple Contacts</label>
+            </value>
+            <value>
+                <fullName>In-depth Contacts</fullName>
+                <default>false</default>
+                <label>In-depth Contacts</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

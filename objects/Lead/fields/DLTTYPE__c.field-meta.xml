@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DLTTYPE__c</fullName>
+    <description>This field is used by Channel Ops for reporting purpose. Re-purposed existing field hence the difference in API name.</description>
+    <label>Deal Registration Notes</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Federal ibot</fullName>
+                <default>false</default>
+                <label>Federal ibot</label>
+            </value>
+            <value>
+                <fullName>Approved – NEW Opportunity</fullName>
+                <default>false</default>
+                <label>Approved – NEW Opportunity</label>
+            </value>
+            <value>
+                <fullName>Approved – Flipped to Partner</fullName>
+                <default>false</default>
+                <label>Approved – Flipped to Partner</label>
+            </value>
+            <value>
+                <fullName>No sales confirmation - Auto Processed</fullName>
+                <default>false</default>
+                <label>No sales confirmation - Auto Processed</label>
+            </value>
+            <value>
+                <fullName>SLED ibot</fullName>
+                <default>false</default>
+                <label>SLED ibot</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ELA_Flag_and_expiration_date</fullName>
+    <active>true</active>
+    <description>If  ELA Flag&apos; is checked, require &apos;ELA Expiration Date&apos; value before being able to save</description>
+    <errorConditionFormula>AND(AND(
+$User.ProfileId &lt;&gt; &quot;00e30000001HX7V&quot;, /*system admin*/
+$User.ProfileId &lt;&gt; &quot;00e30000001bAPj&quot;, /*Integration User*/
+$User.ProfileId &lt;&gt; &quot;00ea0000001dlYs&quot;, /*API User*/
+$User.ProfileId &lt;&gt; &quot;00e30000001b9BF&quot;, /*Sales Ops Admin*/
+$User.ProfileId &lt;&gt; &quot;00e6R000001JAEG&quot;, /*Business Sys Admin*/
+$User.ProfileId &lt;&gt; &quot;00ea0000001dlYs&quot;), /*DAPI*/
+
+AND 
+( 
+ELA_Deal__c, NOT(ISCHANGED(ELA_Deal__c)),
+ISBLANK(ELA_Expiration_Date__c) 
+)
+)</errorConditionFormula>
+    <errorDisplayField>ELA_Expiration_Date__c</errorDisplayField>
+    <errorMessage>If the ELA Deal is checked, the ELA expiration date cannot be blank</errorMessage>
+</ValidationRule>

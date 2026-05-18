@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_User_Location_Belongs_to_Account</fullName>
+    <active>true</active>
+    <description>Q2C2 - per xinguo we want the end user location to only belong to the oppty account, but per chetan it can&apos;t be a filter on the lookup since he needs to set it for renewals.  Once set, it must match.</description>
+    <errorConditionFormula>NOT( ISBLANK( PRIORVALUE( Account_Location__c ))) &amp;&amp; 
+ISCHANGED( Account_Location__c ) &amp;&amp;
+ AccountId !=  Account_Location__r.Account__c &amp;&amp;
+NOT($Profile.Name = &apos;Quest Integration Only&apos; || $Profile.Name = &apos;System Administrator&apos;)</errorConditionFormula>
+    <errorDisplayField>Account_Location__c</errorDisplayField>
+    <errorMessage>Account Location must belong to the Opportunity Account.</errorMessage>
+</ValidationRule>

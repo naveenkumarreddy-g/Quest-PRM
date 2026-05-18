@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Si se selecciona Configuración de utilización, crea el conjunto de datos de resultados de utilización. Si se selecciona Cálculo de utilización, crea datos en el conjunto de datos de capacidad y utilización. Si se selecciona Ambos tipos de cálculo (para fines de migración), crea los conjuntos de datos Resultados de utilización, Resumen/detalle de utilización y Utilización. Para obtener información sobre los paneles y las aplicaciones que se pueden crear a partir de estos conjuntos de datos, consulte la Ayuda de Business Analytics.</help>
+    <label><!-- Utilization Calculation Type --></label>
+    <name>fferpcore__Utilization_Calculation_Type__c</name>
+    <picklistValues>
+        <masterLabel>Both Calculation Types (for migration purposes)</masterLabel>
+        <translation>Ambos tipos de cálculo (para fines de migración)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Calculation</masterLabel>
+        <translation>Cálculo de utilización</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Setup</masterLabel>
+        <translation>Configuración de utilización</translation>
+    </picklistValues>
+</CustomFieldTranslation>

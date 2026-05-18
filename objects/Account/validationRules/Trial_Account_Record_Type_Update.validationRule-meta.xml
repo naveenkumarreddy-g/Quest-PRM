@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Trial_Account_Record_Type_Update</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+				NOT($Permission.Manual_Account_Creation_Allowed ),
+				PRIORVALUE(Record_Type_Name__c)= &quot;Trial Account&quot;,
+				ISCHANGED(Record_Type_Name__c)
+				)</errorConditionFormula>
+    <errorMessage>You do not have permission to change record type of Trial Account. Please contact EDQ team.</errorMessage>
+</ValidationRule>

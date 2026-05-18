@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+        <field>CreatedDate</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>true</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <type>userHierarchyField</type>
+            </approver>
+        </assignedApprover>
+        <label>Step 1</label>
+        <name>Step_1</name>
+    </approvalStep>
+    <emailTemplate>FSL_OLD_Email_Templates/Service_Appointment_Approval_Required_Approver_Notification</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND (
+NOT(ISBLANK( Assigned_Resource__c )),
+ISBLANK( Work_Order__r.Opportunity__c ),
+ISPICKVAL( Work_Order__r.Region__c , &apos;NAM&apos;),
+OR (
+AND (
+ISPICKVAL( Work_Order__r.B_U__c, &apos;MPM&apos; ),
+NOT( Work_Order__r.WorkType.Name = &apos;Discovery&apos;)
+),
+AND (
+ISPICKVAL( Work_Order__r.B_U__c, &apos;OI&apos; ),
+NOT( Work_Order__r.WorkType.Name = &apos;Discovery&apos;),
+NOT( Work_Order__r.WorkType.Name = &apos;Customer Service&apos;),
+NOT( Work_Order__r.WorkType.Name = &apos;Escalation&apos;),
+Work_Order__r.CreatedById !=  Assigned_Resource__r.Service_Resource_Custom__r.User_Custom__c 
+)
+)
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>FSL_Service_Appointment_Approved_Requestor_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>FSL_Service_Appointment_Approved_Resource_Notification</name>
+            <type>Alert</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>FSL_Service_Appointment_Rejected_Requestor_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>FSL_Service_Appointment_Rejected_Resource_Notification</name>
+            <type>Alert</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>NAM - OI/MPM - No Opportunity</label>
+    <nextAutomatedApprover>
+        <useApproverFieldOfRecordOwner>false</useApproverFieldOfRecordOwner>
+        <userHierarchyField>Manager</userHierarchyField>
+    </nextAutomatedApprover>
+    <processOrder>6</processOrder>
+    <recallActions>
+        <action>
+            <name>FSL_Service_Appointment_Approval_Recalled_Requestor_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>FSL_Service_Appointment_Approval_Recalled_Resource_Notification</name>
+            <type>Alert</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

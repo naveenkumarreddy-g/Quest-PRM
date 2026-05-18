@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ines_Renewal_OI_Manager_View_CQ</fullName>
+    <columns>CORE.USERS.FULL_NAME</columns>
+    <columns>Opportunity_Name_Highlighter__c</columns>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.NEXT_STEP</columns>
+    <columns>Next_Step_Date__c</columns>
+    <columns>Executive_Sponsorship__c</columns>
+    <columns>Executive_Sponsorship_Notes__c</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>Compliance_Audit__c</columns>
+    <filterScope>Team</filterScope>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>notEqual</operation>
+        <value>Closed Lost,Lost &amp; Submitted,08 - Closed-Won</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.CLOSE_DATE</field>
+        <operation>equals</operation>
+        <value>THIS_FISCAL_QUARTER</value>
+    </filters>
+    <filters>
+        <field>SBQQ__Renewal__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Ines &quot;Renewal&quot; OI Manager View - CQ</label>
+</ListView>

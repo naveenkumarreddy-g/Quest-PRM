@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ForwardMaintenanceCount__c</fullName>
+    <description>Q2C: Count of Forward Maintenance line items under this Order.</description>
+    <label>ForwardMaintenanceCount</label>
+    <summaryFilterItems>
+        <field>OrderItem.Quote_Line_Type__c</field>
+        <operation>equals</operation>
+        <value>Forward Maintenance</value>
+    </summaryFilterItems>
+    <summaryForeignKey>OrderItem.OrderId</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

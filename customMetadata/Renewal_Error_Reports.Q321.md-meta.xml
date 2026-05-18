@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Q321</label>
+    <protected>false</protected>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Advanced_Condition__c</field>
+        <value xsi:type="xsd:string">&amp;&amp; CONVERT(varchar(MAX),[Description]) = &apos;FY22Q3&apos;</value>
+    </values>
+    <values>
+        <field>Report_End_Date__c</field>
+        <value xsi:type="xsd:date">2021-10-31</value>
+    </values>
+    <values>
+        <field>Report_Name__c</field>
+        <value xsi:type="xsd:string">21-Q3</value>
+    </values>
+    <values>
+        <field>Report_Start_Date__c</field>
+        <value xsi:type="xsd:date">2021-08-01</value>
+    </values>
+</CustomMetadata>

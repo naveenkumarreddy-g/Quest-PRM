@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Opportunities_can_not_be_changed</fullName>
+    <active>true</active>
+    <description>Opportunities cannot be changed once status is Closed.  LDW 4/26/21 Compliance Managers can update compliance fields if they have custom permission / permission set</description>
+    <errorConditionFormula>IF(
+	OR(ISCHANGED(In_Channel_Source_Approval_Count__c),
+	ISCHANGED(Channel_Source_Exception_Count__c)
+	),
+
+	false,
+
+	IF(
+		ISPICKVAL(Type, &apos;Subscription&apos;), false,
+
+		IF(
+			AND(
+				
+				
+				ISPICKVAL(StageName, &quot;08 - Closed-Won&quot;),
+				
+
+				NOT(OR(
+				$Profile.Name == &apos;System Administrator&apos;,
+				$Profile.Name == &apos;Business Sys Admin&apos;,
+				$Profile.Name == &apos;Quest Integration Only&apos;,
+				$Profile.Name == &apos;Quest Sales Ops&apos;,
+				$Profile.Name == &apos;Quest Sales Ops Admin&apos;,
+				$Profile.Name == &apos;Quest Partner Ops&apos;,
+				$Profile.Name == &apos;DAPI&apos;
+				)),
+
+				NOT(AND(
+				OR(ISCHANGED(Compliance__c),
+				ISCHANGED(Compliance_Audit__c),
+				ISCHANGED(Compliance_Opportunity__c)),
+				$Permission.Update_Opportunity_Compliance_After_Booked )),
+
+				NOT(OR($Permission.ByPassOpportunityLineItemIsEditable))
+
+			)
+		,true
+		,false
+		)
+	)
+)</errorConditionFormula>
+    <errorMessage>Opportunities cannot be changed when the Opportunity is in a Closed Stage</errorMessage>
+</ValidationRule>

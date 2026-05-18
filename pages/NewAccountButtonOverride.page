@@ -1,0 +1,4 @@
+<apex:page standardController="Account"   action="{!URLFOR($Action.Lead.New, null,['retURL'='/00Q/e', 
+                                                  'save_new_url' = '/00Q/e?retURL=/' & '00Q/o'], true)}">
+ 
+</apex:page>

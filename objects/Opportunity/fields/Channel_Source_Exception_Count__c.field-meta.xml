@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Channel_Source_Exception_Count__c</fullName>
+    <description>Flagged if an opportunity partner has a channel sourced exception approved, and the sourced flag is set</description>
+    <label>Channel Source Exception Count</label>
+    <summaryFilterItems>
+        <field>Opportunity_Partners__c.Channel_Sourced_Approval_Status__c</field>
+        <operation>equals</operation>
+        <value>Approved</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Opportunity_Partners__c.Sourced__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Opportunity_Partners__c.Opportunity__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

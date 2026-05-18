@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject></baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Report Type for Cadences and associated trackers. Allows reporting on information such as the exit status for each target. (MUST HAVE RELATED CADENCE TRACKR)</description>
+    <label>Cadences with Cadence Trackers</label>
+    <sections>
+        <masterLabel>Cadences</masterLabel>
+    </sections>
+    <sections>
+        <masterLabel>Cadence Trackers</masterLabel>
+    </sections>
+    <sections>
+        <masterLabel>Cadence Assignee</masterLabel>
+    </sections>
+</ReportType>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Stage__c</fullName>
+    <label>Opportunity Stage</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>01 - Prospecting</fullName>
+                <default>false</default>
+                <label>01 - Prospecting</label>
+            </value>
+            <value>
+                <fullName>02 - Qualification</fullName>
+                <default>false</default>
+                <label>02 - Qualification</label>
+            </value>
+            <value>
+                <fullName>01 - Prospect</fullName>
+                <default>false</default>
+                <label>01 - Prospect</label>
+            </value>
+            <value>
+                <fullName>07 - Won &amp; Submitted</fullName>
+                <default>false</default>
+                <label>07 - Won &amp; Submitted</label>
+            </value>
+            <value>
+                <fullName>08 - Closed-Won</fullName>
+                <default>false</default>
+                <label>08 - Closed-Won</label>
+            </value>
+            <value>
+                <fullName>Closed Lost</fullName>
+                <default>false</default>
+                <label>Closed Lost</label>
+            </value>
+            <value>
+                <fullName>02 - Business Qualification</fullName>
+                <default>false</default>
+                <label>02 - Business Qualification</label>
+            </value>
+            <value>
+                <fullName>03 - Discovery</fullName>
+                <default>false</default>
+                <label>03 - Discovery</label>
+            </value>
+            <value>
+                <fullName>04 - Evaluation</fullName>
+                <default>false</default>
+                <label>04 - Evaluation</label>
+            </value>
+            <value>
+                <fullName>05 - Proposal</fullName>
+                <default>false</default>
+                <label>05 - Proposal</label>
+            </value>
+            <value>
+                <fullName>06 - Negotiation</fullName>
+                <default>false</default>
+                <label>06 - Negotiation</label>
+            </value>
+            <value>
+                <fullName>03 - Technical Qualification</fullName>
+                <default>false</default>
+                <label>03 - Technical Qualification</label>
+            </value>
+            <value>
+                <fullName>05 - Negotiation</fullName>
+                <default>false</default>
+                <label>05 - Negotiation</label>
+            </value>
+            <value>
+                <fullName>06 - Approval</fullName>
+                <default>false</default>
+                <label>06 - Approval</label>
+            </value>
+            <value>
+                <fullName>07 - Closed Won</fullName>
+                <default>false</default>
+                <label>07 - Closed Won</label>
+            </value>
+            <value>
+                <fullName>08 - Booked</fullName>
+                <default>false</default>
+                <label>08 - Booked</label>
+            </value>
+            <value>
+                <fullName>09 - Closed Lost</fullName>
+                <default>false</default>
+                <label>09 - Closed Lost</label>
+            </value>
+            <value>
+                <fullName>10 - Cancelled</fullName>
+                <default>false</default>
+                <label>10 - Cancelled</label>
+            </value>
+            <value>
+                <fullName>Closed Won/Submitted</fullName>
+                <default>false</default>
+                <label>Closed Won/Submitted</label>
+            </value>
+            <value>
+                <fullName>Closed Won/Booked</fullName>
+                <default>false</default>
+                <label>Closed Won/Booked</label>
+            </value>
+            <value>
+                <fullName>Closed Won (QSFT)</fullName>
+                <default>false</default>
+                <label>Closed Won (QSFT)</label>
+            </value>
+            <value>
+                <fullName>Closed Won (Surgient)</fullName>
+                <default>false</default>
+                <label>Closed Won (Surgient)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

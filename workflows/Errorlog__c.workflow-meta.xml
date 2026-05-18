@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Duplicate_Account_Group_Match</fullName>
+        <description>Duplicate Account Group Match</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>10227@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Duplicate_Account_Group_Match</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Apex_Error_Message</fullName>
+        <description>Send Apex Error Message</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>81939@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Admin_Email_Templates/Error_Log_Notification</template>
+    </alerts>
+    <rules>
+        <fullName>Duplicate_Account_Group_Match</fullName>
+        <actions>
+            <name>Duplicate_Account_Group_Match</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Errorlog__c.Severity__c</field>
+            <operation>equals</operation>
+            <value>Very High</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Send Apex Error Log Message - Email to Case</fullName>
+        <actions>
+            <name>Send_Apex_Error_Message</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Errorlog__c.Source__c</field>
+            <operation>startsWith</operation>
+            <value>EmailToOpenCases</value>
+        </criteriaItems>
+        <description>Some apex writes errors here rather than throwing error</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+</Workflow>

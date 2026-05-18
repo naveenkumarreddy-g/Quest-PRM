@@ -1,0 +1,3479 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Opportunity_Long_Sales_Process</fullName>
+    <active>false</active>
+    <businessProcess>Long Sales Process</businessProcess>
+    <description>This record type is created for managing multiple opportunities and is for Long Sales Process</description>
+    <label>Related Opportunity-Long Sales Process</label>
+    <picklistValues>
+        <picklist>Alliance_Partner__c</picklist>
+        <values>
+            <fullName>Amazon Web Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Microsoft</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Alliance_Status__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Connected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doesn%27t Qualify</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-managed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shared</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Approval_Status__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Assigned_Legal_Resource__c</picklist>
+        <values>
+            <fullName>Catherine Welch</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Catherine-Ann Counihan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Christiane Dayan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Damon Young</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>David Younker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Douglas Wakeman</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fei Yun Tham</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jessica Felix</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joshua Lewis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Laurie Evans</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marc Cajozzo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Matt Goldberg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Melanie Kacerek</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mike Peevey</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oliver Blechschmidt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Racheal Fitzgerald</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ruma Basuri</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scott Johnston</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tiffany Joseph</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Todd Hanna</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Authority__c</picklist>
+        <values>
+            <fullName>0 - One way discussions w%2F Champion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 - Champion and %24DM person known but %24DM has not yet agreed to sales process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 - Sales process agreed by Champion%2F%24DM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 - Most parties known%2Faccessible but timing%2Fprocess unclear</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 - Requirements to be proven%2C most parties known%2Faccessible%2C relationships good%2C process%2Ftiming generally understood</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 - Requirements met and proven%2C all parties known%2Faccessible%2C relationships excellent%2C process%2Ftiming known and agreed to</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Channel_Involvement__c</picklist>
+        <values>
+            <fullName>Channel Identified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Channel Involved</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Competition__c</picklist>
+        <values>
+            <fullName>Acronis - True Image</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Barracuda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA - ArcServe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA - Brightstore</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commvault</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doubletake</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC - Avamar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC - Data Domain</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC - Legato</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC - Retrospect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FalconStor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HP - Data Protector</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IBM - Tivoli</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Microsoft - DPM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>StorageWorks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Storagecraft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Symantec - Backup Exec</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Symantec - Netbackup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Syncsort</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ultrabac</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Veeam</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Windows NT Backup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zenith</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Competitive_Vendors__c</picklist>
+        <values>
+            <fullName>Competitive Vendors</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Competitor_Status__c</picklist>
+        <values>
+            <fullName>Competition Identified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Competition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>To Be Determined</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Compliance__c</picklist>
+        <values>
+            <fullName>Compliance Assist</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Compliance Formal-Audit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Compliance Self-Audit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Engagement</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Current_Solution__c</picklist>
+        <values>
+            <fullName>Acronis - True Image</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Barracuda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA - ArcServe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA - Brightstore</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commvault</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doubletake</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC - Avamar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC - Data Domain</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC - Legato</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC - Retrospect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FalconStor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HP - Data Protector</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IBM - Tivoli</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Microsoft - DPM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mozy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetApp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>StorageWorks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Storagecraft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Symantec - Backup Exec</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Symantec - Netbackup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Syncsort</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ultrabac</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Veeam</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Windows NT Backup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zenith</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>intronis</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Deal_Stage__c</picklist>
+        <values>
+            <fullName>0- Closed Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>0- Closed Lost</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1- Confirmed Opportunity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2- Evaluating</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3- Quoting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4- Negotiating</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5- Verbal Confirmation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6- PO Submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9- Won</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dell_Deal_Type__c</picklist>
+        <values>
+            <fullName>Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Services</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dell_Involvement__c</picklist>
+        <values>
+            <fullName>Fulfillment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Influence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Involved</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dell_Order_Mgmt_System__c</picklist>
+        <values>
+            <fullName>DL APPLIANCE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DR APPLIANCE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DR APPLIANCE AND DL APPLIANCE</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Dell_Quest_Contract_Type__c</picklist>
+        <values>
+            <fullName>Dell Federal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell MPA%2FSPA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Discount_Category__c</picklist>
+        <values>
+            <fullName>Base Discount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Reg %E2%80%93 Net New Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deal Reg %E2%80%93 New Opportunity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distributor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Specialization Discount</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Discount__c</picklist>
+        <values>
+            <fullName>1%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>11%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>13%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>14%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>16%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>17%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>18%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>19%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>21%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>22%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>23%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>24%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8%25</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9%25</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ELA_Status__c</picklist>
+        <values>
+            <fullName>Exited</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Extended</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>First Time ELA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Return%2FRebill</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Swapped</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Executive_Sponsor__c</picklist>
+        <values>
+            <fullName>Atul Dhablania</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Carol Fawcett</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chris McNabb</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Christopher Port</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chung-Yo Lai</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Darin Bartik</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dave Hansen</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>David Bagley</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>David Kloba</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Donald Ferguson</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guy Harrison</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>J K Thompson</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jai Menon</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>John Gmuender</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>John Milburn</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>John Swainson</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>John Whittaker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mat Wolken</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Matthew Medeiros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Najaf - Dell Team Husain</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Neal Foster</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nnamdi Orakwue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Patrick Sweeney</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pranshu Tewari</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shree Dandekar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Srinidhi Varadarajan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Steve Dickson</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Steve Rosenberg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tom Kendra</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ForecastCategoryName</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Most Likely</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Forecast_Category_Custom__c</picklist>
+        <values>
+            <fullName>Best Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Most Likely</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Omitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LID__DeliveryInstallationStatus__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yet to begin</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Attend - Seminar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - User Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - Virtual Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attend - Webcast</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaigns</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Competitor Alert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cross-sell</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Admin Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Analyst Report</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Beta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Evaluator Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Feature Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Freeware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Infographic Ungated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Installation Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Data Sheet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Product Overview</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Quick Start Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - System Requirements</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Technical Brief</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Technical Brief Ungated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - User Guide</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - What%27s New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Whitepaper</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - Whitepaper Ungated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - eBook</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - eBook Ungated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Download - eLit Pack</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Event - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intent Alert</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Intent Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Call List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing List Upload No SLA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Misc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prescriptive Guidance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promotion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - ISV Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - More Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Quote</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - Trial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Road Show - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Road Show - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SDR Outbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Prospecting List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Beta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Conference Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Road Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Seminar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Training</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - User Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Virtual Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Webcast</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup - Webcast Archive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signup-Promo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SupportLink Download</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Swap Conv Team - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemarketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telemarketing Leads</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party Email Promotion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show - Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show - Lead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade - Fail%2FDoes Not Own</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virtual Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webcast - Results</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>White Papers</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Legacy_Source__c</picklist>
+        <values>
+            <fullName>ApexSQL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AppAssure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BakBone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BalaBit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BiTKOO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BinaryTree</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeBASE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KOA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OneLogin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PacketTrap Networks</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PartnerZone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quadrotech</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SVG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ScriptLogic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SonicWall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>StatSoft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voelcker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vKernel</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Litmos__Competitor_s__c</picklist>
+        <values>
+            <fullName>None</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Litmos__DeliveryInstallationStatus__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yet to begin</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lost_Cancelled_Sub_Reason__c</picklist>
+        <values>
+            <fullName>Product Functionality</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lost_Reason__c</picklist>
+        <values>
+            <fullName>Customer Cancellation %28One Identity Use Only%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate Opportunity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product %2F Functionality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service %2F Support Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unqualified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unresponsive</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MKT_Contribution__c</picklist>
+        <values>
+            <fullName>Influenced</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sourced</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MKT_Influence_Type__c</picklist>
+        <values>
+            <fullName>Acceleration Campaign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Any Account Contact</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Role Post Oppty Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Role Prior to Oppty Creation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing Buyer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>MKT_Sourced_Type__c</picklist>
+        <values>
+            <fullName>Proxy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rep Promoted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Money__c</picklist>
+        <values>
+            <fullName>0 - Funding yet to be identified and secured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 - General software funds available but not yet secured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 - Software funds specific to a budgeted project are available but not secured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 - Funds secured and price and value established</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 - Quotation Sent%2C reviewed and negotiating</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 - Final quotation sent%2C reviewed and accepted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Need__c</picklist>
+        <values>
+            <fullName>0 - General interest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 - Needs identified</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 - Prospect actively looking for a solution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 - Specific project to address active problem and management agrees problem must be solved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 - Pending POC%2FTech Eval should be able to meet prospect requirements</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 - Successful POC%2FTech Eval met all prospect requirements</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>PSO_Contract_Type__c</picklist>
+        <values>
+            <fullName>DSG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>S%26P</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>PSO_Opportunity_Type__c</picklist>
+        <values>
+            <fullName>Additional Hours</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Additional Scope</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net New</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>PSO_Waiver_Reason__c</picklist>
+        <values>
+            <fullName>Additional Licenses - Services Not Needed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Certified Partner Delivering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Engagement__c</picklist>
+        <values>
+            <fullName>Collaborative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner Owned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest Owned</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Led_Initiative__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Partner_Product__c</picklist>
+        <values>
+            <fullName>APEXSQL DBA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>APEXSQL DEVELOPER</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Access Management MFA %2F SSO %28OneLogin%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active Directory Auditing %28ChangeAuditor for AD%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active Directory Disaster Recovery %28Recovery Manager for AD Disaster Recovery Edition%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active Directory Management and security %28Active Roles%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active Directory Migration%2C SaaS %28On Demand Migration for AD%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active Directory Migration%2C on-prem %28BT Active Directory Pro%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active Directory Quires Auditing %28Change Auditor for AD Queries%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active Directory Recovery %28Recovery Manager for AD%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Archive Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Archive to M365 Migration %28QT Archive Shuttle%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Asset Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Authentication Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Backup %26 Disaster Recovery Suite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeAuditor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeAuditor for Lync</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeAuditor for SharePoint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeBase</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cloud Access Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complex SharePoint Migrations %28MLX Content Matrix%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Migrator SharePoint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Identity and Access Management %28CIAM from OneLogin%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DL1300</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DL4300</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DR2000v</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DR4300</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DR4300E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DR6300</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desktop Authority</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Directory Synchronization %28BT Directory Sync Pro%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMC Auditing %28ChangeAuditor for EMC%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enterprise Reporter for Windows Server</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enterprise Single Sign-on</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entra ID Auditing %28On Demand Audit%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entra ID Recovery %28On Demand Recovery%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Archive Management %28MLX Archive Manager for Exchange%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Auditing %28ChangeAuditor for Exchange%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Migration %28BT Exchange Pro%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>File Server Auditing %28ChangeAuditor for Windows File Servers%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>File Server Migration %28Secure Copy%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight Applications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight DB Performance Analysis for Oracle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight DB Performance Analysis for SQL Server</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight Database</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight End User</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight Evolve</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for DB2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for Databases</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for Oracle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for SQL Server</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for StorageManagement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for Sybase</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for Virtualization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group Policy Management %28GPOADmin%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identity Governance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identity Governance and Administration %28JML%2C Governance%3A Identity Manager%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identity Manager Data Governance Edition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JClass DesktopViews</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>K1000 Systems Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>K1000 as a Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>K2000 Systems Deployment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Cloud</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE SDA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE SMA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE as a Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LiteSpeed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LiteSpeed Std for SQL Svr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log Collection and management %28syslog-ng%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log Management %28InTrust%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logon Activity Auditing %28ChangeAuditor for Logon Activity%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>M365 Reporting %28QT Nova%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>M365 Tenant to Tenant Migration %28On Demand Migration%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management of local admin account for Windows clients %28Privilege Manager for Windows%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MessageStats</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Metalogix Archive Manager Exchange Edition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Metalogix Archive Manager Files Edition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Migration Manager Ex Intra-org</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NDS Migrator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetApp Auditing %28ChangeAuditor for NetApp%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetVault</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetVault Backup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetVault FastRecover</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notes to M365 Migration %28Notes Migrator for Exchange%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notes to SharePoint Migration %28Notes Migrator for SharePoint%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Demand Policy Management for Exchange Online</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Demand Policy Management for Skype for Business Online</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Demand Recovery for Azure AD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OnDemand Migration for Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity Solution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PST to M365 Migration %28QT PST Flight Deck%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Password Management and self service portal %28Password Manager%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Performance Analysis for DB2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Policy Authority for Unified Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Privileged Access Management %28PAM%3A Safeguard%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Privileged Access Suite for Unix</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Privileged Password Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QoreStor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest One Access Governance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest One Privileged Password Mgr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest One Privileged Session Mgr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quick Apps for SharePoint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rapid Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recovery Mgr for SharePoint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RemoteScan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SQL Auditing %28ChangeAuditor for SQL%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SQL Navigator</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Security Guardian</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Server Security Management %28Security Explorer%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SharePlex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SharePlex for Oracle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SharePoint Auditing %28ChangeAuditor for SharePoint%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SharePoint Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SharePoint and File Migration to M365 %28MLX Essentials%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Simplified Active Directory Management %28Active Administrator%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Migrator for SharePoint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Space Mgmnt w%2FLive Option</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spotlight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spotlight Cloud</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spotlight on AD Pack</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spotlight on SQL Server Enterprise</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Starling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Stat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Storage Maximizer SharePoint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOAD Data Point</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOAD EDGE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOAD for DB2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOAD for SQL Server</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TOAD for SQL Server*</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad Data Modeler</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad Decision Point</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad DevOps Toolkit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad for DB2 %28LUW %26 z%2FOS%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad for Data Analysts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad for Oracle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Token based Access control %28Defender%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UNIX access integration to Active Directory %28Privileged Access Suite%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unified Communications Command Suite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VROOM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Windows and Active Directory Reporting %28Enterprise Reporter%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Data Intelligence</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Data Modeler</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Evolve</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>syslog-ng PE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>syslog-ng Store Box</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vRanger</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vReplicator</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Primary_Solution__c</picklist>
+        <values>
+            <fullName>Backup %26 Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disaster Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Cloud%2FSaaS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Deployment%2FImage Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Desktop Authority</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Systems Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PBBA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VROOM</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Primary_Technical_Reason__c</picklist>
+        <values>
+            <fullName>Access Rules</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Administration%2FManagement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Alerting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anti Spam Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Application Compatibility</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Application Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Application Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Authentication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Backup speed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFS Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Capacity%2FPerformance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Client GAV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complexity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device%2FPlatform Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diagnostic Tools</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disaster Recovery speed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disk Capacity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Effectiveness</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Encryption on downstream Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End Point Control</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Form factor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GAV%2FIPS%2FAS Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GAV%2FIPS%2FAS%2FAPP FW Signatures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hardware%2F3G%2FAnalog Modem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>High Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Installation%2Fconfiguration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Licensing%2Fpricing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logging%2FReporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Interface%3A Policy Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Interface%3A System Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing%2Fincomplete applications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing%2Fincomplete features</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring%2FLogging%2FTroubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multicast%2FVoIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No RAID on low end models</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Applicable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other support %28specify%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Performance%2FScalability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal Access</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal%2FWorkPlace Access</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price of Appliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price of Offsite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price of Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QoS%2FBWM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reliability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Restore speed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Routing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scalability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technical support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tunnel Agents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User Authentication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VPN%2FSSL VPN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virtual Assist</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web Application Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wireless</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Business_Units2__c</picklist>
+        <values>
+            <fullName>Data Protection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Protection and Unified Endpoint Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identity and Security Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NON-DSG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platform Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unified Endpoint Management</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Families__c</picklist>
+        <values>
+            <fullName>AD Auditing and Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AD Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AD Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AD Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accessories %26 Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Akonix</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ApexSQL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Archive Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Authentication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Authorization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BDRS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Backup %26 Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Big Brother</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BlueFolder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Boomi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Auditor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ChangeBASE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Client Security Software</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cloud</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Content Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DB Innovations</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DB Legacy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DB Monitoring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DL Series</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DR Series</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DTS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Database Performance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Desktop Workspace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Mobile Device Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dell Mobile Workspace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desktop Authority</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EMM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enstratius</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Enterprise Reporter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Migration - QT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight Cloud</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight DB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight Evolve</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight NMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Foglight for Virtualization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GPO Admin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IAM Legacy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identity Governance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Java</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>K3000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Cloud</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Maintenance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE SDA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE SMA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Service Desk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KACE as a Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kitenga Analytics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legacy - Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legacy - QT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legacy - Windows</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LiteSpeed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MCS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MCS SaaS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MPE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management %26 Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Messaging Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NON-SW</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NSA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetVault</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NetVault Plus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notes Transition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OL Legacy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity Cloud</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OneLogin - Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OneLogin - TAM Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open Coding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Orbital</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PM MLX Overhead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PacketTrap</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platform Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Privileged Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Provisioning and Automation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QMX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QoreStor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMAD %2F FE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RMAD DRE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rapid Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RemoteScan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SRA E-Class</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SRA SMB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>STAT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SUPERMASSIVE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Audit %26 Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS BloodHound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Management - QT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Migration - QT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS One Identity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Overhead - QT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Recovery ODR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Security Guardian</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ScriptLogic Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SharePlex</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SonicWALL Legacy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Space Mgr - Live Reorg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spotlight</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spotlight Cloud</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spotlight Tools</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Statistica</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TZ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad DB2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad Data Point</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad Data Studio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad Edge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad Oracle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad SQL SVR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toad for SAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UC Migration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User Account Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VROOM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WAN Acceleration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>XRT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin DI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin DM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin Evolve</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vKernel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vRanger</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>vWorkspace</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Interest__c</picklist>
+        <values>
+            <fullName>DocRetriever</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Pack</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hot Standby</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MailRetriever for DPM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MailRetriever for Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recover Anywhere</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay AppImage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay BB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay DSM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay EE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay Replication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay SBS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay SE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay for Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay for SQL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay for VMWare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay for Windows Desktops</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay for Windows Servers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay for Windows Small Business Server</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Restore to Dissimilar Hardware</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SQL Pack</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tri Delta Hosted DR</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Secondary_Business_Reason__c</picklist>
+        <values>
+            <fullName>Budget</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Driving Need or Project</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Applicable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner or Customer Relationship</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Product Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase timeframe</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Secondary_Technical_Reason__c</picklist>
+        <values>
+            <fullName>Access Rules</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Administration%2FManagement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Alerting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anti Spam Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Application Compatibility</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Application Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Application Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Authentication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Backup speed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFS Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Capacity%2FPerformance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Client GAV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complexity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Device%2FPlatform Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Diagnostic Tools</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disaster Recovery speed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disk Capacity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Effectiveness</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Encryption on downstream Compliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End Point Control</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Form factor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GAV%2FIPS%2FAS Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GAV%2FIPS%2FAS%2FAPP FW Signatures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hardware%2F3G%2FAnalog Modem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>High Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Installation%2Fconfiguration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Licensing%2Fpricing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logging%2FReporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Interface%3A Policy Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Management Interface%3A System Configuration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing%2Fincomplete applications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing%2Fincomplete features</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Monitoring%2FLogging%2FTroubleshooting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multicast%2FVoIP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No RAID on low end models</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Applicable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other support %28specify%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Performance%2FScalability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal Access</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal%2FWorkPlace Access</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price of Appliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price of Offsite</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price of Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QoS%2FBWM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reliability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reporting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Restore speed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Routing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scalability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technical support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tunnel Agents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User Authentication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VPN%2FSSL VPN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Virtual Assist</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web Application Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wireless</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Seconday_Solution__c</picklist>
+        <values>
+            <fullName>Backup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disaster Recovery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>High Availabiliy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Imaging</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replication</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Security_Sales_Play__c</picklist>
+        <values>
+            <fullName>IAM%3A ABCs of Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IAM%3A AD %2F IAM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IAM%3A Complement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IAM%3A Greenfield</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IAM%3A Privileged Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNWL%3A Government Dist%2E Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNWL%3A Healthcare Core Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNWL%3A Higher Ed Core Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNWL%3A K12 Main Campus Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNWL%3A Retail Dist%2E Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNWL%3A SMB Email Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNWL%3A SMB Gateway Firewall</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SNWL%3A SMB Remote Access Gateway</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Timeline__c</picklist>
+        <values>
+            <fullName>0 - No specific timeline has been established</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>1 - Has a general time line to implement solution</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 - Prospect plans to place order this quarter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 - Prospect has committed to conclude procurement this quarter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4 - Prospect has a requirement to implement a solution this quarter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 - Customer must place order or will lose access to funds</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Existing Business</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Business</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Uniques_Valued_by_Prospect__c</picklist>
+        <values>
+            <fullName>Corruption Detection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Off-host Processing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replay Live</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Universal Application Portability</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Virtualization__c</picklist>
+        <values>
+            <fullName>Hyper-V</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VMWare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Xen</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

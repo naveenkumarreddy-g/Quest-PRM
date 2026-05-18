@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReferenceContactChange</fullName>
+    <active>true</active>
+    <description>Should not allow changing Contact on reference if value is already present</description>
+    <errorConditionFormula>AND(ISCHANGED(ReferenceContact__c), NOT(PRIORVALUE(ReferenceContact__c)=&apos;&apos;))</errorConditionFormula>
+    <errorDisplayField>ReferenceContact__c</errorDisplayField>
+    <errorMessage>You Cannot change Reference Contact</errorMessage>
+</ValidationRule>

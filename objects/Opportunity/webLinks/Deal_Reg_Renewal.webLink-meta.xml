@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Reg_Renewal</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Deal Reg Renewal</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/33.0/connection.js&quot;)} 
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;; 
+
+var ldsource=&quot;{!Opportunity.LeadSource}&quot;;
+var reseller=&quot;{!Opportunity.Approved_Reseller_Name__c}&quot;;
+var stg=&quot;{!Opportunity.StageName}&quot;;
+var renewl=&quot;{!Opportunity.Renewal_Requested_Flag__c}&quot;;
+var renewed=&quot;{!Opportunity.Auto_Renewed__c}&quot;;
+var dealexpdate=&quot;{!Opportunity.Deal_Registration_Expiration_Date__c}&quot;;
+var date1=new Date(dealexpdate);
+var date2=new Date();
+var days=Math.ceil((date1.getTime()-date2.getTime())/86400000);
+if(ldsource==&apos;Dell Referral&apos;){
+if(reseller==&apos;&apos; || stg==&apos;07 - Closed Won&apos; || stg==&apos;08 - Booked&apos; || stg==&apos;09 - Closed Lost&apos;|| stg==&apos;10 - Cancelled&apos;|| days &gt; 14|| days &lt;= 0||renewed==1){
+alert(&apos;A Deal registration renewal must have an Approved Reseller Name, an ‘Open’ stage, not been auto-renewed before and be within 14 days of Deal Registration Expiration Date.&apos;);
+}else{
+var Oppty = new sforce.SObject(&quot;Opportunity&quot;);
+Oppty.id=&quot;{!Opportunity.Id}&quot;;
+Oppty.Renewal_Requested_Flag__c=true;
+Oppty.Auto_Renewed__c=true;
+result = sforce.connection.update([Oppty]);
+window.location.reload();
+}
+}else{
+alert(&quot;Deal Renewals only apply to Dell Approved Deals.&quot;);
+}</url>
+</WebLink>

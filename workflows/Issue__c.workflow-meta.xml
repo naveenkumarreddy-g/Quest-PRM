@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Ready_for_test</fullName>
+        <description>Ready for test</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Assigned_To__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Issue_Defect/Issue_is_Ready_for_Test_or_fixed</template>
+    </alerts>
+    <alerts>
+        <fullName>emailnoticesenttoassignedtopersonwithlinktotheopenreopenedissue</fullName>
+        <description>Email notice sent to assigned to person with link to the open/reopened issue.</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Assigned_To__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Issue_Defect/Issue_Open_or_Reopened</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>incrementversionnumber</fullName>
+        <field>Version__c</field>
+        <formula>Version__c  + 1</formula>
+        <name>Increment Version Number</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>setcloseddate</fullName>
+        <field>Closed_Date__c</field>
+        <formula>now()</formula>
+        <name>Set Closed Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Increment Version Number</fullName>
+        <actions>
+            <name>incrementversionnumber</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Issue__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Reopen</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Issue status changed to open or reopen</fullName>
+        <actions>
+            <name>emailnoticesenttoassignedtopersonwithlinktotheopenreopenedissue</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Issue__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Reopen,New,Open</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Ready to test</fullName>
+        <actions>
+            <name>Ready_for_test</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Issue__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Ready for Test,Fixed</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Set Closed Date</fullName>
+        <actions>
+            <name>setcloseddate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Issue__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Closed</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

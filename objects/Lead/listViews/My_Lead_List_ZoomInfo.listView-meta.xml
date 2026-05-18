@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Lead_List_ZoomInfo</fullName>
+    <columns>LEAD.UNREAD</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Campaign__c</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>ACTION_CADENCE_STATE</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>TOTAL_ACTIVITY_30DAYS</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New,SAL</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>6/1/2023 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>equals</operation>
+        <value>Cognism,Linkedin Sales Navigator,Sales Prospecting List,ZoomInfo</value>
+    </filters>
+    <label>My Non- Marketing Created Leads</label>
+</ListView>

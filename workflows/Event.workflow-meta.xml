@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>FSL_Service_Appointment_Canceled</fullName>
+        <description>FSL - Service Appointment Canceled</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Canceled</template>
+    </alerts>
+    <alerts>
+        <fullName>FSL_Service_Appointment_Rescheduled</fullName>
+        <description>FSL - Service Appointment Rescheduled</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>FSL_OLD_Email_Templates/Service_Appointment_Rescheduled</template>
+    </alerts>
+    <alerts>
+        <fullName>Metalogix_Event_Email</fullName>
+        <description>Metalogix Event Email</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Presale_Ops/Metalogix_Event_E_Mail</template>
+    </alerts>
+    <rules>
+        <fullName>Metalogix Event E-Mail</fullName>
+        <actions>
+            <name>Metalogix_Event_Email</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Event.Type</field>
+            <operation>equals</operation>
+            <value>Metalogix</value>
+        </criteriaItems>
+        <description>Sends an email to the assigned SC.</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

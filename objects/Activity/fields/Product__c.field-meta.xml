@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product__c</fullName>
+    <label>PRODUCT</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Foglight</fullName>
+                <default>false</default>
+                <label>Foglight</label>
+            </value>
+            <value>
+                <fullName>Stat</fullName>
+                <default>false</default>
+                <label>Stat</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

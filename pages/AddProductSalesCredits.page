@@ -1,0 +1,172 @@
+<apex:page controller="AddProductSalesCreditsController" lightningStylesheets="true">
+   <apex:form >
+       <style>
+           .cmdLink {
+           font-size: 89%;
+           text-decoration: none;
+           float: left;
+           }
+           
+           .cmdLink:hover {
+           text-decoration: underline;
+           }
+           
+           tr.dataRow td {
+           border-bottom-width: 0 !important;
+           } 
+           .noWrapLabel {
+           white-space: nowrap;
+           }
+       </style>
+
+       <apex:actionFunction name="DoDeleteJS" action="{!DoDelete}" rerender="pbContainer,msgs,addRow" immediate="true">
+           <apex:param name="ActionId" assignto="{!ActionId}" value="" />
+       </apex:actionFunction>
+       <apex:actionFunction name="DoRemoveJS" action="{!DoRemove}" rerender="pbContainer,msgs,addRow" immediate="true">
+           <apex:param name="ActionRowNumber" assignto="{!ActionRowNumber}" value="" />
+       </apex:actionFunction>
+       
+       <apex:pageMessages id="msgs" />
+
+       <apex:pageBlock id="pbContainer" title="Edit Product Sales Credits">
+           
+           <apex:pageBlockButtons location="top">
+               <apex:actionStatus id="ButtonStatus">
+                   <apex:facet name="stop">
+                       <apex:outputPanel >
+                           <apex:commandButton rerender="pbContainer,msgs,addRow" status="ButtonStatus" value="Save" action="{!DoSave}" disabled="{!DisableSave}" />
+                           <apex:commandButton rerender="pbContainer,msgs,addRow" status="ButtonStatus" value="Save & Apply to Same BU" action="{!DoSaveAndApply}" disabled="{!DisableSaveAndApply}" />
+                           <apex:commandButton rerender="pbContainer,msgs,addRow" status="ButtonStatus" value="Cancel" action="{!DoCancel}" immediate="true" disabled="{!DisableCancel}" />
+                       </apex:outputPanel>
+                   </apex:facet>
+                   <apex:facet name="start">
+                       <apex:outputPanel >
+                           <apex:commandButton value="Processing..." disabled="true" />
+                           <apex:commandButton value="Processing..." disabled="true" />
+                           <apex:commandButton value="Processing..." disabled="true" />
+                       </apex:outputPanel>
+                   </apex:facet>
+               </apex:actionStatus>
+           </apex:pageBlockButtons>
+           
+           <apex:pageBlockSection title="Quote Line:  {!quoteLine.Product_Description__c}" columns="4" collapsible="false">
+               <apex:pageBlockSectionItem dataStyle="width:25%">
+                   <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="Line Number" />
+                           <apex:outputField value="{!quoteLine.SBQQ__Number__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="Name" />
+                           <apex:outputField value="{!quoteLine.Name}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="Product Code" />
+                           <apex:outputField value="{!quoteLine.SBQQ__ProductCode__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="Business Unit" />
+                           <apex:outputField value="{!quoteLine.Product_Business_Unit__c}" />
+                       </apex:pageBlockSectionItem>
+                   </apex:pageBlockSection>
+               </apex:pageBlockSectionItem>
+               <apex:pageBlockSectionItem dataStyle="width:25%">
+                   <apex:pageBlockSection title="" columns="1" showHeader="false"  >
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="ACV - Sales Type" />
+                           <apex:outputField value="{!quoteLine.ACV_Sales_Type__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="Quantity" />
+                           <apex:outputField value="{!quoteLine.SBQQ__Quantity__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="Net Total" />
+                           <apex:outputField value="{!quoteLine.SBQQ__NetTotal__c}" />
+                       </apex:pageBlockSectionItem>
+                   </apex:pageBlockSection>
+               </apex:pageBlockSectionItem>
+               <apex:pageBlockSectionItem dataStyle="width:25%">
+                   <apex:pageBlockSection title="" columns="1" showHeader="false"  >
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="Sales Booking" />
+                           <apex:outputField value="{!quoteLine.Sales_Booking__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="ACV - New" />
+                           <apex:outputField value="{!quoteLine.ACV_New__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="ACV - Upsell" />
+                           <apex:outputField value="{!quoteLine.ACV_Upsell__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="ACV - Cross Sell" />
+                           <apex:outputField value="{!quoteLine.ACV_Cross_Sell__c}" />
+                       </apex:pageBlockSectionItem>
+                   </apex:pageBlockSection>
+               </apex:pageBlockSectionItem>
+               <apex:pageBlockSectionItem dataStyle="width:25%">
+                   <apex:pageBlockSection title="" columns="1" showHeader="false"  >
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="Renewal Booking" />
+                           <apex:outputField value="{!quoteLine.Renewal_Booking__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="ACV - Price Increase"/>
+                           <apex:outputField value="{!quoteLine.ACV_Price_Increase__c}" />
+                       </apex:pageBlockSectionItem>
+                       <apex:pageBlockSectionItem >
+                           <apex:outputLabel styleClass="noWrapLabel" value="ACV - Renewal" />
+                           <apex:outputField value="{!quoteLine.ACV_Renewal__c}" />
+                       </apex:pageBlockSectionItem>
+                   </apex:pageBlockSection>
+               </apex:pageBlockSectionItem>
+           </apex:pageBlockSection>
+           
+
+           <!-- objectList is a wrapper class of sales credit assignment records ths the "ow.obj." notation -->
+           <apex:pageBlockTable id="pbTable" value="{!ObjectList}" var="ow" >
+               <apex:column headerValue="Action" width="71px">
+                   <apex:outputPanel rendered="{!ISBLANK(ow.obj.Id)}">
+                       <apex:outputLink style="color: #015BA7;" styleClass="cmdLink" value="javascript:DoRemoveJS('{!JSENCODE(ow.AddedRowNumber)}');">Remove</apex:outputLink>
+                   </apex:outputPanel>
+                   <apex:outputPanel rendered="{!AND(!ow.IsMarkedForDelete,!ISBLANK(ow.obj.Id))}"> 
+                       <apex:outputLink style="color: #015BA7;" styleClass="cmdLink"
+                                        value="javascript:if (window.confirm('Are you sure?')) DoDeleteJS('{!JSENCODE(ow.obj.Id)}');" >Del</apex:outputLink>
+                   </apex:outputPanel>
+               </apex:column>
+               
+               <apex:column width="200" headerValue="Sales Credit User">
+                   <apex:InputField value="{!ow.obj.Sales_Credit_User__c}" rendered="{!(!ow.IsMarkedForDelete)}" />
+               </apex:column>
+               <apex:column width="200" headerValue="Sales Credit Team">
+                   <apex:InputField value="{!ow.obj.Sales_Credit_Team__c}" rendered="{!(!ow.IsMarkedForDelete)}" />
+               </apex:column>
+               <apex:column width="200" headerValue="Sales Credit Split">
+                   <apex:InputField value="{!ow.obj.Sales_Credit_Split__c}" rendered="{!(!ow.IsMarkedForDelete)}" />
+               </apex:column>
+               <apex:column width="200" headerValue="ACV Type" >
+                   <apex:InputField value="{!ow.obj.ACV_Type__c}" rendered="{!(!ow.IsMarkedForDelete)}" />
+               </apex:column>
+          <!--
+               <apex:column width="200" headerValue="Rep Type" >
+                   <apex:InputField value="{!ow.obj.Rep_Type__c}" rendered="{!(!ow.IsMarkedForDelete)}" />
+               </apex:column>
+               <apex:column width="200" headerValue="Sales Comp Exp. Date">
+                   <apex:InputField value="{!ow.obj.Sales_Comp_Expiration_Date__c}" rendered="{!(!ow.IsMarkedForDelete)}" />
+               </apex:column>
+               <apex:column width="200" headerValue="Sales Comp Type">
+                   <apex:InputField value="{!ow.obj.Sales_Comp_Type__c}" rendered="{!(!ow.IsMarkedForDelete)}" />
+               </apex:column>               
+			-->
+           </apex:pageBlockTable>
+           
+           <apex:pageblockbuttons location="bottom">
+               <apex:commandButton rerender="pbContainer,msgs,addRow" status="ButtonStatus2" value="Add Row" action="{!DoAdd}" immediate="true"/>
+           </apex:pageblockbuttons>
+           
+       </apex:pageBlock>
+       
+    </apex:form>
+</apex:page>

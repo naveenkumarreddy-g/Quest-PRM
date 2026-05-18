@@ -1,0 +1,105 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "4bddfee3-34c5-46dd-8dc4-0ab96249c622",
+  "label" : "Quest Home Page Not Logged In",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "6db1dfe9-73cd-4648-87f4-39db981af13f",
+          "columns" : [ {
+            "UUID" : "c2df844f-1b9b-41b9-a745-a7714b92c7e6",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "6db1dfe9-73cd-4648-87f4-39db981af13f",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:quest_HomePage_Banner",
+          "id" : "8ab0c0af-a35d-43a6-a005-aad61e29bc8d",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "c2df844f-1b9b-41b9-a745-a7714b92c7e6",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "f13a1f68-3fae-40a8-aaa8-dc472222a237",
+          "columns" : [ {
+            "UUID" : "f3b0c062-cbcb-4cda-b6ca-a80011862eb5",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "f13a1f68-3fae-40a8-aaa8-dc472222a237",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:quest_Homepage_briefContent",
+          "id" : "303c4229-5059-4e76-affd-c99fab3ff9f0",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "f3b0c062-cbcb-4cda-b6ca-a80011862eb5",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0e032e49-21ef-46ad-a9c7-5b9ca7fd0607",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Quest Home Page Not Logged In"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "cc150ad4-59be-48c5-88f2-fda15f5e4a8d",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ffc6c909-45d8-42ce-a34e-14cebd4a4585",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-quest-home-page-not-logged-in"
+}

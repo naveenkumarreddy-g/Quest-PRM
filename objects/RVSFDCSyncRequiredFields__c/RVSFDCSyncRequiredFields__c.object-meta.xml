@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>List</customSettingsType>
+    <description>This custom setting is used to set required field values to a default, non-conditional value in standard SFDC objects during the RV-to-SF link integrity enforcement process whenever a standard SFDC object is created to link to a Reseller View object.  You can satisfy conditions for validation rules using this setting.
+
+        For example, if the standard SFDC Account object has a custom field called, &quot;MyCustomField__c&quot; that requires a value of &quot;My Value&quot; in order to satisfy a validation rule:
+
+        Enter &quot;Account&quot; in the &quot;Object Schema Type&quot; setting field.
+        Enter &quot;MyCustomField__c&quot; in the &quot; Field Schema Type&quot; setting field.
+        Enter &quot;My Value&quot; in the &quot;Default Value&quot; field.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Reseller View Required Fields</label>
+    <visibility>Public</visibility>
+</CustomObject>

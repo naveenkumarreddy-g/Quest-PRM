@@ -1,0 +1,49 @@
+<apex:page controller="AddressLookup_Controller" sidebar="false" showHeader="false">
+<apex:form >
+<script language="JavaScript" type="text/javascript">
+function ClickClose(){
+window.top.close();
+}
+function ParentRef(){
+window.opener.location.href='/{!$CurrentPage.parameters.id}';
+window.top.close(); 
+}
+</script>
+
+ <apex:pageBlock tabStyle="Account" >
+     <apex:outputText rendered="{!dis}">
+     <b> Address from Dell: </b><br/><br/> {!fromDell}
+     </apex:outputText><p/>
+        <apex:pageBlockSection title="Matching Results" collapsible="false" id="res" columns="1" > 
+                 <!--   <apex:commandButton value="Submit" action="{!Submit}"/><br/>-->
+                         <apex:outputPanel id="results" style="overflow:scroll;height:250px;">
+                           <apex:messages id="PageMes"/>
+                                                 
+                              <apex:pageBlockTable id="matchaddress" value="{!AddressResults}" var="item" width="100%">
+                                  <apex:column headerValue="Action">
+                                  
+                                    <apex:commandLink value="Select" action="{!UpdateAddress}" oncomplete="javascript:ParentRef()">
+                                       <apex:param name="one" assignTo="{!forAddId}" value="{!AddresResult[item].Id}"/>
+                                    </apex:commandLink>
+                                  </apex:column>
+                                <!--  <apex:column headerValue="Id" value="{!AddresResult[item].Id}" /> -->
+                                  <apex:column headerValue="Account Name" value="{!AddresResult[item].Name}" />
+                                  <apex:column headerValue="Affinity ID" value="{!AddresResult[item].Dell_Affinity_Id__c}" />
+                                   <apex:column headerValue="Account Site" value="{!AddresResult[item].site}" />
+                                  <apex:column headerValue="Status" value="{!AddresResult[item].status__c}" />
+                                  <apex:column headerValue="Phone" value="{!AddresResult[item].Phone}" />
+                                  <apex:column headerValue="Street" value="{!AddresResult[item].Street__c}"/>
+                                  <apex:column headerValue="City" value="{!AddresResult[item].City__c}"/>
+                                  <apex:column headerValue="State" value="{!AddresResult[item].State__r.name}"/>
+                                  <apex:column headerValue="Country" value="{!AddresResult[item].Country__r.name}"/>
+                                  <apex:column headerValue="Zip" value="{!AddresResult[item].Zip_Postal_Code__c}"/>
+                                  
+                                  
+                              </apex:pageBlocktable>
+                          </apex:outputPanel>
+            
+                     </apex:pageBlockSection> 
+ 
+ </apex:pageBlock>
+ </apex:form>
+</apex:page>

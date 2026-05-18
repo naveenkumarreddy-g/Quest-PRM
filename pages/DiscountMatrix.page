@@ -1,0 +1,186 @@
+<apex:page controller="DiscountMatrixController" action="{!loadPage}">
+    
+    <!-- Begin Default Content REMOVE THIS -->
+    <style>
+        .TableTitleGrey {
+        color: gainsboro !important; 
+        background-color: #404040 !important
+        }
+        .TableTitleLightGrey {
+        color: gainsboro !important; 
+        background-color: #808080 !important
+        }
+        .TableTitleGreen {
+        color: gainsboro !important; 
+        background-color: #739439 !important
+        }        
+        .TableTitleOrange {
+        color: gainsboro !important; 
+        background-color: #913834 !important
+        }  
+        .msg {
+        color: #797B7E;
+        font-size: 16px
+        }      
+        
+    </style>
+    
+    <apex:form >
+        <apex:outputPanel id="matrixForm">
+            
+        <br />
+        <apex:pageBlock title="Discount Matrix">
+            <apex:outputPanel id="pageMsg">
+                <apex:pageMessages id="errorMessage" />
+            </apex:outputPanel><br />
+            <apex:pageBlockSection columns="1" id="choices">
+                <apex:selectList id="lstCurrency" size="1" value="{!selectedRetailPB}" label="Select a Retail Price Book:" disabled="{!editMode}" >
+                    <apex:actionSupport event="onchange" action="{!fieldChange}" />
+                    <apex:selectOptions value="{!retailPriceBooks}"/>
+                </apex:selectList>
+                <apex:selectList id="lstDate" size="1" value="{!selectedQuarter}" label="Select a Date Range:"  disabled="{!editMode}">
+                    <apex:actionSupport event="onchange" action="{!fieldChange}" />
+                    <apex:selectOption itemLabel="-- Select --" itemValue="" />
+                    <apex:selectOption itemlabel="Current Quarter" itemValue="Current Quarter" />
+                    <apex:selectOption itemlabel="Next Quarter" itemValue="Next Quarter" />
+                </apex:selectList>
+            </apex:pageBlockSection>
+            <apex:pageblockSection columns="1" id="error" rendered="{!showerror && $Permission.Discount_Matrix_Admin}">
+                <apex:outputpanel rendered="{!showerror}">
+                    <br /><br />
+                    <font color="red">Current Quarter matricies must be created first before you can work with Next Quarter.  Date Range has been updated, click the button below to create Current Quarter matricies.</font>
+                </apex:outputpanel>
+            </apex:pageblockSection>
+            <apex:pageBlockSection id="nextQuarter" rendered="{!createNextQuarter && $Permission.Discount_Matrix_Admin}">
+                <apex:outputpanel rendered="{!createNextQuarter}">
+                    <br /><br />
+                    Discount Matrix does not exist for the selected Retail Price Book and Date Range.  Please select one of the following:<br />
+                    <apex:selectRadio value="{!doNextQuarter}" layout="pageDirection">
+                        <apex:selectOption itemValue="Clone" itemlabel="Clone the current quarter matrices." rendered="{!showCloneOption}" /><br/>
+                        <apex:selectOption itemValue="FromScratch" itemlabel="Create the selected quarter matrices from scratch."/>
+                    </apex:selectRadio>
+                    <br /><br />
+                    NOTE:  This process will generate ALL missing matrices for the selected Date Range, not just for the Retail Price Book selected. If some matrices already exist for the selected Date Range, they will not be modified.
+                    <br /><br />
+                    These actions may take up to a minute to complete.
+                </apex:outputpanel>
+            </apex:pageBlockSection>
+            <apex:pageBlockSection id="publishError2" rendered="{!publishError && $Permission.Discount_Matrix_Admin}">
+                <apex:outputpanel rendered="{!publishError}" style="white-space:nowrap;width=75%;">
+                    <br /><br />
+                    Channel Pricelists already exist for this time period.  Please review the prices generated for this Retail Price Book and selected quarter on the Channel PriceList tab.<br /><br />
+                    The Publish process will delete all existing Channel PriceList records for this Retail Price Book and quarter, then recreate.<br/><br/><br/><br/>
+                    If you wish to proceed and overwrite the existing Channel PriceList records, click Publish / Publish All below.  Otherwise click Cancel.
+                </apex:outputpanel>
+            </apex:pageBlockSection>
+            <apex:pageBlockButtons location="bottom">
+                <apex:outputPanel id="headerButtons">      
+                    <apex:commandButton value="Create Matrices" rendered="{!createNextQuarter && $Permission.Discount_Matrix_Admin}" action="{!createMatrices}" status="loading" reRender="matrixForm"/>
+                    <apex:commandButton value="Search" action="{!selectMatrix}"  rendered="{!showGo}" disabled="{!editMode}" reRender="matrixForm"/>
+                    <apex:commandButton value="Cancel" rendered="{!createNextQuarter || showGo}" action="{!cancel}" disabled="{!editMode}" reRender="matrixForm"/>
+                    <apex:actionStatus id="loading">
+                        <apex:facet name="start">
+                            <div style="z-index: 1000; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: black; opacity: 0.25">
+                                
+                            </div>
+                            <div style="z-index: 1001; text-align: center; vertical-align: middle; position: fixed; top: 50%; left: 50%; padding: 1em; margin: -2em -10em; width: 20em; height: 32px; background: white; border-radius: 5px">
+                                <img src="/img/loading32.gif" style="vertical-align: middle; padding-right: 1em" />
+                                Loading...
+                            </div>
+                        </apex:facet>
+                    </apex:actionStatus>
+                    
+                </apex:outputPanel>
+            </apex:pageBlockButtons>       
+        </apex:pageBlock>
+        
+        <apex:pageblock >
+            <apex:pageBlockSection id="matrixOptions1">
+                <apex:outputpanel rendered="{!showMatrix && $Permission.Discount_Matrix_Admin}" style="white-space:nowrap;width=75%;">
+                    <br/>
+                    Pricelists will be generated as records in the custom object Channel PriceList.  Each record will consist of a link to the Retail Price Book, the Product, <br /><br />
+                    a Start and End Date, the Retail Price, and columns for each of the price variations.<br /><br />
+                </apex:outputpanel> 
+            </apex:pageBlockSection>
+            
+            <apex:pageblocksection columns="1">
+                <apex:outputPanel id="matrixButtons2" rendered="{!$Permission.Discount_Matrix_Admin}">
+                    <apex:commandButton value="Edit Percentages" status="loading2" action="{!editMatrix}" rendered="{!showMatrix}" disabled="{!editMode}" rerender="matrixForm" />
+                    <apex:commandButton value="Publish This Matrix" action="{!publishThis}" status="loading2"  rendered="{!(showMatrix || publishError)}" disabled="{!editMode}" reRender="matrixButtons, matrixTable3,headerButtons,headerSelect,nextQuarter,lstCurrency,lstDate,publishError2,matrixOptions,matrixOptions1,matrixButtons2,matrixForm" />
+                    <apex:commandButton value="Publish All" action="{!publishAll}" status="loading2"  rendered="{!(showMatrix || publishError)}" disabled="{!editMode}" reRender="matrixButtons, matrixTable3,headerButtons,headerSelect,nextQuarter,lstCurrency,lstDate,publishError2,matrixOptions,matrixOptions1,matrixButtons2,matrixForm" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <apex:commandButton value="Cancel" status="loading2" action="{!cancelPublish}" rendered="{!(publishError || showMatrix)}" disabled="{!editMode}" reRender="matrixForm"/>
+                    
+                    <apex:actionPoller interval="5" action="{!checkBatchStatus}" enabled="{!pollerBool}" reRender="pageMsg" status="act"/>                    
+                    
+                    <apex:actionStatus id="loading2">
+                        <apex:facet name="start">
+                            <div style="z-index: 1000; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: black; opacity: 0.25">
+                                
+                            </div>
+                            <div style="z-index: 1001; text-align: center; vertical-align: middle; position: fixed; top: 50%; left: 50%; padding: 1em; margin: -2em -10em; width: 20em; height: 32px; background: white; border-radius: 5px">
+                                <img src="/img/loading32.gif" style="vertical-align: middle; padding-right: 1em" />
+                                Loading...
+                            </div>
+                        </apex:facet>
+                    </apex:actionStatus>
+                    
+                </apex:outputPanel>
+            </apex:pageblocksection>
+            
+            <br />
+            
+            <apex:pageBlockSection id="matrixTable3" columns="1"> 
+                <apex:outputpanel rendered="{!showMatrix}">
+                    
+                    <apex:inputhidden value="{!selectedRetailPB_hidden}" id="hiddenPB"/>
+                    <apex:inputHidden value="{!selectedQuarter_hidden}" id="hiddenQuarter"/> 
+                    
+                    <table cellpadding="5" >
+                        <!-- ****************** header rows, base & deal reg built based on how many classes we have enabled ****************** -->
+                        <tr>
+                            <th class="TableTitleGrey" colspan="2" style="text-align: center;" >&nbsp;</th>
+                            <th class="TableTitleLightGrey" colspan="{!classesCount}" style="text-align: center;">Base Discount</th>
+                            <th class="TableTitleGreen" colspan="{!classesCount}" style="text-align: center;">Channel Sourced Discount</th>
+                            <th class="TableTitleOrange" style="text-align: center;">Distributor Discount</th>
+                        </tr>
+                        <tr>
+                            <th class="TableTitleGrey">Partner Level</th>
+                            <th class="TableTitleGrey">Product Type</th>
+                            <apex:repeat value="{!items[0].percents}" var="c">
+                                <th class="{!c.cellColor}">Class-{!c.discountType}</th>
+                            </apex:repeat>
+                        </tr>
+                        <!-- ****************** detail rows ****************** -->
+                        <apex:repeat value="{!items}" var="item">
+                            <tr style="{!item.rowClass}">
+                                <td style="{!item.cellClass}">                
+                                    <apex:outputLabel value="{!item.partnerLevel}" rendered="true" />
+                                </td>
+                                <td style="white-space: nowrap;">                       
+                                    <apex:outputLabel value="{!item.productType}" rendered="true" />
+                                </td>
+                                <apex:repeat value="{!item.percents}" var="pct">
+                                    <td style="white-space: nowrap;text-align:right;">
+                                        <apex:outputLabel value="{!pct.percent}" rendered="{!(!editMode)}"/>
+                                        <apex:inputText style="width: 30px;text-align: right;" value="{!pct.percent}" rendered="{!editMode}"/>%
+                                    </td>
+                                </apex:repeat>
+                            </tr>
+                        </apex:repeat> 
+                    </table>
+                </apex:outputpanel>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockButtons location="bottom">
+                <apex:outputPanel id="matrixButtons" rendered="{!$Permission.Discount_Matrix_Admin}">
+                    <!-- <apex:commandButton value="Save & New" onclick="saveAndNewAccountJs();saveAccountAddressJs('NewEdit');"/>  -->
+                    <apex:commandButton id="btnSaveAll" value="Save All" action="{!saveAll}" status="loading" rendered="{!(showMatrix && editMode)}" reRender="matrixOptions1,matrixButtons2,matrixButtons,matrixTable3,headerButtons,headerSelect,nextQuarter,lstCurrency,lstDate,error,optLevels,optDR,optDisti"/>
+                    <apex:commandButton value="Cancel" action="{!cancelEdit}" rendered="{!(showMatrix && editMode)}" reRender="matrixOptions1,matrixButtons2,matrixButtons,matrixTable3,headerButtons,headerSelect,nextQuarter,lstCurrency,lstDate,error,optLevels,optDR,optDisti"/>
+                </apex:outputPanel>
+            </apex:pageBlockButtons> 
+        </apex:pageblock>
+        </apex:outputPanel>
+    </apex:form>
+    
+    <!-- End Default Content REMOVE THIS -->
+</apex:page>

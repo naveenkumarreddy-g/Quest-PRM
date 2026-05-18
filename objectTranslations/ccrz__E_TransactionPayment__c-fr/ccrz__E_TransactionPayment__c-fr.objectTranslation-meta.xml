@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Paiement de transaction CC</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Paiements de transaction CC</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>CC Transaction Payment Layout</layout>
+        <sections>
+            <label>Données de facture</label>
+            <section>Invoice Data</section>
+        </sections>
+        <sections>
+            <label>Données de commande</label>
+            <section>Order Data</section>
+        </sections>
+        <sections>
+            <label>Données du payeur</label>
+            <section>Payer Data</section>
+        </sections>
+        <sections>
+            <label>Paiements associés</label>
+            <section>Related Payments</section>
+        </sections>
+        <sections>
+            <label>Données d’abonnement</label>
+            <section>Subscription Data</section>
+        </sections>
+        <sections>
+            <label>Commentaires de la transaction</label>
+            <section>Transaction Comments</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de paiement de transaction</nameFieldLabel>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

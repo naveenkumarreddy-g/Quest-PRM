@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Test_List_KM</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>LAST_ACTIVITY_DATETIME</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LAST_TASK_DATE</columns>
+    <columns>LAST_EVENT_DATE</columns>
+    <columns>INACTIVE_DAYS</columns>
+    <columns>ACCOUNT.LAST_UPDATE</columns>
+    <columns>Account_Classification__c</columns>
+    <columns>ACCOUNT.TYPE</columns>
+    <filterScope>MyTerritory</filterScope>
+    <filters>
+        <field>Account_Classification__c</field>
+        <operation>equals</operation>
+        <value>customer</value>
+    </filters>
+    <label>Account Activity Metrics - Customer Acct</label>
+</ListView>

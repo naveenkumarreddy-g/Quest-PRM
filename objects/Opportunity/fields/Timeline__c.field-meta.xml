@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Timeline__c</fullName>
+    <label>Timeline (Wt. = 4)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>0 - No specific timeline has been established</fullName>
+                <default>false</default>
+                <label>0 - No specific timeline has been established</label>
+            </value>
+            <value>
+                <fullName>1 - Has a general time line to implement solution</fullName>
+                <default>false</default>
+                <label>1 - Has a general time line to implement solution</label>
+            </value>
+            <value>
+                <fullName>2 - Prospect plans to place order this quarter</fullName>
+                <default>false</default>
+                <label>2 - Prospect plans to place order this quarter</label>
+            </value>
+            <value>
+                <fullName>3 - Prospect has committed to conclude procurement this quarter</fullName>
+                <default>false</default>
+                <label>3 - Prospect has committed to conclude procurement this quarter</label>
+            </value>
+            <value>
+                <fullName>4 - Prospect has a requirement to implement a solution this quarter</fullName>
+                <default>false</default>
+                <label>4 - Prospect has a requirement to implement a solution this quarter</label>
+            </value>
+            <value>
+                <fullName>5 - Customer must place order or will lose access to funds</fullName>
+                <default>false</default>
+                <label>5 - Customer must place order or will lose access to funds</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

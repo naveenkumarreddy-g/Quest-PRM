@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSA_Resource_Company_Code_Required</fullName>
+    <active>true</active>
+    <description>For PSA Resource record type, do not allow record to be saved without entering Company Code.</description>
+    <errorConditionFormula>RecordType.Name = &quot;PSA Resource&quot; &amp;&amp;
+	ISBLANK (QSI_Company_Code__c)</errorConditionFormula>
+    <errorDisplayField>QSI_Company_Code__c</errorDisplayField>
+    <errorMessage>Company Code is required for PSA Resources.</errorMessage>
+</ValidationRule>

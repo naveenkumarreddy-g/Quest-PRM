@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Resource_Custom__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Service Resource Custom</label>
+    <referenceTo>ServiceResource</referenceTo>
+    <relationshipLabel>Assigned Resources Duplicate</relationshipLabel>
+    <relationshipName>Assigned_Resources</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

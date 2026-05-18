@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Domain__c</fullName>
+    <description>Extract Domain from Website.  LDW:  strip out the known prefixes &quot;http://&quot;, &quot;https://&quot;, &quot;www.&quot; and always append &quot;/&quot; for step 2.  That is &quot;the rest&quot;. Step 1, If &quot;the rest&quot; still starts with &quot;www&quot; and the 5th char is &quot;.&quot; then it must be like &quot;www1&quot;, &quot;www2&quot;, etc. Strip that out starting at the 6th character.   Step 2, take everything to the left of the &quot;/&quot; (which may be end  - the one we added - or somewhere in the middle).</description>
+    <externalId>false</externalId>
+    <formula>LEFT( 
+  IF( BEGINS( SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( LOWER(Website+&quot;/&quot;), &quot;http://&quot;, &quot;&quot;), &quot;https://&quot;, &quot;&quot;), &quot;www.&quot;, &quot;&quot;), &quot;www&quot;) 
+      &amp;&amp; MID( SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( LOWER(Website+&quot;/&quot;), &quot;http://&quot;, &quot;&quot;), &quot;https://&quot;, &quot;&quot;), &quot;www.&quot;, &quot;&quot;), 5,1) = &quot;.&quot;
+  , MID( SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( LOWER(Website+&quot;/&quot;), &quot;http://&quot;, &quot;&quot;), &quot;https://&quot;, &quot;&quot;), &quot;www.&quot;, &quot;&quot;), 6, 999)
+  , SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( LOWER(Website+&quot;/&quot;), &quot;http://&quot;, &quot;&quot;), &quot;https://&quot;, &quot;&quot;), &quot;www.&quot;, &quot;&quot;)
+  )
+, 
+FIND(&quot;/&quot;, 
+  IF( BEGINS( SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( LOWER(Website+&quot;/&quot;), &quot;http://&quot;, &quot;&quot;), &quot;https://&quot;, &quot;&quot;), &quot;www.&quot;, &quot;&quot;), &quot;www&quot;) 
+      &amp;&amp; MID( SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( LOWER(Website+&quot;/&quot;), &quot;http://&quot;, &quot;&quot;), &quot;https://&quot;, &quot;&quot;), &quot;www.&quot;, &quot;&quot;), 5,1) = &quot;.&quot;
+  , MID( SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( LOWER(Website+&quot;/&quot;), &quot;http://&quot;, &quot;&quot;), &quot;https://&quot;, &quot;&quot;), &quot;www.&quot;, &quot;&quot;), 6, 999)
+  , SUBSTITUTE( SUBSTITUTE( SUBSTITUTE( LOWER(Website+&quot;/&quot;), &quot;http://&quot;, &quot;&quot;), &quot;https://&quot;, &quot;&quot;), &quot;www.&quot;, &quot;&quot;)
+  )
+) - 1
+)</formula>
+    <label>Domain</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Stage__c</fullName>
+    <label>Deal Stage</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1- Confirmed Opportunity</fullName>
+                <default>false</default>
+                <label>1- Confirmed Opportunity</label>
+            </value>
+            <value>
+                <fullName>2- Evaluating</fullName>
+                <default>false</default>
+                <label>2- Evaluating</label>
+            </value>
+            <value>
+                <fullName>3- Quoting</fullName>
+                <default>false</default>
+                <label>3- Quoting</label>
+            </value>
+            <value>
+                <fullName>4- Negotiating</fullName>
+                <default>false</default>
+                <label>4- Negotiating</label>
+            </value>
+            <value>
+                <fullName>5- Verbal Confirmation</fullName>
+                <default>false</default>
+                <label>5- Verbal Confirmation</label>
+            </value>
+            <value>
+                <fullName>6- PO Submitted</fullName>
+                <default>false</default>
+                <label>6- PO Submitted</label>
+            </value>
+            <value>
+                <fullName>9- Won</fullName>
+                <default>false</default>
+                <label>9- Won</label>
+            </value>
+            <value>
+                <fullName>0- Closed Cancelled</fullName>
+                <default>false</default>
+                <label>0- Closed Cancelled</label>
+            </value>
+            <value>
+                <fullName>0- Closed Lost</fullName>
+                <default>false</default>
+                <label>0- Closed Lost</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

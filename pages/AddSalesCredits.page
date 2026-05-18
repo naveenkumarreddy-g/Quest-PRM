@@ -1,0 +1,130 @@
+<apex:page controller="AddSalesCreditsControllerFromQuote" lightningStylesheets="true">
+   <apex:form >
+       <style>
+           .cmdLink {
+           font-size: 89%;
+           text-decoration: none;
+           float: left;
+           }
+           
+           .cmdLink:hover {
+           text-decoration: underline;
+           }
+           
+           tr.dataRow td {
+           border-bottom-width: 0 !important;
+           } 
+           
+           .rowHide_alwaysshowfornow {
+           display: none;
+           }
+           
+       </style>
+
+       <apex:actionFunction name="RedirectJS" action="{!RedirectJS}" rerender="pbContainer,msgs,addRow" immediate="true">
+           <apex:param name="ActionRowNumber" assignto="{!ActionRowNumber}" value="" />
+       </apex:actionFunction>
+       <apex:actionFunction name="RedirectToQuoteLine" action="{!RedirectToQuoteLine}" rerender="pbContainer,msgs,addRow" immediate="true">
+           <apex:param name="ActionRowNumber" assignto="{!ActionRowNumber}" value="" />
+       </apex:actionFunction>
+       <apex:actionFunction name="RedirectToApplyCredits" action="{!RedirectToApplyCredits}" rerender="pbContainer,msgs,addRow" immediate="true">
+           <apex:param name="ActionRowNumber" assignto="{!ActionRowNumber}" value="" />
+       </apex:actionFunction>
+       <apex:pageMessages id="msgs" />
+
+       <apex:pageBlock id="pbContainer" title="Edit/Apply Product Sales Credits">
+           
+           <apex:pageBlockButtons location="top">
+               <apex:actionStatus id="ButtonStatus">
+                   
+                   <apex:facet name="start">
+                       <apex:outputPanel >
+                           <apex:commandButton value="Processing..." disabled="true" />
+                           <apex:commandButton value="Processing..." disabled="true" />
+                       </apex:outputPanel>
+                   </apex:facet>
+               </apex:actionStatus>
+           </apex:pageBlockButtons>
+
+           <!-- objectList is a wrapper class of sales credit assignment records ths the "ow.obj." notation -->
+           <apex:pageBlockTable id="pbTable" value="{!QlList}" var="ql" >
+               <apex:column headerValue="Quote Line" width="71px">
+                   
+                       <apex:outputLink style="color: #015BA7;" styleClass="cmdLink" value="javascript:RedirectToQuoteLine('{!JSENCODE(ql.id)}');">{!ql.name}</apex:outputLink>
+                   
+                   
+               </apex:column>
+               <apex:column headerValue="Action" width="71px">                   
+                   <apex:outputLink style="color: #015BA7;" styleClass="cmdLink" value="javascript:RedirectJS('{!JSENCODE(ql.id)}');">Edit Sales Credits</apex:outputLink> <br/>                                   
+                   <!-- <apex:outputLink style="color: #015BA7;" styleClass="cmdLink" value="javascript:RedirectToApplyCredits('{!JSENCODE(ow.id)}');">Apply</apex:outputLink>  -->                                 
+               </apex:column>
+               <!--
+               <apex:column width="200" headerValue="Product Code">
+                   <apex:outputLabel value="{!ow.SBQQ__ProductCode__c}" />
+               </apex:column>               
+               <apex:column width="200" headerValue="Product Description">
+                   <apex:outputLabel value="{!ow.SBQQ__Description__c}" />
+               </apex:column>
+               <apex:column width="200" headerValue="List Unit Price">
+                   <apex:outputLabel value="{!ow.SBQQ__ListPrice__c}" />
+               </apex:column>
+               <apex:column width="200" headerValue="Net Unit Price">
+                   <apex:outputLabel value="{!ow.SBQQ__NetPrice__c}" />
+               </apex:column>               
+               <apex:column width="200" headerValue="Quantity">
+                   <apex:outputLabel value="{!ow.SBQQ__Quantity__c}" />
+               </apex:column>
+               <apex:column width="200" headerValue="Subscription Term">
+                   <apex:outputLabel value="{!ow.Custom_Subscription_Term__c}" />
+               </apex:column>
+               <apex:column width="200" headerValue="Quote Line Type">
+                   <apex:outputLabel value="{!ow.Quote_Line_Type__c}" />
+               </apex:column>
+-->
+               <apex:column headervalue="Name" value="{!ql.name}" />
+                <apex:column headervalue="Product Code" value="{!ql.SBQQ__ProductCode__c}" />
+                <!--	<apex:column headervalue="Business Unit" value="{!ql.prodBU}" /> -->
+                <apex:column headervalue="Quantity" value="{!ql.SBQQ__Quantity__c}" />
+                <apex:column headervalue="Net Total" value="{!ql.currencyISOCode} {!ql.SBQQ__NetTotal__c}" />
+                <apex:column headervalue="ACV Sales Type" value="{!ql.ACV_Sales_Type__c}" />
+                <apex:column headerValue="ACV Amounts" >
+                    <table style="border-collapse: collapse; line-height: 0.8">
+                        <tr class="{! IF(ql.ACV_New__c = null || ql.ACV_New__c = 0, 'rowHide', 'rowShow')}"><td style="border: 0px solid white">New</td>
+                            <td style="border: 0px solid white; text-align: right">{!ql.ACV_New__c}</td>
+                        </tr>       
+                        <tr class="{! IF(ql.ACV_Cross_Sell__c = null || ql.ACV_Cross_Sell__c = 0, 'rowHide', 'rowShow')}"><td style="border: 0px solid white">Cross Sell</td>
+                            <td style="border: 0px solid white; text-align: right">{!ql.ACV_Cross_Sell__c}</td>
+                        </tr> 
+                        <tr class="{! IF(ql.ACV_Upsell__c = null || ql.ACV_Upsell__c = 0, 'rowHide', 'rowShow')}"><td style="border: 0px solid white">Upsell</td>
+                            <td style="border: 0px solid white; text-align: right">{!ql.ACV_Upsell__c}</td>
+                        </tr> 
+                        <tr class="{! IF(ql.ACV_Renewal__c = null || ql.ACV_Renewal__c = 0, 'rowHide', 'rowShow')}"><td style="border: 0px solid white">Renewal</td>
+                            <td style="border: 0px solid white; text-align: right">{!ql.ACV_Renewal__c}</td>
+                        </tr> 
+                        <tr class="{! IF(ql.ACV_Price_Increase__c = null || ql.ACV_Price_Increase__c = 0, 'rowHide', 'rowShow')}"><td style="border: 0px solid white">Price Increase</td>
+                            <td style="border: 0px solid white; text-align: right">{!ql.ACV_Price_Increase__c}</td>
+                        </tr> 
+                    </table>
+                </apex:column>
+                <apex:column headervalue="Product Sales Credits" style="vertical-align:top;">
+                    <apex:pageBlockTable value="{!ql.Product_Sales_Credits__r}" var="sc" >
+                        <apex:column headerValue="Sales Credit User" value="{!sc.sales_credit_user__r.Full_Name__c}" width="20%"/>
+                        <apex:column headerValue="Sales Credit Team" value="{!sc.Sales_Credit_Team__c}" width="20%"/>
+                        <apex:column headerValue="ACV Type" value="{!sc.ACV_Type__c}" width="20%"/>
+                        <apex:column headerValue="Split Pct" value="{!sc.Sales_Credit_Split__c}" width="20%"/>
+                        <apex:column headerValue="Split Amount"  width="20%">
+                            <apex:outputText value="{!ql.currencyISOCode} {0, number, #,##0.00}">
+                                <apex:param value="{!sc.Sales_Credit_Split_Amount__c}" />
+                            </apex:outputText>
+                        </apex:column>
+                        
+                    </apex:pageBlockTable>
+                </apex:column>
+           </apex:pageBlockTable>
+           
+           
+           
+       </apex:pageBlock>
+       
+    </apex:form>
+</apex:page>

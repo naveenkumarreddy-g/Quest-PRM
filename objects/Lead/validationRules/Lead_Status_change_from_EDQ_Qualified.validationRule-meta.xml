@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Status_change_from_EDQ_Qualified</fullName>
+    <active>true</active>
+    <description>Only users with permission set &apos;Bypass EDQ Qualification Status&apos; can change status</description>
+    <errorConditionFormula>AND (
+ISCHANGED(Status),
+NOT(CONTAINS(TEXT(Status), &apos;Converted&apos;) ),
+NOT($Permission.Bypass_EDQ_Qualification_Status),
+NOT(CONTAINS(TEXT(Status), &apos;EDQ&apos;)),
+OR(
+AND(
+OR(
+ISPICKVAL(PRIORVALUE(Status),  &quot;EDQ Pending&quot;),
+ISPICKVAL(PRIORVALUE(Status),  &quot;EDQ Qualified&quot;)
+),
+NOT(CONTAINS(TEXT(Status), &apos;Reject&apos;) )
+),
+AND(
+ISPICKVAL(PRIORVALUE(Status),  &quot;EDQ Qualification&quot;),
+NOT(CONTAINS(TEXT(Status), &apos;EDQ&apos;) )
+)
+)
+)</errorConditionFormula>
+    <errorMessage>You don&apos;t have permission to change Status of Lead in EDQ Stages</errorMessage>
+</ValidationRule>

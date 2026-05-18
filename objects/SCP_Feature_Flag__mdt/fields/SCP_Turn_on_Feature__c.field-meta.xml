@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Turn_on_Feature__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>From Tim Ihlenfeld - This field is used to turn on whatever feature you want to introduce in a dormant state. When referencing your Metadata Record, ensure you are checking for &quot;Turn_on_Feature__c = True&quot;. 
+
+To &apos;turn on&apos; your feature in your environment, update this field on your Custom Metadata Record from False to True.</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>This field is used to turn on whatever feature you want to introduce in a dormant state. When referencing your Metadata Record in code/logic, ensure you are checking for &quot;Turn_on_Feature__c = True&quot;. That will roll out your feature in a dormant state when you create your metadata record, since this field is False by default.
+
+To &apos;turn on&apos; your Feature in your environment, update this field on your Custom Metadata Record from False to True. (Unchecked to Checked)</inlineHelpText>
+    <label>Turn on Feature</label>
+    <type>Checkbox</type>
+</CustomField>

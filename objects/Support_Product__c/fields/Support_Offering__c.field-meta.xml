@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Support_Offering__c</fullName>
+    <label>Support Offering</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Standard Support Only</fullName>
+                <default>false</default>
+                <label>Standard Support Only</label>
+            </value>
+            <value>
+                <fullName>Business Critical Optional</fullName>
+                <default>false</default>
+                <label>Business Critical Optional</label>
+            </value>
+            <value>
+                <fullName>Business Critical Mandatory</fullName>
+                <default>false</default>
+                <label>Business Critical Mandatory</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

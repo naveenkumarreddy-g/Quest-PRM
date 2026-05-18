@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DiscoveryStory xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <content xsi:nil="true"/>
+    <application>RevenueInsights</application>
+    <autopilot>Disabled</autopilot>
+    <classificationThreshold>0.5</classificationThreshold>
+    <label>What is Driving Win Rate?</label>
+    <outcome>
+        <failureValue>false</failureValue>
+        <field>IsWon</field>
+        <goal>Maximize</goal>
+        <label>IsWon</label>
+        <successValue>true</successValue>
+        <type>Text</type>
+    </outcome>
+    <sourceContainer>opportunity_revinsights1</sourceContainer>
+    <sourceType>AnalyticsDataset</sourceType>
+</DiscoveryStory>

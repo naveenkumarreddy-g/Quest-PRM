@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAM_Intent_Leads_ZoomInfo_Campaign</fullName>
+    <columns>LEAD.UNREAD</columns>
+    <columns>Lead_Owner_ID__c</columns>
+    <columns>FULL_NAME</columns>
+    <columns>Campaign__c</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>ACTIVE_TRACKER_COUNT</columns>
+    <columns>ACTION_CADENCE_STATE</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Reject,Return to Marketing</value>
+    </filters>
+    <label>PAM Intent Leads-ZoomInfo Campaign</label>
+</ListView>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Email_Alert_to_Sales_Promote_To_Partner_Approved</fullName>
+        <description>Email Alert to Sales Promote To Partner Approved</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Promote_to_Partner_Submitter__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Case_Emails/Partner_Approved_Sales_email</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_Alert_to_Sales_Promote_To_Partner_Rejected</fullName>
+        <description>Email Alert to Sales Promote To Partner Rejected</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Promote_to_Partner_Submitter__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Case_Emails/Partner_Rejected_Sales_Email</template>
+    </alerts>
+    <alerts>
+        <fullName>Email_to_P2P_Approver</fullName>
+        <ccEmails>Accounts-CHANGE@quest.com</ccEmails>
+        <description>Email to P2P Approver</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>Case_Emails/Sales_Case_EDQ_Promote_to_Partner</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>NS_partner_tier_is_set_to_null</fullName>
+        <field>Partner_level__c</field>
+        <name>NS partner tier is set to null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Partner_Type_is_set_to_null</fullName>
+        <field>Partner_Type__c</field>
+        <name>Partner Type is set to null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Promote_to_Partner_Submitter</fullName>
+        <field>Promote_to_Partner_Submitter__c</field>
+        <formula>LastModifiedBy.Email</formula>
+        <name>Promote to Partner Submitter</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SLA</fullName>
+        <field>test_flag_PA__c</field>
+        <literalValue>1</literalValue>
+        <name>SLA</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_submitter_email_to_null</fullName>
+        <field>Promote_to_Partner_Submitter__c</field>
+        <name>Set submitter email to null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Uncheck_promote_to_reseller_flag</fullName>
+        <field>Promote_To_Reseller_flag__c</field>
+        <literalValue>0</literalValue>
+        <name>Uncheck promote to reseller flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Uncheck_test_partner_flag</fullName>
+        <field>test_flag_PA__c</field>
+        <literalValue>0</literalValue>
+        <name>Uncheck test partner flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

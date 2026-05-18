@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Specific_Product</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.FAMILY</columns>
+    <columns>Product_Count__c</columns>
+    <columns>Product_Hierarchy__c</columns>
+    <columns>Level2_Name__c</columns>
+    <columns>Product_Super_Category__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Solution_Area__c</field>
+        <operation>equals</operation>
+        <value>OneLogin</value>
+    </filters>
+    <label>Specific Product</label>
+</ListView>

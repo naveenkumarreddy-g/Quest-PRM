@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <formulas>
+        <name>Set_MQL_DateFormula</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <interviewLabel>Set MQL Date {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Set MQL Date</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Set MQL date when Response is no longer assigned to SF DAPI or Unassigned Queue.</description>
+        <name>mainUpdate</name>
+        <label>mainUpdate</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>MQL_Date__c</field>
+            <value>
+                <elementReference>Set_MQL_DateFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>mainUpdate</targetReference>
+        </connector>
+        <filterFormula>OR( AND( 
+ISCHANGED({!$Record.OwnerId}) , 
+OR( 
+AND( 
+ISBLANK({!$Record.MQL_Date2__c}), 
+ISPICKVAL({!$Record.Type__c},  &quot;Inquiry&quot;),
+{!$Record.OwnerId} &lt;&gt; &quot;005a000000912Fg&quot;, 
+{!$Record.OwnerId} &lt;&gt; &quot;00G30000001oe3Q&quot; 
+), 
+AND( 
+NOT(ISNEW()), 
+ISBLANK({!$Record.MQL_Date2__c}), 
+ISPICKVAL({!$Record.Type__c},  &quot;Inquiry&quot;),
+{!$Record.OwnerId} &lt;&gt; &quot;005a000000912Fg&quot;, 
+{!$Record.OwnerId} &lt;&gt; &quot;00G30000001oe3Q&quot; 
+) 
+) 
+), 
+
+AND( 
+ISNEW(), 
+ISNULL({!$Record.MQL_Date2__c}), 
+ISPICKVAL({!$Record.Type__c},  &quot;Inquiry&quot;),
+{!$Record.OwnerId} &lt;&gt; &quot;005a000000912Fg&quot;, 
+{!$Record.OwnerId} &lt;&gt; &quot;00G30000001oe3Q&quot; 
+) 
+)</filterFormula>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

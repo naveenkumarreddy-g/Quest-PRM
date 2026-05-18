@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_IsSubscriberOfNotifications__c</fullName>
+    <description>Service Cloud Project: checkbox is checked if Related Contact has a role of Subscriber of Notifications. Used in flow</description>
+    <formula>IF(INCLUDES(Roles, &quot;Subscriber of Notifications&quot;),TRUE,FALSE)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>IsSubscriberOfNotifications</label>
+    <type>Checkbox</type>
+</CustomField>

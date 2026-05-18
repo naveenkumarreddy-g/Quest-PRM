@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Email_to_Case_Pending_Return_Approval_Unchecked</name>
+        <label>Email-to-Case Pending Return Approval Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Pending_Sales_Rep_Response_Checked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_pending_Return_Approval</name>
+            <conditionLogic>1 AND(2 Or 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Return_Approval__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Return_Approval__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Return_approval_Fields</targetReference>
+            </connector>
+            <label>Check pending Return Approval</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Pending_Sales_Rep_Response_Checked</name>
+        <label>Email-to-Case Pending Sales Rep Response Checked</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Sales_Credit_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_Pending_Sales_Rep_Response</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Sales_Rep_Response__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Sales_Rep_Response__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Sales_Rep_Response_Pending_Since</targetReference>
+            </connector>
+            <label>Check Pending Sales Rep Response</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Auto-populates Sales Credit Pending Since with today&apos;s date when Pending Sales Credit checkbox is checked.</description>
+        <name>Email_to_Case_Sales_Credit_Pending_Unchecked</name>
+        <label>Email-to-Case Sales Credit Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Email_to_Case_Vendor_Profiles_Pending_Unchecked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_Pending_Sales_Credit</name>
+            <conditionLogic>1 AND ( 2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Sales_Credit__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Sales_Credit__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Sales_Credit_Fields</targetReference>
+            </connector>
+            <label>Check Pending Sales Credit</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Email_to_Case_Vendor_Profiles_Pending_Unchecked</name>
+        <label>Email-to-Case Vendor Profiles Pending Unchecked</label>
+        <locationX>182</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>SC_Case_Follow_Up_Date_Reminder_Rule</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>check_pending_vendor_profiles</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Vendor_Profiles__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Vendor_Profiles__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Vendor_Profile_Fields</targetReference>
+            </connector>
+            <label>check pending vendor profiles</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SC_Case_Follow_Up_Date_Reminder_Rule</name>
+        <label>SC Case: Follow Up Date Reminder Rule</label>
+        <locationX>182</locationX>
+        <locationY>1523</locationY>
+        <defaultConnector>
+            <targetReference>SC_Case_POC_Expiration_Date_Reminder_Rule</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_Follow_up_Date_and_Record_Type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CheckthefollowupdateandRecordtypeasSC</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Follow_Up_Last_Updated</targetReference>
+            </connector>
+            <label>Check Follow up Date and Record Type</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SC_Case_POC_Expiration_Date_Reminder_Rule</name>
+        <label>SC Case POC Expiration Date Reminder Rule</label>
+        <locationX>182</locationX>
+        <locationY>1823</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>check_SC_Case_POC_Expiration_Date_Reminder_Rule</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CheckPOCExpirationDateandSCCase</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_POC_Expiration_Date_Last_Updated</targetReference>
+            </connector>
+            <label>check SC Case  POC Expiration Date Reminder Rule</label>
+        </rules>
+    </decisions>
+    <description>Email-to-Case Pending Return Approval Unchecked
+Email-to-Case Pending Sales Rep Response Checked
+Email-to-Case Sales Credit Pending Unchecked 1
+Email-to-Case Vendor Profiles Pending Unchecked
+SC Case POC Expiration Date Reminder Rule
+SC Case: Follow Up Date Reminder Rule</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CheckPOCExpirationDateandSCCase</name>
+        <dataType>Boolean</dataType>
+        <expression>AND ( {!$Record.RecordType.Name} = &apos;SC Case&apos;, OR( AND(ISCHANGED( {!$Record.POC_Expiration_Date__c} ),NOT(ISBLANK({!$Record.POC_Expiration_Date__c}))) , AND(ISNEW(),NOT(ISBLANK({!$Record.POC_Expiration_Date__c})))), {!$Record.IsClosed} = False )</expression>
+    </formulas>
+    <formulas>
+        <name>CheckthefollowupdateandRecordtypeasSC</name>
+        <dataType>Boolean</dataType>
+        <expression>AND ( {!$Record.RecordType.Name} = &apos;SC Case&apos;, OR( AND(ISCHANGED( {!$Record.Follow_Up_Date__c} ),NOT(ISBLANK({!$Record.Follow_Up_Date__c}))) , AND(ISNEW(),NOT(ISBLANK({!$Record.Follow_Up_Date__c})))   ) )</expression>
+    </formulas>
+    <formulas>
+        <name>Email_to_Case_Pending_Sales_Rep_ResponseFormula</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <formulas>
+        <name>NewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Case - Streamlined Field Update Flow (Group D) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Streamlined Field Update Flow (Group D)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update Follow Up Last Updated</description>
+        <name>Update_Follow_Up_Last_Updated</name>
+        <label>Update Follow Up Last Updated</label>
+        <locationX>50</locationX>
+        <locationY>1631</locationY>
+        <connector>
+            <targetReference>SC_Case_POC_Expiration_Date_Reminder_Rule</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Follow_Up_Date_Last_Updated__c</field>
+            <value>
+                <elementReference>$Record.LastModifiedDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update POC Expiration Date Last Updated</description>
+        <name>Update_POC_Expiration_Date_Last_Updated</name>
+        <label>Update POC Expiration Date Last Updated</label>
+        <locationX>50</locationX>
+        <locationY>1931</locationY>
+        <inputAssignments>
+            <field>POC_Expiration_Date_Last_Updated__c</field>
+            <value>
+                <elementReference>$Record.LastModifiedDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Return_approval_Fields</name>
+        <label>Update Return approval Fields</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Pending_Sales_Rep_Response_Checked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Return_Approval_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Return_Approval_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Return_Approval_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Sales_Credit_Fields</name>
+        <label>Update Sales Credit Fields</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Vendor_Profiles_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Sales_Credit_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sales_Credit_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Sales_Credit_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Sales_Rep_Response_Pending_Since</name>
+        <label>Update Sales Rep Response Pending Since</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Sales_Credit_Pending_Unchecked</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Sales_Rep_Response_Pending_Since__c</field>
+            <value>
+                <elementReference>Email_to_Case_Pending_Sales_Rep_ResponseFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Vendor_Profile_Fields</name>
+        <label>Update Vendor Profile Fields</label>
+        <locationX>50</locationX>
+        <locationY>1331</locationY>
+        <connector>
+            <targetReference>SC_Case_Follow_Up_Date_Reminder_Rule</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Vendor_Profiles_Pending_Since__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Vendor_Profiles_Total_Days_Saved__c</field>
+            <value>
+                <elementReference>$Record.Vendor_Profiles_Total_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Email_to_Case_Pending_Return_Approval_Unchecked</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

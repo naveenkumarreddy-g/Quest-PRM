@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_Product_Interests</fullName>
+    <columns>NAME</columns>
+    <columns>isActive__c</columns>
+    <columns>Name__c</columns>
+    <columns>Product_Group__c</columns>
+    <columns>Product_Group_Id__c</columns>
+    <columns>SF_18_Digit_Id__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Product_Group__c</field>
+        <operation>equals</operation>
+        <value>MPM</value>
+    </filters>
+    <label>Quest Product Interests</label>
+    <language>en_US</language>
+</ListView>

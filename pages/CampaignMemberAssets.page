@@ -1,0 +1,80 @@
+<apex:page standardController="CampaignMember" extensions="CampaignMemberAssets">
+  <apex:form id="theForm" style="width:100%"  >
+    <apex:pageBlock id="assetBlock1" title="Assets">
+    <apex:outputPanel layout="block" style="overflow:auto; height:140px;margin: 0 2px" >
+       <apex:pageBlockTable value="{!Assets}" var="ast">
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Asset Number">                    
+                   </apex:commandLink>                   
+               </apex:facet>
+               <apex:outputLink target="_blank" value="{!ast.URL__c}">{!ast.Name}</apex:outputLink>
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Product Type">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.Product_Type__c}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Product Description">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.Product_Description__c}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Quest Product Group">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.Quest_Product_Group__c}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Quest Product Family">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.Quest_Product_Family__c}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value=" Maint. Start Date">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.Maint_Start_Date__c}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Maint. End Date">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.Maint_End_Date__c}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Quantity ">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.Quantity}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Status">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.Status}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Created Date">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!ast.CreatedDate}" />
+           </apex:column>
+       </apex:PageBlockTable>
+    </apex:outputPanel>
+    </apex:pageBlock>
+  </apex:form>
+</apex:page>

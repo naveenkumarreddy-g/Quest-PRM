@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partner_Sales_Rep_Required</fullName>
+    <active>true</active>
+    <description>Partner Sales Rep is required for this Hardware Referral</description>
+    <errorConditionFormula>AND( 
+ISPICKVAL(Channel_Status__c, &quot;Channel Identified&quot;) &amp;&amp; $RecordType.Name = &quot;HW Referral&quot;, 
+LEN( Partner_Sales_Rep__c ) &lt; 1)</errorConditionFormula>
+    <errorDisplayField>Partner_Sales_Rep__c</errorDisplayField>
+    <errorMessage>Partner Sales Rep is required for this Hardware Referral</errorMessage>
+</ValidationRule>

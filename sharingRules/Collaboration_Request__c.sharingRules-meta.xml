@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>R_D_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>R&amp;D Sharing</label>
+        <sharedTo>
+            <group>SCP_R_D_Collaboration_Request_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Type__c</field>
+            <operation>equals</operation>
+            <value>R&amp;D,Technical Product Specialist,3rd Party,Known Issue</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_CRs_with_TPS_Users</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Allows edit access to R&amp;D CRs for TPS users.</description>
+        <label>Share CRs with TPS Users</label>
+        <sharedTo>
+            <group>SCP_TPS_Collaboration_Request_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Type__c</field>
+            <operation>equals</operation>
+            <value>R&amp;D</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_CRs_with_TSE_Users</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Allows edit access to CRs for TSE users</description>
+        <label>Share CRs with TSE Users</label>
+        <sharedTo>
+            <group>SCP_TSE_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Type__c</field>
+            <operation>equals</operation>
+            <value>R&amp;D,Technical Product Specialist,3rd Party,Known Issue</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

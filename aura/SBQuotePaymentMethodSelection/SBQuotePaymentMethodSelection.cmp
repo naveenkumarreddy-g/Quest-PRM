@@ -1,0 +1,86 @@
+<aura:component controller="SBQuotePaymentMethodSelectionController" 
+                implements="lightning:isUrlAddressable,force:appHostable,force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes">
+	
+    <lightning:workspaceAPI aura:id="workspace"/>
+    
+    <aura:attribute name="quoteId" type="String" access="global"/>
+    <aura:attribute name="paymentMethods" type="List" access="global" default="[]"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="IsSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="status" type="Boolean" default="true"/>
+    <aura:attribute name="errorMessage" type="String" default=""/>
+    <aura:attribute name="selectedId" type="String" default=""/>
+    
+    <div style="height: 100%; width: 100%; display: flex; flex-direction: column; background: white;">
+        <div style="flex: 1; width: 100%; overflow-y: auto;">
+            <aura:if isTrue="{!v.status == false}">
+                <div style="height: 100%; width: 100%; display: flex; align-items: center; justify-content: center;">
+                    <p>{!v.errorMessage}</p>
+                </div>
+            	<aura:set attribute="else">
+                    <aura:if isTrue="{!v.paymentMethods.length == 0}">
+                        <div style="height: 100%; width: 100%; display: flex; align-items: center; justify-content: center;">
+                            <p>No Saved Credit Card Payment Methods Found</p>
+                        </div>
+                        <aura:set attribute="else">
+                            <div style="padding: 30px;">
+                                <div class="slds-grid slds-gutters">
+                                    <aura:iteration items="{!v.paymentMethods}" var="paymentMethod">
+                                        <div class="slds-col slds-size_3-of-12 slds-small-size_1-of-1 
+                                                    slds-medium-size_6-of-12 slds-large-size_3-of-12" 
+                                             style="position: relative;">
+                                            <div class="slds-card slds-p-around_small parent" data-id="{!paymentMethod.id}" 
+                                                 onclick="{!c.onCardSelected}">
+                                                <aura:if isTrue="{!v.selectedId == paymentMethod.id}">
+                                                	<p class="ribbon">Selected</p>
+                                                </aura:if>
+                                                <p> Card Number: {!paymentMethod.cardNumber}</p>
+                                                <div class="slds-grid slds-gutters slds-wrap" style="margin-top: 10px;">
+                                                    <div class="slds-col slds-size_1-of-2" >
+                                                        <p style="font-size: 14px; color: #999; margin-top: 10px;">Card Type: </p>
+                                                        <p>{!paymentMethod.cardType}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-2" >
+                                                        <p style="font-size: 14px; color: #999; margin-top: 10px;">Name on card: </p>
+                                                        <p>{!paymentMethod.nameOnCard}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-2" >
+                                                        <p style="font-size: 14px; color: #999; margin-top: 10px;">Expiry: </p>
+                                                        <p>{!paymentMethod.expiryMonth}/{!paymentMethod.expiryYear}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-gutters slds-wrap" style="margin-top: 10px;">
+                                                    <div class="slds-col slds-size_1-of-2" >
+                                                        <p style="font-size: 14px; color: #999; margin-top: 10px;">Is Default: </p>
+                                                        <p>{!paymentMethod.isDefault}</p>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-2" >
+                                                        <p style="font-size: 14px; color: #999; margin-top: 10px;">Is Active: </p>
+                                                        <p>{!paymentMethod.active}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <aura:if isTrue="{!or(paymentMethod.active == false)}">
+                                            	<div style="position: absolute; background-color: rgba(255, 255, 255, 0.5); top: 0; left: 0;
+                                                        right: 0; bottom: 0;">
+                                            	</div>
+                                            </aura:if>
+                                        </div>
+                                    </aura:iteration>
+                                </div>
+                            </div>
+                        </aura:set>
+                    </aura:if>
+                </aura:set>
+            </aura:if>
+        </div>
+    	<div style="width: 100%; display: flex; flex-direction: row; justify-content: flex-end; padding: 20px;">
+            <lightning:button variant="neutral" label="Cancel" onclick="{!c.cancelButtonClicked}"/>
+            <lightning:button variant="brand" label="Select" onclick="{!c.onConfirmClicked}" disabled="{!or(v.IsSpinner, v.paymentMethods.length == 0)}"/>
+        </div>
+        <aura:if isTrue="{!v.IsSpinner}">
+            <lightning:spinner variant="brand" aura:id="sldsspinner" />
+        </aura:if>
+    </div>
+</aura:component>

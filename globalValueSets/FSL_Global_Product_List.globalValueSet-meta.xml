@@ -1,0 +1,936 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Active Administrator</fullName>
+        <default>false</default>
+        <label>Active Administrator</label>
+    </customValue>
+    <customValue>
+        <fullName>Active Administrator for AD Health</fullName>
+        <default>false</default>
+        <label>Active Administrator for AD Health</label>
+    </customValue>
+    <customValue>
+        <fullName>Active Administrator for Azure AD</fullName>
+        <default>false</default>
+        <label>Active Administrator for Azure AD</label>
+    </customValue>
+    <customValue>
+        <fullName>Active Administrator for Certificate Mgmt</fullName>
+        <default>false</default>
+        <label>Active Administrator for Certificate Mgmt</label>
+    </customValue>
+    <customValue>
+        <fullName>Active Administrator for DNS Mgmt</fullName>
+        <default>false</default>
+        <label>Active Administrator for DNS Mgmt</label>
+    </customValue>
+    <customValue>
+        <fullName>Active Roles</fullName>
+        <default>false</default>
+        <label>Active Roles</label>
+    </customValue>
+    <customValue>
+        <fullName>Administrator for Office 365</fullName>
+        <default>false</default>
+        <label>Administrator for Office 365</label>
+    </customValue>
+    <customValue>
+        <fullName>Archive Manager</fullName>
+        <default>false</default>
+        <label>Archive Manager</label>
+    </customValue>
+    <customValue>
+        <fullName>Asset Manager</fullName>
+        <default>false</default>
+        <label>Asset Manager</label>
+    </customValue>
+    <customValue>
+        <fullName>Authentication Services (QAS)</fullName>
+        <default>false</default>
+        <label>Authentication Services (QAS)</label>
+    </customValue>
+    <customValue>
+        <fullName>BDRS</fullName>
+        <default>false</default>
+        <label>BDRS</label>
+    </customValue>
+    <customValue>
+        <fullName>Benchmark Factory</fullName>
+        <default>false</default>
+        <label>Benchmark Factory</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For Active Directory</fullName>
+        <default>false</default>
+        <label>Change Auditor For Active Directory</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For AD Queries</fullName>
+        <default>false</default>
+        <label>Change Auditor For AD Queries</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For Cloud Storage</fullName>
+        <default>false</default>
+        <label>Change Auditor For Cloud Storage</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For EMC</fullName>
+        <default>false</default>
+        <label>Change Auditor For EMC</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For Exchange</fullName>
+        <default>false</default>
+        <label>Change Auditor For Exchange</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For Fluid FS</fullName>
+        <default>false</default>
+        <label>Change Auditor For Fluid FS</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For Logon Activity</fullName>
+        <default>false</default>
+        <label>Change Auditor For Logon Activity</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For NetApp</fullName>
+        <default>false</default>
+        <label>Change Auditor For NetApp</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For Sharepoint</fullName>
+        <default>false</default>
+        <label>Change Auditor For Sharepoint</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For Skype for Business</fullName>
+        <default>false</default>
+        <label>Change Auditor For Skype for Business</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor for SonicWALL</fullName>
+        <default>false</default>
+        <label>Change Auditor for SonicWALL</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For SQL</fullName>
+        <default>false</default>
+        <label>Change Auditor For SQL</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor For Windows File Servers</fullName>
+        <default>false</default>
+        <label>Change Auditor For Windows File Servers</label>
+    </customValue>
+    <customValue>
+        <fullName>Change Auditor Threat Detection</fullName>
+        <default>false</default>
+        <label>Change Auditor Threat Detection</label>
+    </customValue>
+    <customValue>
+        <fullName>ChangeBase</fullName>
+        <default>false</default>
+        <label>ChangeBase</label>
+    </customValue>
+    <customValue>
+        <fullName>ChangeBase Browser</fullName>
+        <default>false</default>
+        <label>ChangeBase Browser</label>
+    </customValue>
+    <customValue>
+        <fullName>Cloud access manager for Defender</fullName>
+        <default>false</default>
+        <label>Cloud access manager for Defender</label>
+    </customValue>
+    <customValue>
+        <fullName>Code Tester For Oracle</fullName>
+        <default>false</default>
+        <label>Code Tester For Oracle</label>
+    </customValue>
+    <customValue>
+        <fullName>Coexistence Manager For GroupWise</fullName>
+        <default>false</default>
+        <label>Coexistence Manager For GroupWise</label>
+    </customValue>
+    <customValue>
+        <fullName>Coexistence Manager For Notes</fullName>
+        <default>false</default>
+        <label>Coexistence Manager For Notes</label>
+    </customValue>
+    <customValue>
+        <fullName>Collaboration Services For Exchange</fullName>
+        <default>false</default>
+        <label>Collaboration Services For Exchange</label>
+    </customValue>
+    <customValue>
+        <fullName>Data Protection Overview</fullName>
+        <default>false</default>
+        <label>Data Protection Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>Datacenter and Cloud Management Overview</fullName>
+        <default>false</default>
+        <label>Datacenter and Cloud Management Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>Defender</fullName>
+        <default>false</default>
+        <label>Defender</label>
+    </customValue>
+    <customValue>
+        <fullName>DL Series</fullName>
+        <default>false</default>
+        <label>DL Series</label>
+    </customValue>
+    <customValue>
+        <fullName>DR Series</fullName>
+        <default>false</default>
+        <label>DR Series</label>
+    </customValue>
+    <customValue>
+        <fullName>EMM Overview</fullName>
+        <default>false</default>
+        <label>EMM Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>Enterprise Reporter</fullName>
+        <default>false</default>
+        <label>Enterprise Reporter</label>
+    </customValue>
+    <customValue>
+        <fullName>Enterprise Single Sign-On</fullName>
+        <default>false</default>
+        <label>Enterprise Single Sign-On</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - .Net</fullName>
+        <default>false</default>
+        <label>Foglight - .Net</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - Active Directory</fullName>
+        <default>false</default>
+        <label>Foglight - Active Directory</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - Core</fullName>
+        <default>false</default>
+        <label>Foglight - Core</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - DB2</fullName>
+        <default>false</default>
+        <label>Foglight - DB2</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - Exchange</fullName>
+        <default>false</default>
+        <label>Foglight - Exchange</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - Java</fullName>
+        <default>false</default>
+        <label>Foglight - Java</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - Oracle DB</fullName>
+        <default>false</default>
+        <label>Foglight - Oracle DB</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - Oracle E Business</fullName>
+        <default>false</default>
+        <label>Foglight - Oracle E Business</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - PeopleSoft</fullName>
+        <default>false</default>
+        <label>Foglight - PeopleSoft</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - Siebel</fullName>
+        <default>false</default>
+        <label>Foglight - Siebel</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - SQL Server</fullName>
+        <default>false</default>
+        <label>Foglight - SQL Server</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - Sybase</fullName>
+        <default>false</default>
+        <label>Foglight - Sybase</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - User Experience Management</fullName>
+        <default>false</default>
+        <label>Foglight - User Experience Management</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight - WebSphere MQ</fullName>
+        <default>false</default>
+        <label>Foglight - WebSphere MQ</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight for Cassandra</fullName>
+        <default>false</default>
+        <label>Foglight for Cassandra</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight for MongoDB</fullName>
+        <default>false</default>
+        <label>Foglight for MongoDB</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight for MySQL</fullName>
+        <default>false</default>
+        <label>Foglight for MySQL</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight For OpenStack</fullName>
+        <default>false</default>
+        <label>Foglight For OpenStack</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight for PostgreSQL</fullName>
+        <default>false</default>
+        <label>Foglight for PostgreSQL</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight For Storage Management</fullName>
+        <default>false</default>
+        <label>Foglight For Storage Management</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight For Virtualization, Enterprise Edition</fullName>
+        <default>false</default>
+        <label>Foglight For Virtualization, Enterprise Edition</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight For Virtualization, Standard Edition</fullName>
+        <default>false</default>
+        <label>Foglight For Virtualization, Standard Edition</label>
+    </customValue>
+    <customValue>
+        <fullName>Foglight For XenDesktop</fullName>
+        <default>false</default>
+        <label>Foglight For XenDesktop</label>
+    </customValue>
+    <customValue>
+        <fullName>GPOADmin</fullName>
+        <default>false</default>
+        <label>GPOADmin</label>
+    </customValue>
+    <customValue>
+        <fullName>Information Management Overview</fullName>
+        <default>false</default>
+        <label>Information Management Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>Intrust</fullName>
+        <default>false</default>
+        <label>Intrust</label>
+    </customValue>
+    <customValue>
+        <fullName>IT Security Search</fullName>
+        <default>false</default>
+        <label>IT Security Search</label>
+    </customValue>
+    <customValue>
+        <fullName>K1000</fullName>
+        <default>false</default>
+        <label>K1000</label>
+    </customValue>
+    <customValue>
+        <fullName>K2000</fullName>
+        <default>false</default>
+        <label>K2000</label>
+    </customValue>
+    <customValue>
+        <fullName>KACE Cloud MDM</fullName>
+        <default>false</default>
+        <label>KACE Cloud MDM</label>
+    </customValue>
+    <customValue>
+        <fullName>KACE Desktop Authority</fullName>
+        <default>false</default>
+        <label>KACE Desktop Authority</label>
+    </customValue>
+    <customValue>
+        <fullName>KACE Privilege Manager for Windows</fullName>
+        <default>false</default>
+        <label>KACE Privilege Manager for Windows</label>
+    </customValue>
+    <customValue>
+        <fullName>LiteSpeed For SQL Server</fullName>
+        <default>false</default>
+        <label>LiteSpeed For SQL Server</label>
+    </customValue>
+    <customValue>
+        <fullName>MessageStats</fullName>
+        <default>false</default>
+        <label>MessageStats</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix Archive Manager For Exchange</fullName>
+        <default>false</default>
+        <label>Metalogix Archive Manager For Exchange</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix Archive Manager For Files</fullName>
+        <default>false</default>
+        <label>Metalogix Archive Manager For Files</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix Content Matrix</fullName>
+        <default>false</default>
+        <label>Metalogix Content Matrix</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix ControlPoint</fullName>
+        <default>false</default>
+        <label>Metalogix ControlPoint</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix Email Migrator</fullName>
+        <default>false</default>
+        <label>Metalogix Email Migrator</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix Essentials for O365</fullName>
+        <default>false</default>
+        <label>Metalogix Essentials for O365</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix Replicator</fullName>
+        <default>false</default>
+        <label>Metalogix Replicator</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix Sensitive Content Manager</fullName>
+        <default>false</default>
+        <label>Metalogix Sensitive Content Manager</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix SharePoint Backup</fullName>
+        <default>false</default>
+        <label>Metalogix SharePoint Backup</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix SharePoint Diagnostic Manager</fullName>
+        <default>false</default>
+        <label>Metalogix SharePoint Diagnostic Manager</label>
+    </customValue>
+    <customValue>
+        <fullName>Metalogix StoragePoint</fullName>
+        <default>false</default>
+        <label>Metalogix StoragePoint</label>
+    </customValue>
+    <customValue>
+        <fullName>Migration Manager For Active Directory</fullName>
+        <default>false</default>
+        <label>Migration Manager For Active Directory</label>
+    </customValue>
+    <customValue>
+        <fullName>Migration Manager For Email Archives</fullName>
+        <default>false</default>
+        <label>Migration Manager For Email Archives</label>
+    </customValue>
+    <customValue>
+        <fullName>Migration Manager For Exchange</fullName>
+        <default>false</default>
+        <label>Migration Manager For Exchange</label>
+    </customValue>
+    <customValue>
+        <fullName>Migration Manager For PSTS</fullName>
+        <default>false</default>
+        <label>Migration Manager For PSTS</label>
+    </customValue>
+    <customValue>
+        <fullName>Migrator for Groupwise</fullName>
+        <default>false</default>
+        <label>Migrator for Groupwise</label>
+    </customValue>
+    <customValue>
+        <fullName>Migrator for Notes to Exchange</fullName>
+        <default>false</default>
+        <label>Migrator for Notes to Exchange</label>
+    </customValue>
+    <customValue>
+        <fullName>Migrator for Notes to SharePoint</fullName>
+        <default>false</default>
+        <label>Migrator for Notes to SharePoint</label>
+    </customValue>
+    <customValue>
+        <fullName>MobileIT</fullName>
+        <default>false</default>
+        <label>MobileIT</label>
+    </customValue>
+    <customValue>
+        <fullName>MPM Migration Overview</fullName>
+        <default>false</default>
+        <label>MPM Migration Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>MPM Solution Overview</fullName>
+        <default>false</default>
+        <label>MPM Solution Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>NDS Migrator</fullName>
+        <default>false</default>
+        <label>NDS Migrator</label>
+    </customValue>
+    <customValue>
+        <fullName>Netvault Backup</fullName>
+        <default>false</default>
+        <label>Netvault Backup</label>
+    </customValue>
+    <customValue>
+        <fullName>Netvault Bare Metal Recovery</fullName>
+        <default>false</default>
+        <label>Netvault Bare Metal Recovery</label>
+    </customValue>
+    <customValue>
+        <fullName>Netvault Plug-Ins</fullName>
+        <default>false</default>
+        <label>Netvault Plug-Ins</label>
+    </customValue>
+    <customValue>
+        <fullName>Netvault SmartDisk</fullName>
+        <default>false</default>
+        <label>Netvault SmartDisk</label>
+    </customValue>
+    <customValue>
+        <fullName>Netvault Smartdisk - Vranger Edition</fullName>
+        <default>false</default>
+        <label>Netvault Smartdisk - Vranger Edition</label>
+    </customValue>
+    <customValue>
+        <fullName>Notes Migrator For Exchange (BPOS)</fullName>
+        <default>false</default>
+        <label>Notes Migrator For Exchange (BPOS)</label>
+    </customValue>
+    <customValue>
+        <fullName>On Demand Audit Tech Preview</fullName>
+        <default>false</default>
+        <label>On Demand Audit Tech Preview</label>
+    </customValue>
+    <customValue>
+        <fullName>On Demand Migration</fullName>
+        <default>false</default>
+        <label>On Demand Migration</label>
+    </customValue>
+    <customValue>
+        <fullName>On Demand Migration For Email</fullName>
+        <default>false</default>
+        <label>On Demand Migration For Email</label>
+    </customValue>
+    <customValue>
+        <fullName>On Demand Overview</fullName>
+        <default>false</default>
+        <label>On Demand Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>On Demand Policy Management for Exchange Online</fullName>
+        <default>false</default>
+        <label>On Demand Policy Management for Exchange Online</label>
+    </customValue>
+    <customValue>
+        <fullName>On Demand Policy Management for Skype for Business Online</fullName>
+        <default>false</default>
+        <label>On Demand Policy Management for Skype for Business Online</label>
+    </customValue>
+    <customValue>
+        <fullName>On Demand Recovery for Azure AD</fullName>
+        <default>false</default>
+        <label>On Demand Recovery for Azure AD</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Cloud Access Manager</fullName>
+        <default>false</default>
+        <label>One Identity Cloud Access Manager</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Manager</fullName>
+        <default>false</default>
+        <label>One Identity Manager</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Manager - ADE</fullName>
+        <default>false</default>
+        <label>One Identity Manager - ADE</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Manager - DGE</fullName>
+        <default>false</default>
+        <label>One Identity Manager - DGE</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Manager - DGE Classification Module</fullName>
+        <default>false</default>
+        <label>One Identity Manager - DGE Classification Module</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Overview</fullName>
+        <default>false</default>
+        <label>One Identity Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Password Manager</fullName>
+        <default>false</default>
+        <label>One Identity Password Manager</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect Express For Active Directory</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect Express For Active Directory</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For AS/400</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For AS/400</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For Base Systems</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For Base Systems</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For Cloud Services</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For Cloud Services</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For Exchange Resource Forests</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For Exchange Resource Forests</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For Lotus Notes</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For Lotus Notes</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For Mainframes</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For Mainframes</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For PeopleSoft</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For PeopleSoft</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For RACF</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For RACF</label>
+    </customValue>
+    <customValue>
+        <fullName>One Identity Quick Connect For Sap Solutions</fullName>
+        <default>false</default>
+        <label>One Identity Quick Connect For Sap Solutions</label>
+    </customValue>
+    <customValue>
+        <fullName>Platform Management Overview</fullName>
+        <default>false</default>
+        <label>Platform Management Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>Privilege Manager For Unix</fullName>
+        <default>false</default>
+        <label>Privilege Manager For Unix</label>
+    </customValue>
+    <customValue>
+        <fullName>Privilege Manager for Windows</fullName>
+        <default>false</default>
+        <label>Privilege Manager for Windows</label>
+    </customValue>
+    <customValue>
+        <fullName>Privileged Password Management</fullName>
+        <default>false</default>
+        <label>Privileged Password Management</label>
+    </customValue>
+    <customValue>
+        <fullName>Privileged Session Management</fullName>
+        <default>false</default>
+        <label>Privileged Session Management</label>
+    </customValue>
+    <customValue>
+        <fullName>Quest One Privilege Manager For Sudo</fullName>
+        <default>false</default>
+        <label>Quest One Privilege Manager For Sudo</label>
+    </customValue>
+    <customValue>
+        <fullName>Quest Overview</fullName>
+        <default>false</default>
+        <label>Quest Overview</label>
+    </customValue>
+    <customValue>
+        <fullName>Rapid Recovery</fullName>
+        <default>false</default>
+        <label>Rapid Recovery</label>
+    </customValue>
+    <customValue>
+        <fullName>Recovery Manager For Active Directory</fullName>
+        <default>false</default>
+        <label>Recovery Manager For Active Directory</label>
+    </customValue>
+    <customValue>
+        <fullName>Recovery Manager For Active Directory Forest Edition</fullName>
+        <default>false</default>
+        <label>Recovery Manager For Active Directory Forest Edition</label>
+    </customValue>
+    <customValue>
+        <fullName>Recovery Manager for AD Disaster Recovery Edition</fullName>
+        <default>false</default>
+        <label>Recovery Manager for AD Disaster Recovery Edition</label>
+    </customValue>
+    <customValue>
+        <fullName>Recovery Manager For Exchange</fullName>
+        <default>false</default>
+        <label>Recovery Manager For Exchange</label>
+    </customValue>
+    <customValue>
+        <fullName>Recovery Manager For Sharepoint</fullName>
+        <default>false</default>
+        <label>Recovery Manager For Sharepoint</label>
+    </customValue>
+    <customValue>
+        <fullName>Safeguard for Privileged Passwords</fullName>
+        <default>false</default>
+        <label>Safeguard for Privileged Passwords</label>
+    </customValue>
+    <customValue>
+        <fullName>Safeguard for Privileged Sessions</fullName>
+        <default>false</default>
+        <label>Safeguard for Privileged Sessions</label>
+    </customValue>
+    <customValue>
+        <fullName>Safeguard Privileged Security Bundle</fullName>
+        <default>false</default>
+        <label>Safeguard Privileged Security Bundle</label>
+    </customValue>
+    <customValue>
+        <fullName>Secure Copy</fullName>
+        <default>false</default>
+        <label>Secure Copy</label>
+    </customValue>
+    <customValue>
+        <fullName>Security Explorer For Exchange</fullName>
+        <default>false</default>
+        <label>Security Explorer For Exchange</label>
+    </customValue>
+    <customValue>
+        <fullName>Security Explorer For File Servers</fullName>
+        <default>false</default>
+        <label>Security Explorer For File Servers</label>
+    </customValue>
+    <customValue>
+        <fullName>Security Explorer For SQL</fullName>
+        <default>false</default>
+        <label>Security Explorer For SQL</label>
+    </customValue>
+    <customValue>
+        <fullName>SharePlex</fullName>
+        <default>false</default>
+        <label>SharePlex</label>
+    </customValue>
+    <customValue>
+        <fullName>Site Admin For SharePoint</fullName>
+        <default>false</default>
+        <label>Site Admin For SharePoint</label>
+    </customValue>
+    <customValue>
+        <fullName>Space Manager With Live ReOrg</fullName>
+        <default>false</default>
+        <label>Space Manager With Live ReOrg</label>
+    </customValue>
+    <customValue>
+        <fullName>Spotlight Cloud for SQL Server</fullName>
+        <default>false</default>
+        <label>Spotlight Cloud for SQL Server</label>
+    </customValue>
+    <customValue>
+        <fullName>Spotlight On Active Directory Pack</fullName>
+        <default>false</default>
+        <label>Spotlight On Active Directory Pack</label>
+    </customValue>
+    <customValue>
+        <fullName>Spotlight On DB2 Luw</fullName>
+        <default>false</default>
+        <label>Spotlight On DB2 Luw</label>
+    </customValue>
+    <customValue>
+        <fullName>Spotlight On Oracle</fullName>
+        <default>false</default>
+        <label>Spotlight On Oracle</label>
+    </customValue>
+    <customValue>
+        <fullName>Spotlight on SAP ASE</fullName>
+        <default>false</default>
+        <label>Spotlight on SAP ASE</label>
+    </customValue>
+    <customValue>
+        <fullName>Spotlight On SQL Server Enterprise Edition</fullName>
+        <default>false</default>
+        <label>Spotlight On SQL Server Enterprise Edition</label>
+    </customValue>
+    <customValue>
+        <fullName>Spotlight On Unix-Linux</fullName>
+        <default>false</default>
+        <label>Spotlight On Unix-Linux</label>
+    </customValue>
+    <customValue>
+        <fullName>SQL Navigator</fullName>
+        <default>false</default>
+        <label>SQL Navigator</label>
+    </customValue>
+    <customValue>
+        <fullName>SQL Optimizer for IBM DB2 LUW</fullName>
+        <default>false</default>
+        <label>SQL Optimizer for IBM DB2 LUW</label>
+    </customValue>
+    <customValue>
+        <fullName>SQL Optimizer for IBM DB2 zOS</fullName>
+        <default>false</default>
+        <label>SQL Optimizer for IBM DB2 zOS</label>
+    </customValue>
+    <customValue>
+        <fullName>SQL Optimizer For Oracle</fullName>
+        <default>false</default>
+        <label>SQL Optimizer For Oracle</label>
+    </customValue>
+    <customValue>
+        <fullName>SQL Optimizer for SAP ASE</fullName>
+        <default>false</default>
+        <label>SQL Optimizer for SAP ASE</label>
+    </customValue>
+    <customValue>
+        <fullName>SQL Optimizer For SQL Server</fullName>
+        <default>false</default>
+        <label>SQL Optimizer For SQL Server</label>
+    </customValue>
+    <customValue>
+        <fullName>Starling</fullName>
+        <default>false</default>
+        <label>Starling</label>
+    </customValue>
+    <customValue>
+        <fullName>Starling identity analytics</fullName>
+        <default>false</default>
+        <label>Starling identity analytics</label>
+    </customValue>
+    <customValue>
+        <fullName>Starling Two factor</fullName>
+        <default>false</default>
+        <label>Starling Two factor</label>
+    </customValue>
+    <customValue>
+        <fullName>Stat For Custom Apps</fullName>
+        <default>false</default>
+        <label>Stat For Custom Apps</label>
+    </customValue>
+    <customValue>
+        <fullName>Stat For Orapps</fullName>
+        <default>false</default>
+        <label>Stat For Orapps</label>
+    </customValue>
+    <customValue>
+        <fullName>Stat For Peoplesoft</fullName>
+        <default>false</default>
+        <label>Stat For Peoplesoft</label>
+    </customValue>
+    <customValue>
+        <fullName>Storage Maximizer For Sharepoint</fullName>
+        <default>false</default>
+        <label>Storage Maximizer For Sharepoint</label>
+    </customValue>
+    <customValue>
+        <fullName>Syslog-ng Premium Edition</fullName>
+        <default>false</default>
+        <label>Syslog-ng Premium Edition</label>
+    </customValue>
+    <customValue>
+        <fullName>Syslog-ng Store Box</fullName>
+        <default>false</default>
+        <label>Syslog-ng Store Box</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad Data Modeler</fullName>
+        <default>false</default>
+        <label>Toad Data Modeler</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad Data Point</fullName>
+        <default>false</default>
+        <label>Toad Data Point</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad DevOps Toolkit</fullName>
+        <default>false</default>
+        <label>Toad DevOps Toolkit</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad Edge</fullName>
+        <default>false</default>
+        <label>Toad Edge</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad For DB2 Luw</fullName>
+        <default>false</default>
+        <label>Toad For DB2 Luw</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad For DB2 Z/Os</fullName>
+        <default>false</default>
+        <label>Toad For DB2 Z/Os</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad For Oracle</fullName>
+        <default>false</default>
+        <label>Toad For Oracle</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad for SAP Solutions</fullName>
+        <default>false</default>
+        <label>Toad for SAP Solutions</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad For SQL Server</fullName>
+        <default>false</default>
+        <label>Toad For SQL Server</label>
+    </customValue>
+    <customValue>
+        <fullName>Toad Intelligence Central</fullName>
+        <default>false</default>
+        <label>Toad Intelligence Central</label>
+    </customValue>
+    <customValue>
+        <fullName>UCCS - Analytics</fullName>
+        <default>false</default>
+        <label>UCCS - Analytics</label>
+    </customValue>
+    <customValue>
+        <fullName>UCCS - Diagnostics</fullName>
+        <default>false</default>
+        <label>UCCS - Diagnostics</label>
+    </customValue>
+    <customValue>
+        <fullName>vRanger Pro</fullName>
+        <default>false</default>
+        <label>vRanger Pro</label>
+    </customValue>
+    <customValue>
+        <fullName>VROOM</fullName>
+        <default>false</default>
+        <label>VROOM</label>
+    </customValue>
+    <description>Contains the products available for selection in the Field Services work orders</description>
+    <masterLabel>FSL Global Product List</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

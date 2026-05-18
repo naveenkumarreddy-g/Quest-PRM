@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TM_PP_Open</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>SCP_Account_Country__c</columns>
+    <columns>SCP_Support_Product__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>SCP_SLA_Commit_To__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Case_Age_Weekdays__c</columns>
+    <columns>Customer_Response_Pending_Since__c</columns>
+    <columns>Case_Age_Group__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>pprata</value>
+    </filters>
+    <label>TM_PP_Open</label>
+</ListView>

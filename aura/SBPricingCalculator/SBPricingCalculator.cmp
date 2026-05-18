@@ -1,0 +1,150 @@
+<aura:component description="SBPricingCalculator" controller="SBPricingCalculatorController"
+				implements="flexipage:availableForAllPageTypes,force:appHostable,force:hasRecordId">
+    
+    <aura:attribute name="sourcePricebookId" type="String"/>
+    <aura:attribute name="targetPricebookId" type="String"/>
+    <aura:attribute name="productId" type="String"/>
+    <aura:attribute name="targetDate" type="Date"/>
+    <aura:attribute name="sourcePrice" type="String"/>
+    <aura:attribute name="targetPrice" type="String"/>
+    <aura:attribute name="sourcePriceCurrency" type="String"/>
+    <aura:attribute name="targetPriceCurrency" type="String"/>
+    <aura:attribute name="calculationInfo" type="object[]" default="[]"/>
+    
+    <aura:attribute name="loading" type="boolean" default="false"/>
+    <aura:handler name="change" value="{!v.sourcePricebookId}" action="{!c.handleSourcePricebookChange}"/>
+    <aura:handler name="change" value="{!v.targetPricebookId}" action="{!c.handleTargetPricebookChange}"/>
+    <aura:handler name="change" value="{!v.productId}" action="{!c.handleProductChange}"/>
+    
+	<article class="slds-card">
+        <div class="slds-p-right_large" style="width: 100%; display: flex; flex-direction: row; margin: 10px;">
+            <div class="slds-card__header slds-grid" style="flex: 1;">
+                <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-account" title="account">
+                          <span class="slds-assistive-text">Pricing Calculator</span>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title">
+                            <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Accounts">
+                                <span>Pricing Calculator</span>
+                            </a>
+                        </h2>
+                    </div>
+                </header>
+            </div>
+            <lightning:button label="Clear All" title="Clear All" onclick="{! c.clearAllValues }"/>
+        </div>
+        
+        <div class="slds-card__body slds-card__body_inner">
+             <div class="slds-grid slds-gutters slds-wrap" style="width: 100%;">
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <lightning:layout >
+                        <lightning:layoutItem  flexibility="auto">
+                            <lightning:recordEditForm objectApiName="PricebookEntry">                                
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <p class="slds-p-left_x-small slds-p-right_x-small">Source Price Book</p>
+                                        <lightning:inputField  fieldName="Pricebook2Id" value="{!v.sourcePricebookId}" /> 
+                                    </div>
+                                </div>
+                            </lightning:recordEditForm>
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                  </div>
+                 <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <lightning:layout >
+                        <lightning:layoutItem  flexibility="auto">
+                            <lightning:recordEditForm objectApiName="PricebookEntry">                                
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <p class="slds-p-left_x-small slds-p-right_x-small">Product</p>
+                                        <lightning:inputField  fieldName="Product2Id" value="{!v.productId}"/> 
+                                    </div>
+                                </div>
+                            </lightning:recordEditForm>
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                 </div>
+                 <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <lightning:layout >
+                        <lightning:layoutItem  flexibility="auto">
+                            <lightning:recordEditForm objectApiName="PricebookEntry">                                
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <p class="slds-p-left_x-small slds-p-right_x-small">Target Price Book</p>
+                                        <lightning:inputField fieldName="Pricebook2Id" value="{!v.targetPricebookId}"/> 
+                                    </div>
+                                </div>
+                            </lightning:recordEditForm>
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                  </div>
+                 <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <lightning:layout >
+                        <lightning:layoutItem  flexibility="auto">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-p-left_x-small slds-p-right_x-small" style="margin-top: -6px;">
+                            		<lightning:input value="{!v.targetDate}" type="date" name="targetDate" label="Target Date" onchange="{!c.handleTargetDateChange}"/>
+                                </div>
+                            </div>
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                 </div>
+            </div>
+            <div class="slds-grid slds-gutters slds-wrap" style="width: 100%; height: 100px;">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                	<div class="slds-p-left_small slds-p-right_small">
+                        <div class="slds-p-left_medium slds-p-right_medium">
+                        		<lightning:input value="{!v.sourcePrice}" name="sourcePrice" label="Source Price" disabled="true"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                	<div class="slds-p-left_small slds-p-right_small">
+                        <div class="slds-p-left_medium slds-p-right_medium">
+                        		<lightning:input value="{!v.sourcePriceCurrency}" name="sourcePriceCurrency" label="Source Price Currency" disabled="true"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <div class="slds-p-left_small slds-p-right_small">
+                        <div class="slds-p-left_medium slds-p-right_medium">
+                			<lightning:input value="{!v.targetPrice}" name="targetprice" label="Target Price" disabled="true"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                    <div class="slds-p-left_small slds-p-right_small">
+                        <div class="slds-p-left_medium slds-p-right_medium">
+                			<lightning:input value="{!v.targetPriceCurrency}" name="targetpriceCurrency" label="Target Price Currency" disabled="true"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aura:if isTrue="{!v.calculationInfo.length > 0}">
+            	<div style="width: calc(100% - 40px); margin-top: 10px; padding-left: 20px;">
+                    <p style="margin: 10px 10px 10px 5px; font-weight: bold;">Price Calculation</p>
+                    <table style="width:100%">
+                      <tr>
+                        <th>Rule Type</th>
+                        <th>Post Calculation Price</th>
+                        <th>Information</th>
+                      </tr>
+                      <aura:iteration items="{!v.calculationInfo}" var="item">
+                          <tr>
+                            <td>{!item.ruleType}</td>
+                            <td>{!item.postPrice}</td>
+                            <td>{!item.explanation}</td>
+                          </tr>
+                      </aura:iteration>
+                    </table>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{! v.loading }">
+                <lightning:spinner alternativeText="Loading" size="medium" />
+            </aura:if>
+        </div>
+    </article>
+</aura:component>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Showing__c</fullName>
+    <description>List of features prospect is interested in testing</description>
+    <inlineHelpText>List of features prospect is interested in testing</inlineHelpText>
+    <label>Product</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>ApexSQL</fullName>
+                <default>false</default>
+                <label>ApexSQL</label>
+            </value>
+            <value>
+                <fullName>BMR</fullName>
+                <default>false</default>
+                <label>BMR</label>
+            </value>
+            <value>
+                <fullName>Compression &amp; Deduplication</fullName>
+                <default>false</default>
+                <label>Compression &amp; Deduplication</label>
+            </value>
+            <value>
+                <fullName>DP</fullName>
+                <default>false</default>
+                <label>Data Proection Products</label>
+            </value>
+            <value>
+                <fullName>Data Volume Recovery</fullName>
+                <default>false</default>
+                <label>Data Volume Recovery</label>
+            </value>
+            <value>
+                <fullName>Desktop Authority</fullName>
+                <default>false</default>
+                <label>Desktop Authority</label>
+            </value>
+            <value>
+                <fullName>DR</fullName>
+                <default>false</default>
+                <label>DR Appliance</label>
+            </value>
+            <value>
+                <fullName>erwin DI</fullName>
+                <default>false</default>
+                <label>erwin DI</label>
+            </value>
+            <value>
+                <fullName>erwin DM</fullName>
+                <default>false</default>
+                <label>erwin DM</label>
+            </value>
+            <value>
+                <fullName>Exchange Recovery</fullName>
+                <default>false</default>
+                <label>Exchange Recovery</label>
+            </value>
+            <value>
+                <fullName>File recovery</fullName>
+                <default>false</default>
+                <label>File recovery</label>
+            </value>
+            <value>
+                <fullName>Foglight</fullName>
+                <default>false</default>
+                <label>Foglight</label>
+            </value>
+            <value>
+                <fullName>vFoglight</fullName>
+                <default>false</default>
+                <label>Foglight Evolve</label>
+            </value>
+            <value>
+                <fullName>KaaS</fullName>
+                <default>false</default>
+                <label>KaaS</label>
+            </value>
+            <value>
+                <fullName>KACE</fullName>
+                <default>false</default>
+                <label>KACE</label>
+            </value>
+            <value>
+                <fullName>Asset Management Appliance</fullName>
+                <default>false</default>
+                <label>KACE - AMA</label>
+            </value>
+            <value>
+                <fullName>KACE - Cloud Companion</fullName>
+                <default>false</default>
+                <label>KACE - Cloud Companion</label>
+            </value>
+            <value>
+                <fullName>Kace Cloud MDM</fullName>
+                <default>false</default>
+                <label>Kace Cloud MDM</label>
+            </value>
+            <value>
+                <fullName>KACE - Remote Control</fullName>
+                <default>false</default>
+                <label>KACE - Remote Control</label>
+            </value>
+            <value>
+                <fullName>System Deployment Appliance</fullName>
+                <default>false</default>
+                <label>KACE - SDA</label>
+            </value>
+            <value>
+                <fullName>KACE - Service Desk</fullName>
+                <default>false</default>
+                <label>KACE - Service Desk</label>
+            </value>
+            <value>
+                <fullName>System Management Appliance</fullName>
+                <default>false</default>
+                <label>KACE - SMA</label>
+            </value>
+            <value>
+                <fullName>Linux</fullName>
+                <default>false</default>
+                <label>Linux</label>
+            </value>
+            <value>
+                <fullName>LiteSpeed</fullName>
+                <default>false</default>
+                <label>LiteSpeed</label>
+            </value>
+            <value>
+                <fullName>Message Recovery</fullName>
+                <default>false</default>
+                <label>Message Recovery</label>
+            </value>
+            <value>
+                <fullName>Multi</fullName>
+                <default>false</default>
+                <label>Multi</label>
+            </value>
+            <value>
+                <fullName>NetVault</fullName>
+                <default>false</default>
+                <label>NetVault</label>
+            </value>
+            <value>
+                <fullName>NetVault Plus</fullName>
+                <default>false</default>
+                <label>NetVault Plus</label>
+            </value>
+            <value>
+                <fullName>Not Applicable</fullName>
+                <default>false</default>
+                <label>Not Applicable</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Privilege Manager</fullName>
+                <default>false</default>
+                <label>Privilege Manager</label>
+            </value>
+            <value>
+                <fullName>QDPP</fullName>
+                <default>false</default>
+                <label>QorePortal</label>
+            </value>
+            <value>
+                <fullName>QoreStor</fullName>
+                <default>false</default>
+                <label>QoreStor</label>
+            </value>
+            <value>
+                <fullName>QoreStor – Veeam</fullName>
+                <default>false</default>
+                <label>QoreStor – Veeam</label>
+            </value>
+            <value>
+                <fullName>Rapid Recovery</fullName>
+                <default>false</default>
+                <label>Rapid Recovery</label>
+            </value>
+            <value>
+                <fullName>Remote Scan</fullName>
+                <default>false</default>
+                <label>Remote Scan</label>
+            </value>
+            <value>
+                <fullName>Replication</fullName>
+                <default>false</default>
+                <label>Replication</label>
+            </value>
+            <value>
+                <fullName>Replication &amp; Disaster Recovery</fullName>
+                <default>false</default>
+                <label>Replication &amp; Disaster Recovery</label>
+            </value>
+            <value>
+                <fullName>SharePlex</fullName>
+                <default>false</default>
+                <label>SharePlex</label>
+            </value>
+            <value>
+                <fullName>SharePoint DocRetriever</fullName>
+                <default>false</default>
+                <label>SharePoint DocRetriever</label>
+            </value>
+            <value>
+                <fullName>Snapshots/Backups</fullName>
+                <default>false</default>
+                <label>Snapshots/Backups</label>
+            </value>
+            <value>
+                <fullName>Spotlight</fullName>
+                <default>false</default>
+                <label>Spotlight</label>
+            </value>
+            <value>
+                <fullName>SQL Recovery</fullName>
+                <default>false</default>
+                <label>SQL Recovery</label>
+            </value>
+            <value>
+                <fullName>Stat</fullName>
+                <default>false</default>
+                <label>Stat</label>
+            </value>
+            <value>
+                <fullName>Toad</fullName>
+                <default>false</default>
+                <label>Toad</label>
+            </value>
+            <value>
+                <fullName>Virtual Standby &amp; Failover</fullName>
+                <default>false</default>
+                <label>Virtual Standby &amp; Failover</label>
+            </value>
+            <value>
+                <fullName>vRanger</fullName>
+                <default>false</default>
+                <label>vRanger</label>
+            </value>
+            <value>
+                <fullName>QoreStor - Lenovo</fullName>
+                <default>false</default>
+                <label>vRanger - Qorestor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

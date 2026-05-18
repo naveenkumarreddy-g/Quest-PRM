@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Support_Product__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Service Cloud Project:  The support product for the case</description>
+    <label>Support Product</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 AND (2 OR (3 AND 4) OR (5 AND 6))</booleanFilter>
+        <filterItems>
+            <field>Support_Product__c.Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Support Admin, Generic Support, External Vulnerability</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Technical Support</value>
+        </filterItems>
+        <filterItems>
+            <field>Support_Product__c.Commercial__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Licensing</value>
+        </filterItems>
+        <filterItems>
+            <field>Support_Product__c.Licensing__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <infoMessage>Active Support Products</infoMessage>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Support_Product__c</referenceTo>
+    <relationshipLabel>Cases</relationshipLabel>
+    <relationshipName>Cases</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

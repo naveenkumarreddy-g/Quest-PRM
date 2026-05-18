@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>Användningskörning</value>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>false</plural>
+        <value>Användningskörning</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>Användningskörning</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>Utnyttjande körningar</value>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>true</plural>
+        <value>Utnyttjande körningar</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>Utnyttjande körningar</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Utilization Run Calculation Layout</layout>
+        <sections>
+            <label>Ändra datum</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>Anpassade länkar</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Aviseringsinställningar</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>Processdatum</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Tröskelvärden</label>
+            <section>Threshold Values</section>
+        </sections>
+        <sections>
+            <label>Användningskörningsdatum</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Deletion Layout</layout>
+        <sections>
+            <label>Anpassade länkar</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Aviseringsinställningar</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>Processdatum</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Användningskörningsdatum</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Layout</layout>
+        <sections>
+            <label>Ändra datum</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>Processdatum</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>Användningsdatum för körning</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Användning Run Name</nameFieldLabel>
+    <recordTypes>
+        <description><!-- A Utilization calculation run. --></description>
+        <label><!-- Calculation --></label>
+        <name>pse__Calculation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Utilization deletion run. --></description>
+        <label><!-- Deletion --></label>
+        <name>pse__Deletion</name>
+    </recordTypes>
+</CustomObjectTranslation>

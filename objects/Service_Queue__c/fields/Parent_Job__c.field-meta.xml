@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Parent_Job__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Link the job that result in another job added to the queue.
+
+When a retry is scheduled
+Activation flow adds next stage (details in provisioning page)
+Entitlement Service schedules multiple child batches</description>
+    <label>Parent Job</label>
+    <referenceTo>Service_Queue__c</referenceTo>
+    <relationshipLabel>Service Queues</relationshipLabel>
+    <relationshipName>Service_Queues</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

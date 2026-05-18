@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Testmodus Publicatie</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Testmodus Publicaties</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Test Publication Layout</layout>
+        <sections>
+            <label>Aangepaste koppelingen</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Bericht informatie</label>
+            <section>Message Information</section>
+        </sections>
+        <sections>
+            <label>Reactiepublicatie</label>
+            <section>Response Publication</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Testmodus Publicatienaam</nameFieldLabel>
+    <webLinks>
+        <label><!-- PublishMessage --></label>
+        <name>fferpcore__PublishMessage</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SetupAndPublishMultipleMessages --></label>
+        <name>fferpcore__SetupAndPublishMultipleMessages</name>
+    </webLinks>
+</CustomObjectTranslation>

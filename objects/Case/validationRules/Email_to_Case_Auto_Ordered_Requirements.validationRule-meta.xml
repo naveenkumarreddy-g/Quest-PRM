@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_to_Case_Auto_Ordered_Requirements</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL( Status , &quot;Auto Ordered&quot;) &amp;&amp; 
+( ISBLANK( Account.Name ) ||  
+  ISBLANK(PO_Number__c) || 
+  ISBLANK( Quote_Number__c) || 
+  ISBLANK( Order_Value__c) || 
+  ISPICKVAL( CurrencyIsoCode, &quot;&quot;) )</errorConditionFormula>
+    <errorMessage>Required fields include: Account Name, PO Number, Quote Number, Order Value, and Case Currency.</errorMessage>
+</ValidationRule>

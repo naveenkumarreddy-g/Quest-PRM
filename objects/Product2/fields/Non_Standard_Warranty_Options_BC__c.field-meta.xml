@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Standard_Warranty_Options_BC__c</fullName>
+    <label>Non Standard Warranty Options BC</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Next Business Day</fullName>
+                <default>false</default>
+                <label>Next Business Day</label>
+            </value>
+            <value>
+                <fullName>4 Hour Onsite</fullName>
+                <default>false</default>
+                <label>4 Hour Onsite</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

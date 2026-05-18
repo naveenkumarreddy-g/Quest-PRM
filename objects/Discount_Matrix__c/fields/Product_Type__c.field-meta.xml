@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Type__c</fullName>
+    <label>Product Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Partner_Level__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>License</fullName>
+                <default>false</default>
+                <label>License</label>
+            </value>
+            <value>
+                <fullName>PSO</fullName>
+                <default>false</default>
+                <label>PSO</label>
+            </value>
+            <value>
+                <fullName>N/A</fullName>
+                <default>false</default>
+                <label>N/A</label>
+            </value>
+            <value>
+                <fullName>Renewal</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Renewal</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Platinum</controllingFieldValue>
+            <controllingFieldValue>All Partners No Accreditation</controllingFieldValue>
+            <controllingFieldValue>Silver</controllingFieldValue>
+            <controllingFieldValue>Gold</controllingFieldValue>
+            <valueName>License</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>PSO Select</controllingFieldValue>
+            <controllingFieldValue>PSO Select Plus</controllingFieldValue>
+            <valueName>PSO</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

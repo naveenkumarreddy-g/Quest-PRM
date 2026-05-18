@@ -1,0 +1,48 @@
+<apex:page standardController="blng__Invoice__c" extensions="SBCongaPDFAttachmentController" sidebar="false" Showheader="false"    showQuickActionVfHeader="false">
+   <apex:form >
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <apex:includeScript value="/support/console/46.0/integration.js"/>
+    <apex:includescript value="/soap/ajax/34.0/connection.js" />
+    <apex:includescript value="/soap/ajax/34.0/apex.js" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script type="text/javascript" src="http://domain:port/support/api/47.0/lightning/opencti_min.js"></script>
+    <script type='text/javascript' src='/canvas/sdk/js/publisher.js'></script>
+<script type="text/javascript">
+    var jq = $.noConflict();
+    jq(document).ready(function(){   
+        
+       Callingconga();
+    }); 
+       function closeAndRefresh(){
+        console.log("HI: "+redirectUrl);
+        if(redirectUrl && redirectUrl.trim().length > 0){
+        	window.open(redirectUrl, "_blank");
+        }
+        if( (typeof sforce.one != 'undefined') && (sforce.one != null) ) {
+            //US11161
+            Sfdc.canvas.publisher.publish({ name: "publisher.close", payload:{ refresh: "true" }});
+           
+        } else {
+            window.opener.location.href="/{!$CurrentPage.parameters.id}";
+            window.top.close();
+        }
+     }
+       
+</script>
+        <apex:outPutPanel layout="block" id="redirectUrlBlock">
+            <script>
+                var redirectUrl = '{!redirectUrl}';
+            </script>
+        </apex:outPutPanel>
+       <apex:pageMessages id="showmsg"></apex:pageMessages>
+       <apex:actionStatus id="pageStatus">
+    <apex:facet name="start">
+        <apex:outputPanel >
+            <img src="/img/loading32.gif" width="25" height="25" />
+            <apex:outputLabel value="Loading..."/>
+        </apex:outputPanel>            
+    </apex:facet>
+</apex:actionStatus>
+       <apex:actionFunction action="{!callingCongaComposer}" name="Callingconga" status="pageStatus" reRender="redirectUrlBlock" oncomplete="closeAndRefresh()"/>
+    </apex:form>
+</apex:page>

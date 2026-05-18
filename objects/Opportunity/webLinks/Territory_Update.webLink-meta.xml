@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Territory_Update</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Territory Update</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>var href=&quot;/apex/TerritoryUpdate?id={!Opportunity.AccountId}&quot;+&apos;&amp;opptyid=&apos;+&apos;{!Opportunity.Id}&apos;;
+newwindow=window.open(href,&apos;_blank&apos;,&apos;width=1000,height=600,resizable=yes,scrollbars=yes&apos;);
+window.location.reload();</url>
+</WebLink>

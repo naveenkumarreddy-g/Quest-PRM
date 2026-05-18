@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>S’il est défini, cela indique l’étape de traitement actuelle de la demande de ressource.</help>
+    <label><!-- Processing Stage --></label>
+    <name>pse__Processing_Stage__c</name>
+    <picklistValues>
+        <masterLabel>Auto-Assign Initiated</masterLabel>
+        <translation>Attribution automatique lancée</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Auto-Assigned</masterLabel>
+        <translation>Attribué automatiquement</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Eligible for Auto-Assign</masterLabel>
+        <translation>Admissible à l’attribution automatique</translation>
+    </picklistValues>
+</CustomFieldTranslation>

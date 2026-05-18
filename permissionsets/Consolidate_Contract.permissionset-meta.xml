@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>ContractConsolidationController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Consolidate_Contract</name>
+    </customPermissions>
+    <description>Enabled contract consolidation currently enable for subscription merging.</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>SBQQ__Subscription__c.Consolidate_Data__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>SBQQ__Subscription__c.Consolidated_With__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Consolidate Contract</label>
+    <pageAccesses>
+        <apexPage>ContractConsolidationPage</apexPage>
+        <enabled>true</enabled>
+    </pageAccesses>
+</PermissionSet>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Owner_Name__c</fullName>
+    <description>Q2C oppty code cleanup.  Added for the insert trigger so we don&apos;t have to make a query call to get the account&apos;s name.  At the point of the insert trigger code, o.owner.full_name__c returns null.</description>
+    <externalId>false</externalId>
+    <formula>Owner.Full_Name__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Owner Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

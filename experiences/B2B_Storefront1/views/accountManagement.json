@@ -1,0 +1,120 @@
+{
+  "appPageId" : "ed86c612-0bb3-4720-8619-d87316afd0f9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "1ae7c7d5-5e15-4fa2-bf42-ddf4ae5ee7e4",
+  "label" : "Account Management",
+  "regions" : [ {
+    "id" : "ed0fbc33-54a3-4060-88f2-845d6ab74793",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "tabsetConfig" : {
+          "UUID" : "15ff86c0-94d3-49cb-b47c-3e81d91005c9",
+          "activeTab" : "tab1",
+          "tabs" : [ {
+            "UUID" : "8424890b-dfa0-4500-8535-24bac81fd8bb",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ {
+              "attributes" : {
+                "customTitle" : "Members",
+                "parentRecordId" : "{!CurrentUser.accountId}",
+                "relatedListName" : "Users",
+                "showBreadCrumbs" : "false",
+                "showCustomTitle" : "true",
+                "showManualRefreshButton" : "false",
+                "showRowNumbers" : "false"
+              },
+              "fqn" : "forceCommunity:relatedList"
+            } ],
+            "tabKey" : "tab1",
+            "tabName" : "Members"
+          }, {
+            "UUID" : "5ca12146-06b0-40dd-9ced-a6ae26fba3a4",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ {
+              "attributes" : {
+                "recordId" : "{!CurrentUser.accountId}"
+              },
+              "fqn" : "forceCommunity:accountBrandRecord"
+            } ],
+            "tabKey" : "tab2",
+            "tabName" : "Branding"
+          } ],
+          "useOverflowMenu" : false
+        }
+      },
+      "componentName" : "forceCommunity:tabset",
+      "id" : "15ff86c0-94d3-49cb-b47c-3e81d91005c9",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "customTitle" : "Members",
+            "parentRecordId" : "{!CurrentUser.accountId}",
+            "relatedListName" : "Users",
+            "showBreadCrumbs" : false,
+            "showCustomTitle" : true,
+            "showManualRefreshButton" : false,
+            "showRowNumbers" : false
+          },
+          "componentName" : "forceCommunity:relatedList",
+          "id" : "1ffe7dcd-f708-435e-a445-dd6422b5b7b8",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "8424890b-dfa0-4500-8535-24bac81fd8bb",
+        "regionLabel" : "Members",
+        "regionName" : "tab1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "recordId" : "{!CurrentUser.accountId}"
+          },
+          "componentName" : "forceCommunity:accountBrandRecord",
+          "id" : "6e115ea8-7ef3-409b-84f1-3c0f481ce88c",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "5ca12146-06b0-40dd-9ced-a6ae26fba3a4",
+        "regionLabel" : "Branding",
+        "regionName" : "tab2",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fc2b2f1b-f744-4124-9e96-647a6602e283",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ee2eb23d-7fc0-47b1-bb8d-5f6147921f77",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Account Management"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "028c9a85-e5d5-4269-814a-d10dcbe344e1",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a6d76808-da13-438a-b5af-fa86a26d9f15",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "account-management"
+}

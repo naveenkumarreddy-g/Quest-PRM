@@ -1,0 +1,35 @@
+.THIS .header-title {
+    font-family: "Salesforce Sans", Arial, sans-serif;
+    font-size: 22px;
+    height: 16.25px;
+    line-height: normal;
+    color: rgb(81, 79, 77);
+    text-align: center;
+}
+
+.THIS .footer-container{
+    position: fixed;
+    bottom: 0;
+    background: aliceblue;
+    width: 98%;
+    padding: 10px;
+    text-align: right;
+    z-index: 100000;
+}
+
+.THIS .msg-container{}
+
+.THIS .validation-msg{
+    font-size: 2rem;
+    text-align: center;
+    padding-top: 8%;
+}
+
+.THIS .divider{
+    width: 1px;
+    height: 3.5rem;
+    background: lightgray;
+    /* position: absolute; */
+    margin: auto;
+    margin-top: 1rem;
+}

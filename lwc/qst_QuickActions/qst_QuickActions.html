@@ -1,0 +1,35 @@
+<template>
+    <div class="main-container">
+        <div class="quick-actions-container">
+            <p class="title">Quick Actions</p>
+
+            <div class="buttons-wrapper">
+
+                <!-- Button 1 -->
+                <template if:true={showButton1}>
+                    <div class="action-btn" onclick={handleClick1} role="button" tabindex="0">
+                        <span class="btn-main-label">{button1Label}</span>
+                    </div>
+                </template>
+
+                <!-- Button 2 -->
+                <template if:true={showButton2}>
+                    <div class="action-btn" onclick={handleClick2} role="button" tabindex="0">
+                        <span class="btn-main-label">{button2Label}</span>
+                    </div>
+                </template>
+
+                <!-- Button 3 -->
+                <template if:true={showButton3}>
+                    <div class="action-btn" onclick={handleClick3} role="button" tabindex="0">
+                        <span class="btn-main-label">{button3Label}</span>
+                        <template if:true={button3SubLabel}>
+                            <span class="btn-sub-label">{button3SubLabel}</span>
+                        </template>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+    </div>
+</template>

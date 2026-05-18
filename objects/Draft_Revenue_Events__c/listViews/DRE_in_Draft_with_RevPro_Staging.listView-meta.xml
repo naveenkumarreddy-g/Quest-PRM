@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DRE_in_Draft_with_RevPro_Staging</fullName>
+    <columns>NAME</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>QSI_Project_ID__c</columns>
+    <columns>QSI_Assignment__c</columns>
+    <columns>QSI_Release_Amount__c</columns>
+    <columns>QSI_RevPro_Staging__c</columns>
+    <columns>QSI_Error_message__c</columns>
+    <columns>QSI_Status__c</columns>
+    <columns>QSI_External_Id__c</columns>
+    <columns>QSI_Source_Object__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>QSI_Status__c</field>
+        <operation>equals</operation>
+        <value>Draft,Rolled back,Error</value>
+    </filters>
+    <filters>
+        <field>QSI_RevPro_Staging__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>DRE in Draft with RevPro Staging</label>
+</ListView>

@@ -1,0 +1,26 @@
+<apex:page standardController="Account" sidebar="false" tabStyle="Third_Party_Account__c" extensions="AllRelatedThirdPartyAcctsController">
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageBlockTable value="{!thirdPartyAccounts}" var="thirdPartyAccount">
+                <apex:column headerValue="Application" value="{!thirdPartyAccount.Application__c}"/>
+               <!-- <apex:column headerValue="ID">
+                    <apex:outputLink target="_top" value="{!URLFOR($Action.Third_Party_Account__c.View,thirdPartyAccount.Id)}">{!thirdPartyAccount.LatteOrgId__c}</apex:outputLink>
+                </apex:column> -->
+                <apex:column headerValue="Application" value="{!thirdPartyAccount.Application__c}" />
+            <apex:column headerValue="LatteOrg ID">
+                <!-- <apex:outputLink value="{!thirdPartyAccount.Id}">{!thirdPartyAccount.LatteOrgId__c}</apex:outputLink>-->
+                <!-- <apex:outputLink value="{!URLFOR('/'+thirdPartyAccount.Id)}">{!thirdPartyAccount.LatteOrgId__c}</apex:outputLink> -->
+                <apex:outputLink target="_top" value="{!URLFOR($Action.Third_Party_Account__c.View,thirdPartyAccount.Id)}">{!thirdPartyAccount.LatteOrgId__c}</apex:outputLink>
+            </apex:column> 
+            <apex:column headerValue="Latte ContactID" value="{!thirdPartyAccount.LatteContactId__c}" />
+            <apex:column headerValue="Type" value="{!thirdPartyAccount.Partner_Type__c}" />
+            <apex:column headerValue="Name" value="{!thirdPartyAccount.Name}" />
+            <apex:column headerValue="Address" value="{!thirdPartyAccount.Address__c}" />
+            <apex:column headerValue="City" value="{!thirdPartyAccount.City__c}" />
+            <apex:column headerValue="State" value="{!thirdPartyAccount.State__c}"/>
+            <apex:column headerValue="Country" value="{!thirdPartyAccount.Country__c}" />
+            <apex:column headerValue="Other ID" value="{!thirdPartyAccount.Other_ID__c}"/>
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

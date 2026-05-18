@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DuplicateRule xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionOnInsert>Allow</actionOnInsert>
+    <actionOnUpdate>Allow</actionOnUpdate>
+    <alertText xsi:nil="true"/>
+    <description xsi:nil="true"/>
+    <duplicateRuleFilter xsi:nil="true"/>
+    <duplicateRuleMatchRules>
+        <matchRuleSObjectType>Account</matchRuleSObjectType>
+        <matchingRule>EDI_Custom_Account_Matching_with_Type</matchingRule>
+        <objectMapping>
+            <inputObject>Purchase_Order_Party__c</inputObject>
+            <mappingFields>
+                <inputField>Account_Name__c</inputField>
+                <outputField>Name</outputField>
+            </mappingFields>
+            <mappingFields>
+                <inputField>City__c</inputField>
+                <outputField>City__c</outputField>
+            </mappingFields>
+            <mappingFields>
+                <inputField>Address_Line_1__c</inputField>
+                <outputField>Street__c</outputField>
+            </mappingFields>
+            <mappingFields>
+                <inputField>Zip_Postal_Code__c</inputField>
+                <outputField>Zip_Postal_Code__c</outputField>
+            </mappingFields>
+            <outputObject>Account</outputObject>
+        </objectMapping>
+    </duplicateRuleMatchRules>
+    <isActive>true</isActive>
+    <masterLabel>EDI Account Matching</masterLabel>
+    <operationsOnUpdate>Report</operationsOnUpdate>
+    <securityOption>BypassSharingRules</securityOption>
+    <sortOrder>1</sortOrder>
+</DuplicateRule>

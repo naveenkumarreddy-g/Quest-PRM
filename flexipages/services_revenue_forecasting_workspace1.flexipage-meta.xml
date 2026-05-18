@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Services Revenue Forecasting Workspace.</description>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>configApiName</name>
+                    <value>psaws__expNavPane_SR_Forecasting_Workspace</value>
+                </componentInstanceProperties>
+                <componentName>fferpcore:exp_navigationPane</componentName>
+                <identifier>fferpcore_exp_navigationPane</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>psaws:servicesRevenueForecastingWorkspaceActionPanel</componentName>
+                <identifier>psaws_servicesRevenueForecastingWorkspaceActionPanel</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>region1</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>cacheAge</name>
+                    <value>1440</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>reportName</name>
+                    <value>00O3b000006gLeK</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRefreshButton</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:reportChart</componentName>
+                <identifier>flexipage_reportChart</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>region2</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Services Revenue Forecasting Workspace</masterLabel>
+    <template>
+        <name>psaws:twoRegionPageTemplate</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reject_Reason__c</fullName>
+    <label>Reject Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Cancel Request</fullName>
+                <default>false</default>
+                <label>Cancel Request</label>
+            </value>
+            <value>
+                <fullName>Channel Partner Involved</fullName>
+                <default>false</default>
+                <label>Channel Partner Involved</label>
+            </value>
+            <value>
+                <fullName>Duplicate Po</fullName>
+                <default>false</default>
+                <label>Duplicate Po</label>
+            </value>
+            <value>
+                <fullName>Incorrect Order Quantity</fullName>
+                <default>false</default>
+                <label>Incorrect Order Quantity</label>
+            </value>
+            <value>
+                <fullName>Incorrect Part # Ordered</fullName>
+                <default>false</default>
+                <label>Incorrect Part # Ordered</label>
+            </value>
+            <value>
+                <fullName>Invalid Postal Code</fullName>
+                <default>false</default>
+                <label>Invalid Postal Code</label>
+            </value>
+            <value>
+                <fullName>Missing Contact Number</fullName>
+                <default>false</default>
+                <label>Missing Contact Number</label>
+            </value>
+            <value>
+                <fullName>Insufficient Contact Details</fullName>
+                <default>false</default>
+                <label>Insufficient Contact Details</label>
+            </value>
+            <value>
+                <fullName>Incomplete Shipping Address</fullName>
+                <default>false</default>
+                <label>Incomplete Shipping Address</label>
+            </value>
+            <value>
+                <fullName>Missing Serial Number</fullName>
+                <default>false</default>
+                <label>Missing Serial Number</label>
+            </value>
+            <value>
+                <fullName>Po Split Required</fullName>
+                <default>false</default>
+                <label>Po Split Required</label>
+            </value>
+            <value>
+                <fullName>Incorrect Order Value</fullName>
+                <default>false</default>
+                <label>Incorrect Order Value</label>
+            </value>
+            <value>
+                <fullName>Invalid Order Quantity</fullName>
+                <default>false</default>
+                <label>Invalid Order Quantity</label>
+            </value>
+            <value>
+                <fullName>Invalid Sku</fullName>
+                <default>false</default>
+                <label>Invalid Sku</label>
+            </value>
+            <value>
+                <fullName>Missing End User Email</fullName>
+                <default>false</default>
+                <label>Missing End User Email</label>
+            </value>
+            <value>
+                <fullName>Missing End User Name</fullName>
+                <default>false</default>
+                <label>Missing End User Name</label>
+            </value>
+            <value>
+                <fullName>Order Does Not Qualify</fullName>
+                <default>false</default>
+                <label>Order Does Not Qualify</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

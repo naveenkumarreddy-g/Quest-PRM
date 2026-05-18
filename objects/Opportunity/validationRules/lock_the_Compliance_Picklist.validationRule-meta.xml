@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>lock_the_Compliance_Picklist</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( ISBLANK( Compliance_Audit__c ) , OR( NOT(ISBLANK( TEXT(Compliance__c))) , AND(ISCHANGED(Compliance__c),NOT(ISBLANK( TEXT(Compliance__c)))) ) )</errorConditionFormula>
+    <errorDisplayField>Compliance_Audit__c</errorDisplayField>
+    <errorMessage>Opportunity must be linked to a compliance audit before being defined as compliance by the picklist.</errorMessage>
+</ValidationRule>

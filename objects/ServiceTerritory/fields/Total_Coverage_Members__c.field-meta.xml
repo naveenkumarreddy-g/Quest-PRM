@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Coverage_Members__c</fullName>
+    <description>Count of territory coverage records related to service territory where the service resource is active.</description>
+    <label>Total Coverage Members</label>
+    <summaryFilterItems>
+        <field>Service_Territory_Coverage__c.Active__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Service_Territory_Coverage__c.Service_Territory__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,60 @@
+<!-- RecordTypeSelectCmp.cmp -->
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction,flexipage:availableForAllPageTypes"
+    access="global" controller="SBQuoteConversionController">
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="contractStartDate" type="String" />
+    <aura:attribute name="contractEndDate" type="String" />
+    <aura:attribute name="createdDate" type="String" />
+    <aura:attribute name="showSpinner" type="Boolean" default="false" />
+
+    <div class="container">
+        <aura:if isTrue="{!v.showSpinner}">
+            <div class="overlay"></div>
+                <div class="spanner">
+                <div class="loader"></div>
+                <p style="font-size: 2rem;">Job is already running.., please wait for it to be complete.</p>
+            </div>
+            <!--<div style="height: 100vh;width: 100%;transform: translate(0, 0);">
+                    <div>JOB is Running Please Wait</div>
+                <lightning:spinner size="medium" alternative-text="Loading"></lightning:spinner>
+            </div>  -->
+        </aura:if>
+        
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1">
+                <div class="title">
+                    Auto Renewal
+                </div>
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1">
+                
+                <div class="slds-grid slds-wrap slds-p-bottom_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-4 slds-large-size_2-of-4">
+                        <lightning:input type="date" name="contractStartDate" label="Renewal Start Date" value="{!v.contractStartDate}" dateStyle="short"/>
+                    </div>                
+                </div>
+                <div class="slds-grid slds-wrap slds-p-bottom_small">                    
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-4 slds-large-size_2-of-4">
+                        <lightning:input type="date" name="contractEndDate" label="Renewal End Date" value="{!v.contractEndDate}" dateStyle="short" />
+                    </div>                    
+                </div>
+                <!--
+                <div class="slds-grid slds-wrap slds-p-bottom_small">                    
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-4 slds-large-size_2-of-4">
+                        <lightning:input type="date" name="createdDate" label="Orders Created Date" value="{!v.createdDate}" dateStyle="short"/>
+                    </div>                    
+                </div>
+                -->
+                <div class="slds-grid slds-wrap slds-p-bottom_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-3">
+                        <lightning:button variant="brand" label="Execute" title="Execute" onclick="{! c.handleExecuteClick }" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</aura:component>

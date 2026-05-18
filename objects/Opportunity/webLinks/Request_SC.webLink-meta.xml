@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_SC</fullName>
+    <availability>online</availability>
+    <description>Request SC link to PRM web portal</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Request SC</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/apex.js&quot;)} 
+
+window.open(&quot;https://prmapp.quest.com/prm/php/request.php?OpportunityID={!Opportunity.SF_18_Digit_Id__c}&amp;name={!$User.Email}&quot;,&quot;_blank&quot;);</url>
+</WebLink>

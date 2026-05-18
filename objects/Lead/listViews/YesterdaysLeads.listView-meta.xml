@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>YesterdaysLeads</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.STREET</columns>
+    <columns>LEAD.CITY</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>LEAD.ZIP</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>LEAD.UNREAD</columns>
+    <columns>Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Tactic_Most_Recent__c</field>
+        <operation>equals</operation>
+        <value>FY2018_Q4_EMEA_ES_MPM_ITDM_VideoBreakfast_and_Webcast_Nov2017</value>
+    </filters>
+    <label>Yesterday&apos;s Leads</label>
+    <language>en_US</language>
+</ListView>

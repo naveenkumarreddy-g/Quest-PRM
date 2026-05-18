@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Possible_Leads_for_CyberArk_Campaign</fullName>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>TOTAL_ACTIVITY_30DAYS</columns>
+    <columns>ACTION_CADENCE</columns>
+    <columns>ACTION_CADENCE_ASSIGNEE</columns>
+    <columns>Campaign__c</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.LEAD_SOURCE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>SAL,Nurture</value>
+    </filters>
+    <filters>
+        <field>Product_Group__c</field>
+        <operation>equals</operation>
+        <value>One Identity</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>12/1/2022 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>LEAD.COUNTRY</field>
+        <operation>equals</operation>
+        <value>United States</value>
+    </filters>
+    <label>Possible Leads for CyberArk Campaign</label>
+</ListView>

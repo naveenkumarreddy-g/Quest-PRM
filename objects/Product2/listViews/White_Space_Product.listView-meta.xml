@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>White_Space_Product</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>PRODUCT2.DESCRIPTION</columns>
+    <columns>PRODUCT2.FAMILY</columns>
+    <columns>White_Space_Product_BU__c</columns>
+    <columns>White_Space_Product_Family__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>White_Space_Product__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>White Space Product</label>
+</ListView>

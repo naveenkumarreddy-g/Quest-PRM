@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>测试模式发布</value>
+    </caseValues>
+    <layouts>
+        <layout>Test Publication Layout</layout>
+        <sections>
+            <label>自定义链接</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>消息信息</label>
+            <section>Message Information</section>
+        </sections>
+        <sections>
+            <label>回应出版物</label>
+            <section>Response Publication</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>测试模式出版物名称</nameFieldLabel>
+    <webLinks>
+        <label><!-- PublishMessage --></label>
+        <name>fferpcore__PublishMessage</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SetupAndPublishMultipleMessages --></label>
+        <name>fferpcore__SetupAndPublishMultipleMessages</name>
+    </webLinks>
+</CustomObjectTranslation>

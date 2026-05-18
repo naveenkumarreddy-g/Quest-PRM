@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lock_Forecasting_Manager__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This field is used by the Populating Forecasting Manager Flow to verify if it&apos;s possible to update the field.</description>
+    <inlineHelpText>Check this field so that the Forecasting Manager does not update automatically.</inlineHelpText>
+    <label>Lock Forecasting Manager</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,29 @@
+<apex:page showHeader="false">
+<style type="text/css">
+/* This is for the DSG Logo DIV */
+        .logoPanel {
+    /* Background color */
+            border: solid 1px #1797C0;
+    background-color: #F8F8F8;
+    /* Dimensions */
+            left: 50%;
+    width: 185px;
+    margin-left: -100px;
+    top: 40%;
+    height: 75px;
+    margin-top: -25px;
+    z-index: 999;
+    position: fixed;
+    /* Mouse */
+            cursor:pointer;
+}
+
+</style>
+<div class="logoPanel">
+<table width="50%" style="margin:auto;">
+  <tr>
+    <td class="middle"><img src="{!$Resource.dsg}" align="middle"/></td>
+  </tr>
+</table>
+</div>
+</apex:page>

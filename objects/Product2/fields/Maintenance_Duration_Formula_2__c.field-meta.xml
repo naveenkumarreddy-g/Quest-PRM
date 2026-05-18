@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Maintenance_Duration_Formula_2__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (
+     TEXT(Family) = &apos;License&apos; &amp;&amp; 
+     NOT(
+          CONTAINS(Description,&quot;LICENSE ONLY&quot;) ||
+          Vertex_Product_Category__c = &quot;OTHER CONSULTING&quot; ||
+          Vertex_Product_Category__c = &quot;REMOTE CONSULTING&quot; ||
+          Vertex_Product_Category__c = &quot;TRAINING&quot; ||
+          Vertex_Product_Category__c = &quot;REMOTE TRAINING&quot; ||
+          Vertex_Product_Category__c = &quot;INSTALLATION&quot;
+     ),
+     SKU_Center_Segment__c &amp; &apos;+&apos; &amp; TEXT( Maintenance_Duration__c ), 
+     null
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Maintenance Duration Formula 2</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

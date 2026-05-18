@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Complexity_must_be_1thru5</fullName>
+    <active>true</active>
+    <description>Complexity value must be 1 thru 5</description>
+    <errorConditionFormula>Complexity_Scale__c &gt; 5</errorConditionFormula>
+    <errorDisplayField>Complexity_Scale__c</errorDisplayField>
+    <errorMessage>Complexity Scale must be a number 0 thru 5. 
+(0 = Simple thru 5 = Complex)</errorMessage>
+</ValidationRule>

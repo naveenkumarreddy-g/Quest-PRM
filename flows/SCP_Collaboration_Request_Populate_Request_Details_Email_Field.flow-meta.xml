@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This flow replaces the CR LF characters with &lt;br&gt; tags so we can reserve line breaks in email templates when the field value is used in a merge field AOD#10332</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ValueforEmailTemplates</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE({!$Record.Request_Details__c},MID({!$Setup.SpecialCharacters__c.CRLF__c}, 2,1),&quot;&lt;br&gt;&quot;)</expression>
+    </formulas>
+    <interviewLabel>SCP - Collaboration Request - Populate Request Details Email Field {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCP - Collaboration Request - Populate Request Details Email Field</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Add_BRs_to_the_Email_Template_Field</name>
+        <label>Add &lt;BR&gt;s</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Request_Details_for_Email_Template__c</field>
+            <value>
+                <elementReference>ValueforEmailTemplates</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Add_BRs_to_the_Email_Template_Field</targetReference>
+        </connector>
+        <object>Collaboration_Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

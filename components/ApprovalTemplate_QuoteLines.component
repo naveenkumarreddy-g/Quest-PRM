@@ -1,0 +1,57 @@
+<!-- component is used in advanced approvals email templates -->
+<apex:component controller="ApprovalTemplate_GetQuoteLines" access="global">
+    <style>
+        .heading{
+        font-family: Calibri, Candara, Segoe, "Segoe UI", Optima, Arial, sans-serif;
+        background: LightGrey;
+        white-space:nowrap;
+        }
+
+        th {
+        display: table-cell;
+        white-space:nowrap;
+        background-color:lightGrey;
+        text-align:center;
+        }
+    </style>
+    
+    <apex:attribute name="recordId" description="Record Id" type="id" assignTo="{!QLId}"/>
+    <table border="1" cellpadding="2">
+        <tr>
+            <th>Number</th>
+            <th>Business Unit</th>
+            <th>Product Code</th>
+            <th>Description</th>
+            <th>List Unit Price</th>
+            <th>Customer Unit Price</th>
+            <th>Quantity</th>
+            <th>Subscription Term</th>
+            <th>Add'l Discount %</th>
+            <th>Net Price</th>
+        </tr>
+    
+        <apex:repeat value="{!QuoteLine}" var="s_line">
+            <tr>
+                <td align="center">{!s_line.SBQQ__Number__c}</td>
+                <td align="left"  >{!s_line.Product_Business_Unit__c}</td>
+                <td align="left"  >{!s_line.SBQQ__ProductCode__c}</td>
+                <td align="left"  >{!s_line.SBQQ__Description__c}</td>
+                <td align="right" style="white-space:nowrap">{!s_line.currencyisocode}&nbsp;<apex:outputText value="{0,number,0.00}">
+                    <apex:param value="{!s_line.SBQQ__ListPrice__c}" />
+                    </apex:outputText>
+                </td>
+                <td align="right" style="white-space:nowrap">{!s_line.currencyisocode}&nbsp;<apex:outputText value="{0,number,0.00}">
+                    <apex:param value="{!s_line.SBQQ__CustomerPrice__c}" />
+                    </apex:outputText>
+                </td>
+                <td align="right" >{!s_line.SBQQ__Quantity__c}</td>
+                <td align="center">{!s_line.Custom_Subscription_Term__c}</td>
+                <td align="right"><apex:outputText value="{0,number,0.0000}%">
+                    <apex:param value="{!s_line.Additional_Discount_Percent_Calculated__c}" />
+                    </apex:outputText>
+                </td>
+                <td align="right" style="white-space:nowrap">{!s_line.currencyisocode} {!s_line.SBQQ__NetTotal__c}</td>
+            </tr>
+        </apex:repeat>
+    </table>
+</apex:component>

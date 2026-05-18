@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Jira에서와 같이 프로젝트 작업이 생성 될 문제 유형이 표준 문제인지 하위 작업 문제 유형인지를 나타냅니다. 값을 선택한 후 Jira 이슈 유형을 선택해야합니다.</help>
+    <label><!-- Jira Issue Type Category --></label>
+    <name>pse__Jira_Issue_Type_Category__c</name>
+    <picklistValues>
+        <masterLabel>Standard Issue Type</masterLabel>
+        <translation>표준 이슈 유형</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sub-Task Issue Type</masterLabel>
+        <translation>하위 작업 문제 유형</translation>
+    </picklistValues>
+</CustomFieldTranslation>

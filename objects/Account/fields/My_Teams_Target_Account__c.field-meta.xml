@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Teams_Target_Account__c</fullName>
+    <formula>Target_Account_Manager_List__c = $User.Full_Name__c ||
+Target_Account_Manager_List__c = $User.Full_Name__c &amp; &quot;;&quot; ||
+BEGINS(Target_Account_Manager_List__c, $User.Full_Name__c &amp; &quot;;&quot;) ||
+CONTAINS(Target_Account_Manager_List__c, &quot;; &quot; &amp; $User.Full_Name__c &amp; &quot;;&quot; )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>My Team&apos;s Target Account</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

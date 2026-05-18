@@ -1,0 +1,44 @@
+<apex:page controller="KnowledgeFlowController">
+    <html>
+
+    <head>
+        <style type="text/css">
+            #thePanel{           
+            margin: auto;
+            width: 50%; 
+            background:white;
+            }
+            .bPageBlock, #thePanel{
+            background:white;
+            } 
+            .waitingSearchDiv{
+            visibility:hidden;
+            }
+            .bPageBlock{
+            border-top:0px !important;
+            background:white !important; 
+            }
+            input#j_id0\:j_id2\:theButton {
+            margin-right: 15px;
+            margin-top: 12px;
+            }
+            span#j_id0\:Panel {
+            text-align: right;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="thePanel">
+            <apex:outputPanel id="Panel">
+                <apex:form >
+                    <apex:commandButton action="{!doRedirect}" value="Close" id="theButton" />
+                </apex:form>
+            </apex:outputPanel>
+            <flow:interview name="SCP_Knowledge_New_Record_Type_Override" interview="{!myflow}" buttonLocation="bottom"
+                id="Flow" rerender="Panel" finishLocation="{!FinishLocation}"/>
+        </div>
+    </body>
+
+    </html>
+</apex:page>

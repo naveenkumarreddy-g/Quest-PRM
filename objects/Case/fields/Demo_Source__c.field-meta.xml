@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Demo_Source__c</fullName>
+    <description>Identifies what system was used to execute demos, proof of concept, training, troubleshooting or other needs that consume hardware resources in order to present business unit software.</description>
+    <inlineHelpText>Identifies what system was used to execute demos, proof of concept, training, troubleshooting or other needs that consume hardware resources in order to present business unit software.</inlineHelpText>
+    <label>Demo Source</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Local</fullName>
+                <default>false</default>
+                <label>Local</label>
+            </value>
+            <value>
+                <fullName>Sandbox</fullName>
+                <default>false</default>
+                <label>Sandbox</label>
+            </value>
+            <value>
+                <fullName>Demo Site</fullName>
+                <default>false</default>
+                <label>Demo Site</label>
+            </value>
+            <value>
+                <fullName>Skytap</fullName>
+                <default>false</default>
+                <label>Skytap</label>
+            </value>
+            <value>
+                <fullName>Not Applicable</fullName>
+                <default>false</default>
+                <label>Not Applicable</label>
+            </value>
+            <value>
+                <fullName>Quest Solution Center (QSC)</fullName>
+                <default>false</default>
+                <label>Quest Solution Center (QSC)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

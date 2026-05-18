@@ -1,0 +1,38 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "05d09802-fb6c-4fd4-86c6-7266193d57df",
+  "label" : "Planning",
+  "regions" : [ {
+    "id" : "f46fda7f-a9de-4275-b94e-c971566c3fca",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "497a8c76-fcd6-40c5-b66a-cdb81599c467",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ff97037a-0b11-4e95-b167-01b2f9169c6b",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Planning"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "879caf1c-b842-481d-adb7-f7bd23c41704",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f6d333e1-4070-4f46-9228-3b698de7631e",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-planning"
+}

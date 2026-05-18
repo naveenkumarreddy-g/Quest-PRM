@@ -1,0 +1,151 @@
+<aura:component controller="AccountTerritoryUsersView_Controller"
+				implements="flexipage:availableForAllPageTypes,lightning:actionOverride,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:appHostable,force:hasSObjectName" >
+	
+	
+	<aura:attribute type="Object[]" name="terrList"/>
+	<aura:attribute name="columns" type="List"/>
+	<aura:attribute name="loaded" type="Boolean" default="false" />
+	
+	<!-- sorting -->
+	<aura:attribute name="sortDirection" type="String" default="asc" />
+	<aura:attribute name="defaultSortDirection" type="String" default="asc" />
+	<aura:attribute name="sortedBy" type="String" />
+	
+	<!-- add territory popup -->    
+	<aura:attribute name="canAddTerritory" type="Boolean" default="false"/>
+	<aura:attribute name="isOpen" type="Boolean" default="false"/>
+	<aura:attribute name="territoryId" type="Id"/>
+
+	<!-- message popup -->
+	<aura:attribute name="isMsgOpen" type="Boolean" default="false"/>
+    <aura:attribute name="messageTitle" type="String"/>
+	<aura:attribute name="message" type="String"/>
+	
+    <!-- Assignment message --> 
+    <aura:attribute name="showMessage" type="Boolean" default="false"/>
+    <aura:attribute name="terrMsg" type="String" default=""/>
+    
+	<!-- filtering data by column option -->
+	<aura:attribute name="rawData" type="Object" access="PRIVATE" />    
+	<aura:attribute name="userFilter" type="String[]" access="PRIVATE" />
+	<aura:attribute name="roleFilter" type="String[]" access="PRIVATE" />
+	<aura:attribute name="methodFilter" type="String[]" access="PRIVATE" />
+	<aura:attribute name="compFilter" type="String[]" access="PRIVATE" />
+	<aura:attribute name="dealFilter" type="String[]" access="PRIVATE" />
+	<aura:attribute name="prodFilter" type="String[]" access="PRIVATE" />
+	<aura:attribute name="teamFilter" type="String[]" access="PRIVATE" />
+	
+	<aura:attribute name="userCol" type="integer" access="PRIVATE" />
+	<aura:attribute name="roleCol" type="integer" access="PRIVATE" />
+	<aura:attribute name="teamCol" type="integer" access="PRIVATE" />
+	<aura:attribute name="methodCol" type="integer" access="PRIVATE" />
+	<aura:attribute name="compCol" type="integer" access="PRIVATE" />
+	<aura:attribute name="dealCol" type="integer" access="PRIVATE" />
+	<aura:attribute name="prodCol" type="integer" access="PRIVATE" />
+
+	<aura:handler name="init" value="{!this}" action="{!c.fetchRecords}"/>
+	
+	<div class="exampleHolder">
+		<aura:if isTrue="{! v.loaded }">
+			<lightning:button label="Refresh" title="Refresh" onclick="{! c.fetchRecords }"/>&nbsp;&nbsp;
+			<aura:if isTrue="{!v.canAddTerritory}">
+				<lightning:button label="Add Territory" title="Add Territory" onclick="{! c.addTerritory }"/>
+				<lightning:button label="Refresh Named Account Fields" title="Refresh Named Account Fields" onclick="{! c.refreshNamedAccount }"/>
+			</aura:if>
+            <aura:if isTrue="{!v.showMessage}">
+                &nbsp;&nbsp;&nbsp;{!v.terrMsg}
+            </aura:if>
+			<br /><br />
+			
+			<div style="height: 500px">
+				<lightning:datatable data="{!v.terrList}" 
+							columns="{!v.columns}" 
+							keyField="rowId"
+							hideCheckboxColumn="true"
+							defaultSortDirection="{!v.defaultSortDirection}"
+							sortedDirection="{!v.sortDirection}"
+							sortedBy="{!v.sortedBy}"
+							onsort="{!c.handleSort}"
+							style="zoom: 90%"
+							onrowaction="{! c.handleRowAction }"
+							onheaderaction="{! c.handleHeaderAction }"
+							/>
+			</div>
+			<aura:set attribute="else">
+				<lightning:spinner alternativeText="Loading" />
+			</aura:set>
+		</aura:if>
+	</div>
+	
+	
+	<aura:if isTrue="{!v.isOpen}">
+		<!--###### MODAL BOX Start######--> 
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container">
+				<!-- ###### MODAL BOX HEADER Start ######-->
+				<header class="slds-modal__header">
+					<h3 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Add Territory</h3>
+				</header>
+				
+				<!--###### MODAL BOX BODY Part Start######-->
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+					<!-- Code by CafeForce || www.cafeforce.com || support@cafeforce.com || https://cafeforce.com/custom-lookup-component-salesforce-lightning/ -->
+					<c:CustomLookup aura:id="territoryLookup"
+									objectName="Territory2" 
+									fieldName="Name" 
+									value="{!v.territoryId}"
+									recordCount="5"
+									iconName="standard:user" 
+									label="Territory"
+									placeholder="Search..."  />
+					<br /><br /><br /><br /><br /><br /><br />
+				</div>
+				
+				<!--###### MODAL BOX FOOTER Part Start ######-->
+				<footer class="slds-modal__footer">
+					<lightning:button variant="neutral" 
+									  label="Cancel"
+									  title="Cancel"
+									  onclick="{! c.cancelEdit }"/>
+					<lightning:button variant="brand" 
+									  label="Save"
+									  title="Save"
+									  onclick="{! c.saveTerritory }"/>
+				</footer>
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+		<!--###### MODAL BOX Part END Here ######-->
+		
+	</aura:if>    
+	
+	
+	<aura:if isTrue="{!v.isMsgOpen}">
+		<!--###### MODAL BOX Start######--> 
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container">
+				<!-- ###### MODAL BOX HEADER Start ######-->
+				<header class="slds-modal__header">
+					<h3 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!v.messageTitle}</h3>
+				</header>
+				
+				<!--###### MODAL BOX BODY Part Start######-->
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+					{!v.message}
+				</div>
+				
+				<!--###### MODAL BOX FOOTER Part Start ######-->
+				<footer class="slds-modal__footer">
+					<lightning:button variant="brand" 
+									  label="OK"
+									  title="OK"
+									  onclick="{! c.fetchRecords }"/>
+				</footer>
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+		<!--###### MODAL BOX Part END Here ######-->
+		
+	</aura:if>        
+</aura:component>

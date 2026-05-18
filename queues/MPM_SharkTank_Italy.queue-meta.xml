@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>MPM SharkTank Italy</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>MPM_Sharktank_Italy</publicGroup>
+        </publicGroups>
+        <users>
+            <user>85384@quest.com</user>
+            <user>79523@quest.com</user>
+            <user>67753@quest.com</user>
+            <user>64289@quest.com</user>
+            <user>68381@quest.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Lead</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

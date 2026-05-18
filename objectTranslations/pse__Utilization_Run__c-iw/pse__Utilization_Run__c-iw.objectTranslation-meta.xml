@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>הפעלת ניצול</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>הפעלת ניצול</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>ריצות ניצול</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>ריצות ניצול</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Utilization Run Calculation Layout</layout>
+        <sections>
+            <label>שנה תאריכים</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>קישורים מותאמים אישית</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>הגדרות התראות</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>תאריכי תהליך</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>ערכי סף</label>
+            <section>Threshold Values</section>
+        </sections>
+        <sections>
+            <label>תאריכי הפעלה של שימוש</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Deletion Layout</layout>
+        <sections>
+            <label>קישורים מותאמים אישית</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>הגדרות התראות</label>
+            <section>Notification Settings</section>
+        </sections>
+        <sections>
+            <label>תאריכי תהליך</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>תאריכי הפעלה של שימוש</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Utilization Run Layout</layout>
+        <sections>
+            <label>שנה תאריכים</label>
+            <section>Change Dates</section>
+        </sections>
+        <sections>
+            <label>תאריכי תהליך</label>
+            <section>Process Dates</section>
+        </sections>
+        <sections>
+            <label>תאריכי הפעלת ניצול</label>
+            <section>Utilization Run Dates</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>שם הפעלת ניצול</nameFieldLabel>
+    <recordTypes>
+        <description><!-- A Utilization calculation run. --></description>
+        <label><!-- Calculation --></label>
+        <name>pse__Calculation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- A Utilization deletion run. --></description>
+        <label><!-- Deletion --></label>
+        <name>pse__Deletion</name>
+    </recordTypes>
+</CustomObjectTranslation>

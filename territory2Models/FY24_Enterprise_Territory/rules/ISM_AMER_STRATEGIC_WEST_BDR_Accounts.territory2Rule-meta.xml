@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>ISM-AMER-STRATEGIC-WEST-BDR Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country_State__c</field>
+        <operation>equals</operation>
+        <value>USA_Oregon,USA_Washington,USA_Nevada,USA_California,USA_Alaska,USA_Hawaii</value>
+    </ruleItems>
+</Territory2Rule>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X22_Q4_All</fullName>
+    <columns>NAME</columns>
+    <columns>Contract_Status__c</columns>
+    <columns>EST_Value__c</columns>
+    <columns>Report_Name__c</columns>
+    <columns>Contract_Type__c</columns>
+    <columns>End_Date__c</columns>
+    <columns>Contract__c</columns>
+    <columns>Type__c</columns>
+    <columns>Issues__c</columns>
+    <columns>OWNER.LAST_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Renewal_Opportunity__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>Report_Name__c</field>
+        <operation>equals</operation>
+        <value>22-Q4</value>
+    </filters>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>notContain</operation>
+        <value>Terminated,Renewed</value>
+    </filters>
+    <label>22-Q4 - All</label>
+</ListView>

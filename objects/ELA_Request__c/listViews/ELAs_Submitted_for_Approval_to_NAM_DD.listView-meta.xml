@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ELAs_Submitted_for_Approval_to_NAM_DD</fullName>
+    <columns>NAME</columns>
+    <columns>Target_Cost__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Customer_Account__c</columns>
+    <columns>ELA_Status__c</columns>
+    <columns>Deal_Desk_Owner__c</columns>
+    <columns>Approval_Status__c</columns>
+    <columns>Product_Business_Units__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Approval_Status__c</field>
+        <operation>equals</operation>
+        <value>Submitted</value>
+    </filters>
+    <label>ELAs Submitted for Approval to DD</label>
+    <sharedTo>
+        <group>AA_AMER_Deal_Desk</group>
+    </sharedTo>
+</ListView>

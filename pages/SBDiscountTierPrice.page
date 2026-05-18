@@ -1,0 +1,43 @@
+<apex:page standardController="product2"  extensions="SBDiscountTierPriceController" sidebar="false" Showheader="false"  >
+   
+    <apex:form >
+        <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+            <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+        </head>
+        <div style="text-align:center">
+            <div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar" viewBox="0 0 16 16">
+                <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+                </svg><h2 style="font-weight: 700;">
+                Discount Schedule Editor
+                </h2>
+            </div>
+        </div>
+    <br/>
+        <br/>
+        <div style="text-align:left;font-size: 20px;">
+            <label style="font-weight: 200 !important;" for="theCheckbox">Schedule Name :&nbsp;&nbsp;</label>
+            <apex:outputText value="{!product.name}" /> 
+        </div>
+        <apex:variable value="{!0}" var="index" />
+        <apex:pageblock >
+            <apex:pageMessages id="showmsg"></apex:pageMessages>
+            <apex:pageblocktable value="{!Discounttierswrapper}" var="singleRecord">
+                <apex:column >
+                <apex:outputText >
+                <apex:variable value="{!index + 1}" var="index" />
+                {!index}
+                </apex:outputText>
+            </apex:column>
+                <apex:column headerValue="TIER NAME" value="{!singleRecord.TierName }"/>
+                <apex:column headerValue="LOWER BOUND" value="{!singleRecord.Lower}"/>
+                <apex:column headerValue="UPPER BOUND" value="{!singleRecord.upper}"/>
+                <apex:column headerValue="PRICE PER TIER" value="{!singleRecord.PricePerTier}"/>
+            </apex:pageblocktable>
+            
+        </apex:pageblock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,6 @@
+<apex:page standardController="SBQQ__Quote__c" docType="html-5.0" showHeader="false" extensions="LookupParentController" 
+           applyBodyTag="false" applyHtmlTag="false">
+    <c:LookupComponent ReloadUrl="{!redirectUrl}" RecordId="{!SBQQ__Quote__c.Id}" 
+                       AccountId="{!SBQQ__Quote__c.Bill_To_Account__c}"
+                       ObjectName="SBQQ__Quote__c" FieldName="Bill_To_Contact__c" DisplayFieldName="Bill To Contact"/>
+</apex:page>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Compliance_Moratorium_on_Me__c</fullName>
+    <description>Count of moratorium records for showing account level alert.  Only want the active ones where the end date hasn&apos;t passed yet.  Can&apos;t use a TODAY function so I need an actual flag field set via time-based workflow.</description>
+    <label>Compliance Moratorium on Me</label>
+    <summaryFilterItems>
+        <field>Compliance__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value>Compliance Moratorium</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Compliance__c.Moratorium_End_Date_Passed__c</field>
+        <operation>equals</operation>
+        <value>False</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Compliance__c.Account__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

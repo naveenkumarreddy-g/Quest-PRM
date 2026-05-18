@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>erwin_ModeltoMarketplace_NAM</fullName>
+    <columns>LEAD.COMPANY</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.TITLE</columns>
+    <columns>Country_Name__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Product_Interest__c</columns>
+    <columns>Asset_Code__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACTION_CADENCE</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Campaign__c</field>
+        <operation>equals</operation>
+        <value>FY2025_Q1_AMER_IM_erwinDI_ModeltoMarketplace_Salesplay</value>
+    </filters>
+    <label>erwin ModeltoMarketplace_NAM</label>
+    <sharedTo>
+        <role>QST_IM_AMER_DBT_1_REP</role>
+        <role>QST_IM_AMER_INSIDE_REP</role>
+        <role>QST_IM_AMER_NATIONAL_CENTRAL_REP</role>
+        <role>QST_IM_AMER_NATIONAL_EAST_REP</role>
+        <role>QST_IM_AMER_NATIONAL_NAMED_REP</role>
+        <role>QST_IM_AMER_NATIONAL_WEST_REP</role>
+        <role>QST_IM_AMER_STRATEGIC_REP</role>
+        <role>QST_IM_AMER_erwin_FLD2_Rep</role>
+        <role>QST_IM_AMER_erwin_FLD_Rep</role>
+        <role>QST_IM_AMER_erwin_ISR_Rep</role>
+    </sharedTo>
+</ListView>

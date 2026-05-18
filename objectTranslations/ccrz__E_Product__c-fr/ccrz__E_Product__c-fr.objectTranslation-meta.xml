@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Produit CC</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Produits CC</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>CC Product Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Description</label>
+            <section>Description</section>
+        </sections>
+        <sections>
+            <label>SEO</label>
+            <section>SEO</section>
+        </sections>
+        <sections>
+            <label>Livraison</label>
+            <section>Shipping</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom du produit</nameFieldLabel>
+    <recordTypes>
+        <description><!-- Product Type Assembly --></description>
+        <label><!-- ProductType_Assembly --></label>
+        <name>ccrz__ProductType_Assembly</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Product Type Configuration --></description>
+        <label><!-- ProductType_Config --></label>
+        <name>ccrz__ProductType_Config</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Product Type Normal --></description>
+        <label><!-- ProductType_Normal --></label>
+        <name>ccrz__ProductType_Normal</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

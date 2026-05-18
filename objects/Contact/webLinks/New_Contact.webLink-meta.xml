@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Contact</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Contact</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/003/e?retURL=%2F{!Account.Id}&amp;accid={!Account.Id}&amp;00N30000006bFeo={!Account.BillingStreet}&amp;00N30000006bFeb={!Account.BillingCity}&amp;00N30000006bFep={!Account.BillingPostalCode}&amp;CF00N30000006bFee_lkid={!Account.CountryId__c}&amp;CF00N30000006bFee={!Account.Country__c}&amp;CF00N30000006bFel_lkid={!Account.StateId__c}&amp;CF00N30000006bFel={!Account.State__c}</url>
+</WebLink>

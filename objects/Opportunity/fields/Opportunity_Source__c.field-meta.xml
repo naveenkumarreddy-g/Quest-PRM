@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_Source__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(   DATEVALUE(CreatedDate) &lt;  DATE(2016,11,01) , 
+
+(IF(OR(AND( 
+Dell_Referral_Opty_ID__c&lt;&gt; &apos;&apos;, 
+Approved_Reseller_Name__c &lt;&gt; &apos;&apos;, 
+(ISPICKVAL(MKT_Contribution__c, &apos;&apos;) || ISPICKVAL(MKT_Contribution__c, &apos;Sourced&apos;))), 
+(Partner_Role__c = &apos;MSP&apos; &amp;&amp; Created_by_Role__c = &apos;Channel Rep&apos;)), 
+&quot;Channel&quot;, 
+
+(IF(AND(AND( 
+Dell_Referral_Opty_ID__c &lt;&gt; &apos;&apos;, 
+Approved_Reseller_Name__c = &apos;&apos;, 
+ISPICKVAL(MKT_Contribution__c, &apos;&apos;) || ISPICKVAL(MKT_Contribution__c, &apos;Sourced&apos;))), 
+&quot;Dell Channel&quot;, 
+
+
+(IF (AND(AND( 
+Dell_Referral_Opty_ID__c = &apos;&apos;, 
+Approved_Reseller_Name__c = &apos;&apos;, 
+ISPICKVAL(MKT_Contribution__c, &apos;Sourced&apos;))), 
+&quot;Marketing&quot;, 
+
+
+(IF(AND(AND( 
+Dell_Referral_Opty_ID__c = &apos;&apos;, 
+Approved_Reseller_Name__c = &apos;&apos;, 
+ISPICKVAL(MKT_Contribution__c, &apos;&apos;) || ISPICKVAL(MKT_Contribution__c, &apos;Influenced&apos;))), 
+&quot;Sales&quot;, &quot;Sales&quot;) 
+))))))
+)
+
+, 
+
+(IF (AND(AND(Approved_Reseller_Name__c = &apos;&apos;, 
+ISPICKVAL(MKT_Contribution__c, &apos;Sourced&apos;))), 
+&quot;Marketing&quot;, 
+
+
+(IF(AND(rvpe__RVAccount__c  &lt;&gt; &apos;&apos;,  (BEGINS(rvpe__RVAccount__r.Name,&quot;Dell&quot;) || BEGINS(rvpe__RVAccount__r.Name,&quot;DELL&quot;) ) ) ,&quot;Dell Channel&quot;, 
+(IF(rvpe__RVAccount__c  &lt;&gt; &apos;&apos;,
+&quot;Channel&quot;,
+
+
+(IF(AND(AND(Approved_Reseller_Name__c = &apos;&apos;, 
+ISPICKVAL(MKT_Contribution__c, &apos;&apos;) || ISPICKVAL(MKT_Contribution__c, &apos;Influenced&apos;))), 
+&quot;Sales&quot;, &quot;Sales&quot;) 
+)))   )))
+)
+
+)</formula>
+    <label>Opportunity Source</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

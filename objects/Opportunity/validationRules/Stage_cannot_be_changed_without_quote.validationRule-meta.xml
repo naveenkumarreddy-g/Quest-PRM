@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage_cannot_be_changed_without_quote</fullName>
+    <active>true</active>
+    <description>In order to advance the opportunity to stage 05 and beyond a quote is required</description>
+    <errorConditionFormula>AND(
+NOT($Profile.Name == &apos;System Administrator&apos;),
+NOT($Profile.Name == &apos;Quest Integration Only&apos;),
+OR( ISPICKVAL(StageName,&apos;05 - Proposal&apos;),ISPICKVAL(StageName,&apos;06 - Negotiation&apos;),ISPICKVAL(StageName,&apos;07 - Won &amp; Submitted&apos;),ISPICKVAL(StageName,&apos;08 - Closed-Won&apos;)) , 
+ISBLANK( SBQQ__PrimaryQuote__c ), 
+NOT( IsRebill__c ) ,
+ ISCHANGED(StageName) 
+)</errorConditionFormula>
+    <errorDisplayField>StageName</errorDisplayField>
+    <errorMessage>In order to advance the opportunity to stage 05 and beyond, a primary quote is required.</errorMessage>
+</ValidationRule>

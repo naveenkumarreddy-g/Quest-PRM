@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Article Support Product</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Article Support Products</value>
+    </caseValues>
+    <layouts>
+        <layout>Article Support Product Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- Article version must be a draft to add an Article Support Product.  Create a new draft of the Knowledge Article to add a new Article Support Product. --></errorMessage>
+        <name>Article_Version_Must_Be_A_Draft</name>
+    </validationRules>
+</CustomObjectTranslation>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FAQ_Required_Fields_to_Submit_or_Publish</fullName>
+    <active>true</active>
+    <description>Service Cloud Project:  Ensure all required fields are entered for FAQ articles in order to submit for publish or publish.</description>
+    <errorConditionFormula>AND(
+RecordType.DeveloperName = &quot;FAQ&quot;,
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+ISPICKVAL( Article_Status__c , &quot;Submitted&quot;),
+OR(
+LEN(Problem_Description__c)=0,
+LEN(Resolution__c)=0,
+ISNULL(Article_Topics_Count__c),
+Article_Topics_Count__c=0,
+ISNULL(Article_Support_Products_Count__c),
+Article_Support_Products_Count__c=0)
+)</errorConditionFormula>
+    <errorMessage>When submitting an article for publication, ensure the Problem Description and Resolution fields have been filled in. Also, an FAQ Article must have at least 1 Article Support Product and at least 1 Article Topic added.</errorMessage>
+</ValidationRule>

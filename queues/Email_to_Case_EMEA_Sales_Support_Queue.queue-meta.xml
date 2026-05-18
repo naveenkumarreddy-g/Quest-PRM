@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <email>orders@quest.com</email>
+    <name>EMEA Sales Support</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>Case_OE_Team_Can_Work_NON_Federal_Orders</publicGroup>
+            <publicGroup>EMEA_Sales_Support</publicGroup>
+        </publicGroups>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

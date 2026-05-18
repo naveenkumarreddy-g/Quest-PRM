@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Copy_Close_Date_from_Source_Opportunity</name>
+        <label>Copy Close Date from Source Opportunity</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.CloseDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Source_Opportunity__r.CloseDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Opportunity_Stage_Is_02_Business_Qualification</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Previous_Forecast_Category_Update2</name>
+        <label>Previous Forecast Category Update</label>
+        <locationX>248</locationX>
+        <locationY>1187</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Previous_Forecast_Category__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PriorValueOfForecastCategoryName</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Verify_the_Amount_Forecast_Category_Name_are_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_BQ_Date</name>
+        <label>Set BQ Date</label>
+        <locationX>248</locationX>
+        <locationY>887</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.BQ_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>SystemNow</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_ForecastCategoryName_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Close_Date2</name>
+        <label>Set Close Date</label>
+        <locationX>248</locationX>
+        <locationY>1787</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.CloseDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TodayDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>UpdateOpptyAmt_Workflow</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Close_Date1</name>
+        <label>Update Close Date</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.CloseDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OpportunityCloseDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Opportunity_Stage_Is_02_Business_Qualification</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Opportunity_Amount2</name>
+        <label>Update Opportunity Amount</label>
+        <locationX>248</locationX>
+        <locationY>2087</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Opty_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Amount</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Update_Previous_Amount2</name>
+        <label>Update Previous Amount</label>
+        <locationX>248</locationX>
+        <locationY>1487</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Previous_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PriorValueOfAmount</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Stage_Name_is_Closed_Lost_Cancelled</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Check whether Forecast Category Name changed</description>
+        <name>Is_ForecastCategoryName_Changed</name>
+        <label>Is ForecastCategoryName Changed?</label>
+        <locationX>380</locationX>
+        <locationY>1079</locationY>
+        <defaultConnector>
+            <targetReference>Verify_the_Amount_Forecast_Category_Name_are_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ForecastCategoryName_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ForecastCategoryName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Previous_Forecast_Category_Update2</targetReference>
+            </connector>
+            <label>ForecastCategoryName Changed?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check if the Opportunity Created from Lead</description>
+        <name>Is_Opportunity_Created_from_Lead</name>
+        <label>Is Opportunity Created from Lead?</label>
+        <locationX>380</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Is_Opportunity_Stage_Is_02_Business_Qualification</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Created_from_Lead__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_Rebill</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Assign the BQ Date when Stage becomes 02 - Qualification</description>
+        <name>Is_Opportunity_Stage_Is_02_Business_Qualification</name>
+        <label>Is Opportunity Stage Is 02 - Qualification?</label>
+        <locationX>380</locationX>
+        <locationY>779</locationY>
+        <defaultConnector>
+            <targetReference>Is_ForecastCategoryName_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Stage_02_Business_Qualification</name>
+            <conditionLogic>(1 OR 3) AND 2</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>02 - Qualification</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_BQ_Date</targetReference>
+            </connector>
+            <label>Is Stage &quot;02 - Qualification&quot;</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Rebill</name>
+        <label>Is Rebill?</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Update_Close_Date1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Rebill</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.IsRebill__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Source_Opportunity__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_Close_Date_from_Source_Opportunity</targetReference>
+            </connector>
+            <label>Rebill</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verify the Stage Name is Closed Lost/Cancelled?</description>
+        <name>Stage_Name_is_Closed_Lost_Cancelled</name>
+        <label>Stage Name is Closed Lost/Cancelled?</label>
+        <locationX>380</locationX>
+        <locationY>1679</locationY>
+        <defaultConnector>
+            <targetReference>UpdateOpptyAmt_Workflow</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>StageName_is_Lost_Cancelled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ClosedLostorCancelled</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Close_Date2</targetReference>
+            </connector>
+            <label>StageName is Lost/Cancelled?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Update custom oppty amount field on opportunity for the deal reg oppty</description>
+        <name>UpdateOpptyAmt_Workflow</name>
+        <label>UpdateOpptyAmt Workflow</label>
+        <locationX>380</locationX>
+        <locationY>1979</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Deal_Reg_Opportunity</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>DealRegOpportunity</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Opportunity_Amount2</targetReference>
+            </connector>
+            <label>Is Deal Reg Opportunity</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verify the Forecast Category Name is Changed and contains (&quot;Commit&quot; OR &quot;Best Case&quot;) AND Amount Changed</description>
+        <name>Verify_the_Amount_Forecast_Category_Name_are_Changed</name>
+        <label>Verify the Amount &amp; Forecast Category Name are Changed</label>
+        <locationX>380</locationX>
+        <locationY>1379</locationY>
+        <defaultConnector>
+            <targetReference>Stage_Name_is_Closed_Lost_Cancelled</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Amount_Forecast_Category_Name_are_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>isAmountandFCNavailable</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Previous_Amount2</targetReference>
+            </connector>
+            <label>Is Amount &amp; Forecast Category Name are Changed</label>
+        </rules>
+    </decisions>
+    <description>This flow includes the following workflows streamlined into a single process for the field updates.
+ 
+Previous Amount
+Previous Forecast Category Update
+Set BQ Date
+Set Close Date
+Set Close Date if Lost/Cancelled
+UpdateOpptyAmt</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Validate Stage Name is Closed Lost/Cancelled?</description>
+        <name>ClosedLostorCancelled</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+    
+        ISPICKVAL({!$Record.StageName}, &quot;Closed Lost&quot;)
+    ,
+    NOT(
+            ISPICKVAL(PRIORVALUE({!$Record.StageName}), &quot;Closed Lost&quot;)
+    ),
+    ISCHANGED({!$Record.StageName}),
+    {!$Record.Rebilled__c} &lt;&gt; true
+)</expression>
+    </formulas>
+    <formulas>
+        <name>DealRegOpportunity</name>
+        <dataType>Boolean</dataType>
+        <expression>AND({!$Record.rvpe__IsDealRegistration__c}==TRUE,OR({!$Record.Opty_Amount__c}==0.00,text({!$Record.Opty_Amount__c})==&quot;&quot;) )</expression>
+    </formulas>
+    <formulas>
+        <description>Is Amount &amp; Forecast Category Name Changed and have right values</description>
+        <name>isAmountandFCNavailable</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+    OR(
+        ISPICKVAL({!$Record.ForecastCategoryName}, &quot;Commit&quot;),
+        ISPICKVAL({!$Record.ForecastCategoryName}, &quot;Best Case&quot;)
+    ),
+    ISCHANGED({!$Record.Amount})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsNewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>IsNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>NewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <description>Store the Opportunity Close Date value</description>
+        <name>OpportunityCloseDate</name>
+        <dataType>Date</dataType>
+        <expression>IF( ISNULL( {!$Record.Opportunity_Close_date_from_lead__c} ) , TODAY(), {!$Record.Opportunity_Close_date_from_lead__c} )</expression>
+    </formulas>
+    <formulas>
+        <description>Store the Prior Value of Amount</description>
+        <name>PriorValueOfAmount</name>
+        <dataType>Currency</dataType>
+        <expression>PRIORVALUE( $Record.Amount )</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <description>Store the Prior Value of ForecastCategoryName</description>
+        <name>PriorValueOfForecastCategoryName</name>
+        <dataType>String</dataType>
+        <expression>PRIORVALUE( $Record.ForecastCategoryName )</expression>
+    </formulas>
+    <formulas>
+        <description>Get Current Time</description>
+        <name>SystemNow</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <formulas>
+        <name>TodayDate</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <interviewLabel>Opportunity- Streamlined Field Updates Workflow Rules {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity - Streamlined Field Update Workflow Rules</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Opportunity_Created_from_Lead</targetReference>
+        </connector>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

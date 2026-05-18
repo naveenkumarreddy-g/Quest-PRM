@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>技能或认证区</value>
+    </caseValues>
+    <layouts>
+        <layout>Skill / Certification Zone Layout</layout>
+        <sections>
+            <label>自定义链接</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>技能或认证区名称</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- The Skill Zone must specify either a Region or a Practice or a Group for which it applies (but no more than one). --></errorMessage>
+        <name>pse__Skill_Must_be_for_Exactly_One_Zone_RPG</name>
+    </validationRules>
+</CustomObjectTranslation>

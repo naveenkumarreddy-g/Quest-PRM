@@ -1,0 +1,156 @@
+<apex:page docType="html-5.0" controller="AssetSearchController" lightningstylesheets="true">
+<script type="text/javascript">
+    window.onload=function() {
+    // document.getElementById("{!$Component.thePb.thepbs.accName}").focus();   
+    }   
+
+    function getchkValue(aa,bb)
+      {
+        if( aa.checked ) {
+            //alert('Selected Account Id: '+bb);
+            addActId(bb);
+            }
+          else{
+              //alert('Un Selected the Account : '+bb);
+              removeActId(bb);
+              }
+      }
+
+</script>
+
+ <apex:form >
+     <apex:actionFunction name="addActId" action="{!addActId}" rerender="view">     
+        <apex:param id="aid" name="aid" value="" />
+    </apex:actionFunction>
+     
+     <apex:actionFunction name="removeActId" action="{!removeActId}" rerender="view">     
+        <apex:param id="Raid" name="Raid" value="" />
+    </apex:actionFunction>
+     
+     <apex:pageBlock id="thePb" title="Asset/Account Details To Search">
+         <apex:pageMessages id="showmsg"></apex:pageMessages>
+                  <center> <apex:actionStatus id="img2" startText="Please Wait..."  startStyle="color:green;font-size:125%;font:italic bold 14px Gorgia;">
+                    <apex:facet name="start">
+                        <apex:image id="theImage" value="/img/loading.gif"  width="20" height="20"> 
+                            <h1> Please Wait...</h1>
+                        </apex:image>
+                    </apex:facet> 
+                </apex:actionStatus></center> 
+   <apex:pageblockSection id="thepbs">
+        <apex:inputText label="Asset Number" value="{!astName}" required="false"/>
+         <apex:inputText label="Original SFDC Order #" value="{!SFDCOrder}"  required="false" id="astName"/>
+         <apex:inputText label="Oracle Order #" value="{!OracleOrder}"/>
+         <apex:inputText label="Siebel Order Number" value="{!SiebelOrderNumber}"/>
+           <apex:inputText label="Oracle Invoice Number" value="{!OracleInvoiceNumber}" />
+         <apex:inputText label="Account Name (Full/Partial)" value="{!AcctName}" id="AcctName"/>  
+        <apex:input type="date" label="Maint. Start Date" value="{!MaintStartDate}" required="false"/>                  
+           <apex:input type="date" label="Maint. End Date" value="{!MaintEndDate}" required="false"/>           
+           <apex:inputText label="Product Code" value="{!Product2Id}" required="false"/> 
+          <apex:selectList label="Apply Filter condition" value="{!filterOperation}" multiselect="false" size="1">
+               <apex:selectOption itemValue="AND"/>       
+               <apex:selectOption itemValue="OR" />
+           </apex:selectList>       
+       <!--
+    <apex:inputField value="{!ast.Name}" required="false"/>
+     <apex:inputField value="{!ast.SFDC_Order__c}"  required="false" id="astName"/>
+     <apex:inputField value="{!ast.Oracle_Order__c}"/>
+     <apex:inputfield value="{!ast.Siebel_Order_Number__c}"/>
+       <apex:inputField value="{!ast.Oracle_Invoice_Number__c}" />
+     <apex:inputText label="Account Name (Full/Partial)" value="{!AcctName}" id="AcctName"/>  
+    <apex:inputField value="{!ast.Maint_Start_Date__c}" required="false"/>     
+       <apex:inputField value="{!ast.Accountid}" required="false"/>        
+       <apex:inputField value="{!ast.Maint_End_Date__c}" required="false"/>
+       <apex:inputField label="Parent Account" value="{!ast.Bill_To_Account__c}" required="false"/>
+       <apex:inputField value="{!ast.Product2Id}" required="false"/> 
+      <apex:selectList label="Apply Filter condition" value="{!filterOperation}" multiselect="false" size="1">
+           <apex:selectOption itemValue="AND"/>       
+           <apex:selectOption itemValue="OR" />
+       </apex:selectList>
+	-->
+   </apex:pageblockSection>
+   <apex:pageblockButtons location="bottom">
+      <apex:commandButton value="Search" action="{!searchAcc}" status="img2" />
+       <apex:commandButton value="Cancel" rerender="thepbs,details,showmsg,noRec" action="{!cancel}" status="img2" />
+     </apex:pageblockButtons>  
+
+  </apex:pageBlock>
+  
+   <apex:pageBlock title="Asset Details" id="noRec" rendered="{! IF( assetList != null && assetList.size ==0 , true, false)}" >
+  <apex:outputPanel >
+    <h1>No Records Found for the search query </h1>
+</apex:outputPanel>
+  </apex:pageBlock>
+
+  
+  <apex:pageBlock title="Asset Details" id="details" rendered="{! IF( assetList != null && assetList.size >0, true, false)}" >
+    <center> <apex:actionStatus id="img1" startText="Sync In Progress..."  startStyle="color:green;font-size:125%;font:italic bold 14px Gorgia;">
+                    <apex:facet name="start">
+                        <apex:image id="theImage" value="/img/loading.gif"  width="20" height="20"> 
+                            <h1> Sync In Progress...</h1>
+                        </apex:image>
+                    </apex:facet> 
+                </apex:actionStatus></center> 
+   <apex:pageBlockTable value="{!assetList}" var="a">
+    <!--     
+        <apex:column headerValue="Action">
+                    <apex:inputCheckbox onchange="getchkValue(this,'{!a.Account.Siebel_Row_Id__c}');"  />
+                </apex:column>   
+-->
+   <apex:column headerValue="Account Name">
+    <apex:outputLink target="_blank" value="/{!a.Account.id}">{!a.Account.Name}</apex:outputLink> 
+   </apex:column>  
+       <apex:column value="{!a.Account.Siebel_Row_Id__c}" headerValue="Siebel Account Row Id"/>
+    <!--  value = "{!syncSelected}"
+    If you want facet style you can add like this.
+   <apex:column >
+     <apex:facet name="header">Link Name</apex:facet>
+     <apex:outputLink target="_blank" value="/{!a.id}">{!a.Name}</apex:outputLink> 
+    </apex:column>
+    -->
+          <apex:column headerValue="Contact Name">
+    <apex:outputLink target="_blank" value="/{!a.Contact.id}">{!a.Contact.Name}</apex:outputLink> 
+   </apex:column>
+       <apex:column headerValue="Parent Account Name">
+    <apex:outputLink target="_blank" value="/{!a.Account.parentid}">{!a.Account.parent.Name}</apex:outputLink> 
+   </apex:column>  
+    <apex:column headerValue="Asset Number">
+        <apex:outputLink target="_blank" value="/{!a.id}">{!a.Name}</apex:outputLink> 
+   </apex:column>
+       <apex:column value="{!a.Quantity}" headerValue="QTY"/> 
+       <apex:column value="{!a.Maint_Start_Date__c}" headerValue="Maint. Start Date"/>       
+       <apex:column value="{!a.Maint_Curr_Start_Date__c}" headerValue="Maint. Curr. Start Date"/>
+       <apex:column value="{!a.Maint_End_Date__c}" headerValue="Maint. End Date"/> 
+    <apex:column value="{!a.SFDC_Order__c}" headerValue="Original SFDC Order #"/>        
+       <apex:column value="{!a.PO__c}" headerValue="PO #"/> 
+    <apex:column value="{!a.Oracle_Order__c}" headerValue="Oracle Order #"/>  
+  <apex:column value="{!a.Siebel_Order_Number__c}" headerValue="Siebel Order #"/>   
+  <apex:column value="{!a.Oracle_Invoice_Number__c}" headerValue="Invoice #"/>        
+       <apex:column headerValue="ELA"  > 
+           <apex:outputText value="{! IF((a.QSFT_ELA_Product_Flag__c),'Y','N')}" />
+       </apex:column>
+  <apex:column value="{!a.Product2.Name}" headerValue="Product Name"/>      
+  <apex:column value="{!a.Product_Description__c}" headerValue="Product Description"/>       
+       <apex:column value="{!a.Business_Unit__c}" headerValue="Product Business Unit"/>
+       <apex:column value="{!a.Support_Product__c}" headerValue="Support Product"/>
+       <apex:column value="{!a.Support_Level__c}" headerValue="Support Level"/>
+   </apex:pageBlockTable>
+   
+    <apex:pageblockButtons >
+ <apex:commandButton value="First Page" rerender="details" action="{!FirstPage}" disabled="{!prev}"/>
+<apex:commandButton value="Previous" rerender="details" action="{!previous}" disabled="{!prev}"/>
+<apex:commandButton value="Next" rerender="details" action="{!next}" disabled="{!nxt}"/>
+<apex:commandButton value="Last Page" rerender="details" action="{!LastPage}" disabled="{!nxt}"/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <!--
+<apex:commandButton value="Sync" rerender="showmsg,details" action="{!SyncAccounts}" style="background-color:skyBlue;background-image:none;;font-family: Arial;" status="img1"/>
+        &nbsp;  
+<apex:commandButton value="Clear" rerender="details,thePb,showmsg" action="{!clear}"/>
+                &nbsp;   &nbsp;   &nbsp;   &nbsp; -->
+<apex:commandButton value="Export All"  action="{!ExportData}"/>
+</apex:pageblockButtons>
+   
+  </apex:pageBlock>
+
+ </apex:form>
+</apex:page>

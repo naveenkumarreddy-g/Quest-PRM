@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shared_RV_Member__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Shared RV Member</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>rvpe__RVMember__c.rvpe__RVAccount__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.Shared_RV_Account__c</valueField>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>rvpe__RVMember__c</referenceTo>
+    <relationshipLabel>Opportunities (Shared RV Member)</relationshipLabel>
+    <relationshipName>Opportunities</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

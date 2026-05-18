@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rebates_Rejection_Reason_is_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Rebates_ReSubmission__c = True,  ISBLANK( TEXT(Rebates_Reject_Reason_Codes__c) ), ISPICKVAL( Status , &apos;For Completion&apos;), RecordType.Name != &apos;SPR Inquiry&apos;  )</errorConditionFormula>
+    <errorMessage>Please specify the &apos;Rebates Rejection Reason&apos; as it is submitted for Resubmission due to Rejection.</errorMessage>
+</ValidationRule>

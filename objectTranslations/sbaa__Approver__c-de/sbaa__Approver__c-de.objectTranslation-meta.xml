@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Genehmiger</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Genehmiger</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value><!-- Genehmiger --></value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value><!-- Genehmiger --></value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value><!-- Genehmiger --></value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value><!-- Genehmiger --></value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value><!-- Genehmiger --></value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value><!-- Genehmiger --></value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Approver Layout</layout>
+        <sections>
+            <label>Benutzerdefinierte Links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Delegierungsinformationen</label>
+            <section>Delegate Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Approver Layout Admin</layout>
+        <sections>
+            <label>Benutzerdefinierte Links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Delegierungsinformationen</label>
+            <section>Delegate Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Genehmigername</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Delegated Approver is required when you have Delegation Start / End Dates. --></errorMessage>
+        <name>Delegate_Approver_Required_With_Dates</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Delegated Start / End Dates are required when you have Delegated Approver. --></errorMessage>
+        <name>Delegate_Dates_Required_With_Delegate</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Delegation End date must have a value when Delegation Start has a value. --></errorMessage>
+        <name>Delegate_End_cannot_be_null</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Delegation Start date must have a value when Delegation End has a value. --></errorMessage>
+        <name>Delegate_Start_cannot_be_null</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Delegated User cannot be the same as User. --></errorMessage>
+        <name>Delegate_cannot_be_User</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Delegation End must be after Delegation Start --></errorMessage>
+        <name>Delegation_End_cannot_be_before_Start</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Delegation Start must be before Delegation End --></errorMessage>
+        <name>Delegation_Start_cannot_be_after_End</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Replace --></label>
+        <name>sbaa__Replace</name>
+    </webLinks>
+</CustomObjectTranslation>

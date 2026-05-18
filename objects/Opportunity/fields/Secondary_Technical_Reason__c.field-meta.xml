@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Secondary_Technical_Reason__c</fullName>
+    <label>Secondary Technical Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Not Applicable</fullName>
+                <default>false</default>
+                <label>Not Applicable</label>
+            </value>
+            <value>
+                <fullName>Management</fullName>
+                <default>false</default>
+                <label>Management</label>
+            </value>
+            <value>
+                <fullName>Reporting</fullName>
+                <default>false</default>
+                <label>Reporting</label>
+            </value>
+            <value>
+                <fullName>Monitoring</fullName>
+                <default>false</default>
+                <label>Monitoring</label>
+            </value>
+            <value>
+                <fullName>Missing/incomplete applications</fullName>
+                <default>false</default>
+                <label>Missing/incomplete applications</label>
+            </value>
+            <value>
+                <fullName>Missing/incomplete features</fullName>
+                <default>false</default>
+                <label>Missing/incomplete features</label>
+            </value>
+            <value>
+                <fullName>Effectiveness</fullName>
+                <default>false</default>
+                <label>Effectiveness</label>
+            </value>
+            <value>
+                <fullName>Installation/configuration</fullName>
+                <default>false</default>
+                <label>Installation/configuration</label>
+            </value>
+            <value>
+                <fullName>Technical support</fullName>
+                <default>false</default>
+                <label>Technical support</label>
+            </value>
+            <value>
+                <fullName>Form factor</fullName>
+                <default>false</default>
+                <label>Form factor</label>
+            </value>
+            <value>
+                <fullName>Licensing/pricing</fullName>
+                <default>false</default>
+                <label>Licensing/pricing</label>
+            </value>
+            <value>
+                <fullName>Monitoring/Logging/Troubleshooting</fullName>
+                <default>false</default>
+                <label>Monitoring/Logging/Troubleshooting</label>
+            </value>
+            <value>
+                <fullName>Management Interface: System Configuration</fullName>
+                <default>false</default>
+                <label>Management Interface: System Configuration</label>
+            </value>
+            <value>
+                <fullName>Management Interface: Policy Administration</fullName>
+                <default>false</default>
+                <label>Management Interface: Policy Administration</label>
+            </value>
+            <value>
+                <fullName>Authentication</fullName>
+                <default>false</default>
+                <label>Authentication</label>
+            </value>
+            <value>
+                <fullName>End Point Control</fullName>
+                <default>false</default>
+                <label>End Point Control</label>
+            </value>
+            <value>
+                <fullName>Performance/Scalability</fullName>
+                <default>false</default>
+                <label>Performance/Scalability</label>
+            </value>
+            <value>
+                <fullName>Application Compatibility</fullName>
+                <default>false</default>
+                <label>Application Compatibility</label>
+            </value>
+            <value>
+                <fullName>Device/Platform Support</fullName>
+                <default>false</default>
+                <label>Device/Platform Support</label>
+            </value>
+            <value>
+                <fullName>Tunnel Agents</fullName>
+                <default>false</default>
+                <label>Tunnel Agents</label>
+            </value>
+            <value>
+                <fullName>Portal/WorkPlace Access</fullName>
+                <default>false</default>
+                <label>Portal/WorkPlace Access</label>
+            </value>
+            <value>
+                <fullName>Portal Access</fullName>
+                <default>false</default>
+                <label>Portal Access</label>
+            </value>
+            <value>
+                <fullName>Virtual Assist</fullName>
+                <default>false</default>
+                <label>Virtual Assist</label>
+            </value>
+            <value>
+                <fullName>Web Application Firewall</fullName>
+                <default>false</default>
+                <label>Web Application Firewall</label>
+            </value>
+            <value>
+                <fullName>Administration/Management</fullName>
+                <default>false</default>
+                <label>Administration/Management</label>
+            </value>
+            <value>
+                <fullName>Logging/Reporting</fullName>
+                <default>false</default>
+                <label>Logging/Reporting</label>
+            </value>
+            <value>
+                <fullName>Routing</fullName>
+                <default>false</default>
+                <label>Routing</label>
+            </value>
+            <value>
+                <fullName>Access Rules</fullName>
+                <default>false</default>
+                <label>Access Rules</label>
+            </value>
+            <value>
+                <fullName>Anti Spam Service</fullName>
+                <default>false</default>
+                <label>Anti Spam Service</label>
+            </value>
+            <value>
+                <fullName>Application Firewall</fullName>
+                <default>false</default>
+                <label>Application Firewall</label>
+            </value>
+            <value>
+                <fullName>CFS Service</fullName>
+                <default>false</default>
+                <label>CFS Service</label>
+            </value>
+            <value>
+                <fullName>GAV/IPS/AS Service</fullName>
+                <default>false</default>
+                <label>GAV/IPS/AS Service</label>
+            </value>
+            <value>
+                <fullName>GAV/IPS/AS/APP FW Signatures</fullName>
+                <default>false</default>
+                <label>GAV/IPS/AS/APP FW Signatures</label>
+            </value>
+            <value>
+                <fullName>Capacity/Performance</fullName>
+                <default>false</default>
+                <label>Capacity/Performance</label>
+            </value>
+            <value>
+                <fullName>Hardware/3G/Analog Modem</fullName>
+                <default>false</default>
+                <label>Hardware/3G/Analog Modem</label>
+            </value>
+            <value>
+                <fullName>User Authentication</fullName>
+                <default>false</default>
+                <label>User Authentication</label>
+            </value>
+            <value>
+                <fullName>Wireless</fullName>
+                <default>false</default>
+                <label>Wireless</label>
+            </value>
+            <value>
+                <fullName>Client GAV</fullName>
+                <default>false</default>
+                <label>Client GAV</label>
+            </value>
+            <value>
+                <fullName>VPN/SSL VPN</fullName>
+                <default>false</default>
+                <label>VPN/SSL VPN</label>
+            </value>
+            <value>
+                <fullName>Diagnostic Tools</fullName>
+                <default>false</default>
+                <label>Diagnostic Tools</label>
+            </value>
+            <value>
+                <fullName>Multicast/VoIP</fullName>
+                <default>false</default>
+                <label>Multicast/VoIP</label>
+            </value>
+            <value>
+                <fullName>QoS/BWM</fullName>
+                <default>false</default>
+                <label>QoS/BWM</label>
+            </value>
+            <value>
+                <fullName>High Availability</fullName>
+                <default>false</default>
+                <label>High Availability</label>
+            </value>
+            <value>
+                <fullName>Price of Appliance</fullName>
+                <default>false</default>
+                <label>Price of Appliance</label>
+            </value>
+            <value>
+                <fullName>Price of Offsite</fullName>
+                <default>false</default>
+                <label>Price of Offsite</label>
+            </value>
+            <value>
+                <fullName>Price of Support</fullName>
+                <default>false</default>
+                <label>Price of Support</label>
+            </value>
+            <value>
+                <fullName>Disk Capacity</fullName>
+                <default>false</default>
+                <label>Disk Capacity</label>
+            </value>
+            <value>
+                <fullName>No RAID on low end models</fullName>
+                <default>false</default>
+                <label>No RAID on low end models</label>
+            </value>
+            <value>
+                <fullName>Complexity</fullName>
+                <default>false</default>
+                <label>Complexity</label>
+            </value>
+            <value>
+                <fullName>Reliability</fullName>
+                <default>false</default>
+                <label>Reliability</label>
+            </value>
+            <value>
+                <fullName>Scalability</fullName>
+                <default>false</default>
+                <label>Scalability</label>
+            </value>
+            <value>
+                <fullName>Exchange Support</fullName>
+                <default>false</default>
+                <label>Exchange Support</label>
+            </value>
+            <value>
+                <fullName>Application Support</fullName>
+                <default>false</default>
+                <label>Application Support</label>
+            </value>
+            <value>
+                <fullName>Other support (specify)</fullName>
+                <default>false</default>
+                <label>Other support (specify)</label>
+            </value>
+            <value>
+                <fullName>Alerting</fullName>
+                <default>false</default>
+                <label>Alerting</label>
+            </value>
+            <value>
+                <fullName>Backup speed</fullName>
+                <default>false</default>
+                <label>Backup speed</label>
+            </value>
+            <value>
+                <fullName>Restore speed</fullName>
+                <default>false</default>
+                <label>Restore speed</label>
+            </value>
+            <value>
+                <fullName>Disaster Recovery speed</fullName>
+                <default>false</default>
+                <label>Disaster Recovery speed</label>
+            </value>
+            <value>
+                <fullName>Encryption on downstream Compliance</fullName>
+                <default>false</default>
+                <label>Encryption on downstream Compliance</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

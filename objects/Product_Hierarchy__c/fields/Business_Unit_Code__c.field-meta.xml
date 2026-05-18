@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Unit_Code__c</fullName>
+    <description>Q2C P&amp;P wants the BU Code in the channel price lists not the long text BU</description>
+    <externalId>false</externalId>
+    <formula>CASE( Business_Unit__c , &quot;Data Protection&quot;, &quot;DP&quot;, &quot;Unified Endpoint Management&quot;, &quot;UEM&quot;, &quot;Identity and Security Management&quot;, &quot;OI&quot;, &quot;Information Management&quot;, &quot;IM&quot;, &quot;Platform Management&quot;, &quot;PM&quot;, &quot;NON-DSG&quot;, &quot;NON-DSG&quot;, &quot;OTHER&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Business Unit Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

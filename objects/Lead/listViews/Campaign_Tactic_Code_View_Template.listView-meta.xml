@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campaign_Tactic_Code_View_Template</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.PHONE</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.UNREAD</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>TOTAL_ACTIVITY_30DAYS</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>NEXT_ACTIVITY_DATETIME</columns>
+    <columns>Campaign__c</columns>
+    <columns>LEAD.ENGAGEMENT_MAP</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Campaign__c</field>
+        <operation>equals</operation>
+        <value>FY2025_Q3_AMER_OI_FM_TECConference_100124</value>
+    </filters>
+    <label>Campaign (Tactic Code View) Template -</label>
+</ListView>

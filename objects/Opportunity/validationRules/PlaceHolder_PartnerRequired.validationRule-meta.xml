@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PlaceHolder_PartnerRequired</fullName>
+    <active>true</active>
+    <description>Making sure that each placeholder Oppty has a Partner or Distributor populated.</description>
+    <errorConditionFormula>Placeholder__c = TRUE &amp;&amp; ISBLANK( Distributor__c ) &amp;&amp; ISBLANK( Primary_Partner__c )</errorConditionFormula>
+    <errorMessage>Placeholder Opportunities should have Partner account associated. Please populate the Partner.</errorMessage>
+</ValidationRule>

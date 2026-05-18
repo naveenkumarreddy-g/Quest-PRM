@@ -1,0 +1,39 @@
+<apex:page standardController="Opportunity_Partners__c" extensions="OpportunityPartnerController" id="thePage">
+    <apex:sectionHeader title="Opportunity Partner"/> 
+     <apex:form id="theForm">
+        <apex:pageBlock title="Opportunity Partner Edit" id="theBlock" mode="edit" >
+                <apex:pageMessages />
+                <apex:pageBlockButtons > 
+                 <apex:commandButton value="Save" action="{!save}"/>
+                 <apex:commandButton value="Cancel" action="{!cancel}"/>
+                </apex:pageBlockButtons>
+                <apex:pageBlockSection title="Information" columns="1" id="theSection">
+                    <apex:pageblockSectionItem >
+                        <apex:outputLabel value="Primary"/>
+                        <apex:inputField value="{!op.Primary__c}"/>
+                    </apex:pageblockSectionItem>
+                    <apex:pageblockSectionItem >
+                        <apex:outputLabel value="Sourced"/>
+                        <apex:inputField value="{!op.Sourced__c}"/>
+                    </apex:pageblockSectionItem>
+                    <apex:pageblockSectionItem >
+                        <apex:outputLabel value="Partner Role"/>
+                        <apex:inputField value="{!op.Partner_Role__c}" required="true"/>
+                    </apex:pageblockSectionItem>
+                    
+                    <apex:pageblockSectionItem id="theItem2">
+                        <apex:outputLabel value="Partner"/>
+                        <apex:inputField value="{!op.Partners__c}" id="Partner" required="true"/>
+                    </apex:pageblockSectionItem>
+                </apex:pageBlockSection>                
+        </apex:pageBlock>
+    </apex:form>
+<script>
+function testaa(){
+    var roleType = document.getElementById("{!$Component.thePage.theForm.theBlock.theSection.theItem.roleType}").value;
+    window.open("/apex/AccountLookUpPage?roleType="+roleType 
+    , "" 
+    ,"height=400,width=800,top=200,left=300,location=no,resizable=no ");
+}
+</script>
+</apex:page>

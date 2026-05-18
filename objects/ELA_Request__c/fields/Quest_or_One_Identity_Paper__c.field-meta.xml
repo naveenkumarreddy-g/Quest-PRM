@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_or_One_Identity_Paper__c</fullName>
+    <label>Selling Entity</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>One Identity</fullName>
+                <default>false</default>
+                <label>One Identity</label>
+            </value>
+            <value>
+                <fullName>One Identity Canada</fullName>
+                <default>false</default>
+                <label>One Identity Canada</label>
+            </value>
+            <value>
+                <fullName>One Identity International</fullName>
+                <default>false</default>
+                <label>One Identity International</label>
+            </value>
+            <value>
+                <fullName>Quest</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Quest</label>
+            </value>
+            <value>
+                <fullName>Quest Canada LLC</fullName>
+                <default>false</default>
+                <label>Quest Canada LLC</label>
+            </value>
+            <value>
+                <fullName>Quest International</fullName>
+                <default>false</default>
+                <label>Quest International</label>
+            </value>
+            <value>
+                <fullName>Quest LLC</fullName>
+                <default>false</default>
+                <label>Quest LLC</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

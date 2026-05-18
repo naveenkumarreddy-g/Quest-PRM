@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>List</customSettingsType>
+    <description>This custom setting controls the behavior of synchronization of field values between Reseller View and SFDC standard objects by mapping which field values will be transferred whenever updates occur.  Mappings between objects are established using the syntax, &quot;&lt;sObject:Field&gt; in both the &quot;Object A Field&quot; and &quot;Object B Field&quot; custom setting fields.
+
+For example, to map the Reseller View Account City field to its associated SFDC Account Billing City field:
+
+	The &quot;Object A Field&quot; value would be &quot;rvpe__RVAccount__c:rvpe__City__c&quot; and
+	The &quot;Object B Field&quot; value would be &quot;Account:BillingCity&quot;
+
+Only one entry is required for each mapping.  Synchronizing in the opposite direction is handled by the synchronization software.  Currently, mapping supports only the Reseller View Account and Member objects between SFDC standard objects.  However, Leads may also be mapped to Opportunities.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Reseller View Field Synch Mapping</label>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Specializations__c</fullName>
+    <label>Specializations</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>PREP</fullName>
+                <default>false</default>
+                <label>PREP</label>
+            </value>
+            <value>
+                <fullName>MSP Advantage</fullName>
+                <default>false</default>
+                <label>MSP Advantage</label>
+            </value>
+            <value>
+                <fullName>Enterprise Integrator</fullName>
+                <default>false</default>
+                <label>Enterprise Integrator</label>
+            </value>
+            <value>
+                <fullName>MSSP</fullName>
+                <default>false</default>
+                <label>MSSP</label>
+            </value>
+            <value>
+                <fullName>Development Account</fullName>
+                <default>false</default>
+                <label>Development Account</label>
+            </value>
+            <value>
+                <fullName>VTN - Venture Tech Network</fullName>
+                <default>false</default>
+                <label>VTN - Venture Tech Network</label>
+            </value>
+            <value>
+                <fullName>SWARM Authorized</fullName>
+                <default>false</default>
+                <label>SWARM Authorized</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

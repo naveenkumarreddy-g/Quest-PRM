@@ -1,0 +1,968 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Opportunity Detail Fields on RR From Template Field Set --></label>
+        <name>pse__OppDetailOnRRFromTemplateFieldSet</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Opportunity Fields For Rate Card Set --></label>
+        <name>pse__Opportunity_Fields_For_Rate_Card_Set</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Mass Assign to Partner --></label>
+        <name>rvpe__MassAssignToPartner</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Deal Desk --></label>
+        <name>sbaa__DealDesk</name>
+    </fieldSets>
+    <layouts>
+        <layout>CPQ Opportunity Layout</layout>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Recalculando</label>
+            <section>Recalculating</section>
+        </sections>
+        <sections>
+            <label>Informações do Salesforce CPQ</label>
+            <section>Salesforce CPQ Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Opportunity Layout</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label>Resumo de custos e receitas</label>
+            <section>Cost and Revenue Summary</section>
+        </sections>
+        <sections>
+            <label>Links personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Executive Sponsor --></label>
+            <section>Executive Sponsor</section>
+        </sections>
+        <sections>
+            <label><!-- MEDDPICC Evaluation --></label>
+            <section>MEDDPICC Evaluation</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label>Data PSA</label>
+            <section>PSA Data</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Recommended Courses --></label>
+            <section>Recommended Courses</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quest Opportunity Deal Reg Layout</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Executive Sponsor --></label>
+            <section>Executive Sponsor</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quest Opty Admin Layout</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Admin/Hidden Fields DO NOT MODIFY --></label>
+            <section>Admin/Hidden Fields DO NOT MODIFY</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Desc --></label>
+            <section>Desc</section>
+        </sections>
+        <sections>
+            <label><!-- Fiscal Information (ClosedDate) --></label>
+            <section>Fiscal Information (ClosedDate)</section>
+        </sections>
+        <sections>
+            <label><!-- Fiscal Information (CreatedDate) --></label>
+            <section>Fiscal Information (CreatedDate)</section>
+        </sections>
+        <sections>
+            <label><!-- MEDDPICC Evaluation --></label>
+            <section>MEDDPICC Evaluation</section>
+        </sections>
+        <sections>
+            <label><!-- Manager Forecast --></label>
+            <section>Manager Forecast</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- PSO - Project Assignment Request --></label>
+            <section>PSO - Project Assignment Request</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quest PreSales/PSO Opportunity Layout</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Executive Sponsor --></label>
+            <section>Executive Sponsor</section>
+        </sections>
+        <sections>
+            <label><!-- MEDDPICC Evaluation --></label>
+            <section>MEDDPICC Evaluation</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- PSO - Project Assignment Request --></label>
+            <section>PSO - Project Assignment Request</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quest Sales Master Opportunity Layout</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- MEDDPICC Evaluation --></label>
+            <section>MEDDPICC Evaluation</section>
+        </sections>
+        <sections>
+            <label><!-- Manager Forecast --></label>
+            <section>Manager Forecast</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Quest Sales Related Opportunity Layout</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Desc --></label>
+            <section>Desc</section>
+        </sections>
+        <sections>
+            <label><!-- Executive Sponsor --></label>
+            <section>Executive Sponsor</section>
+        </sections>
+        <sections>
+            <label><!-- MEDDPICC Evaluation --></label>
+            <section>MEDDPICC Evaluation</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Renewal</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Manager Forecast --></label>
+            <section>Manager Forecast</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Win/Loss Information --></label>
+            <section>Win/Loss Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sales Master Oppty Layout(AA)</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Beta Calculations --></label>
+            <section>Beta Calculations</section>
+        </sections>
+        <sections>
+            <label><!-- Desc --></label>
+            <section>Desc</section>
+        </sections>
+        <sections>
+            <label><!-- Executive Sponsor --></label>
+            <section>Executive Sponsor</section>
+        </sections>
+        <sections>
+            <label><!-- MEDDPICC Evaluation --></label>
+            <section>MEDDPICC Evaluation</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Subscription Opty Admin Layout</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Admin/Hidden Fields DO NOT MODIFY --></label>
+            <section>Admin/Hidden Fields DO NOT MODIFY</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Executive Sponsor --></label>
+            <section>Executive Sponsor</section>
+        </sections>
+        <sections>
+            <label><!-- Fiscal Information --></label>
+            <section>Fiscal Information</section>
+        </sections>
+        <sections>
+            <label><!-- MEDDPICC Evaluation --></label>
+            <section>MEDDPICC Evaluation</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Subscription Opty Layout</layout>
+        <sections>
+            <label><!-- Additional Entities --></label>
+            <section>Additional Entities</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Admin/Hidden Fields DO NOT MODIFY --></label>
+            <section>Admin/Hidden Fields DO NOT MODIFY</section>
+        </sections>
+        <sections>
+            <label><!-- Alliance Partner --></label>
+            <section>Alliance Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Executive Sponsor --></label>
+            <section>Executive Sponsor</section>
+        </sections>
+        <sections>
+            <label><!-- Fiscal Information --></label>
+            <section>Fiscal Information</section>
+        </sections>
+        <sections>
+            <label><!-- MEDDPICC Evaluation --></label>
+            <section>MEDDPICC Evaluation</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+        <sections>
+            <label><!-- RV Deal Registration Information --></label>
+            <section>RV Deal Registration Information</section>
+        </sections>
+        <sections>
+            <label><!-- Source Information --></label>
+            <section>Source Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Assign to Partner --></label>
+        <name>Assign_to_Partner</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Change Oppty / Quote Account --></label>
+        <name>Change_Oppty_Quote_Account</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Clone Quote --></label>
+        <name>Clone_Quote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create ELA Request --></label>
+        <name>Create_ELA_Request_ScreenFlow</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>Log_a_Call_Lightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Subscription Quote --></label>
+        <name>New_Subscription_Quote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- DP Work Order --></label>
+        <name>New_Work_Order_DP</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- IM Work Order --></label>
+        <name>New_Work_Order_IM</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- MPM Work Order --></label>
+        <name>New_Work_Order_MPM</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- OI Work Order --></label>
+        <name>New_Work_Order_OI</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- UEM Work Order --></label>
+        <name>New_Work_Order_UEM</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Refresh Forecast Groups --></label>
+        <name>Refresh_Forecast_Groups</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Renew Multiple Contracts --></label>
+        <name>Renew_Multiple_Contracts</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Renewal Quote --></label>
+        <name>Renewal_Quote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Order --></label>
+        <name>SBQQ__CreateOrderLightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Schedule New Appointment --></label>
+        <name>Schedule_New_Appointment</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Sharing --></label>
+        <name>Sharing_Lex</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Task --></label>
+        <name>Task_Lightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Convert Evals/Trials --></label>
+        <name>Trail_Conversions</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Update Currency And Clone Quote --></label>
+        <name>Update_Currency</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Adobe Sign --></label>
+        <name>echosign_dev1__EchoSign_Opportunity_Publisher_Action</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Recall Approvals --></label>
+        <name>sbaa__RecallMobile</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Submit for Approval --></label>
+        <name>sbaa__SubmitMobile</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Create Reverse Timeline --></label>
+        <name>vsa__Create_Reverse_Timeline</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Opportunity Assessment --></label>
+        <name>vsa__New_Opportunity_Assessment</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New ValuePrompter® --></label>
+        <name>vsa__New_ValuePrompter</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New ValuePrompter® --></label>
+        <name>vsa__New_ValuePrompter_Flow</name>
+    </quickActions>
+    <recordTypes>
+        <description><!-- Lead Distribution - Assign To Partner --></description>
+        <label><!-- Assigned To Partner --></label>
+        <name>Assigned_To_Partner</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- DSS Partner Opportunity --></label>
+        <name>DSS_Partner_Opportunity</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Temporary record type used for cloning Opportunities converted from Dell Referral Leads. --></description>
+        <label><!-- Dell Referral Opportunity --></label>
+        <name>Dell_Referral_Opportunity</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Hiding Legacy Opps --></description>
+        <label><!-- Hidden Record --></label>
+        <name>Hidden_Record</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- New Business Opportunities --></description>
+        <label><!-- New --></label>
+        <name>New</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Use this sales process for all transactions unless it meets the Short Sales Process requirements --></description>
+        <label><!-- Long Sales Process --></label>
+        <name>Quest_Full</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Use this option when: The deal is under $5k, or… the Sales cycle is less than 30 days, or… the Deal came in from a partner PO, or… the Deal is a support renewal. --></description>
+        <label><!-- Short Sales Process --></label>
+        <name>Quest_Toad</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This record type is created for managing multiple opportunities and is for Long Sales Process --></description>
+        <label><!-- Related Opportunity-Long Sales Process --></label>
+        <name>Related_Opportunity_Long_Sales_Process</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This record type is created for managing multiple opportunities and is for Long Sales Process --></description>
+        <label><!-- Related Opportunity-Short Sales Process --></label>
+        <name>Related_Opportunity_Short_Sales_Process</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Renewal Opportunity --></description>
+        <label><!-- Renewal --></label>
+        <name>Renewal</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Renewals-SIM --></label>
+        <name>Renewals_SIM</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Subscription --></label>
+        <name>Subscription</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- Account Street, City and Country are required to create or update an Opportunity --></errorMessage>
+        <name>Account_City_Required_To_Create_Oppty</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot select an Account with Status = Inactive Purge --></errorMessage>
+        <name>Account_cannot_be_status_Inactive_Purge</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- At Risk Reason is required when At Risk flag is checked --></errorMessage>
+        <name>At_Risk_Reason_is_required_when_At_risk</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot change the Account on an existing Opportunity. --></errorMessage>
+        <name>Cannot_Change_Opportunity_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot change the Primary Campaign Source field. --></errorMessage>
+        <name>Cannot_Change_Primary_Campaign_Source</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Forecast Category must be in &quot;Best Case&quot; in order to mark the Forecasted Deal checkbox. --></errorMessage>
+        <name>Cannot_Forecast_Deal_for_Pipeline</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Non-FED reps cannot uncheck the Federal Govt Transaction checkbox --></errorMessage>
+        <name>Cannot_Uncheck_Federal_Govt_Transaction</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You are not allowed to move an opportunity to Most Likely --></errorMessage>
+        <name>Cannot_change_to_Most_Likely</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Opportunities cannot be changed when the Opportunity is in a Closed Stage --></errorMessage>
+        <name>Closed_Opportunities_can_not_be_changed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Deal Registrations cannot be re-Opened after they have been Closed please contact: PartnerCircle.NAMDealReg@quest.com for support --></errorMessage>
+        <name>Deal_Registration_flag_update</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- If the ELA Deal is checked, the ELA expiration date cannot be blank --></errorMessage>
+        <name>ELA_Flag_and_expiration_date</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- If the ELA expiration date is populated, the ELA deal flag should be checked --></errorMessage>
+        <name>ELA_expiration_date_is_populated</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Account Location must belong to the Opportunity Account. --></errorMessage>
+        <name>End_User_Location_Belongs_to_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please complete all exit criteria before advancing to the next stage. Skipping stages is only permitted when all prior exit criteria have been met. --></errorMessage>
+        <name>Exit_Criteria</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Stage cannot be changed when in &quot;Won &amp; Submitted&quot;, &quot;Closed Won&quot; or &quot;Closed Lost&quot; --></errorMessage>
+        <name>Field_can_not_be_changed_from_Closed_Won</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The following values cannot be changed while DR series opportunity is locked for booking: close date, amount, owner --></errorMessage>
+        <name>Fields_cannot_be_changed_if_DR_Locked</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_CompanyId_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_Company_Id_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- When the &quot;Customer Cancellation (One Identity Use Only)&quot; reason is chosen under the &quot;Lost/Cancelled Reason&quot; field, please enter a &quot;Lost/Cancelled Sub Reason&quot; as well --></errorMessage>
+        <name>Lost_OI_cancelled_subreason_must_be_ente</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please enter lost / cancelled reason --></errorMessage>
+        <name>Lost_cancelled_reason_must_be_entered</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Opportunity Name cannot be more than 100 characters. --></errorMessage>
+        <name>Opportunity_Name_Length</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Opportunities cannot be created on Partner Account Record Type. Please use a Contact on a non-Partner Account Record Type. --></errorMessage>
+        <name>Opportunity_on_Partner_Account</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Enter Opportunity Closed Date before converting the Lead to Opportunity --></errorMessage>
+        <name>Oppty_Close_Date_is_required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Placeholder Opportunities should have Partner account associated. Please populate the Partner. --></errorMessage>
+        <name>PlaceHolder_PartnerRequired</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- ELA Status and ELA Expiration Date should be populated for an ELA Deal opportunity. --></errorMessage>
+        <name>Populate_ELA_fields_on_Opportunity</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please go to Primary Quote and click &quot;Submit for Processing&quot; before moving Opp stage to &quot;07 - Won &amp; Submitted&quot; --></errorMessage>
+        <name>Prevent_Closed_Won_wo_Submitted_Order</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Records cannot be owned by Quest Monitoring. Please select a valid owner --></errorMessage>
+        <name>Quest_Monitoring_Cannot_Be_Record_Owner</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Stage can not be changed from &quot;Closed Won&quot; or &quot;Booked&quot;. --></errorMessage>
+        <name>Stage_can_not_be_changed_from_Closed_Won</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- In order to advance the opportunity to stage 05 and beyond, a primary quote is required. --></errorMessage>
+        <name>Stage_cannot_be_changed_without_quote</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please write the Rejection Reason --></errorMessage>
+        <name>Validate_on_Rejection_Reason</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please select the discount Value --></errorMessage>
+        <name>Validate_the_Discount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- When the &quot;Customer Cancellation (One Identity Use Only)&quot; reason is chosen under the &quot;Lost/Cancelled Reason&quot; field, please enter a &quot;Win/Lost Comment&quot; as well --></errorMessage>
+        <name>WinLost_Comment_is_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please enter additional context in the &quot;Win/Lost Comment&quot; field. --></errorMessage>
+        <name>Win_Lost_Comment_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Only System Administrator can change the Record Type. --></errorMessage>
+        <name>if_stage_01_cant_change_record_type</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Opportunity must be linked to a compliance audit before being defined as compliance by the picklist. --></errorMessage>
+        <name>lock_the_Compliance_Picklist</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Rate Card Percentage Discount must be between 0 and 100. --></errorMessage>
+        <name>pse__Discount_Rates_Must_Be_Between_0_to_100</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You cannot associate the rate card set with the opportunity. They must both use the same currency. --></errorMessage>
+        <name>pse__Opp_Rate_Card_Set_Currency_Mismatch</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You have already created an Opportunity Assessment for this Opportunity. --></errorMessage>
+        <name>vsa__No_more_than_one_OAT</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- Auto_Quote --></label>
+        <name>Auto_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CPQ_Quote --></label>
+        <name>CPQ_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Closed_Won --></label>
+        <name>Closed_Won</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Quote --></label>
+        <name>Create_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Rebill --></label>
+        <name>Create_Rebill</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Related_Opportunity --></label>
+        <name>Create_Related_Opportunity</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_SPR --></label>
+        <name>Create_SPR</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Deal_Reg_Renewal --></label>
+        <name>Deal_Reg_Renewal</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Dell_Trip_Reports --></label>
+        <name>Dell_Trip_Reports</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Generate_Quote --></label>
+        <name>Generate_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- View_Opportunity_in_Gong --></label>
+        <name>Gong__View_Opportunity_in_Gong</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- DeliveryStatus --></label>
+        <name>Litmos__DeliveryStatus</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Loopio_Project --></label>
+        <name>Loopio__Create_Loopio_Project</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- New_Opportunity --></label>
+        <name>New_Opportunity</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- New_Opportunity_Custom --></label>
+        <name>New_Opportunity_Custom</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- New_Subscription_Oppty --></label>
+        <name>New_Subscription_Oppty</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- New_Subscription_Quote_Custom --></label>
+        <name>New_Subscription_Quote_Custom</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- PSO_Service_Request_WM_UWM_Only --></label>
+        <name>PSO_Service_Request_WM_UWM_Only</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Presales_Survey --></label>
+        <name>Presales_Survey</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Quote_OnDemand --></label>
+        <name>Quote_OnDemand</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Request_SC --></label>
+        <name>Request_SC</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Amend_Assets --></label>
+        <name>SBQQ__Amend_Assets</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Amend_Contract --></label>
+        <name>SBQQ__Amend_Contract</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CreateOrder --></label>
+        <name>SBQQ__CreateOrder</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Include_Document --></label>
+        <name>SBQQ__Include_Document</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SC_Scheduling --></label>
+        <name>SC_Scheduling</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Territory_Update --></label>
+        <name>Territory_Update</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Web_Quote --></label>
+        <name>Web_Quote</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Conga_Send_to_EchoSign --></label>
+        <name>echosign_dev1__Conga_Send_to_EchoSign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_to_EchoSign --></label>
+        <name>echosign_dev1__Send_to_EchoSign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Apply_Rate_Card_Discount --></label>
+        <name>pse__Apply_Rate_Card_Discount</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Change_Request --></label>
+        <name>pse__Create_Change_Request</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Project --></label>
+        <name>pse__Create_Project</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Run_Revenue_Forecast --></label>
+        <name>pse__Run_Revenue_Forecast</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- MassAssignToPartner --></label>
+        <name>rvpe__MassAssignToPartner</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- PreviewApprovals --></label>
+        <name>sbaa__PreviewApprovals</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RecallApprovals --></label>
+        <name>sbaa__RecallApprovals</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ResendRequestEmail --></label>
+        <name>sbaa__ResendRequestEmail</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SubmitForApproval --></label>
+        <name>sbaa__SubmitForApproval</name>
+    </webLinks>
+    <workflowTasks>
+        <description>
+            <!-- a.      Ensure they downloaded &amp; installed the SW (if not, why)
+b.      Ensure they are maximizing the benefit
+c.      Want to provide a Quote, so they understand the benefit of what we are giving
+d.      Should involve a customer visit if possible -->
+        </description>
+        <name>Customer_Accepted_Seed</name>
+        <subject><!-- Customer Accepted Seed --></subject>
+    </workflowTasks>
+    <workflowTasks>
+        <name>Deal_Registration_Approved</name>
+        <subject><!-- Deal Registration Approved --></subject>
+    </workflowTasks>
+    <workflowTasks>
+        <name>Deal_Registration_Rejected</name>
+        <subject><!-- Deal Registration Rejected --></subject>
+    </workflowTasks>
+    <workflowTasks>
+        <name>Renewal_75_Day_Task</name>
+        <subject><!-- Renewal 75 Day Task --></subject>
+    </workflowTasks>
+    <workflowTasks>
+        <name>Renewal_Due_Day_Task</name>
+        <subject><!-- Renewal Due Day Task --></subject>
+    </workflowTasks>
+    <workflowTasks>
+        <description>
+            <!-- a. This follow up should make sure they are enjoying the software/ maximizing benefit
+ b. We should provide a discount and ask them to make a purchase 
+c. More of a Deal focused call -->
+        </description>
+        <name>Seed_Product_Heavy_Sales_Follow_Up</name>
+        <subject><!-- Seed Product - Heavy Sales Follow Up --></subject>
+    </workflowTasks>
+</CustomObjectTranslation>

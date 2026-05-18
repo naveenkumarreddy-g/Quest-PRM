@@ -1,0 +1,48 @@
+<apex:page controller="Promote_To_Reseller_Controller"  cache="false">
+<script>
+    function success(input){
+        if(input=="false"){
+         alert("Please select the NS Partner Tier");
+        }else{
+        //alert("Request is submitted. It will be updated in the system in the next 24 Business Hours ");
+        window.location.href='/{!$CurrentPage.parameters.id}';
+         }
+    }
+</script>
+ <apex:form >
+ <apex:pageBlock tabStyle="Account">
+  <apex:pageBlockButtons location="top">
+      <apex:commandButton value="Submit" action="{!Submit}" disabled="{!submitflag}"  oncomplete="javascript:success('{!plflag}'); return false"/>
+      <apex:commandButton value="Cancel" action="{!Cancel}"/><br/><br/>
+     
+  </apex:pageBlockButtons>
+     <apex:pageBlockSection title="General Guidence" >
+     <b>
+     <br/>
+     • Please ensure the appropriate ‘NS Partner Tier’ value is selected
+
+     </b>
+     </apex:pageBlockSection>
+     <apex:pageBlockSection title="Partner Details" id="pd">
+      <apex:pageMessages id="err"/><br/>
+     <apex:panelGroup >
+     <b>Partner Type:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<apex:inputText id="pt" disabled="true" value="{!ptype}"/><br/><br/>
+  <!--   <apex:selectList id="chooseColor" value="{!ptype}" size="1" label="Partner Type" disabled="{!ptypeflag}">
+      Partner Type:&nbsp;&nbsp;    <apex:selectOption itemValue="None" itemLabel="None"/>
+      <apex:selectOption itemValue="Reseller" itemLabel="Reseller"/>
+            <apex:selectOption itemValue="Distributor" itemLabel="Distributor"/>
+        </apex:selectList> <br/><br/>-->
+        <apex:selectList id="pl" value="{!partnerLevel}" size="1"> 
+        NS Partner Tier: &nbsp;<apex:selectOption itemValue="None" itemLabel="-- None --"/>
+        <apex:selectOption itemValue="Open" itemLabel="Open"/>
+        <!-- <apex:selectOption itemValue="Registered" itemLabel="Registered"/>
+         <apex:selectOption itemValue="Premier" itemLabel="Premier"/>
+         <apex:selectOption itemValue="Preferred" itemLabel="Preferred"/> -->
+     <!--    <apex:selectOption itemValue="RegisteredNotEnrolled" itemLabel="Registered Not Enrolled"/> -->
+        </apex:selectList></b>
+       
+     </apex:panelGroup>
+     </apex:pageBlockSection>
+ </apex:pageBlock>
+ </apex:form>
+</apex:page>

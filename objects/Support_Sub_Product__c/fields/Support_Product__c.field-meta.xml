@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Support_Product__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Parent Support Product</description>
+    <inlineHelpText>Parent Support Product</inlineHelpText>
+    <label>Support Product</label>
+    <referenceTo>Support_Product__c</referenceTo>
+    <relationshipLabel>Support Sub Products</relationshipLabel>
+    <relationshipName>Support_Sub_Products</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

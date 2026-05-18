@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Named_Account_Batch</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Named Account Batch - This Territory</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/35.0/apex.js&quot;)}
+
+var theId = &apos;{!Territory2.Id}&apos;;
+var str = &quot;SELECT COUNT() FROM objectTerritory2Association WHERE Territory2Id = &apos;&quot; + theId + &quot;&apos;&quot;;
+var results = sforce.connection.query(str);
+var count= results.get(&quot;size&quot;);
+
+
+if (count == 0) {
+  alert(&apos;No accounts are associated to this territory.&apos;);
+}
+else {
+  if (confirm(&apos;Found &apos; + count + &apos; records, are you sure you want to continue?&apos;) == true) {
+    sforce.apex.execute(&quot;NamedAccountAssignmentbatch&quot;,&quot;createBatch_forTerritory&quot;, 
+            {&quot;batchSize&quot;:100, &quot;territoryId&quot;:&apos;{!  Territory2.Id  }&apos;});
+
+    alert(&apos;Batch process initiated, you can monitor from the Apex Jobs list. You will also receive an email when it is finished.&apos;);
+  }
+  else {
+    alert(&apos;Batch process cancelled.&apos;);
+  }
+}</url>
+</WebLink>

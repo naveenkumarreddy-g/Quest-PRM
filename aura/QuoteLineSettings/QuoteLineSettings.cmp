@@ -1,0 +1,44 @@
+<aura:component implements="lightning:isUrlAddressable" controller="QuoteLineSettingsController">
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler event="lightning:tabClosed" action="{! c.onTabClosed }"/> 
+
+    <lightning:messageChannel type="QuoteLineSettingsChannel__c" 
+        aura:id="quoteLineSettingsChannel" onMessage="{!c.onQuoteLineSettingsMessage}"/>
+
+    <lightning:workspaceAPI aura:id="workspace"/>
+
+    <aura:attribute name="tabId" type="String" access="global"/>
+    <aura:attribute name="parentTabId" type="String" access="global"/>
+
+    <aura:attribute name="accountId" type="String"/>  
+    <aura:attribute name="productId" type="String"/>
+    <aura:attribute name="quoteId" type="String"/>  
+    <aura:attribute name="quoteLineId" type="String"/>
+
+    
+    <aura:attribute name="showTabs" type="Boolean" default="false"/>
+    <aura:attribute name="showAssetTab" type="Boolean"  default="false"/>
+    <aura:attribute name="showPartialPackRenewalTab" type="Boolean"  default="false"/>
+    <aura:attribute name="showELASubsumedTab" type="Boolean"  default="true"/>
+
+    <aura:attribute name="IsSpinner" type="Boolean" default="false"/>
+    <aura:if isTrue="{!v.IsSpinner}">
+        <lightning:spinner variant="brand" aura:id="sldsspinner" />
+    </aura:if>
+
+    <lightning:tabset variant="scoped">
+        <aura:if isTrue="{!v.showAssetTab}">
+            <lightning:tab onactive="{! c.handleActive }" label="Configure Asset" id="asset" />
+        </aura:if>
+        <aura:if isTrue="{!v.showPartialPackRenewalTab}">
+            <lightning:tab onactive="{! c.handleActive }" label="Partial Pack Renewal" id="partial" />
+        </aura:if>
+        <aura:if isTrue="{!v.showELASubsumedTab}">
+            <lightning:tab onactive="{! c.handleActive }" label="ELA Subsumed Assets" id="subsume" />
+        </aura:if>
+
+        <lightning:tab onactive="{! c.onCloseTab }" label="Close" id="close" endIconName="utility:close" class="close-tab"/>
+    </lightning:tabset>
+
+</aura:component>

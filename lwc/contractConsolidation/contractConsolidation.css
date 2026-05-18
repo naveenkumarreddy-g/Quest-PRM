@@ -1,0 +1,46 @@
+:host .contract-card .header-icon {
+	margin-right: var(--lwc-spacingMedium);
+}
+
+:host .card-header-btn{
+	margin-left: var(--lwc-spacingXSmall);
+}
+
+:host .spinner-container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #fff;
+	opacity: .8;
+	z-index: 10001;
+}
+
+td.merge-edit-cell button{
+	position: absolute !important;
+	margin-top: -16px !important;
+	border:none !important;
+}
+tr[aria-level="2"] .merge-edit-cell button {
+	display: none !important;
+}
+
+:host .card-content{
+	margin-top: 20px;
+}
+
+:host .components{
+	margin-top: 20px;
+}
+
+:host .spinner-container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #fff;
+	opacity: .8;
+	z-index: 10001;
+}

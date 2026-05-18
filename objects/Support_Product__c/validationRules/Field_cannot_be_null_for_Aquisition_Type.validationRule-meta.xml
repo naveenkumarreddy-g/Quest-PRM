@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Field_cannot_be_null_for_Aquisition_Type</fullName>
+    <active>true</active>
+    <description>When soft fail type is &quot;Acquisition&quot;, Acquisition soft fail end date is required</description>
+    <errorConditionFormula>NOT( $Permission.ByPass_SCP_Validation_Rules ) &amp;&amp;
+(
+TEXT(Entitlement_Soft_Fail_Exception_Type__c)== &apos;Acquisition&apos; &amp;&amp;  ISBLANK(Acquisition_Soft_Fail_End_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Acquisition_Soft_Fail_End_Date__c</errorDisplayField>
+    <errorMessage>When soft fail type is &quot;Acquisition&quot;, Acquisition soft fail end date is required</errorMessage>
+</ValidationRule>

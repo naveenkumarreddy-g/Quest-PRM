@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Crush_Report__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&quot;https://crushpro.salesquest.com/web/guest/pdf-reports?al=186514%3BXMyHkEIfbF0ogDFd%2F9t3cTNFjKs%3D&amp;company=&quot; &amp; &quot;&apos;&quot; &amp; Name &amp; &quot;&apos; OR&quot; &amp; DNBConnect__matchedDuns__c &amp; &quot; OR &quot; &amp; TickerSymbol, &quot;Crush Report&quot;, &quot;_blank&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Crush Report</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

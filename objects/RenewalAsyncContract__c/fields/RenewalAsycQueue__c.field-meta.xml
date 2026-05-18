@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RenewalAsycQueue__c</fullName>
+    <label>RenewalAsycQueue</label>
+    <referenceTo>RenewalAsycQueue__c</referenceTo>
+    <relationshipLabel>RenewalAsyncContract</relationshipLabel>
+    <relationshipName>RenewalAsyncContract</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

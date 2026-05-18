@@ -1,0 +1,137 @@
+<aura:component implements="lightning:actionOverride,force:hasRecordId,flexipage:availableForAllPageTypes" controller="SBUsageController" access="global" >
+    <lightning:workspaceAPI aura:id="workspace"/>
+    <aura:attribute name="modalContext" type="String" default="New" />
+    
+    <aura:attribute name="showSpinner" type="Boolean"/>
+    <aura:attribute name="showDialog" type="String"/>
+    <aura:attribute name="message" type="String"/>
+    <aura:attribute name="messageType" type="String"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    
+    <c:SBURLContextComponent aura:id="URLComponent"/>
+    <aura:handler name="change" value="{!v.showDialog}" action="{!c.toggleDialog}" />
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+    <lightning:recordEditForm objectApiName="blng__Usage__c" class="recordEditForm" aura:id="blngUsageForm" 
+                              onsubmit="{!c.handleSubmit}" onsuccess="{!c.handleSuccess}" onerror="{!c.handleError}" >
+        <div aura:id="editDialog" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-modal_small">
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h2 class="slds-text-heading--medium">{!v.modalContext} Usage</h2>
+                    <aura:if isTrue="{!!empty(v.message)}">
+                        <c:SBLightningMessage message="{!v.message}" type="{!v.messageType}"/>
+                    </aura:if>
+                </div>
+                
+                <div class="modal-body slds-scrollable slds-modal__content slds-p-around--medium slds-is-relative">
+                    
+                    <!-- *** Usage Information Section - BEGIN **** -->
+                    
+                    <lightning:messages />
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title" style="background-color: #f3f2f2"><span class="slds-p-horizontal--small slds-truncate">Usage Information</span></h3>
+                        
+                        <div aria-hidden="false" class="slds-section__content slds-m-horizontal_x-large" >
+                            <div class="slds-form" role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__Account__c" fieldName="blng__Account__c" required="true" variant="label-stacked"/>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__UsageSummary__c" fieldName="blng__UsageSummary__c" required="true" variant="label-stacked"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__Order__c" fieldName="blng__Order__c" required="true" variant="label-stacked"/>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__OrderProduct__c" fieldName="blng__OrderProduct__c" variant="label-stacked"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__UnitOfMeasure__c" fieldName="blng__UnitOfMeasure__c" variant="label-stacked"/>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__MatchingId__c" fieldName="blng__MatchingId__c" variant="label-stacked"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__StartDateTime__c" fieldName="blng__StartDateTime__c" variant="label-stacked"/>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__EndDateTime__c" fieldName="blng__EndDateTime__c" variant="label-stacked"/>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- *** Usage Information Section - END **** -->
+                    
+                    <!-- *** Pricing Information Section - BEGIN **** -->
+                    
+                    <div class="slds-section slds-is-open slds-m-top_large">
+                        <h3 class="slds-section__title" style="background-color: #f3f2f2"><span class="slds-p-horizontal--small slds-truncate">Pricing Information</span></h3>
+                        
+                        <div aria-hidden="false" class="slds-section__content slds-m-horizontal_x-large" >
+                            <div class="slds-form" role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__Quantity__c" fieldName="blng__Quantity__c" variant="label-stacked"/>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__PreratedQuantity__c" fieldName="blng__PreratedQuantity__c" variant="label-stacked"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__Subtotal__c" fieldName="blng__Subtotal__c" variant="label-stacked"/>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__PreratedAmount__c" fieldName="blng__PreratedAmount__c" variant="label-stacked"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <lightning:inputField aura:id="blng__UnitPrice__c" fieldName="blng__UnitPrice__c" variant="label-stacked"/>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- *** Pricing Information Section - END **** -->
+                    
+                    <aura:if isTrue="{!v.showSpinner}">
+                        <lightning:spinner alternativeText="Loading" size="large" variant="brand"/>
+                    </aura:if>
+                </div>
+                
+                <div class="slds-modal__footer slds-is-relative">
+                    <lightning:button type="Cancel" name="Cancel" label="Cancel" onclick="{!c.cancelDialog}" class="slds-m-top_medium"/>
+                    <lightning:button type="submit" name="Save" variant="brand" label="Save" class="slds-m-top_medium"/>
+                </div>
+            </div>
+        </div>
+    </lightning:recordEditForm>
+    <div aura:id="overlay" class="slds-backdrop"></div>
+</aura:component>

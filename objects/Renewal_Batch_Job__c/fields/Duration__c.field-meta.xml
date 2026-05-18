@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Duration__c</fullName>
+    <externalId>false</externalId>
+    <formula>TEXT(FLOOR( Completed__c -  Started__c )) &amp; &quot; Day(s) &quot; &amp;
+TEXT(FLOOR(MOD(( Completed__c -  Started__c ) *24,24))) &amp; &quot; Hour(s) &quot; &amp;
+TEXT(FLOOR(ROUND(MOD(( Completed__c -  Started__c ) *1440,60), 0))) &amp; &quot; Minute(s) &quot;</formula>
+    <label>Duration</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

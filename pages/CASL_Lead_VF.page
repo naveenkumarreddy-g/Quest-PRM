@@ -1,0 +1,6 @@
+<apex:page standardController="Lead" sidebar="false" >
+
+<apex:outputText rendered="{!if(Lead.Country__c='a0k30000001Ga7oAAC' , true, false)}">
+<apex:include pageName="CASlMidpage" /><br/>
+</apex:outputText>
+</apex:page>

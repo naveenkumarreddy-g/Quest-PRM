@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Support_Requirements_Adhoc</fullName>
+    <columns>Title__c</columns>
+    <columns>Excel_Req_ID__c</columns>
+    <columns>RT_Description__c</columns>
+    <columns>Review_Status__c</columns>
+    <columns>Req_Review_Status__c</columns>
+    <columns>Req_Score__c</columns>
+    <columns>Process_Name__c</columns>
+    <columns>Assigned_To__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Requirement__c.Support_Requirement</value>
+    </filters>
+    <filters>
+        <field>Process_Name__c</field>
+        <operation>equals</operation>
+        <value>Binary Management Tool</value>
+    </filters>
+    <label>All Support Requirements - Adhoc</label>
+    <sharedTo>
+        <group>SupportManagement</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Flag__c</fullName>
+    <description>Provided for INDICATION only, of account hold, and/or warnings of existing holds during identification of Accounts with Compliance Holds.</description>
+    <externalId>false</externalId>
+    <formula>IF( 
+
+
+Account__r.Compliance_Show_Alert__c = true, &apos;Compliance Alert – Open Compliance Audit&apos;,null )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>&lt;font color=&quot;red&quot;&gt;FLAG&lt;/font&gt;</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

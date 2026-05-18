@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Lead_Response_Task_Assignment_Alert</fullName>
+        <description>Lead Response Task Assignment Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>noreply@quest.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Task_New_lead_task_assign_notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Activity_Warning_Added</fullName>
+        <field>Case_Activity_Warning__c</field>
+        <formula>&quot;SLA: 24 hrs for outreach to customer and mark “In Progress” &amp; 72 hrs to deliver customer’s request and mark “Complete.”  (Advise if more time is needed.)  MOVING TO COMPLETE TRIGGERS A CASE CLOSED NOTICE AND CUSTOMER SATISFACTION SURVEY ON THIS TASK.&quot;</formula>
+        <name>Activity Warning</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Activity_Warning_Cleared</fullName>
+        <field>Case_Activity_Warning__c</field>
+        <name>Activity Warning Cleared</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Reason_Task</fullName>
+        <field>Reason__c</field>
+        <literalValue>SMB-ScriptLogic</literalValue>
+        <name>Reason Task</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_Task</fullName>
+        <field>Status</field>
+        <literalValue>Reassign</literalValue>
+        <name>Status Task</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <outboundMessages>
+        <fullName>XANT_Correct_Contact</fullName>
+        <apiVersion>47.0</apiVersion>
+        <description>XANT Gamification - Correct Contact</description>
+        <endpointUrl>https://us3.gamification.insidesales.com/kpms/SFDC/eyJvcmdfaWQiOjE3MDEzMzUxLCJrcG1fdXVpZCI6InM0elV3aWtucEQiLCJhdXRoX2tleSI6IlVEZVh4bzFBaXBWeVJvcHFtc2JEWjhzOElDYTAzdkFxWmN4RGZhYzEiLCJjcm1fdHlwZSI6IlNGREMifQ==</endpointUrl>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>63165@quest.com</integrationUser>
+        <name>XANT Correct Contact</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>XANT_Dials</fullName>
+        <apiVersion>47.0</apiVersion>
+        <description>XANT Dials</description>
+        <endpointUrl>https://us3.gamification.insidesales.com/kpms/SFDC/eyJvcmdfaWQiOjE3MDEzMzUxLCJrcG1fdXVpZCI6Ik1TNGc5ZnRhbHciLCJhdXRoX2tleSI6IlVEZVh4bzFBaXBWeVJvcHFtc2JEWjhzOElDYTAzdkFxWmN4RGZhYzEiLCJjcm1fdHlwZSI6IlNGREMifQ==</endpointUrl>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>63165@quest.com</integrationUser>
+        <name>XANT Dials</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>XANT_Email</fullName>
+        <apiVersion>47.0</apiVersion>
+        <description>XANT Email</description>
+        <endpointUrl>https://us3.gamification.insidesales.com/kpms/SFDC/eyJvcmdfaWQiOjE3MDEzMzUxLCJrcG1fdXVpZCI6InJYdTRYMTdJR0oiLCJhdXRoX2tleSI6IlVEZVh4bzFBaXBWeVJvcHFtc2JEWjhzOElDYTAzdkFxWmN4RGZhYzEiLCJjcm1fdHlwZSI6IlNGREMifQ==</endpointUrl>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>63165@quest.com</integrationUser>
+        <name>XANT Email</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>XANT_Opportunity_Created</fullName>
+        <apiVersion>48.0</apiVersion>
+        <description>XANT Gamification - Opportunity Created</description>
+        <endpointUrl>https://us3.gamification.insidesales.com/kpms/SFDC/eyJvcmdfaWQiOjE3MDEzMzUxLCJrcG1fdXVpZCI6ImhJS2tkNHhrQlUiLCJhdXRoX2tleSI6IlVEZVh4bzFBaXBWeVJvcHFtc2JEWjhzOElDYTAzdkFxWmN4RGZhYzEiLCJjcm1fdHlwZSI6IlNGREMifQ==</endpointUrl>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>isdc_support@quest.com</integrationUser>
+        <name>XANT Opportunity Created</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>XANT_Set_Callback</fullName>
+        <apiVersion>48.0</apiVersion>
+        <description>XANT Playbooks Set Callback</description>
+        <endpointUrl>https://us3.gamification.insidesales.com/kpms/SFDC/eyJvcmdfaWQiOjE3MDEzMzUxLCJrcG1fdXVpZCI6IjRNRW90Qk1aT2giLCJhdXRoX2tleSI6IlVEZVh4bzFBaXBWeVJvcHFtc2JEWjhzOElDYTAzdkFxWmN4RGZhYzEiLCJjcm1fdHlwZSI6IlNGREMifQ==</endpointUrl>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>isdc_support@quest.com</integrationUser>
+        <name>XANT Set Callback</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>XANT_Voicemail</fullName>
+        <apiVersion>48.0</apiVersion>
+        <description>XANT Playbooks Voicemail</description>
+        <endpointUrl>https://us3.gamification.insidesales.com/kpms/SFDC/eyJvcmdfaWQiOjE3MDEzMzUxLCJrcG1fdXVpZCI6ImxDMXNtU2xvZHEiLCJhdXRoX2tleSI6IlVEZVh4bzFBaXBWeVJvcHFtc2JEWjhzOElDYTAzdkFxWmN4RGZhYzEiLCJjcm1fdHlwZSI6IlNGREMifQ==</endpointUrl>
+        <fields>Id</fields>
+        <fields>LastModifiedById</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>isdc_support@quest.com</integrationUser>
+        <name>XANT Voicemail</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <rules>
+        <fullName>Activity Warning</fullName>
+        <actions>
+            <name>Activity_Warning_Added</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.CreatedById</field>
+            <operation>equals</operation>
+            <value>Albert Leon,Devakar Mangadu,Joshua Cuaton,Ravy Seang</value>
+        </criteriaItems>
+        <description>sets a 72 hour warning notice on activities created by the NPS group</description>
+        <triggerType>onCreateOnly</triggerType>
+        <workflowTimeTriggers>
+            <timeLength>72</timeLength>
+            <workflowTimeTriggerUnit>Hours</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>XANT Correct Contact</fullName>
+        <actions>
+            <name>XANT_Correct_Contact</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.CallType</field>
+            <operation>equals</operation>
+            <value>Inbound,Outbound</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Task.CallDisposition</field>
+            <operation>equals</operation>
+            <value>Correct Contact</value>
+        </criteriaItems>
+        <description>XANT Correct Contact</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>XANT Dials</fullName>
+        <actions>
+            <name>XANT_Dials</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.CallType</field>
+            <operation>equals</operation>
+            <value>Inbound,Outbound</value>
+        </criteriaItems>
+        <description>XANT Dials</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>XANT Email</fullName>
+        <actions>
+            <name>XANT_Email</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.Email</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>XANT Email</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>XANT Set Callback</fullName>
+        <actions>
+            <name>XANT_Set_Callback</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.Activity_Type__c</field>
+            <operation>equals</operation>
+            <value>Callback</value>
+        </criteriaItems>
+        <description>XANT Playbooks Set Callback</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>XANT Voicemail</fullName>
+        <actions>
+            <name>XANT_Voicemail</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.Activity_Type__c</field>
+            <operation>equals</operation>
+            <value>Voicemail</value>
+        </criteriaItems>
+        <description>XANT Playbooks Voicemail</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset_Type__c</fullName>
+    <label>Asset Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Beta Requirement</fullName>
+                <default>false</default>
+                <label>Beta Requirement</label>
+            </value>
+            <value>
+                <fullName>Customer Satisfaction</fullName>
+                <default>false</default>
+                <label>Customer Satisfaction</label>
+            </value>
+            <value>
+                <fullName>QA Testing</fullName>
+                <default>false</default>
+                <label>QA Testing</label>
+            </value>
+            <value>
+                <fullName>NFR Licensing</fullName>
+                <default>false</default>
+                <label>NFR Licensing</label>
+            </value>
+            <value>
+                <fullName>Email/Electronic fulfillment</fullName>
+                <default>false</default>
+                <label>Email/Electronic fulfillment</label>
+            </value>
+            <value>
+                <fullName>Replacement Key</fullName>
+                <default>false</default>
+                <label>Replacement Key</label>
+            </value>
+            <value>
+                <fullName>Training</fullName>
+                <default>false</default>
+                <label>Training</label>
+            </value>
+            <value>
+                <fullName>Production</fullName>
+                <default>false</default>
+                <label>Production</label>
+            </value>
+            <value>
+                <fullName>Sales Request</fullName>
+                <default>false</default>
+                <label>Sales Request</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Budget__c</fullName>
+    <label>Budget</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Budget Confirmed, Amount Known</fullName>
+                <default>false</default>
+                <label>Budget Confirmed, Amount Known</label>
+            </value>
+            <value>
+                <fullName>Budget Confirmed, Amount Unknown</fullName>
+                <default>false</default>
+                <label>Budget Confirmed, Amount Unknown</label>
+            </value>
+            <value>
+                <fullName>Budget Not Confirmed</fullName>
+                <default>false</default>
+                <label>Budget Not Confirmed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

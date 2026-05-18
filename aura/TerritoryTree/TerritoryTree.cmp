@@ -1,0 +1,155 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" access="global" controller="TerritoryTreeAuraController">
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:attribute name="items" type="Object"/>
+	<aura:attribute name="terr" type="Object"/>
+	<aura:attribute name="modelName" type="string"/>
+	<aura:attribute name="currentTerr" type="String"/>
+	<aura:attribute name="options" type="List" access="PRIVATE"/>
+	<aura:attribute name="selectedValue" type="String" access="PRIVATE"/>
+	<aura:attribute name="spinner" type="boolean" default="FALSE"/>
+	
+	<lightning:workspaceAPI aura:id="workspace" />
+	
+	<!-- edit modal -->
+	<aura:attribute name="isOpen" type="boolean" default="false"/>
+	<aura:attribute name="editingUser" type="Object"/>
+	<aura:attribute name="editingUserIdBefore" type="String"/>
+	<aura:attribute name="roleOptions" type="List" />
+	<aura:attribute name="editingRoleBefore" type="String"/>
+	
+	<!-- data table variables -->    
+	<aura:attribute name="userColumns" type="Object"/>
+	<aura:attribute name="ruleColumns" type="Object"/>
+	
+	<!--loading spinner start-->
+	<aura:if isTrue="{!v.spinner}">
+		<div aura:id="spinnerId" class="slds-spinner_container">
+			<div role="status" class="slds-spinner slds-spinner_medium">
+				<span class="slds-assistive-text">Loading...</span>
+				<div class="slds-spinner__dot-a"></div>
+				<div class="slds-spinner__dot-b"></div>
+			</div>
+		</div>
+	</aura:if>
+	<!-- Loading spinner end-->  
+	
+	<div class="territoryPage">
+		<!-- select a territory -->    
+		<div class="slds-text-heading_medium">Select a Territory Model:</div>
+		<lightning:select name="territories"  aura:id="territoryId" value="{!v.selectedValue}" onchange="{!c.onChange}">
+			<aura:iteration items="{!v.options}" var="option">
+				<option text="{!option.label}" value="{!option.id}" selected="{!option.selected}"/>
+			</aura:iteration>
+		</lightning:select>
+		<br /><br />
+		<div class="c-container">
+			<p>Caution:  Only modify users in territories if you do not use the Territory Planning tool to publish your territories, or if you need to delete a user that the Territory Planning tool does not delete.</p>
+			<br /><br />
+
+			<lightning:layout>
+				<lightning:layoutItem flexibility="none" padding="around-none" class="limitVert">
+					<div aura:id="terrTree" class="slds-panel slds-size_large slds-panel_docked slds-panel_docked-left slds-is-open">
+						<div class="slds-panel__header">
+							<h2 class="slds-panel__header-title slds-text-heading_small slds-truncate" title="{!v.modelName}">{!v.modelName}</h2>
+						</div>
+						<div class="slds-panel__body">
+							<!--Lightning Tree-->
+							<div class="slds-m-around_small">
+								<lightning:tree items="{!v.items}" onselect="{!c.showDetails}" />
+							</div>
+						</div>
+					</div>
+				</lightning:layoutItem>
+				
+				<lightning:layoutItem flexibility="auto" padding="around-none">
+					<div aura:id="terrDetail" class="slds-size_x-large slds-is-open">
+						<div class="slds-panel__header">
+							<h2 class="slds-panel__header-title slds-text-heading_small slds-truncate" title="Territory Detail">
+								Territory Detail <aura:if isTrue="{!not(empty(v.terr.name))}">- {!v.terr.name}</aura:if>
+							</h2>
+						</div>
+						<div class="slds-panel__body">
+							Territory Users: &nbsp;&nbsp;&nbsp;
+							<aura:if isTrue="{!not(empty(v.terr.name))}">
+								<lightning:button variant="brand-outline" label="Add User" title="Add User" onclick="{! c.addUser }" />
+							</aura:if>
+
+							<br /><br />
+							
+							<div class="slds-scrollable" style="height:10rem;width:40rem">
+							<lightning:datatable aura:id="userTable"
+												 keyField="Id"
+												 data ="{!v.terr.users}"
+												 columns = "{!v.userColumns}"
+												 hideCheckboxColumn="true"
+												 onrowaction="{! c.handleRowAction }"/>
+							</div>
+							
+							<br /><br />
+							Territory Rules:<br /><br />
+							
+							<div class="slds-scrollable" style="height:25rem;width:60rem">
+								<lightning:datatable aura:id="ruleTable"
+													 keyField="Id"
+													 data ="{!v.terr.rules}"
+													 columns = "{!v.ruleColumns}"
+													 hideCheckboxColumn="true"
+													 />
+							</div>
+						</div>
+					</div>
+				</lightning:layoutItem>
+			</lightning:layout>
+		</div>
+	</div>
+	
+	<aura:if isTrue="{!v.isOpen}">
+		<!--###### MODAL BOX Start######--> 
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container">
+				<!-- ###### MODAL BOX HEADER Start ######-->
+				<header class="slds-modal__header">
+					<h3 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Territory Users</h3>
+				</header>
+				
+				<!--###### MODAL BOX BODY Part Start######-->
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+
+					<!-- Code by CafeForce || www.cafeforce.com || support@cafeforce.com || https://cafeforce.com/custom-lookup-component-salesforce-lightning/ -->
+					<c:CustomLookup aura:id="userLookup"
+									objectName="User" 
+									fieldName="Name" 
+									value="{!v.editingUser.userId}"
+									recordCount="5"
+									iconName="standard:user" 
+									label="User Name"
+									placeholder="Search..."  />
+					
+					<lightning:select name="userRoles"  aura:id="userRoleId" value="{!v.editingUser.role}" label="Role in Territory">
+						<aura:iteration items="{!v.roleOptions}" var="option">
+							<option text="{!option.label}" value="{!option.id}" selected="{!(v.editingUser.role == option.label)}"/>
+						</aura:iteration>
+					</lightning:select>
+					
+					<br /><br /><br /><br /><br /><br /><br />
+				</div>
+				
+				<!--###### MODAL BOX FOOTER Part Start ######-->
+				<footer class="slds-modal__footer">
+					<lightning:button variant="neutral" 
+									  label="Cancel"
+									  title="Cancel"
+									  onclick="{! c.cancelEdit }"/>
+					<lightning:button variant="brand" 
+									  label="Save"
+									  title="Save"
+									  onclick="{! c.saveUser }"/>
+				</footer>
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+		<!--###### MODAL BOX Part END Here ######-->
+		
+	</aura:if>
+	
+</aura:component>

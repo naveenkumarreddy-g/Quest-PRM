@@ -1,0 +1,73 @@
+<template>
+	<lightning-quick-action-panel header="Convert Lead">
+		<div if:true={isExecuting}>
+			<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+		</div>
+		<div if:true={loaded} class="mdm-lead-convert">
+			<h2>Convert {data.FirstName} {data.LastName}</h2>
+
+			<div class="layout">
+	
+				<lightning-accordion allow-multiple-sections-open onsectiontoggle={handleSectionToggle} active-section-name={activeSections}>
+					<lightning-accordion-section name="Account" label="Account" class="convert-section">
+						<p>Account Name: {account.Name}</p>
+						
+					</lightning-accordion-section>
+	
+					<lightning-accordion-section name="Contact" label="Contact" class="convert-section">
+						<div class="convert-grid">
+							<div class="col1">
+								<lightning-input type="radio" name="createContact" label="Create New" value="new" checked="checked" onchange={handleInputChange}></lightning-input>
+								
+							</div>
+							<div class="col2">
+								<div class="divisor">- OR -</div>
+								<div class="divider"></div>
+							</div>
+							<div class="col3">
+								<lightning-input type="radio" name="createContact" label="Choose Existing" value="existing" onchange={handleInputChange}></lightning-input>
+								
+								<div class="existing-form">
+									<lightning-record-edit-form object-api-name="Lead">
+										<lightning-input-field field-name="ConvertContact__c" variant="label-hidden" onchange={handleInputChange}> </lightning-input-field>
+									</lightning-record-edit-form>
+								</div>
+							</div>
+						</div>
+					</lightning-accordion-section>
+	
+					<lightning-accordion-section name="Opp" label="Opportunity" class="convert-section">
+						<div class="convert-grid">
+							<div class="col1">
+								<lightning-input type="radio" name="createOpp" label="Create New" value="new" checked="checked" onchange={handleInputChange}></lightning-input>
+								<br/>
+								<lightning-input type="checkbox" name="noOpp" label="Dont Create Opportunity" onchange={handleInputChange}></lightning-input>
+							</div>
+							<div class="col2">
+								<div class="divisor">- OR -</div>
+								<div class="divider"></div>
+							</div>
+							<div class="col3">
+								<lightning-input type="radio" name="createOpp" label="Choose Existing" value="existing" onchange={handleInputChange}></lightning-input>
+
+								<div class="existing-form">
+									<lightning-record-edit-form object-api-name="Lead">
+										<lightning-input-field field-name="ConvertOpportunity__c" variant="label-hidden" onchange={handleInputChange}> </lightning-input-field>
+									</lightning-record-edit-form>
+								</div>
+							</div>
+						</div>
+					</lightning-accordion-section>
+				</lightning-accordion>
+	
+			</div>
+	
+	
+		</div>
+
+		<div slot="footer">
+			<lightning-button variant="neutral" label="Cancel" onclick={handleCancel}></lightning-button>
+			<lightning-button variant="brand" class="slds-m-left_x-small" label="Convert" type="submit" onclick={handleSubmit} disabled={disabled}></lightning-button>
+		  </div>
+	</lightning-quick-action-panel>
+</template>

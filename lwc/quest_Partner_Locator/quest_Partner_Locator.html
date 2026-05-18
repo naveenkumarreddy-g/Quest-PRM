@@ -1,0 +1,143 @@
+<template>
+    <div class="pl-wrap">
+
+        <!-- ══════════════════════════════════════
+             HEADER: Title + Search + Dynamic Chips
+             ══════════════════════════════════════ -->
+        <div class="pl-header">
+            <h1 class="pl-title">Find a Quest Partner</h1>
+
+            <div class="pl-search-row">
+
+                <!-- Search Input -->
+                <div class="pl-search-box">
+                    <span class="search-icon">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                            <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        class="pl-search-input"
+                        placeholder="City, state, or ZIP..."
+                        onchange={handleSearch}
+                    />
+                </div>
+
+                <!-- Dynamic Filter Chips -->
+                <template if:true={hasDynamicChips}>
+                    <div class="pl-chips">
+                        <template for:each={allFilterChips} for:item="chip">
+                            <button
+                                key={chip.id}
+                                class={chip.cssClass}
+                                data-value={chip.value}
+                                data-key={chip.filterKey}
+                                onclick={handleChipClick}>
+                                {chip.label}
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Find a Partner Button -->
+                <button class="btn-find" onclick={handleSubmitSearch}>Find a Partner</button>
+
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             BODY: Map (left) + Results (right)
+             ══════════════════════════════════════ -->
+        <div class="pl-body">
+
+            <!-- ── Left: Map ── -->
+            <div class="pl-map">
+                <!-- Leaflet CSS loaded dynamically in JS -->
+                <div class="partner-map-container" lwc:dom="manual"></div>
+                <template if:true={isGeocoding}>
+                    <div class="map-loading-overlay">
+                        <div class="map-loading-spinner"></div>
+                        <span>Locating partners...</span>
+                    </div>
+                </template>
+            </div>
+
+            <!-- ── Right: Results Panel ── -->
+            <div class="pl-results">
+
+                <!-- Partner Cards -->
+                <div class="pl-cards">
+                    <template for:each={paginatedAccounts} for:item="account">
+                        <div class={account.cardClass} key={account.Id} data-id={account.Id}>
+
+                            <!-- Initials Avatar -->
+                            <div class="card-logo">
+                                <span class="card-initials">{account.initials}</span>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="card-body">
+                                <div class="card-top">
+                                    <span class="card-name">{account.Name}</span>
+                                </div>
+
+                                <div class="card-location">
+                                    {account.BillingCity}<template if:true={account.BillingState}>, {account.BillingState}</template>
+                                </div>
+
+                                <!-- Solution Tags (first 3) -->
+                                <div class="card-tags">
+                                    <template for:each={account.solutionTags} for:item="tag">
+                                        <span class="cat-tag" key={tag}>{tag}</span>
+                                    </template>
+                                </div>
+
+                                <!-- Footer -->
+                                <div class="card-footer">
+                                    <div class="card-footer-left">
+                                        <a href="#"
+                                            class="view-profile"
+                                            data-id={account.Id}
+                                            onclick={handlePartnerDetailsPage}>
+                                            View Profile
+                                        </a>
+                                        <!-- Partner Motions (Build · Sell · Service) -->
+                                        <template if:true={account.hasPartnerMotions}>
+                                            <span class="partner-motions-badge">{account.partnerMotionsLabel}</span>
+                                        </template>
+                                    </div>
+                                    <div class="card-footer-right">
+                                        <span class="industry-tag">{account.BillingCountry}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Pagination Footer -->
+                <div class="pl-pagination">
+                    <span class="pg-info">
+                        Showing <strong>{recordRange}</strong> of <strong>{totalPartners}</strong> {labels.Partners}
+                    </span>
+                    <div class="pg-btns">
+                        <template if:true={prevbtnActive}>
+                            <button class="pg-btn" onclick={prevPage}>Previous</button>
+                        </template>
+                        <template if:true={nxtbtnActive}>
+                            <button class="pg-btn pg-btn-next" onclick={nextPage}>Next</button>
+                        </template>
+                    </div>
+                </div>
+
+            </div>
+            <!-- end pl-results -->
+
+        </div>
+        <!-- end pl-body -->
+
+    </div>
+</template>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Resolution_Close_Case</fullName>
+    <active>true</active>
+    <description>Resolution must be filled out in order to move case to Resolution Proposed or Closed with Record Type of Technical Support or External Vulnerability</description>
+    <errorConditionFormula>AND(
+$Permission.ByPass_SCP_Validation_Rules = FALSE,
+ISBLANK(Resolution__c),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Duplicate Case&quot;)),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Testing&quot;)),
+NOT(ISPICKVAL(SCP_Root_Cause__c, &quot;Spam&quot;)),
+OR(
+RecordType.DeveloperName = &quot;SCP_Technical_Support&quot;,
+RecordType.DeveloperName = &quot;SCP_External_Vulnerability&quot;
+),
+OR(
+ISPICKVAL(Status, &quot;Closed&quot;),
+ISPICKVAL(Status, &quot;Resolution Proposed&quot;)
+)
+)</errorConditionFormula>
+    <errorDisplayField>Resolution__c</errorDisplayField>
+    <errorMessage>Resolution must be filled out in order to move case to Resolution Proposed or Closed</errorMessage>
+</ValidationRule>

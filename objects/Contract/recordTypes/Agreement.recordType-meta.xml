@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agreement</fullName>
+    <active>true</active>
+    <label>Agreement</label>
+    <picklistValues>
+        <picklist>Has_Business_Unit__c</picklist>
+        <values>
+            <fullName>Data Protection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Data Protection and Unified Endpoint Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identity and Security Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NON-DSG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Platform Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unified Endpoint Management</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Has_Solution_Area__c</picklist>
+        <values>
+            <fullName>Data Protection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Database Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EUC - vWorkspace</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Network Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-DSG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One Identity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OneLogin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Performance Monitoring</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>StatSoft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Statistica</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unified Endpoint Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>erwin</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Issues__c</picklist>
+        <values>
+            <fullName>Missing Pack Header</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing Subscription</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial Contract</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Product_Type__c</picklist>
+        <values>
+            <fullName>License%2FMaintenance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MSP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS%2FCloud</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Renewal_Creation_Status__c</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Failed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Queued</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SBQQ__AmendmentRenewalBehavior__c</picklist>
+        <values>
+            <fullName>Earliest End Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Latest End Date</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>SBQQ__MDQRenewalBehavior__c</picklist>
+        <values>
+            <fullName>De-segmented</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Activated</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Draft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Approval Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Terminated</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type__c</picklist>
+        <values>
+            <fullName>Beta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Distribution Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End User Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>License Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MSTA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Managed Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Master Product Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Master Service Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nondisclosure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professional Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QPC Enrollment Form</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest Partner Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Referral Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reseller</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SOW</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>STA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaaS Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Software Evaluation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Software License</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Software License and Distribut</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subcontractor Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Supplier Policy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support - Maintenance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transaction Product Agreement</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

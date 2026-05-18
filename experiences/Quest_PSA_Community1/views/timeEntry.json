@@ -1,0 +1,72 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "5043894f-487e-444a-8b9c-f2515514cb07",
+  "label" : "Time Entry",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "height" : "600",
+        "pageName" : "pse__PSATimecardEntry",
+        "recordId" : ""
+      },
+      "componentName" : "forceCommunity:visualforcePage",
+      "id" : "dc87f98e-d0b1-48a4-ab0f-edc25e61a6c2",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "enableInlineEdit" : true,
+        "filterName" : "All",
+        "layout" : "FULL",
+        "pageSize" : 25,
+        "scope" : "pse__Timecard_Header__c",
+        "showActionBar" : true,
+        "showChartsPanel" : true,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "7f42eb87-efd9-479e-96bc-505cc91002c6",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "cf2efc8f-b58f-409d-a6be-e19d3e7ffd99",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "869516e1-6efb-47ca-b656-a829790525bd",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "9a310542-e2a9-4a45-bdc9-91c43564f8d6",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Time Entry"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "072b3733-b4ec-4022-a983-e563d43a7891",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "18b9f879-2280-4b45-a81f-52966bf0cb22",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-time-entry"
+}

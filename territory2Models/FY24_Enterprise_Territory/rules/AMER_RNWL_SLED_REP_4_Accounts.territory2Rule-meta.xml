@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <booleanFilter>1 AND 2 AND (3 OR (4 AND 5))</booleanFilter>
+    <name>AMER-RNWL-SLED-REP 4 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>United States</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Type</field>
+        <operation>equals</operation>
+        <value>College/University,State/Local Government</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Territory_Planning_State__c</field>
+        <operation>equals</operation>
+        <value>Alabama,Arkansas,Colorado,Kansas,Louisiana,Mississippi,Montana,North Dakota,Nebraska,New Mexico,Oklahoma,South Dakota,Wyoming</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Account_Segmentation__c</field>
+        <operation>notEqual</operation>
+        <value>Strategic</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Territory_Planning_State__c</field>
+        <operation>equals</operation>
+        <value>Texas</value>
+    </ruleItems>
+</Territory2Rule>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stop_Reparent_contact</fullName>
+    <active>true</active>
+    <description>End user should not be able to re-parent contact to a new account.</description>
+    <errorConditionFormula>IF( OR($Profile.Name == &apos;System Administrator&apos;,
+$Profile.Name == &apos;Business Sys Admin&apos;,
+$Profile.Name == &apos;Quest Integration Only&apos;,
+$Profile.Name == &apos;Quest DQ User&apos;,
+$Profile.Name == &apos;Quest Sales Ops Admin&apos;,
+$Profile.Name == &apos;Quest Sales Rep&apos;,
+$Profile.Name == &apos;Sales Ops Admin (InsideSales)&apos;,
+$Profile.Name == &apos;Quest Sales Ops&apos;,
+$Profile.Name == &apos;Quest Partner Ops&apos;,
+$Profile.Name == &apos;IS Administrator&apos;,
+$Profile.Name == &apos;DAPI&apos;,
+$Permission.Is_SCP_Support_Admin_User == TRUE,
+$Permission.Is_SCP_Super_User == TRUE),
+false, 
+ISCHANGED( AccountId ) 
+)</errorConditionFormula>
+    <errorMessage>Contacts can not be changed from one account to another.</errorMessage>
+</ValidationRule>

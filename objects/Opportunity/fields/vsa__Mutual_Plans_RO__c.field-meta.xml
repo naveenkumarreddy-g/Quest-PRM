@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>vsa__Mutual_Plans_RO__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This formula field uses the Count of Mutual Plans field to show a clickable icon that can be added to a Dashboard.</description>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&quot;/lightning/r/&quot;&amp; CASESAFEID(Id) &amp;&quot;/related/vsa__Mutual_Plan_Opportunity__r/view&quot;,
+
+
+
+(CASE( vsa__Count_of_Mutual_Plans__c,
+0,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__NoMutualPlan&quot;, &quot;No Mutual Plan Exists&quot; , 50, 50)),
+1,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__MutualPlan1&quot;, &quot;1 Mutual Plan&quot; , 50, 50)),
+2,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__MutualPlan2&quot;, &quot;2 Mutual Plans&quot; , 50, 50)),
+3,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__MutualPlan3&quot;, &quot;3 Mutual Plans&quot; , 50, 50)),
+4,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__MutualPlan4&quot;, &quot;4 Mutual Plans&quot; , 50, 50)),
+5,(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__MutualPlan5&quot;, &quot;5 Mutual Plans&quot; , 50, 50)),
+(IMAGE(LEFT($Api.Partner_Server_URL_560, FIND( &apos;/services&apos;,$Api.Partner_Server_URL_560))&amp;&quot;resource/vsa__MutualPlan6&quot;, &quot;More than 5 Mutual Plans&quot; , 50, 50))
+))
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Mutual Plans</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

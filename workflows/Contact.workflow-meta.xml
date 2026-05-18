@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Create_MSW_Account_Invalid_Character</fullName>
+        <ccEmails>DSG.IS.Apps.Sales@software.dell.com</ccEmails>
+        <description>Create MSW Account - Invalid Character</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Create_MSW_Account_Request_Invalid_Character</template>
+    </alerts>
+    <alerts>
+        <fullName>Orphaned_Contact</fullName>
+        <description>Orphaned Contact</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>66488@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>68106@quest.com</recipient>
+            <type>user</type>
+        </recipients>
+        <recipients>
+            <recipient>jensen.hou@software.dell.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>IS_Administration/Orphaned_Contact</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Active_User</fullName>
+        <field>Status__c</field>
+        <literalValue>Active</literalValue>
+        <name>Active User</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_CI</fullName>
+        <field>Skip_CI__c</field>
+        <literalValue>0</literalValue>
+        <name>Clear CI</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Default_User_Phone</fullName>
+        <description>Automatically adds the phone # in cases where the phone # is blank for Quest Contacts</description>
+        <field>Phone</field>
+        <formula>&quot;9497548000&quot;</formula>
+        <name>Default User Phone #</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Inactive_User</fullName>
+        <field>Status__c</field>
+        <literalValue>Inactive</literalValue>
+        <name>Inactive User</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Insert_Default_Email_Contact</fullName>
+        <description>Insert default email when no email address is provided</description>
+        <field>Email</field>
+        <formula>SUBSTITUTE(FirstName , &quot; &quot;, &quot;&quot;)+&quot;.&quot;+ SUBSTITUTE(LastName , &quot; &quot;, &quot;&quot;)+&quot;-no.email@no-email.import&quot;</formula>
+        <name>Insert Default Email Contact</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Manual_Consent_By</fullName>
+        <description>Manual consent obtained by</description>
+        <field>Manual_Consent_By__c</field>
+        <formula>$User.Full_Name__c</formula>
+        <name>Manual Consent By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Manual_Consent_Date</fullName>
+        <description>Date Rep obtained customer consent to Opt-In</description>
+        <field>Opt_In_Date__c</field>
+        <formula>Today()</formula>
+        <name>Manual Consent Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Manual_Consent_Method</fullName>
+        <description>Method of Manual Consent</description>
+        <field>Opt_In_Method__c</field>
+        <formula>&quot;Rep Initiated&quot;</formula>
+        <name>Manual Consent Method</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Remove_Bday</fullName>
+        <field>Birthdate</field>
+        <name>Remove Bday</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Remove_and_from_Phone</fullName>
+        <field>Phone</field>
+        <formula>IF( 
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))= 11,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)=&quot;1&quot;), 
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),2,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),5,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),8,4), 
+	IF(
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))= 10,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)&lt;&gt;&quot;1&quot;),	
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),4,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),7,4), 
+		IF(
+		AND(LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))&gt; 11,
+			LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),1)=&quot;1&quot;,
+			MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),12,2)=&quot; x&quot;), 
+				&quot;(&quot;&amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),2,3)&amp; &quot;) &quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),5,3)&amp; &quot;-&quot;&amp; 
+				MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;),8,
+					LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE( Phone , &quot;.&quot;, &apos;&apos;),&quot;-&quot;,&quot;&quot;),&quot;+&quot;,&quot;&quot;))-7), 
+		Phone ) 
+	) 
+)</formula>
+        <name>Remove . and + from Phone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Survey_Opt_In_last_Updated</fullName>
+        <description>Updates the field with the date of when  the Survey opt-in field was last updated</description>
+        <field>Survey_Opt_in_Last_Updated__c</field>
+        <formula>TEXT( LastModifiedDate )</formula>
+        <name>Survey Opt-In last Updated</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Survey_Opt_In_last_Updated_by</fullName>
+        <field>Survey_Opt_in_Last_Updated_By__c</field>
+        <formula>$User.Full_Name__c</formula>
+        <name>Survey Opt-In last Updated by</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <outboundMessages>
+        <fullName>Email_Opt_Out</fullName>
+        <apiVersion>32.0</apiVersion>
+        <description>Send msg to Eloqua for Global Email Opt Out processing.</description>
+        <endpointUrl>http://s2149.t.eloqua.com/e/f2?elqFormName=SFDCEmailOptOut&amp;elqSiteID=2149</endpointUrl>
+        <fields>Email</fields>
+        <fields>Id</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>sfdapi@software.dell.com.api</integrationUser>
+        <name>Email Opt Out</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>false</useDeadLetterQueue>
+    </outboundMessages>
+    <rules>
+        <fullName>Contact%3A Phone Number remove %2E and %2B</fullName>
+        <actions>
+            <name>Remove_and_from_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(  ISCHANGED( Phone ),  or(CONTAINS( Phone, &quot;.&quot;),  CONTAINS( Phone, &quot;+&quot;)),  OR(  Account.Country__r.Name = &quot;United States&quot;,  Account.Country__r.Name = &quot;Canada&quot;,  Account.Country__r.Name = &quot;American Samoa&quot;,  Account.Country__r.Name = &quot;Anguilla&quot;,  Account.Country__r.Name = &quot;Antigua and Barbuda&quot;,  Account.Country__r.Name = &quot;Bahamas&quot;,  Account.Country__r.Name = &quot;Barbados&quot;,  Account.Country__r.Name = &quot;Bermuda&quot;,  Account.Country__r.Name = &quot;Canada&quot;,  Account.Country__r.Name = &quot;Cayman Islands&quot;,  Account.Country__r.Name = &quot;Dominica&quot;,  Account.Country__r.Name = &quot;Dominican Republic&quot;,  Account.Country__r.Name = &quot;Grenada&quot;,  Account.Country__r.Name = &quot;Guam&quot;,  Account.Country__r.Name = &quot;Jamaica&quot;,  Account.Country__r.Name = &quot;Montserrat&quot;,  Account.Country__r.Name = &quot;Northern Mariana Islands&quot;,  Account.Country__r.Name = &quot;Puerto Rico&quot;,  Account.Country__r.Name = &quot;Saint Kitts and Nevis&quot;,  Account.Country__r.Name = &quot;Saint Lucia&quot;,  Account.Country__r.Name = &quot;Saint Vincent &amp; the Grenadines&quot;,  Account.Country__r.Name = &quot;Sint Maarten&quot;,  Account.Country__r.Name = &quot;Trinidad and Tobago&quot;,  Account.Country__r.Name = &quot;Turks and Caicos Islands&quot;,  Account.Country__r.Name = &quot;United States&quot;,  Account.Country__r.Name = &quot;Virgin Islands, British&quot;,  Account.Country__r.Name = &quot;Virgin Islands, U.S.&quot;  ),  $User.ProfileId != &apos;00e30000001bAPj&apos;,  $User.ProfileId != &apos;00ea0000001dlYs&apos;  )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Create MSW Account Request - Invalid Character</fullName>
+        <actions>
+            <name>Create_MSW_Account_Invalid_Character</name>
+            <type>Alert</type>
+        </actions>
+        <active>true</active>
+        <description>Email to IS CRM Apps team.</description>
+        <formula>PRIORVALUE(InvalidCharFlag__c)=FALSE &amp;&amp; InvalidCharFlag__c</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Default User Phone %23</fullName>
+        <actions>
+            <name>Default_User_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Contact.Phone</field>
+            <operation>equals</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Contact.AccountName</field>
+            <operation>startsWith</operation>
+            <value>QUEST,DELL SOFTWARE</value>
+        </criteriaItems>
+        <description>Automatically adds the phone # in cases where the phone # is blank for Quest Contacts</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Manual Consent</fullName>
+        <actions>
+            <name>Manual_Consent_By</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Manual_Consent_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Manual_Consent_Method</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(  ISCHANGED(Email_Opt_in__c),  Email_Opt_in__c = true,  $User.ProfileId &lt;&gt; &apos;005a000000912Fg&apos;, /*DAPI*/  $User.ProfileId &lt;&gt; &apos;00e30000001btiT&apos; /*Eloqua User*/  )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Orphaned Contact</fullName>
+        <actions>
+            <name>Orphaned_Contact</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <description>Notification what contact becomes orphaned.</description>
+        <formula>AND( ISCHANGED(AccountId), AccountId = &apos;&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remove Bday</fullName>
+        <actions>
+            <name>Remove_Bday</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Contact.CreatedDate</field>
+            <operation>equals</operation>
+            <value>TODAY</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Contact.Birthdate</field>
+            <operation>equals</operation>
+            <value>8/22/1985</value>
+        </criteriaItems>
+        <description>There is a updated placing the contact bday as 8/22/1985. This is an attempt to find the source.</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Survey Opt-In Last Updated</fullName>
+        <actions>
+            <name>Survey_Opt_In_last_Updated</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Survey_Opt_In_last_Updated_by</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contact.NPS_Survey_Opt_in__c</field>
+            <operation>equals</operation>
+            <value>Yes</value>
+        </criteriaItems>
+        <description>this workflow updates the Survey Last Updated field on the contact page for keeping track of opt in dates.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Survey set to No</fullName>
+        <actions>
+            <name>Survey_Opt_In_last_Updated</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Survey_Opt_In_last_Updated_by</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contact.NPS_Survey_Opt_in__c</field>
+            <operation>equals</operation>
+            <value>No</value>
+        </criteriaItems>
+        <description>Survey Last Updated field on the contact page when Opt-In set to No.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

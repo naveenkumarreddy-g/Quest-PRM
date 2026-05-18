@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deployment_Location__c</fullName>
+    <label>Deployment Location</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Internet Gateway FW</fullName>
+                <default>false</default>
+                <label>Internet Gateway FW</label>
+            </value>
+            <value>
+                <fullName>Data Center FW</fullName>
+                <default>false</default>
+                <label>Data Center FW</label>
+            </value>
+            <value>
+                <fullName>LAN Segmentation FW</fullName>
+                <default>false</default>
+                <label>LAN Segmentation FW</label>
+            </value>
+            <value>
+                <fullName>Branch Office FW</fullName>
+                <default>false</default>
+                <label>Branch Office FW</label>
+            </value>
+            <value>
+                <fullName>Other (See Description)</fullName>
+                <default>false</default>
+                <label>Other (See Description)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

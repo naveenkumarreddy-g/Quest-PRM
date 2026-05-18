@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Response_Routing_Address_Required</fullName>
+    <active>false</active>
+    <description>If routing object contains response, response routing address cannot be blank</description>
+    <errorConditionFormula>INCLUDES( Assignment_Object__c , &quot;Response&quot;) &amp;&amp; 
+ISBLANK( TEXT( Response_Routing_Address__c ))</errorConditionFormula>
+    <errorMessage>Response Routing Address is required when Assignment Object contains &quot;Response&quot;</errorMessage>
+</ValidationRule>

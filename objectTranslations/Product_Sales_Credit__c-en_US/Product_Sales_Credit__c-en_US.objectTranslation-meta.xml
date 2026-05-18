@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Product Sales Credit</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Product Sales Credits</value>
+    </caseValues>
+    <layouts>
+        <layout>Product Sales Credit Layout</layout>
+        <sections>
+            <label><!-- Comments --></label>
+            <section>Comments</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Apply_Sales_Credits --></label>
+        <name>Apply_Sales_Credits</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Edit_Sales_Credits --></label>
+        <name>Edit_Sales_Credits</name>
+    </webLinks>
+</CustomObjectTranslation>

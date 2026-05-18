@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_on_Partner_Account</fullName>
+    <active>true</active>
+    <description>Prevents Opportunities from being created or saved on Accounts with Partner Account Record Type. Excludes Integration and System Administrator Profiles.</description>
+    <errorConditionFormula>AND( 
+Account.RecordTypeId = &apos;01230000000wvEl&apos;, 
+(NOT(OR($Profile.Id = &apos;00e30000001bAPj&apos;,$Profile.Id = &apos;00e30000001HX7V&apos;))) 
+)</errorConditionFormula>
+    <errorMessage>Opportunities cannot be created on Partner Account Record Type. Please use a Contact on a non-Partner Account Record Type.</errorMessage>
+</ValidationRule>

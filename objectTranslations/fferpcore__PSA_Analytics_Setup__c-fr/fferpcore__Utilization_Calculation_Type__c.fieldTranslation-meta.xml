@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>Si Configuration de l’utilisation est sélectionné, crée le jeu de données Résultats d’utilisation. Si Calcul de l’utilisation est sélectionné, crée des données dans le jeu de données Capacité et utilisation. Si les deux types de calcul (à des fins de migration) sont sélectionnés, crée les jeux de données Résultats d’utilisation, Résumé/Détail d’utilisation et Utilisation. Pour plus d’informations sur les tableaux de bord et les applications pouvant être créés à partir de ces ensembles de données, consultez l’aide de Business Analytics.</help>
+    <label><!-- Utilization Calculation Type --></label>
+    <name>fferpcore__Utilization_Calculation_Type__c</name>
+    <picklistValues>
+        <masterLabel>Both Calculation Types (for migration purposes)</masterLabel>
+        <translation>Les deux types de calcul (à des fins de migration)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Calculation</masterLabel>
+        <translation>Calcul de l’utilisation</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Utilization Setup</masterLabel>
+        <translation>Configuration de l’utilisation</translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hierarchy_Has_D_B_Parent__c</fullName>
+    <description>For DEV only, not to be put on page layouts.  Test to see if account should have a parent based on D&amp;B information:  D&amp;B Company ID is not null AND D&amp;B Parent DUNS is not 0&apos;s AND D&amp;B DUNS is different than D&amp;B Parent DUNS
+
+2/15/21 can&apos;t delete it yet but need to remove references to data.com fields wiped out of prod.</description>
+    <formula>DNBConnect__D_B_Connect_Company_Profile__c != null &amp;&amp;
+(
+(DNBConnect__D_B_Connect_Company_Profile__r.parent_duns__c != null &amp;&amp;
+ DNBConnect__D_B_Connect_Company_Profile__r.parent_duns__c != DNBConnect__matchedDuns__c)
+||
+(DNBConnect__D_B_Connect_Company_Profile__r.HQ_duns__c != null &amp;&amp;
+DNBConnect__D_B_Connect_Company_Profile__r.HQ_duns__c != DNBConnect__matchedDuns__c)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Hierarchy Has D&amp;B Parent</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

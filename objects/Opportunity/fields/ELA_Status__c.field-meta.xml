@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ELA_Status__c</fullName>
+    <label>ELA Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Return/Rebill</fullName>
+                <default>false</default>
+                <label>Return/Rebill</label>
+            </value>
+            <value>
+                <fullName>Swapped</fullName>
+                <default>false</default>
+                <label>Swapped</label>
+            </value>
+            <value>
+                <fullName>Renewed</fullName>
+                <default>false</default>
+                <label>Renewed</label>
+            </value>
+            <value>
+                <fullName>Exited</fullName>
+                <default>false</default>
+                <label>Exited</label>
+            </value>
+            <value>
+                <fullName>Extended</fullName>
+                <default>false</default>
+                <label>Extended</label>
+            </value>
+            <value>
+                <fullName>First Time ELA</fullName>
+                <default>false</default>
+                <label>First Time ELA</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

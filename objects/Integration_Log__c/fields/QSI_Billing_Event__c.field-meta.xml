@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QSI_Billing_Event__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to billing event associated with this log record</description>
+    <inlineHelpText>Lookup to billing event associated with this log record</inlineHelpText>
+    <label>Billing Event</label>
+    <referenceTo>pse__Billing_Event__c</referenceTo>
+    <relationshipLabel>Integration Logs</relationshipLabel>
+    <relationshipName>Integration_Logs</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

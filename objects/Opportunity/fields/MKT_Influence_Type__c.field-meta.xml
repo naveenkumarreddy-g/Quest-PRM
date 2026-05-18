@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MKT_Influence_Type__c</fullName>
+    <description>Hidden in PROD 12/7 - To be deleted 6/1/2018</description>
+    <label>MKT Influence Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>MKT_Contribution__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Contact Role Prior to Oppty Creation</fullName>
+                <default>false</default>
+                <label>Contact Role Prior to Oppty Creation</label>
+            </value>
+            <value>
+                <fullName>Contact Role Post Oppty Creation</fullName>
+                <default>false</default>
+                <label>Contact Role Post Oppty Creation</label>
+            </value>
+            <value>
+                <fullName>Existing Buyer</fullName>
+                <default>false</default>
+                <label>Existing Buyer</label>
+            </value>
+            <value>
+                <fullName>Any Account Contact</fullName>
+                <default>false</default>
+                <label>Any Account Contact</label>
+            </value>
+            <value>
+                <fullName>Acceleration Campaign</fullName>
+                <default>false</default>
+                <label>Acceleration Campaign</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Influenced</controllingFieldValue>
+            <valueName>Contact Role Prior to Oppty Creation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Influenced</controllingFieldValue>
+            <valueName>Contact Role Post Oppty Creation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Influenced</controllingFieldValue>
+            <valueName>Existing Buyer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Influenced</controllingFieldValue>
+            <valueName>Any Account Contact</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Influenced</controllingFieldValue>
+            <valueName>Acceleration Campaign</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

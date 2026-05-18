@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Original_CC_Address__c</fullName>
+    <description>Retains the original &quot;CC&quot; email address from the email that created the case. The &quot;CC_Address__c&quot; gets overwritten when additional emails are sent. We didn&apos;t use Record Type to distinguish the EMEA addresses because of too much configuration. This was a late add for creating views for the EMEA team (can&apos;t use &quot;additional to&quot; as filter because it&apos;s a long text).</description>
+    <externalId>false</externalId>
+    <label>Original CC Address</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

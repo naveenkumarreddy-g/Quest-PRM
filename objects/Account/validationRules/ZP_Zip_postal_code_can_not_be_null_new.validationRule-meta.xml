@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZP_Zip_postal_code_can_not_be_null_new</fullName>
+    <active>true</active>
+    <description>zip/postal code can not be NULL</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c &amp;&amp; 
+$Setup.Validation_Rule_Switch__c.Global_Switch__c &amp;&amp;
+(AND
+(
+NOT(ISPICKVAL(Status__c  , &apos;Interfaced&apos;)),
+(Country__r.Name=&apos;Canada&apos; ||
+Country__r.Name=&apos;United States&apos;)
+)
+&amp;&amp;
+ISBLANK(Zip_Postal_Code__c) &amp;&amp;
+NOT($Profile.Name = &apos;Quest Integration Only&apos; || 
+$Profile.Name = &apos;DAPI&apos; || $Profile.Name = &apos;System Administrator&apos; || $User.Alias=&apos;autoproc&apos; || $User.Alias=&apos;autocln&apos;) &amp;&amp; NOT(Source_Name__c == &apos;Hierarchy Placeholder&apos;))</errorConditionFormula>
+    <errorDisplayField>Zip_Postal_Code__c</errorDisplayField>
+    <errorMessage>zip/postal code can not be NULL</errorMessage>
+</ValidationRule>

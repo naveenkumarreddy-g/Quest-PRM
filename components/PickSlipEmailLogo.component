@@ -1,0 +1,5 @@
+<apex:component controller="PickSlipEmailLogoController" access="global">
+    <apex:outputPanel >
+        <img height="35px" src="{!One_Identity_Logo_URL}" alt="Logo" />
+    </apex:outputPanel>
+</apex:component>

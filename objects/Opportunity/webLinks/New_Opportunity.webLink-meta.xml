@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Opportunity</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>New Oppty</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/26.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/26.0/apex.js&quot;)} 
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;; 
+
+//var result = sforce.connection.query(&quot;Select Id From Response__c Where Contact__c = &apos;{!Contact.Id}&apos; and Status__c IN (&apos;MQL&apos;,&apos;SAL&apos;) and OwnerId = &apos;{!Contact.OwnerId}&apos;&quot;); 
+
+//var records = result.getArray(&quot;records&quot;); 
+
+//alert(&apos;Cannot create a New Opportunity when a related response exists.&apos;); 
+
+//window.top.location.href=&apos;/apex/nmiOppty?conid={!Contact.Id}&apos;;
+
+
+window.top.location.href=&quot;/apex/nmiOppty?retURL=%2F{!NULLVALUE(Contact.Id, Account.Id)}&amp;accid={!Account.Id}&amp;conid={!Contact.Id}&amp;opp6={!Contact.LeadSource}&amp;lookupcmpgn=1&amp;opp3={! $User.FirstName}+{! $User.LastName}+{!Account.Name}&quot;;</url>
+</WebLink>

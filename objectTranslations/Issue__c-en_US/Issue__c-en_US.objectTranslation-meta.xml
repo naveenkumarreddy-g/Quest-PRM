@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Issue</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Issues</value>
+    </caseValues>
+    <layouts>
+        <layout>Issue Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Information2 --></label>
+            <section>Information2</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sales Issue Layout</layout>
+        <sections>
+            <label><!-- Change Management --></label>
+            <section>Change Management</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Information --></label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label><!-- Information2 --></label>
+            <section>Information2</section>
+        </sections>
+        <sections>
+            <label><!-- Metrics --></label>
+            <section>Metrics</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- User this record type for Sales Tracker related Issues --></description>
+        <label><!-- Sales Tracker --></label>
+        <name>Sales_Tracker</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- User this record type for Support Tracker related Issues --></description>
+        <label><!-- Support Tracker --></label>
+        <name>Support_Tracker</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- This Issue must be assigned to someone. --></errorMessage>
+        <name>Require_Assign_To</name>
+    </validationRules>
+</CustomObjectTranslation>

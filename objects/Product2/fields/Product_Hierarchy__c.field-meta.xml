@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Hierarchy__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Quest Product Group</label>
+    <lookupFilter>
+        <active>false</active>
+        <errorMessage>Value does not exist or does not match filter criteria. The product may be inActive and no longer available for sale.</errorMessage>
+        <filterItems>
+            <field>$Profile.Id</field>
+            <operation>notEqual</operation>
+            <value>00e30000001bAPjAAM</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Id</field>
+            <operation>notEqual</operation>
+            <value>00e30000001HX7VAAW</value>
+        </filterItems>
+        <filterItems>
+            <field>Product_Hierarchy__c.InActive__c</field>
+            <operation>notEqual</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Id</field>
+            <operation>equals</operation>
+            <value>00e30000001bAPjAAM</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Id</field>
+            <operation>equals</operation>
+            <value>00e30000001HX7VAAW</value>
+        </filterItems>
+        <infoMessage>Only active products are available for selection</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Product_Hierarchy__c</referenceTo>
+    <relationshipLabel>Products</relationshipLabel>
+    <relationshipName>Products</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

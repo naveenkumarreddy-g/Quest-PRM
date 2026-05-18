@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Book__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This flag indicated that the order is set to auto book in oracle based on criteria from the quote/opportunity. Based on a list of exceptions this will will be unchecked automatically and forced to manual book.</description>
+    <inlineHelpText>When checked this order is set to auto book in oracle, unchecking this field indicates a manual booking process is requested. This field may be unchecked by the system because the order did not meet the requirements for auto booking</inlineHelpText>
+    <label>Auto Book</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

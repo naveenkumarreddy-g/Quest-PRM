@@ -1,0 +1,95 @@
+<apex:page standardController="Product2" tabStyle="Product2" extensions="ConsolidatedPricingView_Controller">
+    
+    <apex:slds />
+    
+    <div class="slds-scope">
+    
+        <apex:outputPanel rendered="{!!isPackProduct}">
+            <div class="slds-text-heading_small">This is not a Pack Product</div>
+        </apex:outputPanel>
+        
+        <apex:outputPanel rendered="{!isPackProduct}">
+        
+            <a class="slds-button slds-button_brand slds-m-bottom_small" href="{!'/apex/ConsolidatedPricingViewExport?id=' + productRecord.Id }">Export</a>
+            
+            <apex:repeat value="{!ConsolidatedPricesList}" var="consolidatedPrice">
+                <apex:outputPanel rendered="{!consolidatedPrice.Total > 0}">
+                
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-m-bottom_large">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th colspan="3">
+                                    <div class="slds-truncate slds-text-align_center" title="{!consolidatedPrice.CurrencyIso} Price List">{!consolidatedPrice.CurrencyIso} Price List</div>
+                                </th>
+                            </tr>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col">
+                                    <div class="slds-truncate" title="Part Number">Part Number</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="Product Description">Product Description</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="Pricebook">Pricebook</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_right" title="Price">Price</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                
+                            <apex:repeat value="{!consolidatedPrice.Entries}" var="e">
+                                <tr>
+                                    <td data-label="Part Number">
+                                        <div class="slds-truncate" title="{!e.pbe.Product2.ProductCode}">
+                                            <a href="/{!e.pbe.Product2.Id}" target="_blank">{!e.pbe.Product2.ProductCode}</a>
+                                            <!-- {!pbe.Pricebook2.Name} - 
+                                            <a href="/{!pbe.Id}" target="_blank">To Pricebook Entry</a>-->
+                                        </div>
+                                    </td>
+                                     <td data-label="Pricebook">
+                                        <div class="slds-truncate" title="{!e.pbe.Product2.Description}">
+                                            {!e.pbe.Product2.Description}
+                                        </div>
+                                    </td>
+                                    <td data-label="Pricebook">
+                                        <div class="slds-truncate" title="{!e.pbe.Pricebook2.Name}">
+                                            {!e.pbe.Pricebook2.Name}
+                                        </div>
+                                    </td>
+                                    <td data-label="Price">
+                                        <div class="slds-text-align_right" title="{!e.total}">
+                                            {!consolidatedPrice.CurrencyIso} 
+                                            <apex:outputText value="{0, number, ###,##0.00}">
+                                                <apex:param value="{!e.total}" />
+                                            </apex:outputText>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </apex:repeat>
+                            
+                            <tr>
+                                <th class="slds-text-align_right" scope="row" colspan="2">
+                                    <div class="slds-truncate" title="Pack Total">
+                                        {!productRecord.ProductCode} Pack Total
+                                    </div>        
+                                </th>
+                                <td data-label="Total">
+                                    <div class="slds-text-align_right" title="{!consolidatedPrice.Total}">
+                                        {!consolidatedPrice.CurrencyIso}
+                                        <apex:outputText value="{0, number, ###,##0.00}">
+                                            <apex:param value="{!consolidatedPrice.Total}" />
+                                        </apex:outputText>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </apex:outputPanel>
+            </apex:repeat>
+        </apex:outputPanel>
+    
+    </div>
+
+</apex:page>

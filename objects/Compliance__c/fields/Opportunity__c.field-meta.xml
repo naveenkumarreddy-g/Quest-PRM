@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Opportunity</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>You cannot associate a Closed Lost opportunity to a Compliance Audit.</errorMessage>
+        <filterItems>
+            <field>Opportunity.StageName</field>
+            <operation>notEqual</operation>
+            <value>Closed Lost</value>
+        </filterItems>
+        <infoMessage>You cannot associate a Closed Lost opportunity to a Compliance Audit.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipLabel>Compliance Audits</relationshipLabel>
+    <relationshipName>Compliance_Audits</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

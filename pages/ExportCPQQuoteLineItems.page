@@ -1,0 +1,57 @@
+<apex:page standardController="SBQQ__Quote__c" extensions="Export_CPQQuoteLineItems_Controller"  contentType="application/vnd.ms-excel#QuoteLineItems_{!SBQQ__Quote__c.Name}.xls" cache="true">
+<apex:panelGrid columns="3" cellspacing="40px">
+<apex:panelGroup > 
+<b>Bill To:</b><br/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.Bill_To_Account__c}"/><br/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.Bill_To_Contact__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__BillingStreet__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__BillingCity__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__BillingState__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__BillingCountry__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__BillingPostalCode__c}"/>
+</apex:panelGroup>
+<apex:panelGroup > 
+<b>Ship To:</b><br/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.Ship_To_Account__c}"/><br/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.Ship_To_Contact__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__ShippingStreet__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__ShippingCity__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__ShippingState__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__ShippingCountry__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.SBQQ__ShippingPostalCode__c}"/>
+</apex:panelGroup> 
+<apex:panelGroup > 
+<b>End User:</b><br/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.End_User_Account__c}"/><br/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.End_User_Contact__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.End_User_Address__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.End_User_City__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.End_User_State__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.End_User_Country__c}"/><br/>
+<apex:outputField value="{!SBQQ__Quote__c.End_User_Postal_Code__c}"/>
+</apex:panelGroup> 
+</apex:panelGrid>
+<br/><br/><br/>
+
+<apex:pageBlock >
+<apex:pageBlockTable value="{!LineItemList}" var="item" border="1" cellspacing="10px" width="40px"  rowClasses="odd,even">
+    <apex:column headerValue="Line No" value="{!item.SBQQ__Number__c}" />
+        <apex:column headerValue="Part#" value="{!item.SBQQ__ProductCode__c}"/>
+            <apex:column headerValue="Quantity" value="{!item.SBQQ__Quantity__c}"/>
+                <apex:column headerValue="Duration" value="{!item.Maintenance_Duration__c}"/>
+                <apex:column headerValue="Currency" value="{!item.CurrencyIsoCode}"/>
+                 <apex:column headerValue="Unit Price"><apex:outputText value="{0,number,###,##0.00}"><apex:param value="{!item.Output_List_Price__c}"/></apex:outputText></apex:column>
+                  <!--  <apex:column headerValue="Unit Price" value="{!item.Output_List_Price__c}"/> -->
+                        <apex:column headerValue="Discount%" value="{!item.Discount_for_Template__c}"/>
+                          <apex:column headerValue="Net Price"><apex:outputText value="{0,number,###,##0.00}"><apex:param value="{!item.Output_Net_Price__c}"/></apex:outputText></apex:column>
+                 <apex:column headerValue="Extended Price"><apex:outputText value="{0,number,###,##0.00}"><apex:param value="{!item.Extended_Total_for_Output__c}"/></apex:outputText></apex:column>
+                       <!--  <apex:column headerValue="Net Price" value="{!item.Output_Net_Price__c}"/> 
+                          <apex:column headerValue="Extended Price" value="{!item.Extended_Total_for_Output__c}"/>-->
+                           <apex:column headerValue="Delivery Method" value="{!item.Delivery_Method__c}"/>
+                              <apex:column headerValue="Description">
+                              <apex:outputText value="{!item.SBQQ__Description__c}"/>
+                               </apex:column>
+                          
+</apex:pageBlockTable>
+</apex:pageBlock>
+</apex:page>

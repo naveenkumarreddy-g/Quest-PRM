@@ -1,0 +1,87 @@
+<apex:component controller="SurveyInvitationController" access="global">
+    <apex:attribute name="invitationId" description="Survey Invitation Id" type="id" assignTo="{!inviteId}"/>
+    <apex:attribute name="invitationURL" description="Survey URL" type="string" assignTo="{!surveyURL}"/>
+    
+    
+    <div class="bottom-padding"
+         style="margin-bottom: 0px; line-height: 15px; font-size: 15px;">
+        &nbsp;
+    </div>
+    <div
+         style="text-align: center; margin: 0; font-size: 12px;  word-break: break-word; font-size: 13px; font-family: Verdana; color:#40535D; font-weight: 600; padding: 0px 10px;">
+        {!$Label.SCP_Survey_Email_Invite_SurveyQuestion_OneIdentity}
+    </div>
+    
+    <div
+         style="width: 100%; text-align: center; float: left;">
+        <div class="rating"
+             style="text-align: center; margin: 0; font-size: 50px; width: 275px; margin: 0 auto; margin-top: 0px;">
+            <table style="border-collapse: collapse;border-spacing: 0;width: 275px; margin: 0 auto; font-size: 50px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+                <tbody>                 
+                    <tr>
+                        <apex:repeat value="{!questionChoices}" var="key" id="choiceRepeater">
+                            <td style="padding: 0;vertical-align: top;"
+                                width="55"
+                                class="star-wrapper"
+                                lang="x-star-wrapper">
+                                <div style="display: block; text-align: center; float: left;width: 55px;overflow: hidden;line-height: 60px;"> 
+                                    <a href="{!questionChoices[key].surveyURL}&var_{!questionChoices[key].questionId}_defaultValue={!questionChoices[key].choiceId}"
+                                       class="star"
+                                       target="_blank"
+                                       lang="x-star-divbox"
+                                       style="color: #04AADA; text-decoration: none; display: inline-block;height: 50px;width: 55px;overflow: hidden;line-height: 60px;"
+                                       tabindex="1">
+                                        <div lang="x-empty-star"
+                                             style="margin: 0;display: inline-block;">
+                                            ☆
+                                        </div>
+                                        <div lang="x-full-star"
+                                             style="margin: 0;display: inline-block; width:0; overflow:hidden;float:left; display:none; height: 0; max-height: 0;">
+                                            ★
+                                        </div>
+                                    </a>
+                                     <a href="{!questionChoices[key].surveyURL}&var_{!questionChoices[key].questionId}_defaultValue={!questionChoices[key].choiceId}"
+                                       class="star-number"
+                                       target="_blank"
+                                       lang="x-star-number"
+                                       style="font-family: sans-serif;color: #40535D; font-size: 14px; line-height: 14px; text-decoration: none; display: block;height: 30px;width: 55px;overflow: hidden;line-height: 30px;border-bottom: 3px solid #FFFFFF; text-align: center;">
+                                       {!questionChoices[key].choice}</a>
+                                </div>
+                            </td>
+                        </apex:repeat>                            
+                    </tr>
+                    <tr
+                        style="line-height:20px; height:20px; font-size: 20px;">
+                        <td colspan="2"
+                            style="padding-top: 5px; vertical-align: top;line-height: 14px; font-size: 10px;"
+                            width="110"
+                            class="star-wrapper"
+                            lang="x-star-wrapper">
+                            <div
+                                 style="display: block; text-align: right; float: right; width: 110px;overflow: hidden;line-height: 14px; font-size: 10px;">
+                                {!$Label.SCP_Survey_Email_Invite_Very_Dissatisfied}
+                            </div>
+                        </td>
+                        <td style="padding-top: 5px; vertical-align: top;line-height: 14px; font-size: 10px"
+                            width="110"
+                            class="star-wrapper"
+                            lang="x-star-wrapper">
+                            &nbsp;
+                        </td>
+                        <td colspan="2"
+                            style="padding-top: 5px; vertical-align: top;line-height: 14px; font-size: 10px;"
+                            width="110"
+                            class="star-wrapper"
+                            lang="x-star-wrapper">
+                            <div
+                                 style="display: block; text-align: left; float: left; width: 110px;overflow: hidden;line-height: 14px; font-size: 10px;">
+                                {!$Label.SCP_Survey_Email_Invite_Very_Satisfied}
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+</apex:component>

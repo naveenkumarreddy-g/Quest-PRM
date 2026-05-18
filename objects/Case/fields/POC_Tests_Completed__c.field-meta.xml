@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>POC_Tests_Completed__c</fullName>
+    <description>List features completed Testing</description>
+    <inlineHelpText>List features completed Testing</inlineHelpText>
+    <label>Tested</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BMR</fullName>
+                <default>false</default>
+                <label>BMR</label>
+            </value>
+            <value>
+                <fullName>Compression &amp; Deduplication</fullName>
+                <default>false</default>
+                <label>Compression &amp; Deduplication</label>
+            </value>
+            <value>
+                <fullName>Data Volume Recovery</fullName>
+                <default>false</default>
+                <label>Data Volume Recovery</label>
+            </value>
+            <value>
+                <fullName>Exchange Recovery</fullName>
+                <default>false</default>
+                <label>Exchange Recovery</label>
+            </value>
+            <value>
+                <fullName>File recovery</fullName>
+                <default>false</default>
+                <label>File recovery</label>
+            </value>
+            <value>
+                <fullName>Message Recovery</fullName>
+                <default>false</default>
+                <label>Message Recovery</label>
+            </value>
+            <value>
+                <fullName>Replication</fullName>
+                <default>false</default>
+                <label>Replication</label>
+            </value>
+            <value>
+                <fullName>Replication &amp; Disaster Recovery</fullName>
+                <default>false</default>
+                <label>Replication &amp; Disaster Recovery</label>
+            </value>
+            <value>
+                <fullName>SharePoint DocRetriever</fullName>
+                <default>false</default>
+                <label>SharePoint DocRetriever</label>
+            </value>
+            <value>
+                <fullName>Snapshots/Backups</fullName>
+                <default>false</default>
+                <label>Snapshots/Backups</label>
+            </value>
+            <value>
+                <fullName>SQL Recovery</fullName>
+                <default>false</default>
+                <label>SQL Recovery</label>
+            </value>
+            <value>
+                <fullName>Virtual Standby &amp; Failover</fullName>
+                <default>false</default>
+                <label>Virtual Standby &amp; Failover</label>
+            </value>
+            <value>
+                <fullName>Not Applicable</fullName>
+                <default>false</default>
+                <label>Not Applicable</label>
+            </value>
+            <value>
+                <fullName>Linux</fullName>
+                <default>false</default>
+                <label>Linux</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

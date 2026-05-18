@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Translate</fullName>
+    <availability>online</availability>
+    <description>Convert language between English and Japanese</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Translate</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/21.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/21.0/apex.js&quot;)}
+ 
+var accId=&apos;{!Account.Id}&apos;;
+
+    try
+    {
+       
+              var result = sforce.apex.execute (
+                                  &quot;WSTranslationHelper&quot;,
+                                  &quot;Translate&quot;,
+                                  {ObjectId : accId,
+                                  ObjectType : &quot;Account&quot;,
+                                  source : &quot;&quot;,
+                                  target : &quot;&quot;});
+
+                if (result == &apos;&apos;)
+                { 
+                    window.location.reload();
+                }else{
+alert(result);
+}
+      
+    }
+
+    catch (err)
+    {
+         txt=&quot;There was an error on this page.\n\n&quot;;
+        txt+= &quot;Error Description:&quot; + err.description + &quot;\n\n&quot;;
+        txt+=&quot;Click OK to continue. \n\n&quot;;
+       alert(txt);
+
+
+    }</url>
+</WebLink>

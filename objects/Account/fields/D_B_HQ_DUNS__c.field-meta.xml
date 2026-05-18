@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>D_B_HQ_DUNS__c</fullName>
+    <description>D&amp;B Optimizer stores either Parent DUNS or HQ DUNS.  We need both for mapping in the data integration rules for when they re-parent on their end.</description>
+    <externalId>true</externalId>
+    <label>D&amp;B HQ DUNS</label>
+    <length>9</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

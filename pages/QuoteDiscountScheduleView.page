@@ -1,0 +1,84 @@
+<apex:page controller="QuoteDiscountScheduleViewController" showHeader="false" sidebar="false" cache="false" contentType="text/xml">
+
+<apex:outputPanel rendered="{!showSavingsPerline}" layout="none">
+   
+	<block>      
+        <block padding="5"  background-color="#fb4f14"> Total Cost and Savings per line: </block>
+        <table table-layout="fixed" width="100%" border-bottom-style="solid">
+            <table-body>                
+                <apex:repeat var="iterationval" value="{!discountscheduleViews}">                                       
+                        <apex:outputPanel rendered="{!IF(iterationval.iterationYear='1 Year',true,false)}" layout="none">
+                         <table-row border="2">
+                             <table-cell number-columns-spanned="4">   
+                        	<block padding="5" background-color="#cbcbcb"> Line #: {!iterationval.quoteLineNumber}, {!iterationval.productCode}</block>                       
+                        	</table-cell></table-row>
+                        <table-row border="2">
+                        <table-cell display-align="center" padding="5" border="2"><block  text-align="left">Years Bought</block></table-cell>
+                            <table-cell display-align="center" padding="5" border="2"><block text-align="left">Year-to-Year Renewal</block></table-cell>
+                            <table-cell display-align="center" padding="5" border="2"><block text-align="left">Pre-Paid</block></table-cell>
+                                <table-cell display-align="center" padding="5" border="2"><block text-align="left">You Save</block></table-cell>
+                        </table-row>                               
+                    </apex:outputPanel>        
+                    <table-row border="2">
+                            <table-cell display-align="center" padding="5" border="1"><block text-align="left">{!iterationval.iterationYear}</block></table-cell>
+                         	<table-cell display-align="center" padding="5" border="1"><block text-align="left">
+                                <apex:outputText value="{0, number,  ###,###,##0.00}">
+                                    {!quote.CurrencyISOCode} <apex:param value="{!iterationval.totalRenewalPrice}" />
+                                </apex:outputText>                                
+                              </block></table-cell>
+                        	<table-cell display-align="center" padding="5" border="1"><block text-align="left">
+                                <apex:outputText value="{0, number,  ###,###,##0.00}">
+                                    {!quote.CurrencyISOCode} <apex:param value="{!iterationval.totalPPMPrice}" />
+                                </apex:outputText>                                                                                                
+                             </block></table-cell>
+                        	<table-cell display-align="center" padding="5" border="1"><block text-align="left">
+                                <apex:outputText value="{0, number,  ###,###,##0.00}">
+                                    {!quote.CurrencyISOCode} <apex:param value="{!iterationval.totalSavingsDiff}" />
+                                </apex:outputText>                                
+                             </block></table-cell>
+                        </table-row>                   
+                </apex:repeat>
+            </table-body>
+        </table> 
+        <block></block>
+    </block>
+        </apex:outputPanel>     
+    	<apex:outputPanel rendered="{!showConsView}" layout="none"><block>
+        <block>            
+         <block padding="5" background-color="#fb4f14"> Consolidated Cost and Savings: </block>
+        <table table-layout="fixed" width="100%" border-bottom-style="solid">
+            <table-body>
+                <table-row border="2">
+                    <table-cell display-align="center" padding="5" border="2"><block  text-align="left">Years Bought</block></table-cell>
+                        <table-cell display-align="center" padding="5" border="2"><block text-align="left">Year-to-Year Renewal</block></table-cell>
+                        <table-cell display-align="center" padding="5" border="2"><block text-align="left">Pre-Paid</block></table-cell>
+                            <table-cell display-align="center" padding="5" border="2"><block text-align="left">You Save</block></table-cell>
+                    </table-row>                
+                <apex:repeat var="iterationvalCons" value="{!consolidatedScheduleViews}">
+                    <table-row border="2">
+                            <table-cell display-align="center" padding="5" border="1"><block text-align="left">{!iterationvalCons.iterationYear}</block></table-cell>
+                         	<table-cell display-align="center" padding="5" border="1"><block text-align="left">
+                                <apex:outputText value="{0, number,  ###,###,##0.00}">
+                                    {!quote.CurrencyISOCode} <apex:param value="{!iterationvalCons.totalRenewalPrice}" />
+                                </apex:outputText>                                
+                                </block></table-cell>
+                        	<table-cell display-align="center" padding="5" border="1"><block text-align="left">
+                                <apex:outputText value="{0, number,  ###,###,##0.00}">
+                                    {!quote.CurrencyISOCode} <apex:param value="{!iterationvalCons.totalPPMPrice}" />
+                                </apex:outputText>                                 
+                                </block></table-cell>
+                        	<table-cell display-align="center" padding="5" border="1"><block text-align="left">
+                                <apex:outputText value="{0, number,  ###,###,##0.00}">
+                                    {!quote.CurrencyISOCode} <apex:param value="{!iterationvalCons.totalSavingsDiff}" />
+                                </apex:outputText>                                 
+                                </block></table-cell>
+                        </table-row>
+                </apex:repeat>
+            </table-body>
+        </table>
+        </block>
+	</block>
+
+</apex:outputPanel>
+
+</apex:page>

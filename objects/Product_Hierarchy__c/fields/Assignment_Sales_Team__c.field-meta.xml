@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assignment_Sales_Team__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Q2CP2 - assigning renewal oppties (forecast groups) and quotes (product sales credits).  Need a relationship between the Product Group record on the SRC (used on response assignment) and the product that appears on the oppty / quote.  Reusing the existing named &amp; geo logic.</description>
+    <label>Assignment Sales Team</label>
+    <referenceTo>Product_Group__c</referenceTo>
+    <relationshipLabel>Product Hierarchies</relationshipLabel>
+    <relationshipName>Product_Hierarchies</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Log_a_call_Reference</fullName>
+    <availability>online</availability>
+    <description>This button is used only in Reference related list</description>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Log a Reference</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/00T/e? 
+what_id={!Reference__c.Id}
+&amp;tsk2={!Reference__c.ReferenceContact__c} 
+&amp;tsk2_lkid={!Reference__c.ReferenceContactId__c}
+&amp;retURL=%2F{!Reference__c.Id} 
+&amp;RecordType=0121O000001Fvy7 
+&amp;ent=Task 
+&amp;tsk5=Contact+Used 
+&amp;tsk5_fu=Contact+Used
+&amp;tsk12=Completed 
+&amp;tsk3_lkid={!Reference__c.Id} 
+&amp;tsk3={!Reference__c.Name} 
+&amp;tsk4={!Today}</url>
+</WebLink>

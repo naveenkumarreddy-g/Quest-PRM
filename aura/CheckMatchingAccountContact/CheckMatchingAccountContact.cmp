@@ -1,0 +1,159 @@
+<aura:component controller="MatchDataForLead" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:isUrlAddressable,flexipage:availableForAllPageTypes,force:appHostable" access="global">
+	<aura:html tag="style">
+        .slds-modal__container{
+        width: 75%;
+        max-width: 80rem;
+        }
+        .modal-body{
+        height : 500px !important;
+        max-height: 650px !important;
+        }
+    </aura:html>
+        <lightning:modal aura:id="xbutton" disable-close="{!v.disableClose}">
+        </lightning:modal>
+    <lightning:notificationsLibrary aura:id="notificationsLibrary" />
+   <aura:attribute name="duplicateAccounts" type="Account[]" />
+    <aura:attribute name="duplicateContacts" type="Contact[]" />
+    <aura:attribute name="selectedAccountId" type="String" />
+    <aura:attribute name="selectedContactId" type="String" />
+    <aura:attribute name="errorMessage" type="String" />
+    <aura:attribute name="isLeadUpdated" type="Boolean" default="false" />
+    <aura:attribute name="isAccountSelected" type="Boolean" default="false" />
+    <aura:attribute name="isContactSelected" type="Boolean" default="false" />
+    <aura:attribute name="selectedContactName" type="String" />
+    <aura:attribute name="selectedAccountName" type="String" />
+    <aura:attribute name="isVisible" type="Boolean" default="true" />
+    <aura:attribute name="showSuccessMessage" type="Boolean" default="false" />
+     <lightning:overlayLibrary aura:id="overlayLib" />
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+     <!--aura handler with waiting and donewaiting events-->
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:attribute name="spinner" type="boolean" default="FALSE"/>
+    <!--loading spinner start-->
+    <aura:if isTrue="{!v.spinner}">
+        <div aura:id="spinnerId" class="slds-spinner_container">
+            <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative" role="alert">
+                <span class="slds-assistive-text">Loading...</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    <!-- Loading spinner end-->  
+    <div class="component-container" width="800px" label="Matched Accounts/Contacts">
+        <h2 style="font-weight: 500; font-size: 1.5rem; text-align: center;">Matched Accounts/Contacts</h2>
+        <br></br><aura:if isTrue="{!v.isVisible}">
+    <!-- Matched Accounts Section -->
+    <lightning:card title="Matched Accounts" iconName="standard:account">
+        <aura:if isTrue="{!not(empty(v.duplicateAccounts))}">
+             <div class="scrollable-table">
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_striped">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Account Name</th>
+                        <th>Account Type</th>
+                        <th>Account ID</th>
+                        <th>Address</th>
+                        <th>City</th>
+                        <th>State</th>
+                        <th>Country</th>
+                        <th>Zip/Postal Code</th>
+                        <th>MDM ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <aura:iteration items="{!v.duplicateAccounts}" var="account">
+                        <tr>
+                            <td>
+                                <lightning:input 
+                                    type="radio" 
+                                    name="accountRadioGroup"
+                                    value="{!account.Id}"
+                                    onchange="{!c.handleAccountSelection}"/>
+                                    
+                            </td>
+                            <td>{!account.Name}</td>
+                            <td>{!account.Type}</td>
+                            <td>{!account.SFDC_Account_ID__c}</td>
+                            <td>{!account.BillingStreet}</td>
+                            <td>{!account.BillingCity}</td>
+                            <td>{!account.BillingState}</td>
+                            <td>{!account.BillingCountry}</td>
+                            <td>{!account.BillingPostalCode}</td>
+                            <td>{!account.MDM_ID__c}</td>
+                        </tr>
+                    </aura:iteration>
+                </tbody>
+            </table>
+          </div>
+        <aura:set attribute="else">
+            <p>No matched accounts found.</p>
+        </aura:set>
+        </aura:if>
+    </lightning:card>
+    
+
+    <!-- Matched Contacts Section -->
+    
+    <lightning:card title="Matched Contacts" iconName="standard:contact">
+        <aura:if isTrue="{!not(empty(v.duplicateContacts))}">
+            <div class="scrollable-table">
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_striped">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Contact Name</th>
+                        <th>Email</th>
+                        <th>Account Name</th>
+                        <th>Account ID</th>
+                        <th>Account Address</th>
+                        <th>Account City</th>
+                        <th>Account State</th>
+                        <th>Account Country</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <aura:iteration items="{!v.duplicateContacts}" var="contact">
+                        <tr>
+                            <td>
+                                <lightning:input 
+                                    type="radio" 
+                                    name="contactRadioGroup"
+                                    value="{!contact.Id}"
+                                    onchange="{!c.handleContactSelection}" />
+                                    
+                            </td>
+                            <td>{!contact.Name} </td>
+                            <td>{!contact.Email}</td>
+                            <td>{!contact.Account_Name__c}</td>
+                            <td>{!contact.Account.SFDC_Account_ID__c}</td>
+                            <td>{!contact.Account_Street__c}</td>
+                            <td>{!contact.Account_City__c}</td>
+                            <td>{!contact.Account_State_Provience__c}</td>
+                            <td>{!contact.Account_Country__c}</td>
+                        </tr>
+                    </aura:iteration>
+                </tbody>
+            </table>
+           </div>
+        <aura:set attribute="else">
+            <p>No matched contacts found.</p>
+        </aura:set>
+        </aura:if>
+    </lightning:card>
+       
+   <!-- Error Message -->
+    <aura:if isTrue="{!v.errorMessage}">
+        <div class="slds-text-color_error">{!v.errorMessage}</div>
+    </aura:if>
+	<div class="slds-m-top_medium">	
+    <!-- Update Lead Button -->
+    <lightning:button label="Update Lead" variant="brand" onclick="{!c.handleUpdateLead}" />
+    <lightning:button label="Cancel" variant="neutral" onclick="{!c.handleCancel}" class="slds-m-left_small" />
+    </div>
+  </aura:if>
+   </div>	
+  
+	</aura:component>

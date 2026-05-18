@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Compliance_Moratorium</fullName>
+    <availability>online</availability>
+    <description>Takes the user right to a new moratorium record without having to click the record type</description>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>New Compliance Moratorium</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/32.0/connection.js&quot;)}
+
+if ({!$Permission.ComplianceMoratorium}) {
+  var acct = &quot;CF00N1O00000BPWTi={!URLENCODE(Account.Name)}&amp;&quot;;
+  var acctId = &quot;CF00N1O00000BPWTi_lkid={!Account.Id}&amp;&quot;;
+  var retURL = &quot;retURL=%2F{!Account.Id}&amp;&quot;;
+
+var rt = sforce.connection.query(&quot;Select Id from RecordType where SobjectType = &apos;Compliance__c&apos; and DeveloperName = &apos;Compliance_Moratorium&apos;&quot;);
+var records = rt.getArray(&quot;records&quot;);
+var recType = &quot;RecordType=&quot; + records[0].Id + &quot;&amp;&quot;;
+
+  var objId = &quot;ent=Compliance__c&quot;;
+
+  var url = &quot;/a5y/e?&quot; + acct + acctId + retURL + recType + objId;
+  window.open(url);
+}
+else
+{
+  alert(&apos;You do not have sufficient permission. Please contact your administrator.&apos;);
+}</url>
+</WebLink>

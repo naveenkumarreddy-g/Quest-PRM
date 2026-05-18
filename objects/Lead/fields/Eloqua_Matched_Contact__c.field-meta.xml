@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Eloqua_Matched_Contact__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>If eloqua knows we have an existing contact already for the lead, we can use that contact&apos;s account info for better assignment (named account or D&amp;B segmentation)</description>
+    <label>Eloqua Matched Contact</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Leads</relationshipLabel>
+    <relationshipName>EloquaLinkedLeads</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

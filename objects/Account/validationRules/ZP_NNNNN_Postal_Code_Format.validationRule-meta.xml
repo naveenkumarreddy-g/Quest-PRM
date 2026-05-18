@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ZP_NNNNN_Postal_Code_Format</fullName>
+    <active>true</active>
+    <description>99999-9999 Postal Code Format (10 digit) or (5digit) or NULL</description>
+    <errorConditionFormula>$Setup.Validation_Rule_Switch__c.Account_Switch__c &amp;&amp; 
+$Setup.Validation_Rule_Switch__c.Global_Switch__c &amp;&amp; (IF (( 
+Country__r.Name=&apos;United States&apos;) &amp;&amp;
+(LEN( Zip_Postal_Code__c) &gt;=1), 
+NOT(REGEX(Zip_Postal_Code__c , &quot;^(\\d{5})?$&quot;)), 
+NULL) 
+&amp;&amp; 
+NOT($Profile.Name = &apos;Quest Integration Only&apos; || 
+$Profile.Name = &apos;System Administrator&apos;||
+$Profile.Name = &apos;DAPI&apos; || 
+$User.Alias=&apos;autoproc&apos; || 
+$User.Alias=&apos;autocln&apos;)
+&amp;&amp; NOT(Source_Name__c == &apos;Hierarchy Placeholder&apos;))</errorConditionFormula>
+    <errorDisplayField>Zip_Postal_Code__c</errorDisplayField>
+    <errorMessage>Zip/postal code must be in 99999(5 digit) format</errorMessage>
+</ValidationRule>

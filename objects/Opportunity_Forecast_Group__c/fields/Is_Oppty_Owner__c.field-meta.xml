@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Oppty_Owner__c</fullName>
+    <description>Using to determine which oppties require an additional core split</description>
+    <formula>if( CASESAFEID(Sales_Rep__r.Id) = CASESAFEID(Opportunity__r.Owner.Id) , true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Oppty Owner</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

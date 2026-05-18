@@ -1,0 +1,7 @@
+<aura:component implements="flexipage:availableForAllPageTypes">
+  <!-- <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">-->
+      <div class=" slds-notify_alert system-message level-success slds-theme_success" role="alert">
+    <lightning:icon iconName="utility:info" class="slds-icon-utility-info icon slds-button__icon slds-icon_container forceIcon" alternativeText="Error!" variant="info" title="Error" size="x-small" />
+   		<h1>  {!$Label.c.WebQuoteAlert}</h1>
+      </div>
+</aura:component>

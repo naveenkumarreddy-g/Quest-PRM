@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Upload_Files</fullName>
+    <availability>online</availability>
+    <description>Display in new window</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Upload Files</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>window.open(&quot;/apex/UploadfFilePage?aId={!Account.Id}&amp;pageFlag={!Account.Id}&quot; 
+, &quot;&quot; 
+,&quot;height=220,width=400,top=400,left=800,location=no,resizable=no &quot;);</url>
+</WebLink>

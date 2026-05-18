@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>EMEA-TEEAM-CEE-FLD-REP Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.BillingCountry</field>
+        <operation>equals</operation>
+        <value>Greece,Czech Republic,Cyprus,Estonia,Poland,Lithuania,Bosnia and Herzegovina,Bulgaria,Slovakia,Latvia,Romania,Serbia,Malta,Slovenia,Croatia,Macedonia,Hungary,Montenegro,Albania,Kosovo</value>
+    </ruleItems>
+</Territory2Rule>

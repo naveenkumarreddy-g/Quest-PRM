@@ -1,0 +1,68 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "6ef4762b-55e3-4194-b7d3-2b5ddd81d557",
+  "label" : "PartnerOnboarding",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "738a9990-0d32-490e-98bd-ecb9b874760a",
+          "columns" : [ {
+            "UUID" : "f1ddf32b-1f04-41dc-838f-d3711e879f37",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "738a9990-0d32-490e-98bd-ecb9b874760a",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:qST_EmailValidationPage",
+          "id" : "c07d1d7b-1e9b-400a-a556-5cd5434ed432",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "f1ddf32b-1f04-41dc-838f-d3711e879f37",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8a4a3962-debe-452b-98d3-08d70b5531d7",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "PartnerOnboarding"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "0dbf3cb8-32a1-427a-9af7-278df7ce4a9c",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a53b328e-9944-4515-b181-6890c08fbec1",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-partneronboarding"
+}

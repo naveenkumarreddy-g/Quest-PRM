@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Resolution__c</fullName>
+    <label>Resolution</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Agent Coaching</fullName>
+                <default>false</default>
+                <label>Agent Coaching</label>
+            </value>
+            <value>
+                <fullName>Customer Education</fullName>
+                <default>false</default>
+                <label>Customer Education</label>
+            </value>
+            <value>
+                <fullName>Product Mgmt Feedback</fullName>
+                <default>false</default>
+                <label>Product Mgmt Feedback</label>
+            </value>
+            <value>
+                <fullName>Web Content / Documentation update</fullName>
+                <default>false</default>
+                <label>Web Content / Documentation update</label>
+            </value>
+            <value>
+                <fullName>Other (See Comments)</fullName>
+                <default>false</default>
+                <label>Other (See Comments)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

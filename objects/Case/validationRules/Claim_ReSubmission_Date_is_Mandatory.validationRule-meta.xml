@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Claim_ReSubmission_Date_is_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(  ISBLANK( Claim_Resubmission_Date__c ) ,Rejected_Amount__c  &lt;&gt; 0, ISPICKVAL( Status , &apos;For Completion&apos;),RecordType.Name != &apos;SPR Inquiry&apos; )</errorConditionFormula>
+    <errorMessage>Please enter the Claim Resubmission Date before you move to &apos;For Completion&apos; as there is a Rejected Amount on this Claim.</errorMessage>
+</ValidationRule>

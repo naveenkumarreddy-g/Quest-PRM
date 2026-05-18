@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Compare Resources --></label>
+        <name>Compare_Resources</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Resource Request Grid Column Field Set --></label>
+        <name>Resource_Request_Grid_Column_Field_Set</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assign Multiple Resources to Project Filter Options --></label>
+        <name>pse__AssignMultiResourceFilterOptions</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Assign Multiple Resources to Project Search Columns --></label>
+        <name>pse__AssignMultiResourceSearchColumns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Resource Planner Columns --></label>
+        <name>pse__Resource_Planner_Columns</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Resource Planner Enabled Filters --></label>
+        <name>pse__Resource_Planner_Enabled_Filters</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Resource Tooltip Fieldset --></label>
+        <name>pse__Resource_Tooltip_Field_Set</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- SearchResourcesFilterFields --></label>
+        <name>pse__SearchResourcesFilterFields</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- SearchResourcesResultFields --></label>
+        <name>pse__SearchResourcesResultFields</name>
+    </fieldSets>
+    <layouts>
+        <layout>Contact (Partner_LAI) Layout</layout>
+        <sections>
+            <label><!-- Account Address Information --></label>
+            <section>Account Address Information</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Contact Information --></label>
+            <section>Additional Contact Information</section>
+        </sections>
+        <sections>
+            <label><!-- Litmos Training Information --></label>
+            <section>Litmos Training Information</section>
+        </sections>
+        <sections>
+            <label><!-- NPS Survey Responses --></label>
+            <section>NPS Survey Responses</section>
+        </sections>
+        <sections>
+            <label><!-- Opt-In / Opt-Out (Canadian Contacts Only) --></label>
+            <section>Opt-In / Opt-Out (Canadian Contacts Only)</section>
+        </sections>
+        <sections>
+            <label><!-- Partner Contact Details --></label>
+            <section>Partner Contact Details</section>
+        </sections>
+        <sections>
+            <label><!-- Training Widget --></label>
+            <section>Training Widget</section>
+        </sections>
+        <sections>
+            <label><!-- Training Widget (Read Only) --></label>
+            <section>Training Widget (Read Only)</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact (Partner_LAI) Layout-Local</layout>
+        <sections>
+            <label><!-- Account Address Information --></label>
+            <section>Account Address Information</section>
+        </sections>
+        <sections>
+            <label><!-- Additional Contact Information --></label>
+            <section>Additional Contact Information</section>
+        </sections>
+        <sections>
+            <label><!-- Local Language Info --></label>
+            <section>Local Language Info</section>
+        </sections>
+        <sections>
+            <label><!-- NPS Survey Responses --></label>
+            <section>NPS Survey Responses</section>
+        </sections>
+        <sections>
+            <label><!-- Opt-In / Opt-Out (Canadian Contacts Only) --></label>
+            <section>Opt-In / Opt-Out (Canadian Contacts Only)</section>
+        </sections>
+        <sections>
+            <label><!-- Partner Contact Details --></label>
+            <section>Partner Contact Details</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact (Quick View) Layout</layout>
+        <sections>
+            <label><!-- Additional Contact Information --></label>
+            <section>Additional Contact Information</section>
+        </sections>
+        <sections>
+            <label><!-- Customer Survey Responses --></label>
+            <section>Customer Survey Responses</section>
+        </sections>
+        <sections>
+            <label><!-- Eloqua Scoring --></label>
+            <section>Eloqua Scoring</section>
+        </sections>
+        <sections>
+            <label><!-- InsideSales --></label>
+            <section>InsideSales</section>
+        </sections>
+        <sections>
+            <label><!-- New Section --></label>
+            <section>New Section</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact (Sales) Layout</layout>
+        <sections>
+            <label><!-- Additional Contact Information --></label>
+            <section>Additional Contact Information</section>
+        </sections>
+        <sections>
+            <label><!-- Customer Survey Responses --></label>
+            <section>Customer Survey Responses</section>
+        </sections>
+        <sections>
+            <label><!-- Eloqua Scoring --></label>
+            <section>Eloqua Scoring</section>
+        </sections>
+        <sections>
+            <label><!-- InsideSales --></label>
+            <section>InsideSales</section>
+        </sections>
+        <sections>
+            <label><!-- Integration --></label>
+            <section>Integration</section>
+        </sections>
+        <sections>
+            <label><!-- Litmos Training Information --></label>
+            <section>Litmos Training Information</section>
+        </sections>
+        <sections>
+            <label><!-- Opt-In / Opt-Out (Canadian Contacts Only) --></label>
+            <section>Opt-In / Opt-Out (Canadian Contacts Only)</section>
+        </sections>
+        <sections>
+            <label><!-- Training Widget --></label>
+            <section>Training Widget</section>
+        </sections>
+        <sections>
+            <label><!-- Training Widget (Read Only) --></label>
+            <section>Training Widget (Read Only)</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact Hidden Record</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Contact Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Litmos Training Information --></label>
+            <section>Litmos Training Information</section>
+        </sections>
+        <sections>
+            <label><!-- Training Widget --></label>
+            <section>Training Widget</section>
+        </sections>
+        <sections>
+            <label><!-- Training Widget (Read Only) --></label>
+            <section>Training Widget (Read Only)</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Resource</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Developer Data --></label>
+            <section>Developer Data</section>
+        </sections>
+        <sections>
+            <label><!-- Litmos Training Information --></label>
+            <section>Litmos Training Information</section>
+        </sections>
+        <sections>
+            <label><!-- Resource Actuals --></label>
+            <section>Resource Actuals</section>
+        </sections>
+        <sections>
+            <label><!-- Resource Information --></label>
+            <section>Resource Information</section>
+        </sections>
+        <sections>
+            <label><!-- Resource Time Actuals --></label>
+            <section>Resource Time Actuals</section>
+        </sections>
+        <sections>
+            <label><!-- Resource Utilization --></label>
+            <section>Resource Utilization</section>
+        </sections>
+        <sections>
+            <label><!-- Selected Time Period --></label>
+            <section>Selected Time Period</section>
+        </sections>
+        <sections>
+            <label><!-- Training Widget --></label>
+            <section>Training Widget</section>
+        </sections>
+        <sections>
+            <label><!-- Training Widget (Read Only) --></label>
+            <section>Training Widget (Read Only)</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>SCP Contact Customer Support Page Layout</layout>
+        <sections>
+            <label><!-- Additional Contact Information --></label>
+            <section>Additional Contact Information</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Account Address Information --></label>
+        <name>Account_Address_Information</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Case --></label>
+        <name>Contact_Technical_Support_Case</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- LinkedIn InMail --></label>
+        <name>LID__LinkedIn_Message</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- View Profile --></label>
+        <name>LID__View_Profile</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Log a Call --></label>
+        <name>Log_a_Call_Lightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Opportunity --></label>
+        <name>New_Opportunity</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Subscription Oppty --></label>
+        <name>New_Subscription_Oppty</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- DP Work Order --></label>
+        <name>New_Work_Order_DP</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- IM Work Order --></label>
+        <name>New_Work_Order_IM</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- MPM Work Order --></label>
+        <name>New_Work_Order_MPM</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- OI Work Order --></label>
+        <name>New_Work_Order_OI</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- UEM Work Order --></label>
+        <name>New_Work_Order_UEM</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Sync to Siebel --></label>
+        <name>Sync_to_Siebel</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Task --></label>
+        <name>Task_Lightning</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Adobe Sign --></label>
+        <name>echosign_dev1__EchoSign_Contact_Publisher_Action</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Calculate Utilization --></label>
+        <name>pse__CalculateUtilization</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New Case --></label>
+        <name>scp_New_Case</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New ValuePrompter® --></label>
+        <name>vsa__New_ValuePrompter_Contact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- New ValuePrompter® --></label>
+        <name>vsa__New_ValuePrompter_Flow</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- Default Contact Record --></label>
+        <name>Default_Contact_Record</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Hidden Record --></label>
+        <name>Hidden_Record</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- PSA Resource --></label>
+        <name>PSA_Resource</name>
+    </recordTypes>
+    <validationRules>
+        <errorMessage><!-- Fax must be either NULL or at least 10 characters for USA or Canada. --></errorMessage>
+        <name>Fax_Length_if_Country_is_USA_or_Canada</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- First name on contact can not be blank.  Please enter first name for this contact. --></errorMessage>
+        <name>First_name_on_Contact_can_NOT_be_null</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Home Phone field can not exceed 40 characters. --></errorMessage>
+        <name>Home_Phone_Length</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_CompanyId_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- CompanyId should be a numeric value --></errorMessage>
+        <name>LID__Check_Company_Id_Value</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please uncheck Disconnect from Litmos. --></errorMessage>
+        <name>Litmos__DisconnectFromLitmos</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You can&apos;t edit this field --></errorMessage>
+        <name>Litmos__Litmos_Activated_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- You can&apos;t edit this field --></errorMessage>
+        <name>Litmos__Litmos_Id_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Litmos is already activated for this contact --></errorMessage>
+        <name>Litmos__Litmos_Validation</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Phone field can not exceed 40 characters. --></errorMessage>
+        <name>Max_Fax_Length</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Phone field can not exceed 40 characters. --></errorMessage>
+        <name>Max_Phone_Length</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Street field can not exceed 100 characters. --></errorMessage>
+        <name>Max_Street_Length</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Title can not be longer than 75 characters. --></errorMessage>
+        <name>Max_Title_Length</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Company Code is required for PSA Resources. --></errorMessage>
+        <name>PSA_Resource_Company_Code_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Phone must be at least 10 characters. --></errorMessage>
+        <name>Phone_Length_if_Country_is_USA_or_Canada</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Blank value not permitted if previous value is Yes or No. Select No to represent a blank value. --></errorMessage>
+        <name>Prevent_CSS_from_reverting_back_to_NULL</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- State is a required if Country selected is one of the following: USA, Canada, Australia, Mexico. --></errorMessage>
+        <name>State_Required_if_Country_is_USA_or_Can</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Contacts can not be changed from one account to another. --></errorMessage>
+        <name>Stop_Reparent_contact</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Please select the value --></errorMessage>
+        <name>validate_empty_on_status_disposition</name>
+    </validationRules>
+    <webLinks>
+        <label><!-- AddToEloqua --></label>
+        <name>AddToEloqua</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ContactActivityOverview --></label>
+        <name>ContactActivityOverview</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_EDQ_Case --></label>
+        <name>Create_EDQ_Case</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_MSW_Account --></label>
+        <name>Create_MSW_Account</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Create_Trial_Licenses_Trial_Depot --></label>
+        <name>Create_Trial_Licenses_Trial_Depot</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Eloqua_Profiler --></label>
+        <name>Eloqua_Profiler</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- EmailUnsubscribe --></label>
+        <name>EmailUnsubscribe</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleMaps --></label>
+        <name>GoogleMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- GoogleSearch --></label>
+        <name>GoogleSearch</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Assign_All_Contacts_to_Litmos_Team --></label>
+        <name>Litmos__Assign_All_Contacts_to_Litmos_Team</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Assign_For_Trainings --></label>
+        <name>Litmos__Assign_For_Trainings</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Assign_To_Training --></label>
+        <name>Litmos__Assign_To_Training</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Deactive_from_Litmos --></label>
+        <name>Litmos__Deactive_from_Litmos</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Flag_For_Litmos --></label>
+        <name>Litmos__Flag_For_Litmos</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Provion_To_Litmos_LE --></label>
+        <name>Litmos__Provion_To_Litmos_LE</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Sync_Data_from_Litmos --></label>
+        <name>Litmos__Sync_Data_from_Litmos</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Sync_For_Training --></label>
+        <name>Litmos__Sync_For_Training</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Unflag_For_Litmos --></label>
+        <name>Litmos__Unflag_For_Litmos</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- New_Contact --></label>
+        <name>New_Contact</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- SendGmail --></label>
+        <name>SendGmail</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Siebel_Certs --></label>
+        <name>Siebel_Certs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Siebel_SRs --></label>
+        <name>Siebel_SRs</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Translate --></label>
+        <name>Translate</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooMaps --></label>
+        <name>YahooMaps</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- YahooWeather --></label>
+        <name>YahooWeather</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- CSR_Flow --></label>
+        <name>ccrz__CSR_Flow</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Send_to_EchoSign --></label>
+        <name>echosign_dev1__Send_to_EchoSign</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Calculate_Utilization --></label>
+        <name>pse__Calculate_Utilization</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Generate_Schedule_Report --></label>
+        <name>pse__Generate_Schedule_Report</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Resource_Planner --></label>
+        <name>pse__Resource_Planner</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Resource_Planner_Detail --></label>
+        <name>pse__Resource_Planner_Detail</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Resource_Planner_Group --></label>
+        <name>pse__Resource_Planner_Group</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Resource_Planner_Practice --></label>
+        <name>pse__Resource_Planner_Practice</name>
+    </webLinks>
+</CustomObjectTranslation>

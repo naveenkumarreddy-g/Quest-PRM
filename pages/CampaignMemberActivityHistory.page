@@ -1,0 +1,53 @@
+<apex:page standardController="CampaignMember" extensions="CampaignMemberAcitvityHistory"> 
+  <apex:form id="theForm" style="width:100%"  >
+    <apex:pageBlock id="activity" title="Activity History">
+    <apex:outputPanel layout="block" style="overflow:auto; height:140px;margin: 0 2px" >
+       <apex:pageBlockTable value="{!tasks}" var="tsk">
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Subject">  
+                       <apex:param value="Subject" />             
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputLink target="_blank" value="{!tsk.URL__c}">{!tsk.Subject}</apex:outputLink>
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Related To">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!tsk.What.Name}" />
+           </apex:column>  
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Task">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputText ><img src="/img/checkbox_checked.gif" alt="Checked" width="21" height="16" class="checkImg" title="Checked"></img></apex:outputText>
+           </apex:column> 
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Due Date">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!tsk.ActivityDate}" />
+           </apex:column>
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Assigned To">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!tsk.owner.name}" />
+           </apex:column> 
+           <apex:column >
+               <apex:facet name="header">
+                   <apex:commandLink value="Last Modified Date/Time">               
+                   </apex:commandLink>
+               </apex:facet>
+               <apex:outputfield value="{!tsk.LastModifieddate}" />
+           </apex:column>                                     
+       </apex:PageBlockTable>
+       </apex:outputPanel>
+    </apex:pageBlock>
+  </apex:form>
+</apex:page>

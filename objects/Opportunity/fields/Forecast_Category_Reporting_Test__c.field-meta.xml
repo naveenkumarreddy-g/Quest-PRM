@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Forecast_Category_Reporting_Test__c</fullName>
+    <description>DO NOT USE THIS FIELD! This is for testing in Prod only. Current field used is being populated via trigger, which currently has issues.</description>
+    <externalId>false</externalId>
+    <formula>TEXT( ForecastCategoryName)</formula>
+    <label>Forecast Category - Reporting Test</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

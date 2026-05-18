@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Lead Path - DF RT</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Product_Interest__c</fieldNames>
+        <fieldNames>Product_Group__c</fieldNames>
+        <fieldNames>LeadSource</fieldNames>
+        <fieldNames>SLA_Due_Date__c</fieldNames>
+        <fieldNames>Deal_Reg_Notes__c</fieldNames>
+        <info>&lt;p&gt;At this stage, you need to:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Contact the lead as soon as possible (24 - 48hrs)&lt;/li&gt;&lt;li&gt;Gather additional information&lt;ul&gt;&lt;li&gt;Budget - do they have the budget to purchase our products? If so, what is the amount?&lt;/li&gt;&lt;li&gt;Authority - do they have the authority to make a purchasing decision? If not, do they know who can make the purchasing decision?&lt;/li&gt;&lt;li&gt;Need - is there an urgent or immediate need for our product(s)?&lt;/li&gt;&lt;li&gt;Timeline - is there a timeframe in which they will make a purchasing decision?&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>New</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Name</fieldNames>
+        <fieldNames>Product_Interest__c</fieldNames>
+        <fieldNames>Product_Group__c</fieldNames>
+        <info>&lt;p&gt;At this stage, you need to:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Contact the lead as soon as possible (24 - 48hrs)&lt;/li&gt;&lt;li&gt;Gather additional information&lt;ul&gt;&lt;li&gt;Budget - do they have the budget to purchase our products? If so, what is the amount?&lt;/li&gt;&lt;li&gt;Authority - do they have the authority to make a purchasing decision? If not, do they know who can make the purchasing decision?&lt;/li&gt;&lt;li&gt;Need - is there an urgent or immediate need for our product(s)?&lt;/li&gt;&lt;li&gt;Timeline - is there a timeframe in which they will make a purchasing decision?&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Reassign</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Product_Interest__c</fieldNames>
+        <fieldNames>Product_Group__c</fieldNames>
+        <fieldNames>LeadSource</fieldNames>
+        <fieldNames>SLA_Due_Date__c</fieldNames>
+        <picklistValueName>SAL</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Default_Lead_Record_Type</recordTypeName>
+</PathAssistant>

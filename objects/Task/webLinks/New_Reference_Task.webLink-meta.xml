@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Reference_Task</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Task</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/00T/e? 
+what_id={!Reference__c.Id} 
+&amp;retURL=%2F{!Reference__c.Id}
+&amp;RecordType=0121O000001Fvy7
+&amp;ent=Task 
+&amp;tsk5=Contact+used+as+reference
+&amp;tsk12=Completed
+&amp;tsk3_lkid={!Reference__c.Id}
+&amp;tsk3={!Reference__c.Name}
+&amp;tsk4={!Today}
+&amp;tsk2_lkid={!Reference__c.ReferenceContact__c}
+&amp;tsk2_mod={!Reference__c.ReferenceContact__c}</url>
+</WebLink>

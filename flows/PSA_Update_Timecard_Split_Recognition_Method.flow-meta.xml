@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Project_ID_Include_in_Forecasting_True_False</name>
+        <label>Project ID Include in Forecasting True/False</label>
+        <locationX>634</locationX>
+        <locationY>121</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IIF_False</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.pse__Project__r.pse__Include_In_Forecasting__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Recognition_Method_Null</targetReference>
+            </connector>
+            <label>IIF False</label>
+        </rules>
+        <rules>
+            <name>IIF_True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.pse__Project__r.pse__Include_In_Forecasting__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Recognition_Method_Deliverable</targetReference>
+            </connector>
+            <label>IIF True</label>
+        </rules>
+    </decisions>
+    <description>Set Recognition Method field to &quot;Deliverable&quot; when a new Timecard Split record is created, so that the record&apos;s values are used in FF OOB forecasting rollups.</description>
+    <interviewLabel>PSA - Update Timecard Split Recognition Method {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>PSA - Update Timecard Split Recognition Method</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Recognition_Method_Deliverable</name>
+        <label>Update Recognition Method - Deliverable</label>
+        <locationX>949</locationX>
+        <locationY>118</locationY>
+        <inputAssignments>
+            <field>pse__Recognition_Method__c</field>
+            <value>
+                <stringValue>Deliverable</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Recognition_Method_Null</name>
+        <label>Update Recognition Method - Null</label>
+        <locationX>641</locationX>
+        <locationY>416</locationY>
+        <inputAssignments>
+            <field>pse__Recognition_Method__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>104</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Project_ID_Include_in_Forecasting_True_False</targetReference>
+        </connector>
+        <object>pse__Timecard__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Stores project ID of TC split</description>
+        <name>CurrentProjectId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <elementReference>$Record.pse__Project__r.Id</elementReference>
+        </value>
+    </variables>
+</Flow>

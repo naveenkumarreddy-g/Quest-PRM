@@ -1,0 +1,46 @@
+.THIS .view{
+	display:none;
+}
+.THIS .view.active{
+	display:block;
+}
+
+.THIS .link-option{
+	margin-bottom: 10px;
+}
+
+.THIS .input-option{
+	margin-bottom: 10px;
+	padding-bottom: 10px;
+}
+
+
+.THIS .link-inactive {
+	opacity: .5;
+	cursor: not-allowed;
+}
+
+.THIS .link-inactive .link-desc {
+	color:var(--lwc-colorTextError,rgb(194, 57, 52));
+
+}
+
+.THIS .slds-spinner_container {
+	position: static!important;
+}
+
+.THIS .gen-header{ 
+	margin-top: 58px;
+	padding-bottom: 22px;
+	text-align: center;
+}
+
+.THIS .gen-status{margin-top: 15px;}
+
+.THIS .gen-spinner{
+	position: relative;
+	top: 50px;
+}
+.THIS .gen-spinner.hide{
+	display:none;
+}

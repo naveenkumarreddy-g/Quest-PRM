@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Compliance_Check__c</fullName>
+    <description>GK: Q2C: For Advance Approvals Compliance Check.  LDW: Field needs to verify that compliance audit is in an &quot;active&quot; status.  Closed, rejected or deferred ones don&apos;t count. CRMEHMT-223 replacing list of active phases with a formula field</description>
+    <formula>( NOT(ISBLANK(Compliance_Audit__c)) &amp;&amp;  
+  Compliance_Audit__r.Project_Phase_Active__c = true
+) || NOT(ISBLANK( TEXT(Compliance__c)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Compliance Check</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

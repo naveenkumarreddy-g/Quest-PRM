@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Won_This_Quarter__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( IsClosed = true 
+&amp;&amp; IsWon = true 
+
+/* Check if closed in current quarter */ 
+&amp;&amp; Calendar_Quarter__c = Quarter_Today__c , 
+
+CASE( YEAR( CloseDate ) , 
+YEAR( TODAY()) , &quot;Current Quarter&quot; , 
+YEAR( TODAY()) - 1 , &quot;Current Quarter Last Year&quot; , 
+&quot;Other Quarter&quot; 
+) , 
+
+&quot;Other Quarter&quot; 
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Closed Won This Quarter</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

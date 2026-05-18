@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This permission set allows Edit access to the &quot;Premier Case Manager Notes&quot; field of the Case object CRMEHMT-1817</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.Premier_Case_Manager_Notes__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Edit Premier Case Manager Notes</label>
+</PermissionSet>

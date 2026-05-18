@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manual_Affinity_Export__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set Flag to TRUE to include account in daily Affinity Export to Dell. Set this flag only when QI is last updated by and to prevent related Dell Integrated opportunities from being sent to Dell.
+
+Primary use for CI cleared Affinity Ids. The daily export ignores records last updated by CI. This flag is an exception indicator.</description>
+    <label>Manual Affinity Export</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

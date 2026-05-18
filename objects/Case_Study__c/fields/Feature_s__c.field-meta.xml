@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Feature_s__c</fullName>
+    <label>Feature(s)/Keyword(s)</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Zero Trust</fullName>
+                <default>false</default>
+                <label>Zero Trust</label>
+            </value>
+            <value>
+                <fullName>Privileged Access Management</fullName>
+                <default>false</default>
+                <label>Privileged Access Management</label>
+            </value>
+            <value>
+                <fullName>Identity and Access management</fullName>
+                <default>false</default>
+                <label>Identity and Access management</label>
+            </value>
+            <value>
+                <fullName>Endpoint Management</fullName>
+                <default>false</default>
+                <label>Endpoint Management</label>
+            </value>
+            <value>
+                <fullName>Data backup and recovery</fullName>
+                <default>false</default>
+                <label>Data backup and recovery</label>
+            </value>
+            <value>
+                <fullName>Data protection</fullName>
+                <default>false</default>
+                <label>Data protection</label>
+            </value>
+            <value>
+                <fullName>BizDevOps</fullName>
+                <default>false</default>
+                <label>BizDevOps</label>
+            </value>
+            <value>
+                <fullName>Data Ops</fullName>
+                <default>false</default>
+                <label>Data Ops</label>
+            </value>
+            <value>
+                <fullName>Data Governance</fullName>
+                <default>false</default>
+                <label>Data Governance</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

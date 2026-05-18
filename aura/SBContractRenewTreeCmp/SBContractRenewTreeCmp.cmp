@@ -1,0 +1,86 @@
+<!--
+ - Created by Rajesh Mudunuri on 4/29/20.
+ -->
+<aura:component description="SBContractRenewTreeCmp" controller="SBContractRenewTreeCtrl"
+                implements="force:appHostable,force:hasRecordId,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome">
+    <!-- component attributes -->
+    <aura:attribute name="actionType" type="String"/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="opportunityId" type="String"/>
+    <aura:attribute name="ultimateParentId" type="String"/>
+    <aura:attribute name="treeDataWrapper" type="Object"/>
+    <aura:attribute name="gridColumns" type="List"/>
+    <aura:attribute name="selectedRows" type="List"/>
+    <aura:attribute name="selectedFinalRows" type="List"/>
+    <aura:attribute name="selectedContracts" type="List"/>
+    <aura:attribute name="gridData" type="Object"/>
+    <aura:attribute name="gridExpandedRows" type="Object"/>
+    <aura:attribute name="isLoading" type="Boolean" default="false"/>
+    <aura:attribute name="showContractSelection" type="boolean" default="false"/>
+    <aura:attribute name="showContractConsolidation" type="boolean" default="false"/>
+    <aura:attribute name="oppAccountId" type="String" access="global"/>
+    <!-- event handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="contractSelectionDestroyEvent" event="c:SBContractSelectionDestroyEvent"
+                  action="{!c.handleContractSelectionDestroyEvent}"/>
+    <article class="slds-card">
+        <div class="slds-card__body">
+    <!-- Body  for the tree grid starts here-->
+    <div>
+        <div class="slds-align_absolute-center" style="height:5rem">
+         <!--   <lightning:button variant="brand" label="Navigate To Ultimate Parent" title="Brand action" disabled="{! v.treeDataWrapper.isUltimateParent}"
+                              onclick="{! c.handleUltimateParentNavigation }"/> -->
+            <aura:if isTrue="{!v.actionType =='MultiContractRenewal'}">
+
+                <lightning:button variant="brand" label="Continue" title="Brand action"
+                                  onclick="{! c.handleSelected }"/>
+                <aura:set attribute="else">
+                    <lightning:button variant="brand" label="Co-Term Contracts" title="Brand action"
+                                      onclick="{! c.handleSelected }"/>
+
+                </aura:set>
+            </aura:if>
+        </div>
+        <lightning:treeGrid columns="{! v.gridColumns }"
+                            data="{! v.gridData }"
+                            keyField="name"
+                            aura:id="treegrid_async"
+                            expandedRows="{! v.gridExpandedRows }"
+                            isLoading="{! v.isLoading }"
+                            ontoggle="{! c.handleRowToggle }"
+                            selectedRows="{! v.selectedRows}"
+                            onrowselection="{!c.getSelectedRow}" />
+        <div class="slds-align_absolute-center" style="height:5rem">
+            <!--  <lightning:button variant="brand" label="Navigate To Ultimate Parent" title="Brand action" disabled="{! v.treeDataWrapper.isUltimateParent}"
+                                onclick="{! c.handleUltimateParentNavigation }"/> -->
+            <aura:if isTrue="{!v.actionType =='MultiContractRenewal'}">
+
+                <lightning:button variant="brand" label="Continue" title="Brand action"
+
+                                  onclick="{! c.handleSelected }"/>
+                <aura:set attribute="else">
+                    <lightning:button variant="brand" label="Co-Term Contracts" title="Brand action"
+                                      onclick="{! c.handleSelected }"/>
+                </aura:set>
+            </aura:if>
+
+
+          </div>
+      </div>
+      <!-- Body  for the tree grid ends here-->
+            <!-- Master Contract Selection Component -->
+            <aura:if isTrue="{!v.showContractSelection}">
+                <c:SBContractSelectCmp isModalOpen="true" selectedContracts="{!v.selectedContracts}"
+                                       selectedFinalRows="{!v.selectedFinalRows}" gridData="{!v.gridData}"
+                                       recordId="{! v.opportunityId}" oppAccountId="{! v.oppAccountId}"/>
+            </aura:if>
+
+
+            <aura:if isTrue="{!v.showContractConsolidation}">
+                <c:SBConsolidateContract isModalOpen="true" selectedContracts="{!v.selectedContracts}"
+                                         selectedFinalRows="{!v.selectedFinalRows}" gridData="{!v.gridData}"
+                                         recordId="{! v.opportunityId}" oppAccountId="{! v.oppAccountId}"/>
+            </aura:if>
+        </div>
+    </article>
+</aura:component>

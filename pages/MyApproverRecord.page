@@ -1,0 +1,159 @@
+<apex:page controller="MyApproverRecordController">
+    
+    <style>
+        #tableDiv
+        {
+        overflow:auto;
+        height:150px;
+        }
+
+        #tableDiv2
+        {
+        overflow:auto;
+        height:300px;
+        }        
+    </style>
+    
+    <script type="text/javascript">
+    function popupwindow()
+    {
+        var newwindow = window.open('/apex/MyApproverRecord_Help', 'Delegate Approver - Help Page',scrollbars=yes,toolbar=no,status=no);
+        newwindow.focus();
+        
+    }
+    </script>
+    
+    <apex:form >
+        <br />
+        <apex:pageBlock title="Approver Detail - {! theRec.Name }" mode="maindetail">
+            <font color="red"><strong><apex:outputLabel escape="false" value="{!errorMsg}" style="white-space: pre;font-size:13px;"/></strong></font>
+            <apex:pageBlockSection columns="2">
+                <font color="red"><apex:messages /></font>
+                <apex:outputLabel ></apex:outputLabel> <!-- For BLANK Column -->
+                
+                <apex:outputField value="{! theRec.name }" rendered="{! isEdit}"/>
+                <apex:inputField value="{! theRec.Delegated_User__c }" rendered="{! isEdit }"/>
+                
+                <apex:outputField value="{! theRec.name }" rendered="{! isShow }"/>
+                <apex:outputField value="{! theRec.sbaa__delegatedapprover__c }" rendered="{! isShow }" />
+                
+                <apex:outputField value="{! theRec.sbaa__user__c }" rendered="{! isEdit }"/>
+                <apex:inputField value="{! theRec.sbaa__delegationstart__c }" rendered="{! isEdit }"/>
+                
+                <apex:outputField value="{! theRec.sbaa__user__c }" rendered="{! isShow }"/>
+                <apex:outputField value="{! theRec.sbaa__delegationstart__c }" rendered="{! isShow }"/>
+                
+                <apex:outputField value="{! theRec.user_is_active__c }" rendered="{! isEdit }"/>
+                <apex:inputField value="{! theRec.sbaa__delegationend__c }" rendered="{! isEdit }"/>
+                
+                <apex:outputField value="{! theRec.user_is_active__c }" rendered="{! isShow }"/>
+                <apex:outputField value="{! theRec.sbaa__delegationend__c }" rendered="{! isShow }"/>
+                
+                <apex:outputField value="{! theRec.user_manager__c }"/>
+                <apex:outputLabel ></apex:outputLabel> <!-- For BLANK Column -->
+                
+                <apex:outputField value="{! theRec.user_manager_is_active__c }"/>
+                <apex:outputLabel ></apex:outputLabel> <!-- For BLANK Column -->
+                
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockButtons location="bottom" id="pgButtons">
+                <apex:commandButton action="{! myClear }" value="Remove Delegate" rendered="{! isShow }" disabled="{! readOnly }" onclick="if(!confirm('Are you you want to remove the Delegate?')){return false};"/>
+                <apex:commandButton action="{! myEdit }" value="Edit" rendered="{! isShow }" disabled="{! readOnly }"/>
+                <apex:commandButton action="{! mySave }" value="Save" rendered="{! isEdit }" disabled="{! readOnly }"/>
+                <apex:commandButton action="{! myCancel }" value="Cancel" rendered="{! isEdit }" disabled="{! readOnly }"/>
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+        
+        <apex:outputPanel >
+            The PSO Waiver process is external to Salesforce and therefore <font color="red">this Delegate will not apply automatically to the PSO Waiver notifications</font>.  
+            To set up a Delegate for the PSO Waiver process, please contact <a href="mailto:amanda.lu@quest.com">Amanda Lu</a>.
+            <br /><br />
+            The Delegate Approver will apply to approval requests sent to you as an individual Approver and to Approval Groups where you are the 
+            only member.  If you are a member of Approver Groups that contain multiple members, your Delegate will not apply.
+            <br /><br />
+            Your Delegate will not be able to approve requests you received prior to the Delegation Start date, nor will you be able to approve requests that your
+            Delegate received prior to the Delegation End date.  <font color="red">Therefore it is important that you approve or reject all outstanding requests 
+            prior to your leave, and make sure your Delegate knows to approve or reject all outstanding delegated requests prior to your return.</font>
+            <br /><br />
+            Click&nbsp;
+            <apex:outputLink onclick="window.open('/apex/MyApproverRecord_Help','Popup','height=400,width=1000,left=100,top=100,scrollbars=yes,toolbar=no,status=no');">here</apex:outputLink>&nbsp;for additional help on Delegate Approvers.
+            <br /><br />
+        </apex:outputPanel>
+        
+        <apex:pageBlock title="Approval Group Membership">
+            <table class="list" border="0" cellpadding="0" cellspacing="0">
+                <tr class="headerRow">
+                    <th class="headerRow" style="width:40%">Group Name</th>
+                    <th class="headerRow" style="width:15%">Your Delegate Will Apply</th>
+                    <th class="headerRow" style="width:15%">Delegated Approver</th>
+                    <th class="headerRow" style="width:15%">Delegation Start</th>
+                    <th class="headerRow" style="width:15%">Delegation End</th>
+                </tr>
+            </table>
+            <div id="tableDiv">
+                <table class="list" border="0" cellpadding="0" cellspacing="0">
+                    <apex:repeat value="{!groups}" var="g" id="repeat">
+                        <tr class="dataRow">
+                            <td class="dataCell" style="width:40%">{!g.groupName}</td>
+                            <td class="dataCell" style="width:15%">{!g.canDelegate}</td>
+                            <td class="dataCell" style="width:15%">{!g.delegateApprover}</td>
+                            <td class="dataCell" style="width:15%">                   
+                                <apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                    <apex:param value="{!g.delegateStart}" />
+                                </apex:outputText>
+                            </td>
+                            <td class="dataCell" style="width:15%">
+                                <apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                    <apex:param value="{!g.delegateEnd}" />
+                                </apex:outputText>
+                            </td>
+                        </tr>
+                    </apex:repeat>
+                </table>                    
+            </div>
+         
+    </apex:pageBlock>
+    
+        <apex:pageBlock title="My Outstanding Approval Requests">
+            
+            <table class="list" border="0" cellpadding="0" cellspacing="0">
+                <tr class="headerRow">
+                    <th class="headerRow" style="width:5%">Approval #</th>
+                    <th class="headerRow" style="width:5%">Status</th>
+                    <th class="headerRow" style="width:15%">Approver</th>
+                    <th class="headerRow" style="width:9%">Delegated Approver</th>
+                    <th class="headerRow" style="width:9%">Group Members</th>
+                    <th class="headerRow" style="width:7%">CPQ Quote</th>
+                    <th class="headerRow" style="width:10%">Created Date</th>
+                    <th class="headerRow" style="width:20%">Rule</th>
+                    <th class="headerRow" style="width:20%">Approval Chain</th>
+                </tr>
+            </table>
+            <div id="tableDiv2">
+                <table class="list" border="0" cellpadding="0" cellspacing="0">
+                    <apex:repeat value="{!approvals}" var="a" id="repeat">
+                        <tr class="dataRow">
+                            <td class="dataCell" style="width:5%"><apex:outputLink target="_blank" value="/{!a.theRec.id}">{!a.theRec.name}</apex:outputLink></td>
+                            <td class="dataCell" style="width:5%">{!a.theRec.sbaa__Status__c}</td>
+                            <td class="dataCell" style="width:15%">{!a.theRec.sbaa__approver__r.name}</td>
+                            <td class="dataCell" style="width:9%">{!a.theRec.sbaa__delegatedapprover__r.name}</td>
+                            <td class="dataCell" style="width:9%">{!a.multiUserGroup}</td>
+                            <td class="dataCell" style="width:7%"><apex:outputLink target="_blank" value="/{!a.theRec.CPQ_Quote__c}">{!a.theRec.cpq_quote__r.name}</apex:outputLink></td>
+                            <td class="dataCell" style="width:10%">
+                                <apex:outputText value="{0, date, MMM d',' yyyy}">
+                                    <apex:param value="{!a.theRec.createdDate}" />
+                                </apex:outputText>
+                            </td>
+                            <td class="dataCell" style="width:20%">{!a.theRec.sbaa__rule__r.name}</td>
+                            <td class="dataCell" style="width:20%">{!a.theRec.sbaa__approvalchain__r.name}</td>
+                        </tr>
+                    </apex:repeat>
+                </table>                    
+            </div>
+         
+    </apex:pageBlock>
+    
+</apex:form>
+
+</apex:page>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Purchase Order</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Purchase Orders</value>
+    </caseValues>
+    <layouts>
+        <layout>Purchase Order Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Partner Information --></label>
+            <section>Partner Information</section>
+        </sections>
+        <sections>
+            <label><!-- Party Information --></label>
+            <section>Party Information</section>
+        </sections>
+        <sections>
+            <label><!-- Related Objects --></label>
+            <section>Related Objects</section>
+        </sections>
+    </layouts>
+    <quickActions>
+        <label><!-- Acknowledge PO --></label>
+        <name>Acknowledge_PO</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Validate PO --></label>
+        <name>Validate_PO</name>
+    </quickActions>
+    <recordTypes>
+        <label><!-- PO Line Review --></label>
+        <name>PO_Line_Review</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+    <webLinks>
+        <label><!-- Review_PO --></label>
+        <name>Review_PO</name>
+    </webLinks>
+</CustomObjectTranslation>

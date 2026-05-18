@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Support_Level_Formula__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+     AND(
+          OR(
+               CONTAINS(ProductCode, &quot;-OCA-&quot;),
+               CONTAINS(ProductCode, &quot;-KCE-&quot;),
+               CONTAINS(ProductCode, &quot;-APP-&quot;),
+               CONTAINS(ProductCode, &quot;-BAK-&quot;),
+               CONTAINS(ProductCode, &quot;-BKB-&quot;),
+               CONTAINS(ProductCode, &quot;-VZC-&quot;),
+               CONTAINS(ProductCode, &quot;-IMC-&quot;),
+               CONTAINS(ProductCode, &quot;-CAL-&quot;),
+               CONTAINS(ProductCode, &quot;-CA2-&quot;),
+               CONTAINS(ProductCode, &quot;-CA3-&quot;)
+          ),
+          FIND(&quot;LICENSE ONLY&quot;,Description) = 0,
+          Vertex_Product_Category__c &lt;&gt; &quot;OTHER CONSULTING&quot;,
+          Vertex_Product_Category__c &lt;&gt; &quot;REMOTE CONSULTING&quot;,
+          Vertex_Product_Category__c &lt;&gt; &quot;TRAINING&quot;,
+          Vertex_Product_Category__c &lt;&gt; &quot;REMOTE TRAINING&quot;,
+          Vertex_Product_Category__c &lt;&gt; &quot;INSTALLATION&quot;
+     ),
+     TEXT(Support_Level__c),
+     &quot;&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Support Level Formula</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

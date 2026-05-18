@@ -1,0 +1,9 @@
+<apex:page sidebar="false" showHeader="false" controller="AccountHierarchyRefreshUP_Controller">
+    <apex:form >
+        <br /><br />
+        If the hierarhcy on the Accounts tab does not match the Salesforce "View Hierarchy" link on the account detail page, click this button.  You may need to<br />
+        exit out of iTools then return to the Accounts tab to see the updated hierarchy.  Please not that this is also an asynchronous update so your changes may<br />
+        take a few seconds to appear, especially with larger hierarchies.<br /><br />
+    	<apex:commandButton id="refreshUP" action="{!refreshUP}" value="Refresh Ultimate Parent Links"/>
+    </apex:form>
+</apex:page>

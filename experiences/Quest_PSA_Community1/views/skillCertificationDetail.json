@@ -1,0 +1,65 @@
+{
+  "appPageId" : "190e5330-208a-45f3-ae66-2b6065f9ad9b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "c1ba65de-adb0-4128-a05a-fdec965f31dc",
+  "label" : "Skill  Certification Detail",
+  "regions" : [ {
+    "id" : "7a34029a-6e2c-4ed6-b02e-1a129a1da618",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "443e5e24-56a6-43fe-a7fd-802c82aade88",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "tab1Type" : "details",
+        "tab2Type" : "none",
+        "tab3Type" : "related",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "cb570d4e-6c11-4fe1-bc4d-272b49a60443",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "03fb2b76-66c6-4c6b-af4c-d9a3ca7d618d",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "298f60fb-1f0b-4f89-8e67-2d1fd7be4b8c",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "07a04110-fce7-4fad-94ca-8c81fb3debf9",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "399e306d-63fa-46da-a0ea-9eb4d0386246",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-aK2"
+}

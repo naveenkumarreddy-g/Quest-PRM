@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Response_Allowance_Required</fullName>
+    <active>false</active>
+    <description>If Assignment is selected, a Response Allowance is required.</description>
+    <errorConditionFormula>AND ( 
+Response_Assignments_Allowed__c &lt;= 0 ||
+ISNULL(Response_Assignments_Allowed__c), 
+ISPICKVAL( Assignment_Period__c , &quot;Daily&quot;)||
+ISPICKVAL( Assignment_Period__c , &quot;Weekly&quot;)||
+ISPICKVAL( Assignment_Period__c , &quot;Monthly&quot;) 
+)</errorConditionFormula>
+    <errorMessage>You have selected an Assignment Period. Please select a number of Responses to be Assigned for this period.</errorMessage>
+</ValidationRule>

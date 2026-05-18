@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>Færdigheds- eller certificeringszone</value>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>false</plural>
+        <value>Færdigheds- eller certificeringszone</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>Færdigheds- eller certificeringszone</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>Færdigheds- eller certificeringszoner</value>
+    </caseValues>
+    <caseValues>
+        <article>Indefinite</article>
+        <plural>true</plural>
+        <value>Færdigheds- eller certificeringszoner</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>Færdigheds- eller certificeringszoner</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Skill / Certification Zone Layout</layout>
+        <sections>
+            <label>Brugerdefinerede links</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Navn på færdighed eller certificeringszo</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- The Skill Zone must specify either a Region or a Practice or a Group for which it applies (but no more than one). --></errorMessage>
+        <name>pse__Skill_Must_be_for_Exactly_One_Zone_RPG</name>
+    </validationRules>
+</CustomObjectTranslation>

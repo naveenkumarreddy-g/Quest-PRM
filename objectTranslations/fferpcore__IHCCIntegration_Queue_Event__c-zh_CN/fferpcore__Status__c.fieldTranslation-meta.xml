@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>显示事件的状态。</help>
+    <label><!-- Status --></label>
+    <name>fferpcore__Status__c</name>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation>待办的</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Error)</masterLabel>
+        <translation>已处理（错误）</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Skipped)</masterLabel>
+        <translation>已处理（已跳过）</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Success)</masterLabel>
+        <translation>已处理（成功）</translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Publication</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Publications</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Messaging System Publication Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Détails d&apos;implémentation</label>
+            <section>Implementation Details</section>
+        </sections>
+        <sections>
+            <label>Objet de données virtuel</label>
+            <section>Virtual Data Object</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom de publication</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <webLinks>
+        <label><!-- DeepClone --></label>
+        <name>fferpcore__DeepClone</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- Export --></label>
+        <name>fferpcore__Export</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- ExportList --></label>
+        <name>fferpcore__ExportList</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- PublicationActivateLinkControl --></label>
+        <name>fferpcore__PublicationActivateLinkControl</name>
+    </webLinks>
+</CustomObjectTranslation>

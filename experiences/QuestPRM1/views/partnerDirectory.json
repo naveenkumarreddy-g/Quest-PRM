@@ -1,0 +1,68 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "d66d39dc-4c44-4f2b-a804-e66a473d40bb",
+  "label" : "Partner Directory",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "9060372b-fb3d-4c9f-a33a-0634cf3eb0fb",
+          "columns" : [ {
+            "UUID" : "23f972cc-490d-4bba-9f4f-ca56982784f0",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "9060372b-fb3d-4c9f-a33a-0634cf3eb0fb",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:quest_Partner_Directory",
+          "id" : "3d9be4f8-009f-4c15-ac3c-096e4d9b42bb",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "23f972cc-490d-4bba-9f4f-ca56982784f0",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c1698075-f551-45b3-9fc6-49d58765eb4f",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Partner Directory"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "7b720fe3-ae0b-462f-819c-f84444f81276",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "94097925-3ee7-460b-9aa3-6c4cd530ea47",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-partner-directory"
+}

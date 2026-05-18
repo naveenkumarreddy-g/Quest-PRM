@@ -1,0 +1,22 @@
+:host .asset-card .header-icon {
+    margin-right: var(--lwc-spacingMedium);
+}
+
+:host .card-header-btn{
+    margin-left: var(--lwc-spacingXSmall);
+}
+
+:host .spinner-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #fff;
+    opacity: .8;
+    z-index: 10001;
+}
+
+:host .slds-table {
+    font-size:smaller !important;
+}

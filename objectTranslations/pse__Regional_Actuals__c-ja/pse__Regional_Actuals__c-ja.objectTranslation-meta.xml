@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>地域の実績</value>
+    </caseValues>
+    <layouts>
+        <layout>Regional Actuals Layout</layout>
+        <sections>
+            <label>実績</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>バックログ</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>情報</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>システムインフォメーション</label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label>時間実績</label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>地域の実績</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- A Regional Actuals record must have the same currency as its parent Region. --></errorMessage>
+        <name>pse__Regional_Actuals_Currency_Mismatch</name>
+    </validationRules>
+</CustomObjectTranslation>

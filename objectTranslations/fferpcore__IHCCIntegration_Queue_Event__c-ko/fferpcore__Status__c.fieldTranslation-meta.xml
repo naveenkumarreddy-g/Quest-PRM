@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>이벤트 상태를 표시합니다.</help>
+    <label><!-- Status --></label>
+    <name>fferpcore__Status__c</name>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation>보류 중</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Error)</masterLabel>
+        <translation>처리됨 (오류)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Skipped)</masterLabel>
+        <translation>처리됨 (건너 뛰기)</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Processed (Success)</masterLabel>
+        <translation>처리됨 (성공)</translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,63 @@
+<apex:page standardController="Contact" extensions="Create_MSW_Account_Controller" cache="false">
+<script>
+                    function changeValue(input, textid)
+                    {
+                      document.getElementById(textid).value = input;
+                    }
+                 function Navigate(check){
+                 if(check=="RequiredMissing"){
+                   alert("One or more of the following required fields are missing:\n Account - Zip/Postal Code,State/Province\nContact – Email");
+                    window.location.href='/{!$CurrentPage.parameters.id}';
+                    }
+                  else if(check=="Enabled"){
+                   alert("Contact Already enabled");
+                   }else if(check=="submitted"){
+                   alert("Request has been submitted");
+                    window.location.href='/{!$CurrentPage.parameters.id}';
+                   }else if(check=="Invalid"){
+                   alert("One or more Account or Contact fields contain invalid characters.\nPlease try again after 24 hours");
+                    window.location.href='/{!$CurrentPage.parameters.id}';
+                   }
+                }   
+    </script>
+<apex:form >
+    <apex:pageBlock tabStyle="Account" >
+        <apex:pageBlockButtons location="top">
+         <apex:commandButton value="Submit" action="{!Submit}" oncomplete="javascript:Navigate('{!email}'); return false" status="img1"/>
+         <apex:commandButton value="Cancel" action="{!Cancel}"/>
+      
+        <apex:actionStatus id="img1" startText="Processing..."  startStyle="color:blue;font-size:100%;font:italic bold 14px Gorgia;">
+                                        <apex:facet name="start">
+                                               <apex:image id="theImage" value="/img/loading.gif"  width="20" height="20"> 
+                                               Please Wait...&nbsp;&nbsp;&nbsp;
+                                               </apex:image>
+                                        </apex:facet> 
+                         </apex:actionStatus>  
+        </apex:pageBlockButtons>
+            <apex:pageBlockSection title="General Guidelines"  columns="1" collapsible="false">   
+   
+         <b>1.If a list of Latte Org IDs are not provided, select the ‘Submit’ button to complete the request.<br/>
+            2.If a list of Latte Org IDs are provided, you can select an existing Latte Org ID to add the Contact to, or you can choose to not select  a Latte Org ID.  If you do not select a Latte Org ID, a new Latte Org ID will be created for the Contact.  Select the ‘Submit’ button to complete the request.<br/>
+            3.Once submitted, an email request to complete the MySonicWALL user registration will be sent to the Customer.</b><br/>
+             </apex:pageBlockSection>
+  <apex:pageBlockSection title="Select Account" id="accts">
+   <apex:pageMessages id="err"></apex:pageMessages><br/>
+ <apex:outputText value="{!primaryacc}" label="Primary Account:"/><br/><br/>
+  
+   <apex:pageBlockTable value="{!Results}" var="item" >
+  <apex:column headerValue="Select">
+          <input type="radio" name="tpa" value="{!item.selected}" onclick="changeValue('{!item.acc.LatteOrgId__c}','{!$Component.RadioButtonValue}');" />    
+   </apex:column>
+   <apex:column headerValue="LatteOrgId" value="{!item.acc.LatteOrgId__c}"/>
+   <apex:column headerValue="Type" value="{!item.acc.Partner_Type__c}"/>
+   <apex:column headerValue="Address" value="{!item.acc.Address__c}"/>
+   <apex:column headerValue="City" value="{!item.acc.City__c}"/>
+   <apex:column headerValue="Name" value="{!item.acc.Name}"/>
+   <apex:column headerValue="State" value="{!item.acc.State__c}"/>
+   
+   </apex:pageBlockTable>
+    <apex:inputHidden value="{!selectedValue}" id="RadioButtonValue" />
+ </apex:pageBlockSection>    
+    </apex:pageBlock>
+</apex:form>
+</apex:page>

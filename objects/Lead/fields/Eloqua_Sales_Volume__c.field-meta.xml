@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Eloqua_Sales_Volume__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>If Eloqua has information about the lead&apos;s company&apos;s size (employee count &amp; revenue) we can use that for assignment in place of D&amp;B segmentation since we don&apos;t have D&amp;B turned on for leads.</description>
+    <externalId>false</externalId>
+    <label>Eloqua Sales Volume</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

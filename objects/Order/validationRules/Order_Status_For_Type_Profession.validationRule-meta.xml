@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Status_For_Type_Profession</fullName>
+    <active>true</active>
+    <description>For order of type license, the status cannot be 1-Prof. Services Approved</description>
+    <errorConditionFormula>AND(ISPICKVAL(Status, &apos;10-Completed&apos;), ISPICKVAL(Type__c,&apos;Professional Service&apos; ))</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Invalid status for order type professional services</errorMessage>
+</ValidationRule>

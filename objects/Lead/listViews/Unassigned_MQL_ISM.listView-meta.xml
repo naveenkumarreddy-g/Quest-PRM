@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unassigned_MQL_ISM</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.INDUSTRY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Organization__c</columns>
+    <columns>Solution_Area__c</columns>
+    <columns>Product_Group__c</columns>
+    <columns>SubRegion__c</columns>
+    <columns>Routing_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New,SAL</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2023 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>Type__c</field>
+        <operation>equals</operation>
+        <value>MQL</value>
+    </filters>
+    <filters>
+        <field>Organization__c</field>
+        <operation>equals</operation>
+        <value>IM,Data Protection,DPESM</value>
+    </filters>
+    <filters>
+        <field>Global_Geographic_Region__c</field>
+        <operation>equals</operation>
+        <value>EMEA</value>
+    </filters>
+    <filters>
+        <field>Routing_Type__c</field>
+        <operation>notEqual</operation>
+        <value>Renewals</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>Unassigned Queue,SF DAPI</value>
+    </filters>
+    <label>Unassigned MQL ISM</label>
+</ListView>

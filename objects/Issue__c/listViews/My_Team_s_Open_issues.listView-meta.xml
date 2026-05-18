@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Team_s_Open_issues</fullName>
+    <booleanFilter>1 AND (2 OR 4) AND 3</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Assigned_To__c</columns>
+    <columns>Defect_Type__c</columns>
+    <columns>Summary__c</columns>
+    <columns>Description__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Closed_Date__c</columns>
+    <columns>Dev_Required__c</columns>
+    <columns>Helpdesk_Reference__c</columns>
+    <columns>Priority__c</columns>
+    <columns>Process_Area__c</columns>
+    <columns>Status__c</columns>
+    <columns>OWNER.ALIAS</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>contains</operation>
+        <value>New,Open,Reopen,Development</value>
+    </filters>
+    <filters>
+        <field>Assigned_To__c</field>
+        <operation>contains</operation>
+        <value>Thao Tran,Jon Becker,Ashish Budkule,Susan Louie,Kishore Padma Raju,Chetan Sethi</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Issue__c.Sales_Tracker</value>
+    </filters>
+    <filters>
+        <field>Assigned_To__c</field>
+        <operation>equals</operation>
+        <value>Tafari Higgs</value>
+    </filters>
+    <label>My Team&apos;s Open issues</label>
+    <language>en_US</language>
+    <sharedTo></sharedTo>
+</ListView>

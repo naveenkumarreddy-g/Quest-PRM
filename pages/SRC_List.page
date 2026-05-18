@@ -1,0 +1,22 @@
+<apex:page StandardController="User" extensions="SRC_List_Controller" sidebar="false" showHeader="false"  >
+   <apex:form >
+		 <apex:pageBlock >
+			<apex:pageBlockTable value="{!srclist}" var="item">
+			   <apex:column headerValue="SRC#"  style="white-space: nowrap;">
+					<apex:outputLink target="_top" value="{!URLFOR('/apex/SalesRepConfig_VF','',[id=item.Id,salesrep=item.Sales_Rep_Name__c])}">{!item.Name}</apex:outputLink> 
+				</apex:column>
+				<apex:column headerValue="Comp Type" value="{!item.Comp_Type__c}" style="white-space: nowrap;"/>
+				<apex:column headerValue="Deal Registration" value="{!item.Deal_Registration__c}" style="white-space: nowrap;"/>
+				<apex:column headerValue="Routing Type" value="{!item.MQL_Type__c}" style="white-space: nowrap;"/>
+				<apex:column headerValue="Assignment Object" style="white-space: nowrap;">
+					<apex:outputLabel value="{!SUBSTITUTE(JSENCODE(item.Assignment_Object__c), ';', '<br/>')}" escape="false"/>
+				</apex:column>
+				<apex:column headerValue="Territory" style="white-space: nowrap;" >
+					<apex:outputLabel value="{!SUBSTITUTE(JSENCODE(item.Territory__c), ';', '<br/>')}" escape="false"/>
+				</apex:column>
+				<apex:column headerValue="Product BUs" value="{!item.Rollup_Business_Units__c}" style="white-space: nowrap;"/>
+				<apex:column headerValue="Products" value="{!item.Rollup_Products_Primary__c}" style="width: 400px"/>
+			</apex:pageBlockTable>
+		</apex:pageBlock>    
+	</apex:form>
+</apex:page>

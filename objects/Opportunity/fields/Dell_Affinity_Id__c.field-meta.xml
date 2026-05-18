@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dell_Affinity_Id__c</fullName>
+    <description>Pulled from the Account. Use to capture the corresponding Dell Account ID that matches the Siebel Account. As part of the Manual Swivel Seat Motion, when a new Dell Opportunity has been identified for Quest SFDC, the Swivel Team needs to add the Affinity ID to the Quest Account.</description>
+    <externalId>false</externalId>
+    <formula>Account.Dell_Affinity_Id__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Dell Affinity Id</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

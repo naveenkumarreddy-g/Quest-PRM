@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Project Actuals</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Project Actuals</value>
+    </caseValues>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Project Actuals Layout</layout>
+        <sections>
+            <label>Gerealiseerde resultaten</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>Backlog</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>Aangepaste links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Tijd Actuals</label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Project Actuals voor</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- A Project Actuals record must have the same currency as its parent Project. --></errorMessage>
+        <name>pse__Project_Actuals_Currency_Mismatch</name>
+    </validationRules>
+</CustomObjectTranslation>

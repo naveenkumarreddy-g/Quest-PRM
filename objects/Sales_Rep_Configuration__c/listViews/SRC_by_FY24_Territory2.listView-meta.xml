@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_by_FY24_Territory2</fullName>
+    <columns>Sales_Rep__c</columns>
+    <columns>NAME</columns>
+    <columns>Sales_Rep_Name__c</columns>
+    <columns>MQL_Type__c</columns>
+    <columns>Rollup_Business_Units__c</columns>
+    <columns>Territory__c</columns>
+    <columns>Rollup_Products_Primary__c</columns>
+    <columns>Assignment_Object__c</columns>
+    <columns>Comp_Type__c</columns>
+    <columns>Deal_Registration__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Territory__c</field>
+        <operation>contains</operation>
+        <value>PM-AMER-NAMED-FLD-CENTRAL-REP</value>
+    </filters>
+    <label>_SRC by FY24 Territory</label>
+</ListView>

@@ -1,0 +1,21 @@
+<aura:component controller="SBSwitchToAutoPayController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:availableForFlowScreens" access="global">
+
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="HasNoAccess" type="boolean" default="false"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <aura:if isTrue="{!v.showSpinner}">
+        <lightning:spinner variant="brand" size="large" aura:id="aprSpinner" style="position: initial !important;"/>
+    </aura:if>
+
+    <aura:if isTrue="{!v.HasNoAccess}">
+        <div style="text-align:center;font-size: 1.2rem;margin-top: 5rem;">
+            You do not have access to this feature, pls contact your system administrator.  
+        </div>
+    </aura:if>
+
+
+
+</aura:component>

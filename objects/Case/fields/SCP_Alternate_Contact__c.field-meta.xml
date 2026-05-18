@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Alternate_Contact__c</fullName>
+    <defaultValue>$Label.Case_Alternate_Contact</defaultValue>
+    <description>Alternate contact info other than the associated contact on the case</description>
+    <inlineHelpText>Alternate contact info.  
+ 
+1) Full Name  
+2) Email  
+3) Phone</inlineHelpText>
+    <label>Alternate Contact</label>
+    <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

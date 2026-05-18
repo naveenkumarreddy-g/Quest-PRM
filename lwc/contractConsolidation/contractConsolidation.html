@@ -1,0 +1,87 @@
+<!-- sldsValidatorIgnore -->
+<template>
+
+	<lightning-card class="contract-card" if:true={hasPermission}>
+		<h2 slot="title">
+			<lightning-icon icon-name="standard:budget_allocation" class="header-icon" size="small"></lightning-icon>
+			Contract Consolidation - {contractNumber}
+		</h2>
+		<div slot="actions">
+			<template if:true={listview}>
+				<lightning-button name="revert" label="Revert" icon-name="utility:recurring_exception" variant="destructive-text" icon-position="left" class="card-header-btn" onclick={handleClick}></lightning-button>            
+				<lightning-button name="merge" label="Consolidate" icon-name="utility:strategy" variant="brand" icon-position="left" class="card-header-btn" onclick={handleClick}></lightning-button>            
+			</template>
+			<template if:true={listselection}>
+				<lightning-button name="ok" label="Ok" icon-name="utility:check" onclick={handleOk} variant="brand" icon-position="left" class="card-header-btn"></lightning-button>            
+			</template>
+		</div>
+
+
+		<div class="card-content slds-card__body slds-card__body_inner">
+
+			<template if:true={loaded}>
+				
+				<div class="components slds-col slds-grid slds-grid_vertical slds-nowrap">
+					<div class="slds-scrollable slds-grow">
+						<div class="slds-scrollable_none">
+							<template if:true={listview}>
+								<lightning-tree-grid
+									class="consolidated-treegrid"
+									data={subData}
+									columns={columns}
+									key-field="Id"
+									hide-checkbox-column="true"
+									onrowaction={handleRowAction}>
+								</lightning-tree-grid>
+							</template>
+
+							<template if:true={listselection}>
+								<lightning-datatable
+									class="selector"
+									key-field="Id"
+									data={selectData}
+									columns={selectColumns}
+									selected-rows={selectedRows}
+									onrowselection={handleRowSelection}>
+								</lightning-datatable>
+							</template>
+
+						</div>
+					</div>
+				</div>
+			</template>
+
+		</div>
+
+	</lightning-card>
+
+	<template if:false={hasPermission}>
+		<div class="slds-notify_container slds-is-relative">
+			<div class="slds-notify slds-notify_toast slds-theme_error" role="status">
+			  <div class="slds-notify__content">
+				<h2 class="slds-text-heading_small">You do not have permission to viewe this page, please contact your administrator for more information.</h2>
+			  </div>
+			</div>
+		  </div>
+	</template>
+
+	<c-dialog title={dialogTitle}
+		type="confirm"
+		message={dialogMessage}
+		confirm-label='Yes'
+		cancel-label='No'
+		visible={isDialogVisible}
+		original-message={originalMessage}
+		name="confirmModal"
+		onclick={handleDialogClick}>
+	</c-dialog>
+
+	<template if:true={loading}>      
+		<div class="spinner-container">
+			<div class="spinner">
+				<lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+			</div>
+		</div>
+	</template>
+
+</template>

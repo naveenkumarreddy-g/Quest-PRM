@@ -1,0 +1,97 @@
+<apex:page standardController="Sales_Rep_Configuration__c" extensions="SalesRepConfigController" cache="false" lightningStylesheets="true">
+	<script type="text/javascript">
+	var userId =  '{!Sales_Rep_Configuration__c.Sales_Rep_Name__c}';
+	var clonePageUrl = '/apex/SalesRep_Clone?id={!Sales_Rep_Configuration__c.id}';
+	var transferPageUrl = '/apex/SalesRep_Transfer?id={!Sales_Rep_Configuration__c.id}';
+	var SRCCases='/apex/SRCRelatedCase?id={!Sales_Rep_Configuration__c.id}';
+	
+	function editCriteria(val, prodname)  
+	{ 
+		var rep='{!Sales_Rep_Configuration__c.Sales_Rep_Name__c}';
+		var repid='{!Sales_Rep_Configuration__c.id}';
+		var url="";
+		
+		if (val == 'Comp Type') url="/apex/SaleRepConfigEdit_VF?salesrep="+rep+"&id="+repid+"&una=comptype";
+		else if (val == 'Deal Registration') url="/apex/SaleRepConfigEdit_VF?salesrep="+rep+"&id="+repid+"&una=dealreg";
+		else if (val == 'Routing Type') url="/apex/SaleRepConfigEdit_VF?salesrep="+rep+"&id="+repid+"&una=mqltype";
+		else if (val == 'Assignment Object') url="/apex/SaleRepConfigEdit_VF?salesrep="+rep+"&id="+repid+"&una=assigntype";
+		else if (val == 'Territory') url="/apex/SaleRepConfigEdit_VF?salesrep="+rep+"&id="+repid+"&una=terr";
+		else if (val == 'Products') url="/apex/SaleRepConfigEdit_VF?salesrep="+rep+"&id="+repid+"&una=prod2";
+		else if (val == 'Queue Owner (Leads)') url="/apex/SaleRepConfigEdit_VF?salesrep="+rep+"&id="+repid+"&una=queue";
+		else if (val == 'prod')
+		{
+			var prod=document.getElementById(prodname).innerText;
+			url="/apex/SaleRepConfigEdit_VF?salesrep="+rep+"&id="+repid+"&una=prod&prodname="+prod;
+		}
+		else alert('invalid value is: ' + val);
+		
+		popup=window.open(url, 'Popup','height=500,width=600,left=200,top=200,resizable=no,scrollbars=yes,toolbar=no,status=no');
+	}
+	
+	</script>
+	<style>
+		center {
+		
+		width: 150%; 
+		text-align: center;
+		}
+		
+		.highlight
+		{
+		background-color: linen;
+		}
+	</style>
+	<apex:form id="frm">
+		<b><apex:outputLink Style="color:blue;position:absolute;left:250px;right:40px;font-size:120%" title="Navigates to SRC detail page" value="/{!Sales_Rep_Configuration__c.id}">{!Sales_Rep_Configuration__c.Sales_Rep_Name__r.Name}__{!Sales_Rep_Configuration__c.Name} </apex:outputLink></b> 
+		<br/>
+		<apex:outputPanel id="parConSRC">
+			<apex:outputPanel rendered="{!IF(conflictSRCs.size == 0, false,true)}">
+				<p align="right">
+					 <apex:outputtext Style="font-size:120%;color:red"  value="There is an existing SRC that matches some or all of the criteria specified : " /> &nbsp;&nbsp;
+				<apex:repeat value="{!conflictSRCs}" var="conSRC"> 
+				   <apex:outputLink Style="color:BLUE;font-size:120%" title="Navigates to SRC detail page" value="/{!conSRC.id}">{!conSRC.Name}</apex:outputLink>&nbsp;&nbsp;
+				</apex:repeat>
+				  </p>
+			</apex:outputPanel>  
+			
+		</apex:outputPanel>  
+		<br/>      
+		<apex:pageBlock helpUrl="/{!Sales_Rep_Configuration__c.Sales_Rep_Name__c}?noredirect=1&isUserEntityOverride=1" helpTitle="{!Sales_Rep_Configuration__c.Sales_Rep_Name__r.Name}" id="pgb"> 
+	   
+			<apex:pageBlockButtons location="top">
+				<apex:commandButton value="Clone" onclick="newwindow=window.open(clonePageUrl,'_blank','width=1000,height=800,resizable=yes,scrollbars=yes');return false;" disabled="{!displayflag}"/>
+				<apex:commandButton value="Transfer" onclick="newwindow=window.open(transferPageUrl,'_blank','width=1000,height=800,resizable=yes,scrollbars=yes');return false;" disabled="{!displayflag}"/> 
+				<!-- Added Related Case button to showup Case Related lists for the SRC in new window -->
+				<apex:commandButton value="Related Cases" onclick="newwindow=window.open(SRCCases,'_blank','width=1000,height=800,resizable=yes,scrollbars=yes');return false;" disabled="{!displayflag}"/> 
+			</apex:pageblockButtons>
+			
+			<apex:pageBlockSection >
+				<apex:pageBlockSectionItem id="atype" >
+					<apex:pageBlockTable value="{!assignedCriteriaHeaders}" var="item" columns="3" >
+						<apex:column headerValue="Assignment Criteria" value="{!item}" style="font-weight: bold;width: 20%;" />
+						<apex:column headerValue="" style="width: 10%;">
+							<apex:commandLink value="Edit" style="color:blue;font-family:Times New Roman;font-weight: bold" onclick="editCriteria('{!item}', '');return false;" rendered="{!accessflag}" />
+						</apex:column>
+						<apex:column headerValue="Assigned Value(s)" style="width: 70%;">
+							<apex:outputLabel value="{!SUBSTITUTE(JSENCODE(assignedCriteria[item]), ';', '<br/>')}" escape="false" style="font-size:100%" />
+							</apex:column>
+					</apex:pageBlockTable>          
+				</apex:pageBlockSectionItem>
+				
+				<apex:pageBlockSectionItem id="terr" >
+					<apex:pageBlockTable value="{!Territories}" var="item" columns="5">
+						<apex:column headerValue="Available Territory" value="{!item.Territory2Id}"/>
+						<apex:column headerValue="Parent Territory" value="{!item.Territory2.ParentTerritory2Id}"/>
+						<apex:column headerValue="Type" value="{!item.Territory2.Territory2Type.MasterLabel}"/>
+						<apex:column headerValue="Model" value="{!item.Territory2.Territory2Model.Name}"/>
+						<apex:column headerValue="Model State" value="{!item.Territory2.Territory2Model.State}"/>
+					</apex:pageBlockTable>
+					
+				</apex:pageBlockSectionItem> 
+				
+			</apex:pageBlockSection>    
+		</apex:pageBlock> 
+	</apex:form>
+	
+	
+</apex:page>

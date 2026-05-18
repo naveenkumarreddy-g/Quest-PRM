@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Onsite_Under_14_days__c</fullName>
+    <formula>IF(DAY(DATEVALUE(SchedStartTime)) - DAY(DATEVALUE(CreatedDate)) &lt;=14, True, False)</formula>
+    <label>Onsite Under 14 days</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

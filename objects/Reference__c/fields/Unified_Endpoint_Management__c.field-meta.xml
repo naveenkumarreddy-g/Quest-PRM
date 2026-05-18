@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unified_Endpoint_Management__c</fullName>
+    <label>Unified Endpoint Management</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>ASSET MANAGEMENT APPLIANCE</fullName>
+                <default>false</default>
+                <label>ASSET MANAGEMENT APPLIANCE</label>
+            </value>
+            <value>
+                <fullName>ASSET MANAGEMENT APPLIANCE MSP</fullName>
+                <default>false</default>
+                <label>ASSET MANAGEMENT APPLIANCE MSP</label>
+            </value>
+            <value>
+                <fullName>ASSET PACK</fullName>
+                <default>false</default>
+                <label>ASSET PACK</label>
+            </value>
+            <value>
+                <fullName>DA IMAGE CENTER</fullName>
+                <default>false</default>
+                <label>DA IMAGE CENTER</label>
+            </value>
+            <value>
+                <fullName>DA PATCH DEPLOYMENT/DSKTPS</fullName>
+                <default>false</default>
+                <label>DA PATCH DEPLOYMENT/DSKTPS</label>
+            </value>
+            <value>
+                <fullName>DA REMOTE MANAGEMENT</fullName>
+                <default>false</default>
+                <label>DA REMOTE MANAGEMENT</label>
+            </value>
+            <value>
+                <fullName>DA USB PORT SECURITY</fullName>
+                <default>false</default>
+                <label>DA USB PORT SECURITY</label>
+            </value>
+            <value>
+                <fullName>DESKTOP &amp; DIRECTORY ADMIN</fullName>
+                <default>false</default>
+                <label>DESKTOP &amp; DIRECTORY ADMIN</label>
+            </value>
+            <value>
+                <fullName>DESKTOP AUTHORITY</fullName>
+                <default>false</default>
+                <label>DESKTOP AUTHORITY</label>
+            </value>
+            <value>
+                <fullName>DESKTOP AUTHORITY ESSENTIALS</fullName>
+                <default>false</default>
+                <label>DESKTOP AUTHORITY ESSENTIALS</label>
+            </value>
+            <value>
+                <fullName>DESKTOP AUTHORITY MSP</fullName>
+                <default>false</default>
+                <label>DESKTOP AUTHORITY MSP</label>
+            </value>
+            <value>
+                <fullName>DESKTOP AUTHORITY PROFESSIONAL</fullName>
+                <default>false</default>
+                <label>DESKTOP AUTHORITY PROFESSIONAL</label>
+            </value>
+            <value>
+                <fullName>DESKTOP AUTHORITY STANDARD</fullName>
+                <default>false</default>
+                <label>DESKTOP AUTHORITY STANDARD</label>
+            </value>
+            <value>
+                <fullName>K1100 PHYSICAL APPLIANCE</fullName>
+                <default>false</default>
+                <label>K1100 PHYSICAL APPLIANCE</label>
+            </value>
+            <value>
+                <fullName>K1200 PHYSICAL APPLIANCE</fullName>
+                <default>false</default>
+                <label>K1200 PHYSICAL APPLIANCE</label>
+            </value>
+            <value>
+                <fullName>K1 ASSET MANAGEMENT APPLIANCE</fullName>
+                <default>false</default>
+                <label>K1 ASSET MANAGEMENT APPLIANCE</label>
+            </value>
+            <value>
+                <fullName>K2100 PHYSICAL APPLIANCE</fullName>
+                <default>false</default>
+                <label>K2100 PHYSICAL APPLIANCE</label>
+            </value>
+            <value>
+                <fullName>K2200 PHYSICAL APPLIANCE</fullName>
+                <default>false</default>
+                <label>K2200 PHYSICAL APPLIANCE</label>
+            </value>
+            <value>
+                <fullName>KACE AS A SERVICE (SMA)</fullName>
+                <default>false</default>
+                <label>KACE AS A SERVICE (SMA)</label>
+            </value>
+            <value>
+                <fullName>KACE CLOUD MDM</fullName>
+                <default>false</default>
+                <label>KACE CLOUD MDM</label>
+            </value>
+            <value>
+                <fullName>KACE CLOUD MDM MSP</fullName>
+                <default>false</default>
+                <label>KACE CLOUD MDM MSP</label>
+            </value>
+            <value>
+                <fullName>KACE K1000 AS A SERVICE</fullName>
+                <default>false</default>
+                <label>KACE K1000 AS A SERVICE</label>
+            </value>
+            <value>
+                <fullName>KACE K3000 APPLIANCES</fullName>
+                <default>false</default>
+                <label>KACE K3000 APPLIANCES</label>
+            </value>
+            <value>
+                <fullName>KACE MAINTENANCE</fullName>
+                <default>false</default>
+                <label>KACE MAINTENANCE</label>
+            </value>
+            <value>
+                <fullName>KACE PSO</fullName>
+                <default>false</default>
+                <label>KACE PSO</label>
+            </value>
+            <value>
+                <fullName>KACE SECURITY SUITE</fullName>
+                <default>false</default>
+                <label>KACE SECURITY SUITE</label>
+            </value>
+            <value>
+                <fullName>KACE SERVICE DESK</fullName>
+                <default>false</default>
+                <label>KACE SERVICE DESK</label>
+            </value>
+            <value>
+                <fullName>LEGACY - HELP DESK AUTHORITY PRO</fullName>
+                <default>false</default>
+                <label>LEGACY - HELP DESK AUTHORITY PRO</label>
+            </value>
+            <value>
+                <fullName>LEGACY KACE K1000</fullName>
+                <default>false</default>
+                <label>LEGACY KACE K1000</label>
+            </value>
+            <value>
+                <fullName>LEGACY KACE K2000</fullName>
+                <default>false</default>
+                <label>LEGACY KACE K2000</label>
+            </value>
+            <value>
+                <fullName>LEGACY - PATCH AUTHORITY ULTIMATE</fullName>
+                <default>false</default>
+                <label>LEGACY - PATCH AUTHORITY ULTIMATE</label>
+            </value>
+            <value>
+                <fullName>LEGACY - PATCH DEPLOYMENT FOR DA</fullName>
+                <default>false</default>
+                <label>LEGACY - PATCH DEPLOYMENT FOR DA</label>
+            </value>
+            <value>
+                <fullName>LEGACY - REMOTE SUPPORT CENTER</fullName>
+                <default>false</default>
+                <label>LEGACY - REMOTE SUPPORT CENTER</label>
+            </value>
+            <value>
+                <fullName>LEGACY - SCL DA PASSWORD SELF SERVICE</fullName>
+                <default>false</default>
+                <label>LEGACY - SCL DA PASSWORD SELF SERVICE</label>
+            </value>
+            <value>
+                <fullName>LEGACY - SCL DESKTOP &amp; DIRECTORY ADMIN</fullName>
+                <default>false</default>
+                <label>LEGACY - SCL DESKTOP &amp; DIRECTORY ADMIN</label>
+            </value>
+            <value>
+                <fullName>LEGACY - SCL DESKTOP AUTHORITY</fullName>
+                <default>false</default>
+                <label>LEGACY - SCL DESKTOP AUTHORITY</label>
+            </value>
+            <value>
+                <fullName>LEGACY - SCL DESKTOP AUTHORITY EXPRESS</fullName>
+                <default>false</default>
+                <label>LEGACY - SCL DESKTOP AUTHORITY EXPRESS</label>
+            </value>
+            <value>
+                <fullName>LEGACY - SCL REMOTE SUPPORT CENTER</fullName>
+                <default>false</default>
+                <label>LEGACY - SCL REMOTE SUPPORT CENTER</label>
+            </value>
+            <value>
+                <fullName>LEGACY - SQL USER CENTRIC SECURITY MGT</fullName>
+                <default>false</default>
+                <label>LEGACY - SQL USER CENTRIC SECURITY MGT</label>
+            </value>
+            <value>
+                <fullName>PASSWORD SELF-SERVICE</fullName>
+                <default>false</default>
+                <label>PASSWORD SELF-SERVICE</label>
+            </value>
+            <value>
+                <fullName>QMX-CONFIGURATION MANAGER</fullName>
+                <default>false</default>
+                <label>QMX-CONFIGURATION MANAGER</label>
+            </value>
+            <value>
+                <fullName>QMX FOR DEVICE MANAGEMENT</fullName>
+                <default>false</default>
+                <label>QMX FOR DEVICE MANAGEMENT</label>
+            </value>
+            <value>
+                <fullName>QMX - OPERATIONS MANAGER</fullName>
+                <default>false</default>
+                <label>QMX - OPERATIONS MANAGER</label>
+            </value>
+            <value>
+                <fullName>REINSTATEMENT OF MAINT KACE</fullName>
+                <default>false</default>
+                <label>REINSTATEMENT OF MAINT KACE</label>
+            </value>
+            <value>
+                <fullName>REMOTESCAN</fullName>
+                <default>false</default>
+                <label>REMOTESCAN</label>
+            </value>
+            <value>
+                <fullName>REMOTESCAN MSP</fullName>
+                <default>false</default>
+                <label>REMOTESCAN MSP</label>
+            </value>
+            <value>
+                <fullName>SCL BRIDGE TRAK</fullName>
+                <default>false</default>
+                <label>SCL BRIDGE TRAK</label>
+            </value>
+            <value>
+                <fullName>SCL DA IMAGE CENTER</fullName>
+                <default>false</default>
+                <label>SCL DA IMAGE CENTER</label>
+            </value>
+            <value>
+                <fullName>SCL DA PATCH DEPLOYMENT/DSKTPS</fullName>
+                <default>false</default>
+                <label>SCL DA PATCH DEPLOYMENT/DSKTPS</label>
+            </value>
+            <value>
+                <fullName>SCL DA REMOTE MANAGEMENT GATEWAY</fullName>
+                <default>false</default>
+                <label>SCL DA REMOTE MANAGEMENT GATEWAY</label>
+            </value>
+            <value>
+                <fullName>SCL MISCELLANEOUS</fullName>
+                <default>false</default>
+                <label>SCL MISCELLANEOUS</label>
+            </value>
+            <value>
+                <fullName>SCL PATCH AUTHORITY ULTIMATE</fullName>
+                <default>false</default>
+                <label>SCL PATCH AUTHORITY ULTIMATE</label>
+            </value>
+            <value>
+                <fullName>SCL SPYWARE REMOVAL</fullName>
+                <default>false</default>
+                <label>SCL SPYWARE REMOVAL</label>
+            </value>
+            <value>
+                <fullName>SDA SOFTWARE</fullName>
+                <default>false</default>
+                <label>SDA SOFTWARE</label>
+            </value>
+            <value>
+                <fullName>SERVER MONITORING</fullName>
+                <default>false</default>
+                <label>SERVER MONITORING</label>
+            </value>
+            <value>
+                <fullName>SMA SOFTWARE</fullName>
+                <default>false</default>
+                <label>SMA SOFTWARE</label>
+            </value>
+            <value>
+                <fullName>SPYWARE REMOVAL</fullName>
+                <default>false</default>
+                <label>SPYWARE REMOVAL</label>
+            </value>
+            <value>
+                <fullName>SYSTEMS DEPLOYMENT APPLIANCE MSP</fullName>
+                <default>false</default>
+                <label>SYSTEMS DEPLOYMENT APPLIANCE MSP</label>
+            </value>
+            <value>
+                <fullName>SYSTEMS MANAGEMENT APPLIANCE MSP</fullName>
+                <default>false</default>
+                <label>SYSTEMS MANAGEMENT APPLIANCE MSP</label>
+            </value>
+            <value>
+                <fullName>UEM COMPLIANCE</fullName>
+                <default>false</default>
+                <label>UEM COMPLIANCE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

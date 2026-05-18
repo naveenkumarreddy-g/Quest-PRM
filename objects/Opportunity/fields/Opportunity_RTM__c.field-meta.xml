@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity_RTM__c</fullName>
+    <description>* Direct - ‘Is Deal Reg’ = False and ‘Quest Primary Partner’ = null and &apos;Distributor&apos; = null
+* Channel (sourced) - ‘Is Deal Reg’ = True and ‘RV Account’ does not contain Dell
+* Channel (sourced) - If an opportunity has an approved channel source exception
+* Channel (sourced) - ‘Is AssignedToPartner’ = True and ‘RV Account’ does not contain Dell
+* Channel (fulfilled) - ‘Is Deal Reg’ = False and ‘Quest Primary Partner’ is not null and does not contain Dell
+* Channel (fulfilled) - ‘Is Deal Reg’ = False and ‘Distributor’ is not null and does not contain Dell
+* Dell Channel (sourced) - ‘Is Deal Reg’ = True and ‘RV Account’ contains Dell
+* Dell Channel (sourced) - ‘Is AssignedToPartner’ = True and ‘RV Account’ contains Dell
+* Dell Channel (fulfilled) - ‘Is Deal Reg’ = False and ‘Quest Primary Partner’ contains Dell
+* Dell Channel (fulfilled) - ‘Is Deal Reg’ = False and ‘Distributor’ is not null and contains Dell</description>
+    <externalId>false</externalId>
+    <formula>/* Direct */
+if(and(not(rvpe__IsDealRegistration__c), isblank(Primary_Partner__c),isblank(Distributor__c)),&quot;Direct&quot;, /*If RV account blank, should be direct */
+
+/* Dell Channel (sourced) */
+if(and(rvpe__IsDealRegistration__c, CONTAINS(UPPER(rvpe__RVAccount__r.Name),&quot;DELL&quot;)),&quot;Dell Channel (sourced)&quot;,
+
+/*Channel (sourced) */
+if(and(rvpe__IsDealRegistration__c, or( NOT(CONTAINS(UPPER(rvpe__RVAccount__r.Name),&quot;DELL&quot;)), isblank(rvpe__RVAccount__r.Name))),&quot;Channel (sourced)&quot;,
+
+/*Channel (sourced) ***Exception*** */
+if(Channel_Source_Exception_Count__c &gt; 0,&quot;Channel (sourced)&quot;,
+
+/*Channel (sourced) */
+if(and(Is_AssignedToPartner__c, or( NOT(CONTAINS(UPPER(rvpe__RVAccount__r.Name),&quot;DELL&quot;)),
+isblank(rvpe__RVAccount__r.Name))),&quot;Channel (sourced)&quot;,
+
+/* Dell Channel (sourced) */
+if(and(Is_AssignedToPartner__c, CONTAINS(UPPER(rvpe__RVAccount__r.Name),&quot;DELL&quot;)),&quot;Dell Channel (sourced)&quot;,
+
+/*Dell Channel (fulfilled) */
+if(and(not(rvpe__IsDealRegistration__c), CONTAINS(UPPER(Primary_Partner__r.Name),&quot;DELL&quot;)),&quot;Dell Channel (fulfilled)&quot;,
+
+/*Channel (fulfilled) */
+if(and(not(rvpe__IsDealRegistration__c), not(isblank(Primary_Partner__c)),NOT(CONTAINS(UPPER(Primary_Partner__r.Name),&quot;DELL&quot;))),&quot;Channel (fulfilled)&quot;,
+
+/*Channel (fulfilled) */
+if(and(not(rvpe__IsDealRegistration__c), not(isblank(Distributor__c)),NOT(CONTAINS(UPPER(Distributor__r.Name),&quot;DELL&quot;))),&quot;Channel (fulfilled)&quot;,
+
+/*Dell Channel (fulfilled) */
+if(and(not(rvpe__IsDealRegistration__c), not(isblank(Distributor__c)),CONTAINS(UPPER(Distributor__r.Name),&quot;DELL&quot;)),&quot;Dell Channel (fulfilled)&quot;,
+
+&quot;&quot;)
+)
+)
+)
+)
+)
+)
+)
+)
+)</formula>
+    <label>Opportunity RTM</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Support_Partner_User_Relationship__c</baseObject>
+    <category>cases</category>
+    <deployed>true</deployed>
+    <description>Support Partner User Relationship</description>
+    <label>Support Partner User Relationship</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Partner User Relationship ID</displayNameOverride>
+            <field>Id</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Owner</displayNameOverride>
+            <field>Owner</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <displayNameOverride>Support Partner User Relationship Name</displayNameOverride>
+            <field>Name</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Currency</displayNameOverride>
+            <field>CurrencyIsoCode</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created Date</displayNameOverride>
+            <field>CreatedDate</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Created By</displayNameOverride>
+            <field>CreatedBy</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified Date</displayNameOverride>
+            <field>LastModifiedDate</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Last Modified By</displayNameOverride>
+            <field>LastModifiedBy</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Comments</displayNameOverride>
+            <field>Comments__c</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>End User Account</displayNameOverride>
+            <field>End_User_Account__c</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Account</displayNameOverride>
+            <field>Partner_Account__c</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>End User Account Number</displayNameOverride>
+            <field>End_User_Account_Number__c</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Partner Account Number</displayNameOverride>
+            <field>Partner_Account_Number__c</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Partner User Relationship : End User Account : Account ID</displayNameOverride>
+            <field>End_User_Account__c.Id</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Partner User Relationship : End User Account : Country 1</displayNameOverride>
+            <field>End_User_Account__c.BillingCountry</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Partner User Relationship : Partner Account : Account ID</displayNameOverride>
+            <field>Partner_Account__c.Id</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Support Partner User Relationship : Partner Account : Country 1</displayNameOverride>
+            <field>Partner_Account__c.BillingCountry</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Partner_Account__c.Siebel_Row_Id__c</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>End_User_Account__c.Siebel_Row_Id__c</field>
+            <table>Support_Partner_User_Relationship__c</table>
+        </columns>
+        <masterLabel>Support Partner User Relationship</masterLabel>
+    </sections>
+</ReportType>

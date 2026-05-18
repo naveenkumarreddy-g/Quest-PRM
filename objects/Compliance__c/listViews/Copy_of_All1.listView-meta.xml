@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_All1</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Compliance_Audit_Findings_Total__c</columns>
+    <columns>Audit_Type__c</columns>
+    <columns>Fiscal_Close_Date__c</columns>
+    <columns>Compliance_Manager__c</columns>
+    <columns>Assigned_Auditor__c</columns>
+    <columns>Project_Phase__c</columns>
+    <columns>Nomination_Notes__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>Primary_Nominating_BU__c</columns>
+    <columns>Nominating_Rep__c</columns>
+    <columns>Account_Global_Geographic_Region__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Account__c</field>
+        <operation>contains</operation>
+        <value>next</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Compliance__c.Compliance_Audit</value>
+    </filters>
+    <filters>
+        <field>Account_Country__c</field>
+        <operation>contains</operation>
+    </filters>
+    <filters>
+        <field>Compliance_Manager__c</field>
+        <operation>contains</operation>
+    </filters>
+    <filters>
+        <field>Migration_Account__c</field>
+        <operation>contains</operation>
+    </filters>
+    <filters>
+        <field>Assigned_Auditor__c</field>
+        <operation>notContain</operation>
+    </filters>
+    <label>Search View</label>
+</ListView>

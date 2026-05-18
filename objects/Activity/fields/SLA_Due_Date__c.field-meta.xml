@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_Due_Date__c</fullName>
+    <formula>IF(AND(TEXT(Status) = &apos;New&apos;,RecordTypeId =&quot;01230000000v9sY&quot;,(MOD(DATEVALUE(CreatedDate)-DATE(1900,1,7),7)=5)),CreatedDate+3,
+IF(AND(TEXT(Status) = &apos;New&apos;, RecordTypeId =&quot;01230000000v9sY&quot;),CreatedDate+1,
+IF(AND(TEXT( Status) = &apos;Accept&apos;, TEXT(Reason__c) = &apos;Attempting Contact&apos;,RecordTypeId =&quot;01230000000v9sY&quot;),CreatedDate+20,
+IF(AND(TEXT( Status) = &apos;Accept&apos;, TEXT(Reason__c) = &apos;Contact made: working&apos;,RecordTypeId =&quot;01230000000v9sY&quot;),CreatedDate +45,
+IF(AND(TEXT(Status)=&quot;Not Started&quot;, OR(CreatedBy.Id=&quot;00530000004CuM6&quot;,CreatedBy.Id=&quot;00530000004Cv6u&quot;,CreatedBy.Id=&quot;00530000004CukF&quot;),(MOD(DATEVALUE(CreatedDate)-DATE(1900,1,7),7)=5)),CreatedDate+3,
+IF(AND(TEXT(Status)=&quot;Not Started&quot;, OR(CreatedBy.Id=&quot;00530000004CuM6&quot;,CreatedBy.Id=&quot;00530000004Cv6u&quot;,CreatedBy.Id=&quot;00530000004CukF&quot;)),CreatedDate+1,
+IF(AND(TEXT(Status)=&quot;In Progress&quot;,
+OR(CreatedBy.Id=&quot;00530000004CuM6&quot;,CreatedBy.Id=&quot;00530000004Cv6u&quot;,CreatedBy.Id=&quot;00530000004CukF&quot;)),CreatedDate+2,
+NULL)))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>SLA Due Date</label>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

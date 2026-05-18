@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Case</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Case - FSL Scheduling</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Product_Showing__c</fieldNames>
+        <fieldNames>Product_BU__c</fieldNames>
+        <fieldNames>Region__c</fieldNames>
+        <fieldNames>Type</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;Product BU &amp;amp; Region are required&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>New</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>FSL_Scheduling</recordTypeName>
+</PathAssistant>

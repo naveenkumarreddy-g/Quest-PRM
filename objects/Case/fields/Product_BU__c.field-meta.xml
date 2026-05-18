@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_BU__c</fullName>
+    <label>Product BU</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Appliance</fullName>
+                <default>false</default>
+                <label>Appliance</label>
+            </value>
+            <value>
+                <fullName>Both DMM and DMW</fullName>
+                <default>false</default>
+                <label>Both DMM and DMW</label>
+            </value>
+            <value>
+                <fullName>Channels</fullName>
+                <default>false</default>
+                <label>Channels</label>
+            </value>
+            <value>
+                <fullName>Database Mgmt</fullName>
+                <default>false</default>
+                <label>Database Mgmt</label>
+            </value>
+            <value>
+                <fullName>Database Performance</fullName>
+                <default>false</default>
+                <label>Database Performance</label>
+            </value>
+            <value>
+                <fullName>Data Protection</fullName>
+                <default>false</default>
+                <label>Data Protection</label>
+            </value>
+            <value>
+                <fullName>Data Protection/KACE</fullName>
+                <default>false</default>
+                <label>Data Protection/KACE</label>
+            </value>
+            <value>
+                <fullName>Data Protection and Unified Endpoint Management</fullName>
+                <default>false</default>
+                <label>Data Protection and Unified Endpoint Management</label>
+            </value>
+            <value>
+                <fullName>Dell (vWorkspace)</fullName>
+                <default>false</default>
+                <label>Dell (vWorkspace)</label>
+            </value>
+            <value>
+                <fullName>Dell Desktop Workspace</fullName>
+                <default>false</default>
+                <label>Dell Desktop Workspace</label>
+            </value>
+            <value>
+                <fullName>Dell Mobile Manager</fullName>
+                <default>false</default>
+                <label>Dell Mobile Manager</label>
+            </value>
+            <value>
+                <fullName>Dell Mobile Workspace</fullName>
+                <default>false</default>
+                <label>Dell Mobile Workspace</label>
+            </value>
+            <value>
+                <fullName>DL Series</fullName>
+                <default>false</default>
+                <label>DL Series</label>
+            </value>
+            <value>
+                <fullName>DocRetriever</fullName>
+                <default>false</default>
+                <label>DocRetriever</label>
+            </value>
+            <value>
+                <fullName>DR Series</fullName>
+                <default>false</default>
+                <label>DR Series</label>
+            </value>
+            <value>
+                <fullName>EMEA</fullName>
+                <default>false</default>
+                <label>EMEA</label>
+            </value>
+            <value>
+                <fullName>EM Management</fullName>
+                <default>false</default>
+                <label>EM Management</label>
+            </value>
+            <value>
+                <fullName>EndPoint Systems Management</fullName>
+                <default>false</default>
+                <label>EndPoint Systems Management</label>
+            </value>
+            <value>
+                <fullName>Enterprise Security</fullName>
+                <default>false</default>
+                <label>Enterprise Security</label>
+            </value>
+            <value>
+                <fullName>Federal</fullName>
+                <default>false</default>
+                <label>Federal</label>
+            </value>
+            <value>
+                <fullName>Foglight for Virtualization</fullName>
+                <default>false</default>
+                <label>Foglight for Virtualization</label>
+            </value>
+            <value>
+                <fullName>G500</fullName>
+                <default>false</default>
+                <label>G500</label>
+            </value>
+            <value>
+                <fullName>Identity and Security Management</fullName>
+                <default>false</default>
+                <label>Identity and Security Management</label>
+            </value>
+            <value>
+                <fullName>Information Management</fullName>
+                <default>false</default>
+                <label>Information Management</label>
+            </value>
+            <value>
+                <fullName>K1 SaaS</fullName>
+                <default>false</default>
+                <label>K1 SaaS</label>
+            </value>
+            <value>
+                <fullName>Kace</fullName>
+                <default>false</default>
+                <label>Kace</label>
+            </value>
+            <value>
+                <fullName>Local Mount Utility</fullName>
+                <default>false</default>
+                <label>Local Mount Utility</label>
+            </value>
+            <value>
+                <fullName>MailRetriever</fullName>
+                <default>false</default>
+                <label>MailRetriever</label>
+            </value>
+            <value>
+                <fullName>Microsoft_Platform_Management</fullName>
+                <default>false</default>
+                <label>Microsoft Platform Management</label>
+            </value>
+            <value>
+                <fullName>MPE/XRT</fullName>
+                <default>false</default>
+                <label>MPE/XRT</label>
+            </value>
+            <value>
+                <fullName>Multi BU</fullName>
+                <default>false</default>
+                <label>Multi BU</label>
+            </value>
+            <value>
+                <fullName>Multiple</fullName>
+                <default>false</default>
+                <label>Multiple</label>
+            </value>
+            <value>
+                <fullName>N/A</fullName>
+                <default>false</default>
+                <label>N/A</label>
+            </value>
+            <value>
+                <fullName>NetVault BackUp</fullName>
+                <default>false</default>
+                <label>NetVault BackUp</label>
+            </value>
+            <value>
+                <fullName>One Identity</fullName>
+                <default>false</default>
+                <label>One Identity</label>
+            </value>
+            <value>
+                <fullName>Performance Monitoring</fullName>
+                <default>false</default>
+                <label>Performance Monitoring</label>
+            </value>
+            <value>
+                <fullName>Platform Management</fullName>
+                <default>false</default>
+                <label>Platform Management</label>
+            </value>
+            <value>
+                <fullName>Rapid Recovery</fullName>
+                <default>false</default>
+                <label>Rapid Recovery</label>
+            </value>
+            <value>
+                <fullName>RemoteScan</fullName>
+                <default>false</default>
+                <label>RemoteScan</label>
+            </value>
+            <value>
+                <fullName>Renewals</fullName>
+                <default>false</default>
+                <label>Renewals</label>
+            </value>
+            <value>
+                <fullName>Replay 4.x</fullName>
+                <default>false</default>
+                <label>Replay 4.x</label>
+            </value>
+            <value>
+                <fullName>SharePlex</fullName>
+                <default>false</default>
+                <label>SharePlex</label>
+            </value>
+            <value>
+                <fullName>SharePoint</fullName>
+                <default>false</default>
+                <label>SharePoint</label>
+            </value>
+            <value>
+                <fullName>SNWL</fullName>
+                <default>false</default>
+                <label>SNWL</label>
+            </value>
+            <value>
+                <fullName>STAT</fullName>
+                <default>false</default>
+                <label>STAT</label>
+            </value>
+            <value>
+                <fullName>Statistica</fullName>
+                <default>false</default>
+                <label>Statistica</label>
+            </value>
+            <value>
+                <fullName>System Center</fullName>
+                <default>false</default>
+                <label>System Center</label>
+            </value>
+            <value>
+                <fullName>TOAD</fullName>
+                <default>false</default>
+                <label>TOAD</label>
+            </value>
+            <value>
+                <fullName>TPAM</fullName>
+                <default>false</default>
+                <label>TPAM</label>
+            </value>
+            <value>
+                <fullName>UEM/DP/KACE</fullName>
+                <default>false</default>
+                <label>UEM/DP/KACE</label>
+            </value>
+            <value>
+                <fullName>Unified Endpoint Management/KACE</fullName>
+                <default>false</default>
+                <label>Unified Endpoint Management/KACE</label>
+            </value>
+            <value>
+                <fullName>User Workspace Mgmt</fullName>
+                <default>false</default>
+                <label>User Workspace Mgmt</label>
+            </value>
+            <value>
+                <fullName>vRanger</fullName>
+                <default>false</default>
+                <label>vRanger</label>
+            </value>
+            <value>
+                <fullName>Windows Server Mgmt</fullName>
+                <default>false</default>
+                <label>Windows Server Mgmt</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

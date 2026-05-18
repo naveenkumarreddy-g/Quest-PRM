@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Processo batch di PSA</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Processi batch di PSA</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Batch Process Layout</layout>
+        <sections>
+            <label>Link personalizzati</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Stato del lavoro</label>
+            <section>Job Status</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nome</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <webLinks>
+        <label><!-- Run --></label>
+        <name>pse__Run</name>
+    </webLinks>
+    <webLinks>
+        <label><!-- RunJobs --></label>
+        <name>pse__RunJobs</name>
+    </webLinks>
+</CustomObjectTranslation>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Rapport financier</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Rapports financiers</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Report Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom du rapport</nameFieldLabel>
+    <quickActions>
+        <label><!-- Export --></label>
+        <name>fferpcore__Export_Action</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Save --></label>
+        <name>fferpcore__Save_Action</name>
+    </quickActions>
+    <startsWith>Vowel</startsWith>
+    <webLinks>
+        <label><!-- frb_BoardPack --></label>
+        <name>fferpcore__frb_BoardPack</name>
+    </webLinks>
+</CustomObjectTranslation>

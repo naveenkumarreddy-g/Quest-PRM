@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Field_cannot_be_null_for_Channel_Type</fullName>
+    <active>true</active>
+    <description>When soft fail exception type is &apos;Channel&apos;, Channel soft fail grace period is required</description>
+    <errorConditionFormula>NOT( $Permission.ByPass_SCP_Validation_Rules ) &amp;&amp;
+(
+TEXT(Entitlement_Soft_Fail_Exception_Type__c) == &apos;Channel&apos;  &amp;&amp; ISBLANK(Channel_Soft_Fail_Grace_Period__c)
+)</errorConditionFormula>
+    <errorDisplayField>Channel_Soft_Fail_Grace_Period__c</errorDisplayField>
+    <errorMessage>When soft fail exception type is &apos;Channel&apos;, Channel soft fail grace period is required</errorMessage>
+</ValidationRule>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lost_Cancelled_Sub_Reason__c</fullName>
+    <description>When the &quot;Customer Cancellation (One Identity Use Only)&quot; reason is chosen under the &quot;Lost/Cancelled Reason&quot; field, display a Lost/Cancelled Sub Reason that is required for the account manager to populate. CRMEHMT-1319</description>
+    <label>Lost/Cancelled Sub Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Lost_Reason__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Bankruptcy</fullName>
+                <default>false</default>
+                <label>Bankruptcy</label>
+            </value>
+            <value>
+                <fullName>Budget/Cost/Price</fullName>
+                <default>false</default>
+                <label>Budget/Cost/Price</label>
+            </value>
+            <value>
+                <fullName>Built own product</fullName>
+                <default>false</default>
+                <label>Built own product</label>
+            </value>
+            <value>
+                <fullName>Customer Acquired / Change of Business</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Customer Acquired / Change of Business</label>
+            </value>
+            <value>
+                <fullName>Customer Budget Issues</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Customer Budget Issues</label>
+            </value>
+            <value>
+                <fullName>Duplicate</fullName>
+                <default>false</default>
+                <label>Duplicate</label>
+            </value>
+            <value>
+                <fullName>Lack of Adoption / Not Using Product</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Lack of Adoption / Not Using Product</label>
+            </value>
+            <value>
+                <fullName>Lack of Product Adoption</fullName>
+                <default>false</default>
+                <label>Lack of Product Adoption</label>
+            </value>
+            <value>
+                <fullName>Loss of Champion</fullName>
+                <default>false</default>
+                <label>Loss of Champion</label>
+            </value>
+            <value>
+                <fullName>Lost to Competition</fullName>
+                <default>false</default>
+                <label>Lost to Competition</label>
+            </value>
+            <value>
+                <fullName>New IT Leadership / Customer Acquired</fullName>
+                <default>false</default>
+                <label>New IT Leadership / Customer Acquired</label>
+            </value>
+            <value>
+                <fullName>Not Implemented</fullName>
+                <default>false</default>
+                <label>Not Implemented</label>
+            </value>
+            <value>
+                <fullName>Poor Customer Support Experience</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Poor Customer Support Experience</label>
+            </value>
+            <value>
+                <fullName>Poor Support Experience</fullName>
+                <default>false</default>
+                <label>Poor Support Experience</label>
+            </value>
+            <value>
+                <fullName>Price</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Price</label>
+            </value>
+            <value>
+                <fullName>Product Functionality</fullName>
+                <default>false</default>
+                <label>Product Functionality</label>
+            </value>
+            <value>
+                <fullName>Service Issues/ Platform Outage</fullName>
+                <default>false</default>
+                <label>Service Issues/ Platform Outage</label>
+            </value>
+            <value>
+                <fullName>Service Issues / Platform Outage</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Service Issues / Platform Outage</label>
+            </value>
+            <value>
+                <fullName>Unresponsive</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Unresponsive</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Bankruptcy</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Budget/Cost/Price</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Built own product</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Duplicate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Lack of Product Adoption</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Loss of Champion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Lost to Competition</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>New IT Leadership / Customer Acquired</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Not Implemented</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Poor Support Experience</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Product Functionality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Cancellation (One Identity Use Only)</controllingFieldValue>
+            <valueName>Service Issues/ Platform Outage</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>check_criteria_for_the_Feds_Account</name>
+        <label>check criteria for the Feds Account</label>
+        <locationX>607</locationX>
+        <locationY>109</locationY>
+        <defaultConnector>
+            <targetReference>not_fed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>is_Fed</name>
+            <conditionLogic>(1 AND 2) OR ((3 OR 4) AND 5 AND (6 OR 7))</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>US Federal</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Account_Segment__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>US Federal</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Federal/Central Government</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Government Contractor</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BillingCountry</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>United States</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Type</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BillingCountry</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.BillingCountry</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_US_Federal</targetReference>
+            </connector>
+            <label>is Fed</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Account- US Federal Criteria Identification {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account- US Federal Criteria Identification</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>not_fed</name>
+        <label>not fed</label>
+        <locationX>664</locationX>
+        <locationY>311</locationY>
+        <inputAssignments>
+            <field>US_Federal_val__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_US_Federal</name>
+        <label>Update US Federal</label>
+        <locationX>434</locationX>
+        <locationY>279</locationY>
+        <inputAssignments>
+            <field>US_Federal_val__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>74</locationX>
+        <locationY>35</locationY>
+        <connector>
+            <targetReference>check_criteria_for_the_Feds_Account</targetReference>
+        </connector>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.Type}) || ISCHANGED({!$Record.BillingCountry}) || ISCHANGED({!$Record.Account_Segment__c})</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

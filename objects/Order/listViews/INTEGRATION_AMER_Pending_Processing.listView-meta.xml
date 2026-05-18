@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INTEGRATION_AMER_Pending_Processing</fullName>
+    <columns>OrderCreatedDate__c</columns>
+    <columns>Type__c</columns>
+    <columns>ORDERS.ORDER_NUMBER</columns>
+    <columns>OPOwner__c</columns>
+    <columns>ORDERS.STATUS</columns>
+    <columns>SALES.ACCOUNT.NAME</columns>
+    <columns>ORDERS.TOTAL_AMOUNT</columns>
+    <columns>Total_with_Tax__c</columns>
+    <columns>PaymentTerms__c</columns>
+    <columns>Oracle_Order_Number__c</columns>
+    <columns>OracleOrderType__c</columns>
+    <columns>Internal_Comment__c</columns>
+    <columns>ORDERS.TYPE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ORDERS.STATUS</field>
+        <operation>equals</operation>
+        <value>1-Received by O.P.,Open</value>
+    </filters>
+    <filters>
+        <field>OracleOrderType__c</field>
+        <operation>notContain</operation>
+        <value>CNB,IE,JP</value>
+    </filters>
+    <filters>
+        <field>Customer_Interfaced__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <label>INTEGRATION_AMER - Pending Processing</label>
+</ListView>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>[月半ばの予測計算を使用する] 設定を使用するときに締め日として機能する曜日。収益予測では、締切日以前のスケジュールされた時間は除外されます。</help>
+    <label><!-- Actuals Cutoff Day --></label>
+    <name>pse__Actuals_Cutoff_Day__c</name>
+    <picklistValues>
+        <masterLabel>Friday</masterLabel>
+        <translation>金曜日</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Monday</masterLabel>
+        <translation>月曜日</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Saturday</masterLabel>
+        <translation>土曜日</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Sunday</masterLabel>
+        <translation>日曜日</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Thursday</masterLabel>
+        <translation>木曜日</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Tuesday</masterLabel>
+        <translation>火曜日</translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Wednesday</masterLabel>
+        <translation>水曜日</translation>
+    </picklistValues>
+</CustomFieldTranslation>

@@ -1,0 +1,10 @@
+<aura:component implements="flexipage:availableForAllPageTypes">
+    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+        
+
+        <lightning:icon iconName="utility:error" alternativeText="Error!" variant="inverse" title="Error" size="x-small" />
+
+        <h2>Sales Compensation and ACV Sales Type production deployment in progress. Outbound integrations are currently paused.</h2>
+        
+    </div>
+</aura:component>

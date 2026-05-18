@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quest_Monitoring_Cannot_Be_Record_Owner</fullName>
+    <active>true</active>
+    <errorConditionFormula>OwnerId = &apos;00530000004CPtw&apos;</errorConditionFormula>
+    <errorDisplayField>OwnerId</errorDisplayField>
+    <errorMessage>Records cannot be owned by Quest Monitoring. Please select a valid owner</errorMessage>
+</ValidationRule>

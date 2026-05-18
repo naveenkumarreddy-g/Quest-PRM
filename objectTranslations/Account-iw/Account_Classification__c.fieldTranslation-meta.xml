@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help>
+        <!-- Trial: A business entity that have not provided enough information to be considered a placeholder account. 
+Prospect (default): A business entity that we have never sold anything to i.e. net new customer. 
+Customer: A business entity that we have sold something to (and Billed To) and is buying from us on a recurring basis.
+Attrited: A former Customer Account who is no longer buying from us on a recurring basis. 
+Partner: An account will be partner only if the record type is Partner too. -->
+    </help>
+    <label><!-- Account Classification --></label>
+    <name>Account_Classification__c</name>
+</CustomFieldTranslation>

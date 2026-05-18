@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Convert</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Deal Convert</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/20.0/apex.js&quot;)}
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;;
+var strLeadStatus=&quot;{!Lead.Status}&quot;;
+//alert(strLeadStatus);
+//add by Link
+var flag = 0;
+
+if(flag == 1){
+	alert(&quot;In testing mode.&quot;);
+}
+
+//alert(&quot;LeadId: {!Lead.Id}&quot;);
+
+sforce.connection.sessionId = &quot;{!$Api.Session_ID}&quot;; 
+var result = sforce.connection.query(&quot;Select Id from Recordtype where Name=&apos;Dell Software Referral&apos; LIMIT 1&quot;); 
+
+var records = result.getArray(&quot;records&quot;); 
+var DellReferralRType = records[0].Id; 
+
+if(!{!BEGINS( Lead.OwnerId , &apos;005&apos;)}){ 
+	flag = 1; 
+	alert(&quot;Please change Lead Owner to User.&quot;); 
+} 
+
+var phone = &quot;{!Lead.Phone}&quot;;
+phone = phone.replace(/[^\d]/g,&quot;&quot;);
+if((phone.length &lt; 10) &amp;&amp; (&quot;{!Lead.Country__c}&quot;== &quot;United States&quot; || &quot;{!Lead.Country__c}&quot;== &quot;Canada&quot; ))
+{
+	flag = 1; 
+	alert(&quot;Phone number must be at least 10 digits if country is United States or Canada&quot;); 
+}
+
+if(&quot;{!Lead.Partner_Account__c}&quot; == &quot;&quot; &amp;&amp; &quot;{!Lead.RecordTypeId}&quot; == DellReferralRType)
+{
+	flag = 1;
+	alert (&quot;Please Select the Partner Account&quot;);
+}
+
+if(&quot;{!Lead.Country__c}&quot; == &quot;&quot;)
+{ 
+	flag = 1;
+	alert(&quot;Please select a Country.&quot;); 
+}
+else
+{ 
+	if(&quot;{!Lead.Country__c}&quot;== &quot;United States&quot; || &quot;{!Lead.Country__c}&quot;== &quot;Canada&quot; || &quot;{!Lead.Country__c}&quot;== &quot;Australia&quot; || &quot;{!Lead.Country__c}&quot;== &quot;Mexico&quot;)
+	{ 
+		if({!ISBLANK( Lead.City__c )} || {!ISBLANK( Lead.Street__c)} || {!ISBLANK( Lead.State__c)} ){ 
+			flag = 1; 
+			alert(&quot;Please enter City, Postal Code, State/Province and Street. If your Country is United States, Canada, Mexico or Australia.&quot;); 
+		} 
+	}else{ 
+		if({!ISBLANK( Lead.City__c )} || {!ISBLANK( Lead.Street__c)} ){ 
+			flag = 1; 
+			alert(&quot;Please enter City,Postal Code and Street&quot;); 
+	   }
+	}
+}
+
+
+var message = sforce.apex.execute(&quot;ValidateAddress&quot;,&quot;validateAddressForLead&quot;, {leadId:&quot;{!Lead.Id}&quot;, profileName:&quot;{!$Profile.Name}&quot;}); 
+if(message != &apos;SUCCESS&apos;)
+{ 
+	flag = 1;
+	alert(message); 
+} 
+
+var message = sforce.apex.execute(&quot;ValidationWebservice&quot;,&quot;validateProductLineItems&quot;, {leadId:&quot;{!Lead.Id}&quot;}); 
+if(message != &apos;SUCCESS&apos;)
+{ 
+	flag = 1;
+	alert(message); 
+} 
+
+//add by Link end
+
+if(flag == 0)
+{
+
+//alert(&quot;/apex/existingDealRegistration?accName=&quot;+&quot;{!Lead.Company}&quot;+&quot;&amp;accEmail=&quot;+&quot;{!Lead.Email}&quot;+&quot;&amp;leadId=&quot;+&quot;{!Lead.Id}&quot;);
+
+	if(strLeadStatus==&quot;Accept&quot; ){
+		window.top.location.href=&quot;/apex/existingDealRegistration?accName=&quot;+&quot;{!Lead.Company}&quot;+&quot;&amp;accEmail=&quot;+&quot;{!Lead.Email}&quot;+&quot;&amp;leadId=&quot;+&quot;{!Lead.Id}&quot;;
+	}else{
+		alert(&quot;Please change the Lead Status to Accept&quot;);
+	}
+}</url>
+</WebLink>

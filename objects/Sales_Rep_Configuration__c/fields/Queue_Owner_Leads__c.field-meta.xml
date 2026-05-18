@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Queue_Owner_Leads__c</fullName>
+    <description>For Leads only, when the Sales Rep = Territory Administrator.  We can eliminate the lead assignment sharktank rules (formerly the response workflow rules) if the SRC can assign the queue.  Cannot create a custom field lookup to queue so have to make the custom edit page do it with a fake lookup.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Queue owner for Leads only, when the Sales Rep = Territory Administrator.</inlineHelpText>
+    <label>Queue Owner (Leads)</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

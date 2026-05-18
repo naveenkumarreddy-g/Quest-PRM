@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Calendrier de travail</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Calendriers de travail</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Work Calendar Layout</layout>
+        <sections>
+            <label>Liens personnalisés</label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Nom du calendrier de travail</nameFieldLabel>
+    <startsWith>Vowel</startsWith>
+    <validationRules>
+        <errorMessage><!-- Hours cannot be negative or greater than 24. --></errorMessage>
+        <name>pse__Check_Hours</name>
+    </validationRules>
+</CustomObjectTranslation>

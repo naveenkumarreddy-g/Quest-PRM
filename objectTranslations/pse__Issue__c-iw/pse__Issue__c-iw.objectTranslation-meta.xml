@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <plural>false</plural>
+        <value>נושא</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>false</plural>
+        <value>נושא</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <plural>true</plural>
+        <value>נושאים</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <plural>true</plural>
+        <value>נושאים</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Issue Layout</layout>
+        <sections>
+            <label>ביקורת</label>
+            <section>Auditng</section>
+        </sections>
+        <sections>
+            <label>קישורים מותאמים אישית</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>פרט</label>
+            <section>Detail</section>
+        </sections>
+        <sections>
+            <label>סטטוס</label>
+            <section>Status</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>נושא מספר</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- The Closed Date cannot be blank if the status is set to Completed or Closed - No Action. --></errorMessage>
+        <name>pse__Close_date_mandatory_if_status_is_closed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The Closed date must be blank if the status is set to Not Yet Started, In Progress or On Hold. --></errorMessage>
+        <name>pse__Closed_Date_Blank_If_Status_Not_Closed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- The issue&apos;s closed date must be after it was raised. --></errorMessage>
+        <name>pse__Closed_Date_Greater_Than_Date_Raised</name>
+    </validationRules>
+</CustomObjectTranslation>

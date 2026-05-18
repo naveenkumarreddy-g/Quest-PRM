@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bill_To_Location__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Q2CP2</description>
+    <label>Bill To Location</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Location__c.Account__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.Bill_To_Account__c</valueField>
+        </filterItems>
+        <infoMessage>Bill to Location should belong to the Bill to Account.  If your Location is not visible, try changing the Bill to Account.</infoMessage>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Location__c</referenceTo>
+    <relationshipLabel>Opportunities (Bill To Location)</relationshipLabel>
+    <relationshipName>Opportunities_BillTo</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

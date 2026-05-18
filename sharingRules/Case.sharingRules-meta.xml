@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Case_Public_Read_Write</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>OE Inquiry and Standard Case &apos;Read/Write&apos; while they are in the Queue. Excludes/Hides SNWL Case Record Types</description>
+        <label>Case Public Read/Write</label>
+        <sharedTo>
+            <allInternalUsers></allInternalUsers>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>notEqual</operation>
+            <value>SPR Rebates,SPR Inquiry,Sales Case,Hidden Record</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>equals</operation>
+            <value>00Ga0000003F1SX,00G30000002i7e6,00Ga0000003EqDq,00Ga0000003mRhU,00Ga0000003l73z</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>MGR_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>MGR_Sharing</label>
+        <sharedTo>
+            <group>SCP_Support_Managers</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2 OR 3</booleanFilter>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>SPR Rebates,SS Renewal,PSO Ops,Sales Support,NPS Survey Record Type,Sales Case,Hidden Record,SPR Inquiry,SC Case</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>CE Record Type,Support Admin,External Vulnerability,Rebills,Technical Support,EDQ Record Type,Account Hierarchy,MSP Order,Licensing</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Generic Support,Products &amp; Pricing Record Type,Channel Operations,Dell Case Record Type,Onboarding</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Super_User_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Super User Sharing</label>
+        <sharedTo>
+            <group>SCP_Super_User_Group</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2 OR 3</booleanFilter>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>SPR Rebates,SS Renewal,PSO Ops,Sales Support,NPS Survey Record Type,Sales Case,Hidden Record,SPR Inquiry,SC Case</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>CE Record Type,Support Admin,External Vulnerability,Rebills,Technical Support,EDQ Record Type,Account Hierarchy,MSP Order,Licensing</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Generic Support,Products &amp; Pricing Record Type,Channel Operations,Dell Case Record Type,Onboarding</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>SupportAdmin_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>SupportAdmin_Sharing</label>
+        <sharedTo>
+            <group>SCP_Support_Admin_Group</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2 OR 3</booleanFilter>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>SPR Rebates,SS Renewal,PSO Ops,Sales Support,NPS Survey Record Type,Sales Case,Hidden Record,SPR Inquiry,SC Case</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>CE Record Type,Support Admin,External Vulnerability,Rebills,Technical Support,EDQ Record Type,Account Hierarchy,MSP Order,Licensing</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Generic Support,Products &amp; Pricing Record Type,Channel Operations,Dell Case Record Type,Onboarding</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>TPS_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>TPS Sharing</label>
+        <sharedTo>
+            <group>SCP_TPS_Collaboration_Request_Group</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2 OR 3</booleanFilter>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>SPR Rebates,SS Renewal,PSO Ops,Sales Support,NPS Survey Record Type,Sales Case,Hidden Record,SPR Inquiry,SC Case</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>CE Record Type,Support Admin,External Vulnerability,Rebills,Technical Support,EDQ Record Type,Account Hierarchy,MSP Order,Licensing</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Generic Support,Products &amp; Pricing Record Type,Channel Operations,Dell Case Record Type,Onboarding</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>TSE_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>TSE Sharing</label>
+        <sharedTo>
+            <group>SCP_TSE_Group</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2 OR 3</booleanFilter>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>SPR Rebates,SS Renewal,PSO Ops,Sales Support,NPS Survey Record Type,Sales Case,Hidden Record,SPR Inquiry,SC Case</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>CE Record Type,Support Admin,External Vulnerability,Rebills,Technical Support,EDQ Record Type,Account Hierarchy,MSP Order,Licensing</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Generic Support,Products &amp; Pricing Record Type,Channel Operations,Dell Case Record Type,Onboarding</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>SCP_Customer_Support</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>SCP Customer Support</label>
+        <sharedTo>
+            <role>QST_Customer_Support</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>QST_Customer_Support</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>TSE_Queue_to_Support_Admins</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Allow Support Admin users to edit cases owned by the TSE Queue</description>
+        <label>TSE Queue to Support Admins</label>
+        <sharedTo>
+            <group>SCP_Support_Admin_Group</group>
+        </sharedTo>
+        <sharedFrom>
+            <queue>SCP_TSE_Queue</queue>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

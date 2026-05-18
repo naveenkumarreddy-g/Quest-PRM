@@ -1,0 +1,68 @@
+{
+  "appPageId" : "59975119-9aa6-403c-b7ba-36c25056b7d6",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "fe974e2d-c1be-460b-95b4-f6ac8b8cd939",
+  "label" : "Assets",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "3b80640f-9972-4044-909f-1509828d4630",
+          "columns" : [ {
+            "UUID" : "ea39b243-6c1e-4993-b173-b6221d6ff36d",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "3b80640f-9972-4044-909f-1509828d4630",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:qst_assetLibrary",
+          "id" : "ccb73777-c787-424a-96e7-7aaada76886d",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "ea39b243-6c1e-4993-b173-b6221d6ff36d",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2d1ef62f-44cc-4321-a6f3-cc7f277559ab",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Assets"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "724d7922-c26e-48d4-b6da-241a3cf2015d",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "81d9af34-7d7f-4b74-a08e-692e9bb61e8e",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-assets"
+}

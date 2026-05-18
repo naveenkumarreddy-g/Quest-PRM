@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Account_Fax_Number_remove_dot_and_plus</name>
+        <label>Account: Fax Number remove dot and plus</label>
+        <locationX>336</locationX>
+        <locationY>1187</locationY>
+        <defaultConnector>
+            <targetReference>Account_Phone_Number_remove_dot_and_plus</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>FaxContainsDotAndPlus</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>FaxCriteriaFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Remove_and_from_Fax</targetReference>
+            </connector>
+            <label>FaxContainsDotAndPlus</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Account_Phone_Number_remove_dot_and_plus</name>
+        <label>Account: Phone Number remove dot and plus</label>
+        <locationX>336</locationX>
+        <locationY>1487</locationY>
+        <defaultConnector>
+            <targetReference>change_Record_type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Phone_contains_dot_and_plus</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PhonecriteriaFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Remove_and_from_Phone</targetReference>
+            </connector>
+            <label>Phone contains dot and plus</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If account name or account type are changed, then change account status to under review exclusive Quest Integration Only profile. Q2C - adding address, CSZ.</description>
+        <name>Account_Status_to_Under_Review_on_Name_or_Type_change</name>
+        <label>Account Status to Under Review on Name or Type change</label>
+        <locationX>336</locationX>
+        <locationY>887</locationY>
+        <defaultConnector>
+            <targetReference>Account_Fax_Number_remove_dot_and_plus</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CheckAccountStatus</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AccountStatustoUnderReviewFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateAccountStatus</targetReference>
+            </connector>
+            <label>CheckAccountStatus</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Workflow rule:- change Record type</description>
+        <name>change_Record_type</name>
+        <label>change Record type</label>
+        <locationX>336</locationX>
+        <locationY>1787</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_change_Record_type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordTypeId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Default Account Record Type</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>MainUpdate</targetReference>
+            </connector>
+            <label>Check change Record type</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>RecordTypeNullCheck</name>
+        <label>RecordTypeNullCheck</label>
+        <locationX>182</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Account_Status_to_Under_Review_on_Name_or_Type_change</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>UpdateRecordTypeNullCheck</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetAccountRecordTypes</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Account_Record_Type</targetReference>
+            </connector>
+            <label>UpdateRecordTypeNullCheck</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>WorkFlowRuleName:- update Record Type
+On Creation</description>
+        <name>Update_Record_Type</name>
+        <label>Update Record Type</label>
+        <locationX>336</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Account_Status_to_Under_Review_on_Name_or_Type_change</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IsNew</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>updateRecordTypeIsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.LeadSource__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Partner Registration</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetAccountRecordTypes</targetReference>
+            </connector>
+            <label>IsNew()</label>
+        </rules>
+    </decisions>
+    <description>1.Update Record Type.
+2.Account Status to Under Review on Name or Type change
+3.Account: Fax Number remove . and +
+4.Account: Phone Number remove . and +
+5.Change Record type</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AccountStatustoUnderReviewFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND ( OR(ISCHANGED({!$Record.Name}), ISCHANGED({!$Record.Type}), ISCHANGED({!$Record.Street__c}), ISCHANGED({!$Record.City__c}), ISCHANGED({!$Record.Country__c}), ISCHANGED({!$Record.State__c}), ISCHANGED({!$Record.Zip_Postal_Code__c}), ISCHANGED( {!$Record.Province__c} )),   ISPICKVAL({!$Record.Status__c} , &quot;Approved&quot;),  {!$Profile.Name} != &quot;Quest Integration Only&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>AddCountryCallingCodeFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISBLANK({!$Record.Phone}),OR({!$Record.Country__r.Name} != &apos;United States&apos;,{!$Record.Country__r.Name} != &apos;Canada&apos;))</expression>
+    </formulas>
+    <formulas>
+        <name>DefaultPhoneFormulaCritera</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISBLANK({!$Record.Phone}),OR({!$Record.Country__r.Name} == &apos;United States&apos;,{!$Record.Country__r.Name} == &apos;Canada&apos;))</expression>
+    </formulas>
+    <formulas>
+        <name>FaxCriteriaFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+    ISCHANGED({!$Record.Fax}), 
+    OR(
+        CONTAINS({!$Record.Fax}, &quot;.&quot;),
+        CONTAINS({!$Record.Fax}, &quot;+&quot;)
+    ),
+    OR(
+        {!$Record.Country__r.Name} = &quot;United States&quot;,
+        {!$Record.Country__r.Name} = &quot;Canada&quot;,
+        {!$Record.Country__r.Name} = &quot;American Samoa&quot;,
+        {!$Record.Country__r.Name} = &quot;Anguilla&quot;,
+        {!$Record.Country__r.Name} = &quot;Antigua and Barbuda&quot;,
+        {!$Record.Country__r.Name} = &quot;Bahamas&quot;,
+        {!$Record.Country__r.Name} = &quot;Barbados&quot;,
+        {!$Record.Country__r.Name} = &quot;Bermuda&quot;,
+        {!$Record.Country__r.Name} = &quot;Cayman Islands&quot;,
+        {!$Record.Country__r.Name} = &quot;Dominica&quot;,
+        {!$Record.Country__r.Name} = &quot;Dominican Republic&quot;,
+        {!$Record.Country__r.Name} = &quot;Grenada&quot;,
+        {!$Record.Country__r.Name} = &quot;Guam&quot;,
+        {!$Record.Country__r.Name} = &quot;Jamaica&quot;,
+        {!$Record.Country__r.Name} = &quot;Montserrat&quot;,
+        {!$Record.Country__r.Name} = &quot;Northern Mariana Islands&quot;,
+        {!$Record.Country__r.Name} = &quot;Puerto Rico&quot;,
+        {!$Record.Country__r.Name} = &quot;Saint Kitts and Nevis&quot;,
+        {!$Record.Country__r.Name} = &quot;Saint Lucia&quot;,
+        {!$Record.Country__r.Name} = &quot;Saint Vincent &amp; the Grenadines&quot;,
+        {!$Record.Country__r.Name} = &quot;Sint Maarten&quot;,
+        {!$Record.Country__r.Name} = &quot;Trinidad and Tobago&quot;,
+        {!$Record.Country__r.Name} = &quot;Turks and Caicos Islands&quot;,
+        {!$Record.Country__r.Name} = &quot;Virgin Islands, British&quot;,
+        {!$Record.Country__r.Name} = &quot;Virgin Islands, U.S.&quot;
+    ),
+    AND(
+         {!$Profile.Name} != &quot;Quest Integration Only&quot;,
+         {!$Profile.Name} != &quot;DAPI&quot;
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FaxRemoveDotAndPlusFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    AND(
+        LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) = 11,
+        LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) = &quot;1&quot;
+    ),
+    &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 2, 3) &amp; &quot;) &quot; &amp;
+    MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 5, 3) &amp; &quot;-&quot; &amp;
+    MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 8, 4),
+    IF(
+        AND(
+            LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) = 10,
+            LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) &lt;&gt; &quot;1&quot;
+        ),
+        &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1, 3) &amp; &quot;) &quot; &amp;
+        MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 4, 3) &amp; &quot;-&quot; &amp;
+        MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 7, 4),
+ 
+        IF(
+            AND(
+                LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) &gt; 11,
+                LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) = &quot;1&quot;,
+                MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 12, 2) = &quot; x&quot;
+            ),
+            &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 2, 3) &amp; &quot;) &quot; &amp;
+            MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 5, 3) &amp; &quot;-&quot; &amp;
+            MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 8, 
+                LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Fax}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) - 7),
+            {!$Record.Fax}
+        )
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <description>/* PRIORVALUE checks performed to prevent workflow re-evaluation due to touch from integration platform. TEXT casts picklist value so it can be compared */</description>
+        <name>PartnerTierChangeCriteria</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+    ISCHANGED({!$Record.NS_Partner_Tier__c}),
+    TEXT({!$Record__Prior.NS_Partner_Tier__c}) &lt;&gt; TEXT({!$Record.NS_Partner_Tier__c}),
+    NOT(ISNEW())
+)
+
+/* PRIORVALUE checks performed to prevent workflow re-evaluation due to touch from integration platform. TEXT casts picklist value so it can be compared */</expression>
+    </formulas>
+    <formulas>
+        <name>PhonecriteriaFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+    ISCHANGED({!$Record.Phone}),
+    OR(
+        CONTAINS({!$Record.Phone}, &quot;.&quot;),
+        CONTAINS({!$Record.Phone}, &quot;+&quot;)
+    ),
+    OR(
+        {!$Record.Country__r.Name} = &quot;United States&quot;,
+        {!$Record.Country__r.Name} = &quot;Canada&quot;,
+        {!$Record.Country__r.Name} = &quot;American Samoa&quot;,
+        {!$Record.Country__r.Name} = &quot;Anguilla&quot;,
+        {!$Record.Country__r.Name} = &quot;Antigua and Barbuda&quot;,
+        {!$Record.Country__r.Name} = &quot;Bahamas&quot;,
+        {!$Record.Country__r.Name} = &quot;Barbados&quot;,
+        {!$Record.Country__r.Name} = &quot;Bermuda&quot;,
+        {!$Record.Country__r.Name} = &quot;Cayman Islands&quot;,
+        {!$Record.Country__r.Name} = &quot;Dominica&quot;,
+        {!$Record.Country__r.Name} = &quot;Dominican Republic&quot;,
+        {!$Record.Country__r.Name} = &quot;Grenada&quot;,
+        {!$Record.Country__r.Name} = &quot;Guam&quot;,
+        {!$Record.Country__r.Name} = &quot;Jamaica&quot;,
+        {!$Record.Country__r.Name} = &quot;Montserrat&quot;,
+        {!$Record.Country__r.Name} = &quot;Northern Mariana Islands&quot;,
+        {!$Record.Country__r.Name} = &quot;Puerto Rico&quot;,
+        {!$Record.Country__r.Name} = &quot;Saint Kitts and Nevis&quot;,
+        {!$Record.Country__r.Name} = &quot;Saint Lucia&quot;,
+        {!$Record.Country__r.Name} = &quot;Saint Vincent &amp; the Grenadines&quot;,
+        {!$Record.Country__r.Name} = &quot;Sint Maarten&quot;,
+        {!$Record.Country__r.Name} = &quot;Trinidad and Tobago&quot;,
+        {!$Record.Country__r.Name} = &quot;Turks and Caicos Islands&quot;,       
+        {!$Record.Country__r.Name} = &quot;Virgin Islands, British&quot;,
+        {!$Record.Country__r.Name} = &quot;Virgin Islands, U.S.&quot;
+    ),
+{!$Profile.Name} != &quot;Quest Integration Only&quot;,
+         {!$Profile.Name} != &quot;DAPI&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>PhoneRemoveDotAndplusFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    AND(
+        LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) = 11,
+        LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) = &quot;1&quot;
+    ),
+    &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 2, 3) &amp; &quot;) &quot; &amp; 
+    MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 5, 3) &amp; &quot;-&quot; &amp; 
+    MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 8, 4),
+    
+    IF(
+        AND(
+            LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) = 10,
+            LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) &lt;&gt; &quot;1&quot;
+        ),
+        &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1, 3) &amp; &quot;) &quot; &amp; 
+        MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 4, 3) &amp; &quot;-&quot; &amp; 
+        MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 7, 4),
+        
+        IF(
+            AND(
+                LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) &gt; 11,
+                LEFT(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 1) = &quot;1&quot;,
+                MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 12, 2) = &quot; x&quot;
+            ),
+            &quot;(&quot; &amp; MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 2, 3) &amp; &quot;) &quot; &amp; 
+            MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 5, 3) &amp; &quot;-&quot; &amp; 
+            MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 8, 
+                LEN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!$Record.Phone}, &quot;.&quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;)) - 7
+            ),
+            
+            {!$Record.Phone}
+        )
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Update_Postal_PrefixFormula</name>
+        <dataType>String</dataType>
+        <expression>IF( $Record.country_desc__c = &apos;France&apos;,  LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.country_desc__c = &apos;Germany&apos;,  LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.country_desc__c = &apos;Sweden&apos;,  LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( AND($Record.country_desc__c = &apos;United Kingdom&apos;, OR( BEGINS($Record.Zip_Postal_Code__c, &apos;EC&apos;), BEGINS($Record.Zip_Postal_Code__c, &apos;WC&apos;) ) ), LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( $Record.country_desc__c = &apos;United Kingdom&apos;, LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.country_desc__c = &apos;Brazil&apos;,  LEFT( $Record.Zip_Postal_Code__c , 3) , 
+IF( $Record.country_desc__c = &apos;Belgium&apos;,  LEFT( $Record.Zip_Postal_Code__c , 2) , 
+IF( $Record.country_desc__c = &apos;Italy&apos;,  LEFT( $Record.Zip_Postal_Code__c , 2) , 
+ &apos;&apos;) ) ) ) ) ) ) )</expression>
+    </formulas>
+    <formulas>
+        <description>Check if the record is new.</description>
+        <name>updateRecordTypeIsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Account - Streamlined Field Update Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account - Streamlined Field Update Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>GetAccountRecordTypes</name>
+        <label>GetAccountRecordTypes</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>RecordTypeNullCheck</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Partner_Account_Record_Type</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>MainUpdate</name>
+        <label>MainUpdate</label>
+        <locationX>204</locationX>
+        <locationY>1895</locationY>
+        <inputAssignments>
+            <field>Partner__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Remove_and_from_Fax</name>
+        <label>Remove . and + from Fax</label>
+        <locationX>204</locationX>
+        <locationY>1295</locationY>
+        <connector>
+            <targetReference>Account_Phone_Number_remove_dot_and_plus</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Fax</field>
+            <value>
+                <elementReference>FaxRemoveDotAndPlusFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Remove_and_from_Phone</name>
+        <label>Remove . and + from Phone</label>
+        <locationX>204</locationX>
+        <locationY>1595</locationY>
+        <connector>
+            <targetReference>change_Record_type</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Phone</field>
+            <value>
+                <elementReference>PhoneRemoveDotAndplusFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update the account record type</description>
+        <name>Update_Account_Record_Type</name>
+        <label>Update Account Record Type</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <connector>
+            <targetReference>Account_Status_to_Under_Review_on_Name_or_Type_change</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>GetAccountRecordTypes.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>updating the account status to under review</description>
+        <name>UpdateAccountStatus</name>
+        <label>UpdateAccountStatus</label>
+        <locationX>204</locationX>
+        <locationY>995</locationY>
+        <connector>
+            <targetReference>Account_Fax_Number_remove_dot_and_plus</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Under Review</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Record_Type</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

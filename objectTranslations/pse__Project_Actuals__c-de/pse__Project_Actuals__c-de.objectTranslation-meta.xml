@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Projekt-Istwerte</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Projekt-Istwerte</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Projekt-Istwerte</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Projekt-Istwerte</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Projekt-Istwerte</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Projekt-Istwerte</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Projekt-Istwerte</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Projekt-Istwerte</value>
+    </caseValues>
+    <gender>Masculine</gender>
+    <layouts>
+        <layout>Project Actuals Layout</layout>
+        <sections>
+            <label>Tatsächliche</label>
+            <section>Actuals</section>
+        </sections>
+        <sections>
+            <label>Rückstand</label>
+            <section>Backlog</section>
+        </sections>
+        <sections>
+            <label>Benutzerdefinierte Links</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Zeit Actuals</label>
+            <section>Time Actuals</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Projekt Actuals für</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- A Project Actuals record must have the same currency as its parent Project. --></errorMessage>
+        <name>pse__Project_Actuals_Currency_Mismatch</name>
+    </validationRules>
+</CustomObjectTranslation>

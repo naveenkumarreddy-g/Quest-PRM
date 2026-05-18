@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Field_can_not_be_changed_from_Closed_Won</fullName>
+    <active>true</active>
+    <description>These fields cannot be changed once status is Closed won or booked:
+Forecast Category,Type, Opportunity Name,Account Name,Channel Status,Competitor Status,Service Account,Rebill Flag, Next Step,TaskId, Close Date, SW AE Identified Opp, Description</description>
+    <errorConditionFormula>AND((NOT(OR( 
+$Profile.Name == &apos;DAPI&apos;, 
+$Profile.Name == &apos;Business Sys Admin&apos;,
+$Profile.Name == &apos;Quest Integration Only&apos;, 
+$Profile.Name == &apos;Quest Sales Ops&apos;, 
+$Profile.Name == &apos;Quest Partner Ops&apos;, 
+$Profile.Name == &apos;Quest Sales Ops Admin&apos;, 
+$Profile.Name == &apos;SF Sales Ops Administrator&apos;, 
+$Profile.Name == &apos;Business Sys Admin&apos;, 
+$Profile.Name == &apos;System Administrator&apos;
+) 
+) 
+),OR(AND(ISCHANGED(StageName),TEXT(PRIORVALUE(StageName))==&apos;07 - Won &amp; Submitted&apos;), 
+AND(ISCHANGED(StageName),TEXT(PRIORVALUE(StageName))==&apos;08 - Closed-Won&apos;), 
+AND(ISCHANGED(StageName),TEXT(PRIORVALUE(StageName))==&apos;Closed Lost&apos;) 
+) 
+)</errorConditionFormula>
+    <errorMessage>Stage cannot be changed when in &quot;Won &amp; Submitted&quot;, &quot;Closed Won&quot; or &quot;Closed Lost&quot;</errorMessage>
+</ValidationRule>

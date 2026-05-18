@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>JumpStart_Over_900__c</fullName>
+    <label>JumpStart Over 900</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Enterprise JumpStart</fullName>
+                <default>false</default>
+                <label>Enterprise JumpStart</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

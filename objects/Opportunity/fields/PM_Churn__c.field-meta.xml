@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PM_Churn__c</fullName>
+    <description>PM: Churn based on Available To Renew - Renewal Booking.</description>
+    <formula>IF(
+PM_ATR__c - PM_Renewal_Booking__c &gt; 0,
+PM_ATR__c - PM_Renewal_Booking__c,
+0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>PM: Churn based on Available To Renew - Renewal Booking.</inlineHelpText>
+    <label>PM - Churn</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

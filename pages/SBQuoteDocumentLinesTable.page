@@ -1,0 +1,225 @@
+<apex:page controller="SBMultiYearQuoteDocumentLinesController"
+           showHeader="false"
+           sidebar="false"
+           cache="false"
+           contentType="text/xml"
+           applyHtmlTag="false"
+           standardStylesheets="false">
+
+<block font-family="Helvetica" font-size="9pt">
+    
+    <table table-layout="fixed"
+               width="100%"
+               border="0.25pt solid #000000"
+               border-collapse="collapse"
+               space-after="15pt">
+        <table-column column-width="50%"/>
+        <table-column column-width="50%"/>
+        <!-- HEADER -->
+        <table-header>
+            <table-row background-color="#14215C" border="0pt solid #000000">
+                
+                <!-- label spans all but last column -->
+                <table-cell number-columns-spanned="2"
+                            padding="4pt" border="0pt solid #000000">
+                    <block color="#FFFFFF"
+                           font-weight="bold"
+                           font-size="10pt"
+                           text-align="left">
+                        Pricing Summary
+                    </block>
+                </table-cell>
+                
+            </table-row>
+            <table-row background-color="#5a7a98" border="0.25pt solid #000000">
+              
+                <table-cell padding="3pt" border="0.25pt solid #000000">
+                    <block color="#FFFFFF" font-weight="bold"
+                           font-size="10pt"
+                           text-align="left"
+                           wrap-option="wrap">
+                         
+                    </block>
+                </table-cell>
+                <table-cell padding="3pt" border="0.25pt solid #000000">
+                    <block color="#FFFFFF" font-weight="bold"
+                           font-size="9pt"
+                           text-align="center"
+                           wrap-option="wrap">
+                         Amount
+                    </block>
+                </table-cell>
+                
+            </table-row>
+        </table-header>
+        <!-- BODY -->
+        <table-body>
+            <apex:repeat value="{!pricingSummary}" var="row">
+                <!-- MAIN DATA ROW -->
+                <table-row border="0.25pt solid #000000">
+                    
+                    <table-cell padding="3pt" border="0.25pt solid #000000">
+                        <block text-align="left"
+                               wrap-option="wrap">
+                            {!row["title"]}
+                        </block>
+                    </table-cell>
+                    <table-cell padding="3pt" border="0.25pt solid #000000">
+                        <block text-align="center"
+                               wrap-option="wrap">
+                            {!row["amount"]}
+                        </block>
+                    </table-cell>
+                    
+                </table-row>
+            </apex:repeat>
+        </table-body>
+    </table>
+
+
+    <apex:repeat value="{!sections}" var="sec">
+        
+        <!-- SECTION TITLE BAR -->
+		<!-- <block color="#FFFFFF"
+               font-weight="bold"
+               font-size="14pt"
+               padding="6pt"
+               space-after="0pt"
+               text-align="left"
+               background-color="#5a7a98">
+            {!sec.title}
+        </block> -->
+        
+
+        <!-- TABLE -->
+        <table table-layout="fixed"
+               width="100%"
+               border="0.25pt solid #000000"
+               border-collapse="collapse"
+               space-after="15pt">
+
+            <!-- Define column widths (FO-native, reliable) -->
+            <apex:repeat value="{!sec.tableColumns}" var="colKey">
+                <table-column column-width="{!IF(widthsByCol[colKey] != null, widthsByCol[colKey], 10)}%"/>
+            </apex:repeat>
+
+            <!-- HEADER -->
+            <table-header>
+                <table-row background-color="#14215C" border="0pt solid #000000">
+
+                    <!-- label spans all but last column -->
+                    <table-cell number-columns-spanned="{!sec.tableColumns.size}"
+                                padding="4pt" border="0pt solid #000000">
+                        <block color="#FFFFFF"
+                               font-weight="bold"
+                               font-size="10pt"
+                               text-align="left">
+                            {!sec.title}
+                        </block>
+                    </table-cell>
+
+                </table-row>
+                <table-row background-color="#5a7a98" border="0.25pt solid #000000">
+
+                    <apex:repeat value="{!sec.tableColumns}" var="colKey">
+                        <table-cell padding="3pt" border="0.25pt solid #000000">
+                            <block color="#FFFFFF" font-weight="bold"
+                                   font-size="9pt"
+                                   text-align="{!IF(alignmentbyCol[colKey] != null, alignmentbyCol[colKey], 'left')}"
+                                   wrap-option="wrap">
+                                {!colKey}
+                            </block>
+                        </table-cell>
+                    </apex:repeat>
+
+                </table-row>
+            </table-header>
+
+            <!-- BODY -->
+            <table-body>
+
+                <apex:repeat value="{!sec.rows}" var="row">
+
+                    <!-- MAIN DATA ROW -->
+                    <table-row border="0.25pt solid #000000">
+
+                        <apex:repeat value="{!sec.tableColumns}" var="colKey">
+                            <table-cell padding="3pt" border="0.25pt solid #000000">
+                                <block text-align="{!IF(row.columnData[colKey].alignment != null, row.columnData[colKey].alignment, 'left')}"
+                                       wrap-option="wrap">
+                                    {!row.columnData[colKey].value}
+                                </block>
+                            </table-cell>
+                        </apex:repeat>
+
+                    </table-row>
+
+                    <!-- DESCRIPTION ROWS: FULL WIDTH -->
+                    <apex:repeat value="{!row.descriptions}" var="d">
+                        <table-row>
+
+                            <table-cell number-columns-spanned="{!sec.tableColumns.size}"
+                                        padding="3pt"
+                                        border-left="0.25pt solid #000000"
+                                        border-right="0.25pt solid #000000"
+                                        border-bottom="0.25pt solid #000000">
+
+                                <block font-size="8pt"
+                                       text-align="left"
+                                       wrap-option="wrap"
+                                       linefeed-treatment="preserve"
+       									white-space-collapse="false">
+                                    <apex:outputText value="{!d}"/>
+                                </block>
+
+                            </table-cell>
+
+                        </table-row>
+                    </apex:repeat>
+
+                </apex:repeat>
+
+                <!-- TOTAL BAR -->
+                <table-row background-color="#5a7a98" border="0.25pt solid #000000">
+
+                    <!-- label spans all but last column -->
+                    <table-cell number-columns-spanned="{!sec.tableColumns.size - 2}"
+                                padding="4pt"
+                                border="0.25pt solid #000000">
+                        <block color="#FFFFFF"
+                               font-weight="bold"
+                               text-align="right">
+                            Total
+                        </block>
+                    </table-cell>
+
+                    <table-cell padding="4pt"
+                                border="0.25pt solid #000000">
+                        <block color="#FFFFFF"
+                               font-weight="bold"
+                               text-align="center">
+                            <apex:outputText value="{!sec.totalAmount}">
+                            </apex:outputText>
+                        </block>
+                    </table-cell>
+                    
+                    <table-cell padding="4pt"
+                                border="0.25pt solid #000000">
+                        <block color="#FFFFFF"
+                               font-weight="bold"
+                               text-align="right">
+                             
+                        </block>
+                    </table-cell>
+
+                </table-row>
+
+            </table-body>
+
+        </table>
+
+    </apex:repeat>
+
+</block>
+
+</apex:page>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FY25_Q3_Opportunity_Activity_Metrics</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>LAST_ACTIVITY_DATETIME</columns>
+    <columns>LAST_CALL_DATE</columns>
+    <columns>LAST_EMAIL_DATE</columns>
+    <columns>LAST_EMAIL_RCVD_DATE</columns>
+    <columns>LAST_EMAIL_SENT_DATE</columns>
+    <columns>LAST_EVENT_DATE</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY_SCORE</columns>
+    <columns>OPPORTUNITY.LAST_STAGE_CHANGE</columns>
+    <columns>Salesforce_Oppty_ID__c</columns>
+    <filterScope>Team</filterScope>
+    <label>FY25 Q3  Opportunity Activity Metrics</label>
+</ListView>

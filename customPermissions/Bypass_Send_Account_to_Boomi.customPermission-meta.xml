@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>In account helper a certain set of users who last modify accounts bypass the send of account to boomi.  Was previously done with a label of last modified by aliases but the query to get user alias is called repeatedly.  Replacing with custom permissions.</description>
+    <isLicensed>false</isLicensed>
+    <label>Bypass Send Account to Boomi</label>
+</CustomPermission>

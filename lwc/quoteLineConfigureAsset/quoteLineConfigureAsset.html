@@ -1,0 +1,65 @@
+<template>
+
+    <lightning-card class="asset-card">
+        <h2 slot="title">
+            <lightning-icon icon-name="standard:asset_object" class="header-icon" size="small"></lightning-icon>
+            Asset - {assetName}
+        </h2>
+        <div slot="actions">
+            <lightning-button label={addAssetDialogLabel} icon-name="utility:add" icon-position="left" onclick={openAssetDialog} class="card-header-btn"></lightning-button>
+            <template if:true={isLinked}>
+                <lightning-button label="Remove Asset" icon-name="utility:delete" icon-position="left" onclick={removeAsset} class="card-header-btn"></lightning-button>
+            </template>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            
+            <template if:true={isLinked}>
+                <lightning-record-view-form record-id={linkedAsset} object-api-name="Asset">
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate slds-p-horizontal_small" title="Section Title">Asset Information</span>
+                        </h3>
+                        <div aria-hidden="false" class="slds-section__content">
+
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="Name"></lightning-output-field>
+                                    <lightning-output-field field-name="AccountId"></lightning-output-field>
+                                    <lightning-output-field field-name="ContactId"></lightning-output-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-output-field field-name="Status"></lightning-output-field>
+                                    <lightning-output-field field-name="Quantity"></lightning-output-field>
+                                    <lightning-output-field field-name="Entitled_Quantity__c"></lightning-output-field>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </lightning-record-view-form>
+
+            </template>
+
+            <template if:false={isLinked}>
+                <p>A linked asset could not be found</p>
+            </template>
+        </div>
+    </lightning-card>
+
+    <c-quote-line-asset-dialog quote-id={quoteId} 
+        account-id={accountId}
+        quote-line-id={quoteLineId}
+        product-id={productId}
+        quoteline={quoteline}
+        onchangeasset={handleChangeAsset}></c-quote-line-asset-dialog>
+
+    <template if:true={loading}>      
+        <div class="spinner-container">
+            <div class="spinner">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </div>
+    </template>
+
+</template>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Support_Years__c</fullName>
+    <description>Column F in Rules Spreadsheet</description>
+    <label>Support Years</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1 year support</fullName>
+                <default>false</default>
+                <label>1 year support</label>
+            </value>
+            <value>
+                <fullName>3 year support</fullName>
+                <default>false</default>
+                <label>3 year support</label>
+            </value>
+            <value>
+                <fullName>5 year support</fullName>
+                <default>false</default>
+                <label>5 year support</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

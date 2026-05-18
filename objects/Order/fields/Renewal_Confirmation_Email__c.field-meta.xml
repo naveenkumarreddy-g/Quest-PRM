@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Renewal_Confirmation_Email__c</fullName>
+    <complianceGroup>PII</complianceGroup>
+    <inlineHelpText>Renewal Email Options for Order Completed Email</inlineHelpText>
+    <label>Renewal Confirmation Email</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Send to Addl Email Only</fullName>
+                <default>false</default>
+                <label>Send to Addl Email Only</label>
+            </value>
+            <value>
+                <fullName>Send Renewal Confirmation</fullName>
+                <default>false</default>
+                <label>Send Renewal Confirmation</label>
+            </value>
+            <value>
+                <fullName>Do Not Send Confirmation</fullName>
+                <default>false</default>
+                <label>Do Not Send Confirmation</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

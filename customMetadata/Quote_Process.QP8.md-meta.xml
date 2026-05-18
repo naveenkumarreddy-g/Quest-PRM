@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>QP8</label>
+    <protected>false</protected>
+    <values>
+        <field>ApplyToRecordTypes__c</field>
+        <value xsi:type="xsd:string">Quote,Approved_Quote,Order</value>
+    </values>
+    <values>
+        <field>Generate_Document_Enabled__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Get_Tax_Enabled__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Get_VAT_Enabled__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>QuoteRecordTypeDevName__c</field>
+        <value xsi:type="xsd:string">Quote</value>
+    </values>
+    <values>
+        <field>QuoteStatus__c</field>
+        <value xsi:type="xsd:string">1- Waiting Mgmt Approval</value>
+    </values>
+    <values>
+        <field>Quote_Line_Record_Type__c</field>
+        <value xsi:type="xsd:string">Approved</value>
+    </values>
+    <values>
+        <field>Status_Type__c</field>
+        <value xsi:type="xsd:string">Open</value>
+    </values>
+    <values>
+        <field>eSign_Enabled__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+</CustomMetadata>

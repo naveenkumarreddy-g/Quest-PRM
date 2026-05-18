@@ -1,0 +1,1049 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Process__c</fullName>
+    <label>Sub Process</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Accept</fullName>
+                <default>false</default>
+                <label>Accept</label>
+            </value>
+            <value>
+                <fullName>Accept Case</fullName>
+                <default>false</default>
+                <label>Accept Case</label>
+            </value>
+            <value>
+                <fullName>Access rights control</fullName>
+                <default>false</default>
+                <label>Access rights control</label>
+            </value>
+            <value>
+                <fullName>Account Info</fullName>
+                <default>false</default>
+                <label>Account Info</label>
+            </value>
+            <value>
+                <fullName>Action Item</fullName>
+                <default>false</default>
+                <label>Action Item</label>
+            </value>
+            <value>
+                <fullName>Activity Dates</fullName>
+                <default>false</default>
+                <label>Activity Dates</label>
+            </value>
+            <value>
+                <fullName>Activity Log</fullName>
+                <default>false</default>
+                <label>Activity Log</label>
+            </value>
+            <value>
+                <fullName>Activity Notification</fullName>
+                <default>false</default>
+                <label>Activity Notification</label>
+            </value>
+            <value>
+                <fullName>AD Integration</fullName>
+                <default>false</default>
+                <label>AD Integration</label>
+            </value>
+            <value>
+                <fullName>Administration</fullName>
+                <default>false</default>
+                <label>Administration</label>
+            </value>
+            <value>
+                <fullName>After hours call list</fullName>
+                <default>false</default>
+                <label>After hours call list</label>
+            </value>
+            <value>
+                <fullName>Asset Management</fullName>
+                <default>false</default>
+                <label>Asset Management</label>
+            </value>
+            <value>
+                <fullName>Attachments</fullName>
+                <default>false</default>
+                <label>Attachments</label>
+            </value>
+            <value>
+                <fullName>Audit Trail</fullName>
+                <default>false</default>
+                <label>Audit Trail</label>
+            </value>
+            <value>
+                <fullName>Auto Dispatch</fullName>
+                <default>false</default>
+                <label>Auto Dispatch</label>
+            </value>
+            <value>
+                <fullName>Auto Dispatch Pop-up</fullName>
+                <default>false</default>
+                <label>Auto Dispatch Pop-up</label>
+            </value>
+            <value>
+                <fullName>Business Hours</fullName>
+                <default>false</default>
+                <label>Business Hours</label>
+            </value>
+            <value>
+                <fullName>Case Creation</fullName>
+                <default>false</default>
+                <label>Case Creation</label>
+            </value>
+            <value>
+                <fullName>Case Escalation</fullName>
+                <default>false</default>
+                <label>Case Escalation</label>
+            </value>
+            <value>
+                <fullName>Case History</fullName>
+                <default>false</default>
+                <label>Case History</label>
+            </value>
+            <value>
+                <fullName>Case Link</fullName>
+                <default>false</default>
+                <label>Case Link</label>
+            </value>
+            <value>
+                <fullName>Case Management</fullName>
+                <default>false</default>
+                <label>Case Management</label>
+            </value>
+            <value>
+                <fullName>Case Notes</fullName>
+                <default>false</default>
+                <label>Case Notes</label>
+            </value>
+            <value>
+                <fullName>Case Notifications</fullName>
+                <default>false</default>
+                <label>Case Notifications</label>
+            </value>
+            <value>
+                <fullName>Case Preview</fullName>
+                <default>false</default>
+                <label>Case Preview</label>
+            </value>
+            <value>
+                <fullName>Case Query</fullName>
+                <default>false</default>
+                <label>Case Query</label>
+            </value>
+            <value>
+                <fullName>Case Status</fullName>
+                <default>false</default>
+                <label>Case Status</label>
+            </value>
+            <value>
+                <fullName>Case Unlink</fullName>
+                <default>false</default>
+                <label>Case Unlink</label>
+            </value>
+            <value>
+                <fullName>Case Update</fullName>
+                <default>false</default>
+                <label>Case Update</label>
+            </value>
+            <value>
+                <fullName>Case Work Object</fullName>
+                <default>false</default>
+                <label>Case Work Object</label>
+            </value>
+            <value>
+                <fullName>Change Contact</fullName>
+                <default>false</default>
+                <label>Change Contact</label>
+            </value>
+            <value>
+                <fullName>CHAT</fullName>
+                <default>false</default>
+                <label>CHAT</label>
+            </value>
+            <value>
+                <fullName>Close Case</fullName>
+                <default>false</default>
+                <label>Close Case</label>
+            </value>
+            <value>
+                <fullName>Close Case - Auto Close</fullName>
+                <default>false</default>
+                <label>Close Case - Auto Close</label>
+            </value>
+            <value>
+                <fullName>Collaboration</fullName>
+                <default>false</default>
+                <label>Collaboration</label>
+            </value>
+            <value>
+                <fullName>Commitment Alerts</fullName>
+                <default>false</default>
+                <label>Commitment Alerts</label>
+            </value>
+            <value>
+                <fullName>Commitment Calendar/Tracking</fullName>
+                <default>false</default>
+                <label>Commitment Calendar/Tracking</label>
+            </value>
+            <value>
+                <fullName>Commitment Creation</fullName>
+                <default>false</default>
+                <label>Commitment Creation</label>
+            </value>
+            <value>
+                <fullName>Commitment Email Interface</fullName>
+                <default>false</default>
+                <label>Commitment Email Interface</label>
+            </value>
+            <value>
+                <fullName>Configurable Icons</fullName>
+                <default>false</default>
+                <label>Configurable Icons</label>
+            </value>
+            <value>
+                <fullName>Configuration</fullName>
+                <default>false</default>
+                <label>Configuration</label>
+            </value>
+            <value>
+                <fullName>Contact Info</fullName>
+                <default>false</default>
+                <label>Contact Info</label>
+            </value>
+            <value>
+                <fullName>Contact Management</fullName>
+                <default>false</default>
+                <label>Contact Management</label>
+            </value>
+            <value>
+                <fullName>Create Dialogue</fullName>
+                <default>false</default>
+                <label>Create Dialogue</label>
+            </value>
+            <value>
+                <fullName>Create Subcase</fullName>
+                <default>false</default>
+                <label>Create Subcase</label>
+            </value>
+            <value>
+                <fullName>Create via Chat</fullName>
+                <default>false</default>
+                <label>Create via Chat</label>
+            </value>
+            <value>
+                <fullName>Create via Email</fullName>
+                <default>false</default>
+                <label>Create via Email</label>
+            </value>
+            <value>
+                <fullName>Create via Phone</fullName>
+                <default>false</default>
+                <label>Create via Phone</label>
+            </value>
+            <value>
+                <fullName>Create via website</fullName>
+                <default>false</default>
+                <label>Create via website</label>
+            </value>
+            <value>
+                <fullName>CRUD Permissions</fullName>
+                <default>false</default>
+                <label>CRUD Permissions</label>
+            </value>
+            <value>
+                <fullName>CTI</fullName>
+                <default>false</default>
+                <label>CTI</label>
+            </value>
+            <value>
+                <fullName>Custom Content Categorization</fullName>
+                <default>false</default>
+                <label>Custom Content Categorization</label>
+            </value>
+            <value>
+                <fullName>Customer Interaction</fullName>
+                <default>false</default>
+                <label>Customer Interaction</label>
+            </value>
+            <value>
+                <fullName>CustomerSat</fullName>
+                <default>false</default>
+                <label>CustomerSat</label>
+            </value>
+            <value>
+                <fullName>Customer Sat</fullName>
+                <default>false</default>
+                <label>Customer Sat</label>
+            </value>
+            <value>
+                <fullName>Customer stats</fullName>
+                <default>false</default>
+                <label>Customer stats</label>
+            </value>
+            <value>
+                <fullName>Data Export</fullName>
+                <default>false</default>
+                <label>Data Export</label>
+            </value>
+            <value>
+                <fullName>Data extract</fullName>
+                <default>false</default>
+                <label>Data extract</label>
+            </value>
+            <value>
+                <fullName>Data Import</fullName>
+                <default>false</default>
+                <label>Data Import</label>
+            </value>
+            <value>
+                <fullName>Data Loading Tools</fullName>
+                <default>false</default>
+                <label>Data Loading Tools</label>
+            </value>
+            <value>
+                <fullName>Data Sharing Rules for Custom Database Objects</fullName>
+                <default>false</default>
+                <label>Data Sharing Rules for Custom Database Objects</label>
+            </value>
+            <value>
+                <fullName>Data Validation Tools</fullName>
+                <default>false</default>
+                <label>Data Validation Tools</label>
+            </value>
+            <value>
+                <fullName>Date Display</fullName>
+                <default>false</default>
+                <label>Date Display</label>
+            </value>
+            <value>
+                <fullName>Deactivate Login</fullName>
+                <default>false</default>
+                <label>Deactivate Login</label>
+            </value>
+            <value>
+                <fullName>Delegated Administration</fullName>
+                <default>false</default>
+                <label>Delegated Administration</label>
+            </value>
+            <value>
+                <fullName>Delete Case</fullName>
+                <default>false</default>
+                <label>Delete Case</label>
+            </value>
+            <value>
+                <fullName>Delete Custom Fields</fullName>
+                <default>false</default>
+                <label>Delete Custom Fields</label>
+            </value>
+            <value>
+                <fullName>Dispatch</fullName>
+                <default>false</default>
+                <label>Dispatch</label>
+            </value>
+            <value>
+                <fullName>Downloads</fullName>
+                <default>false</default>
+                <label>Downloads</label>
+            </value>
+            <value>
+                <fullName>Ease of Installation &amp; Deployment</fullName>
+                <default>false</default>
+                <label>Ease of Installation &amp; Deployment</label>
+            </value>
+            <value>
+                <fullName>Edit Case History</fullName>
+                <default>false</default>
+                <label>Edit Case History</label>
+            </value>
+            <value>
+                <fullName>Edit Search Results</fullName>
+                <default>false</default>
+                <label>Edit Search Results</label>
+            </value>
+            <value>
+                <fullName>Email</fullName>
+                <default>false</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>Email Interface</fullName>
+                <default>false</default>
+                <label>Email Interface</label>
+            </value>
+            <value>
+                <fullName>Environment Information</fullName>
+                <default>false</default>
+                <label>Environment Information</label>
+            </value>
+            <value>
+                <fullName>Environment Profile</fullName>
+                <default>false</default>
+                <label>Environment Profile</label>
+            </value>
+            <value>
+                <fullName>Find Caller</fullName>
+                <default>false</default>
+                <label>Find Caller</label>
+            </value>
+            <value>
+                <fullName>Flashes</fullName>
+                <default>false</default>
+                <label>Flashes</label>
+            </value>
+            <value>
+                <fullName>General</fullName>
+                <default>false</default>
+                <label>General</label>
+            </value>
+            <value>
+                <fullName>History</fullName>
+                <default>false</default>
+                <label>History</label>
+            </value>
+            <value>
+                <fullName>Import Wizard</fullName>
+                <default>false</default>
+                <label>Import Wizard</label>
+            </value>
+            <value>
+                <fullName>Inactivity Notification</fullName>
+                <default>false</default>
+                <label>Inactivity Notification</label>
+            </value>
+            <value>
+                <fullName>Incoming Calls</fullName>
+                <default>false</default>
+                <label>Incoming Calls</label>
+            </value>
+            <value>
+                <fullName>Interface Module</fullName>
+                <default>false</default>
+                <label>Interface Module</label>
+            </value>
+            <value>
+                <fullName>Invoice Info</fullName>
+                <default>false</default>
+                <label>Invoice Info</label>
+            </value>
+            <value>
+                <fullName>Link CR</fullName>
+                <default>false</default>
+                <label>Link CR</label>
+            </value>
+            <value>
+                <fullName>Link Dialogue</fullName>
+                <default>false</default>
+                <label>Link Dialogue</label>
+            </value>
+            <value>
+                <fullName>Link to Cases</fullName>
+                <default>false</default>
+                <label>Link to Cases</label>
+            </value>
+            <value>
+                <fullName>Log Email</fullName>
+                <default>false</default>
+                <label>Log Email</label>
+            </value>
+            <value>
+                <fullName>Logging</fullName>
+                <default>false</default>
+                <label>Logging</label>
+            </value>
+            <value>
+                <fullName>Log Notes</fullName>
+                <default>false</default>
+                <label>Log Notes</label>
+            </value>
+            <value>
+                <fullName>Log Notes to Dialogue</fullName>
+                <default>false</default>
+                <label>Log Notes to Dialogue</label>
+            </value>
+            <value>
+                <fullName>Log Phone Call</fullName>
+                <default>false</default>
+                <label>Log Phone Call</label>
+            </value>
+            <value>
+                <fullName>Log Research</fullName>
+                <default>false</default>
+                <label>Log Research</label>
+            </value>
+            <value>
+                <fullName>Maintain Logins</fullName>
+                <default>false</default>
+                <label>Maintain Logins</label>
+            </value>
+            <value>
+                <fullName>Manage Work Folders</fullName>
+                <default>false</default>
+                <label>Manage Work Folders</label>
+            </value>
+            <value>
+                <fullName>Manual Creation</fullName>
+                <default>false</default>
+                <label>Manual Creation</label>
+            </value>
+            <value>
+                <fullName>Mass Password Reset</fullName>
+                <default>false</default>
+                <label>Mass Password Reset</label>
+            </value>
+            <value>
+                <fullName>Mass Update</fullName>
+                <default>false</default>
+                <label>Mass Update</label>
+            </value>
+            <value>
+                <fullName>Merge Duplicate Accounts</fullName>
+                <default>false</default>
+                <label>Merge Duplicate Accounts</label>
+            </value>
+            <value>
+                <fullName>Minimal Data Bandwidth Usage</fullName>
+                <default>false</default>
+                <label>Minimal Data Bandwidth Usage</label>
+            </value>
+            <value>
+                <fullName>Module</fullName>
+                <default>false</default>
+                <label>Module</label>
+            </value>
+            <value>
+                <fullName>Move case</fullName>
+                <default>false</default>
+                <label>Move case</label>
+            </value>
+            <value>
+                <fullName>Move contact</fullName>
+                <default>false</default>
+                <label>Move contact</label>
+            </value>
+            <value>
+                <fullName>Multiple record types</fullName>
+                <default>false</default>
+                <label>Multiple record types</label>
+            </value>
+            <value>
+                <fullName>Multi-tasking</fullName>
+                <default>false</default>
+                <label>Multi-tasking</label>
+            </value>
+            <value>
+                <fullName>New Case</fullName>
+                <default>false</default>
+                <label>New Case</label>
+            </value>
+            <value>
+                <fullName>Notifications</fullName>
+                <default>false</default>
+                <label>Notifications</label>
+            </value>
+            <value>
+                <fullName>No Timeout</fullName>
+                <default>false</default>
+                <label>No Timeout</label>
+            </value>
+            <value>
+                <fullName>Object Update Notificiation</fullName>
+                <default>false</default>
+                <label>Object Update Notificiation</label>
+            </value>
+            <value>
+                <fullName>Opt out</fullName>
+                <default>false</default>
+                <label>Opt out</label>
+            </value>
+            <value>
+                <fullName>Outgoing calls</fullName>
+                <default>false</default>
+                <label>Outgoing calls</label>
+            </value>
+            <value>
+                <fullName>Out of Office</fullName>
+                <default>false</default>
+                <label>Out of Office</label>
+            </value>
+            <value>
+                <fullName>Override</fullName>
+                <default>false</default>
+                <label>Override</label>
+            </value>
+            <value>
+                <fullName>Pop up Notes</fullName>
+                <default>false</default>
+                <label>Pop up Notes</label>
+            </value>
+            <value>
+                <fullName>Previous Cases</fullName>
+                <default>false</default>
+                <label>Previous Cases</label>
+            </value>
+            <value>
+                <fullName>Print</fullName>
+                <default>false</default>
+                <label>Print</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product</label>
+            </value>
+            <value>
+                <fullName>Product Groups</fullName>
+                <default>false</default>
+                <label>Product Groups</label>
+            </value>
+            <value>
+                <fullName>Product Hierarchy Administration</fullName>
+                <default>false</default>
+                <label>Product Hierarchy Administration</label>
+            </value>
+            <value>
+                <fullName>Product notes</fullName>
+                <default>false</default>
+                <label>Product notes</label>
+            </value>
+            <value>
+                <fullName>Query</fullName>
+                <default>false</default>
+                <label>Query</label>
+            </value>
+            <value>
+                <fullName>Queue Notification</fullName>
+                <default>false</default>
+                <label>Queue Notification</label>
+            </value>
+            <value>
+                <fullName>Queue Review</fullName>
+                <default>false</default>
+                <label>Queue Review</label>
+            </value>
+            <value>
+                <fullName>Receive CR</fullName>
+                <default>false</default>
+                <label>Receive CR</label>
+            </value>
+            <value>
+                <fullName>Redispatch</fullName>
+                <default>false</default>
+                <label>Redispatch</label>
+            </value>
+            <value>
+                <fullName>Reopen case</fullName>
+                <default>false</default>
+                <label>Reopen case</label>
+            </value>
+            <value>
+                <fullName>Reporting</fullName>
+                <default>false</default>
+                <label>Reporting</label>
+            </value>
+            <value>
+                <fullName>Request CR</fullName>
+                <default>false</default>
+                <label>Request CR</label>
+            </value>
+            <value>
+                <fullName>Reset Password</fullName>
+                <default>false</default>
+                <label>Reset Password</label>
+            </value>
+            <value>
+                <fullName>Reset Passwords</fullName>
+                <default>false</default>
+                <label>Reset Passwords</label>
+            </value>
+            <value>
+                <fullName>Retrieve Case</fullName>
+                <default>false</default>
+                <label>Retrieve Case</label>
+            </value>
+            <value>
+                <fullName>Screen resolution</fullName>
+                <default>false</default>
+                <label>Screen resolution</label>
+            </value>
+            <value>
+                <fullName>Search CR</fullName>
+                <default>false</default>
+                <label>Search CR</label>
+            </value>
+            <value>
+                <fullName>Search Filters</fullName>
+                <default>false</default>
+                <label>Search Filters</label>
+            </value>
+            <value>
+                <fullName>Search Parameters</fullName>
+                <default>false</default>
+                <label>Search Parameters</label>
+            </value>
+            <value>
+                <fullName>Security Override</fullName>
+                <default>false</default>
+                <label>Security Override</label>
+            </value>
+            <value>
+                <fullName>Severity Level</fullName>
+                <default>false</default>
+                <label>Severity Level</label>
+            </value>
+            <value>
+                <fullName>Site Flags</fullName>
+                <default>false</default>
+                <label>Site Flags</label>
+            </value>
+            <value>
+                <fullName>Site Groups</fullName>
+                <default>false</default>
+                <label>Site Groups</label>
+            </value>
+            <value>
+                <fullName>Site Notifications</fullName>
+                <default>false</default>
+                <label>Site Notifications</label>
+            </value>
+            <value>
+                <fullName>Site Profile</fullName>
+                <default>false</default>
+                <label>Site Profile</label>
+            </value>
+            <value>
+                <fullName>Solution Attachments</fullName>
+                <default>false</default>
+                <label>Solution Attachments</label>
+            </value>
+            <value>
+                <fullName>Solution Creation</fullName>
+                <default>false</default>
+                <label>Solution Creation</label>
+            </value>
+            <value>
+                <fullName>Solution Link to Case</fullName>
+                <default>false</default>
+                <label>Solution Link to Case</label>
+            </value>
+            <value>
+                <fullName>Solution Updates</fullName>
+                <default>false</default>
+                <label>Solution Updates</label>
+            </value>
+            <value>
+                <fullName>Spell Check</fullName>
+                <default>false</default>
+                <label>Spell Check</label>
+            </value>
+            <value>
+                <fullName>Status</fullName>
+                <default>false</default>
+                <label>Status</label>
+            </value>
+            <value>
+                <fullName>Subcase ID</fullName>
+                <default>false</default>
+                <label>Subcase ID</label>
+            </value>
+            <value>
+                <fullName>Subcase Notes</fullName>
+                <default>false</default>
+                <label>Subcase Notes</label>
+            </value>
+            <value>
+                <fullName>Subcase Ownership</fullName>
+                <default>false</default>
+                <label>Subcase Ownership</label>
+            </value>
+            <value>
+                <fullName>Sub-queue</fullName>
+                <default>false</default>
+                <label>Sub-queue</label>
+            </value>
+            <value>
+                <fullName>Support for Current Devices</fullName>
+                <default>false</default>
+                <label>Support for Current Devices</label>
+            </value>
+            <value>
+                <fullName>Support for Custom Code to Define Data Validation Rules</fullName>
+                <default>false</default>
+                <label>Support for Custom Code to Define Data Validation Rules</label>
+            </value>
+            <value>
+                <fullName>Synonyms</fullName>
+                <default>false</default>
+                <label>Synonyms</label>
+            </value>
+            <value>
+                <fullName>Templates</fullName>
+                <default>false</default>
+                <label>Templates</label>
+            </value>
+            <value>
+                <fullName>Time to Relief</fullName>
+                <default>false</default>
+                <label>Time to Relief</label>
+            </value>
+            <value>
+                <fullName>Title</fullName>
+                <default>false</default>
+                <label>Title</label>
+            </value>
+            <value>
+                <fullName>Training &amp; Help</fullName>
+                <default>false</default>
+                <label>Training &amp; Help</label>
+            </value>
+            <value>
+                <fullName>Unique Identifier</fullName>
+                <default>false</default>
+                <label>Unique Identifier</label>
+            </value>
+            <value>
+                <fullName>Unlink CR</fullName>
+                <default>false</default>
+                <label>Unlink CR</label>
+            </value>
+            <value>
+                <fullName>Unlink Dialogue</fullName>
+                <default>false</default>
+                <label>Unlink Dialogue</label>
+            </value>
+            <value>
+                <fullName>Update Commitments</fullName>
+                <default>false</default>
+                <label>Update Commitments</label>
+            </value>
+            <value>
+                <fullName>Usage</fullName>
+                <default>false</default>
+                <label>Usage</label>
+            </value>
+            <value>
+                <fullName>User Defined List of Values</fullName>
+                <default>false</default>
+                <label>User Defined List of Values</label>
+            </value>
+            <value>
+                <fullName>User Defined Tables</fullName>
+                <default>false</default>
+                <label>User Defined Tables</label>
+            </value>
+            <value>
+                <fullName>User Preferences</fullName>
+                <default>false</default>
+                <label>User Preferences</label>
+            </value>
+            <value>
+                <fullName>User Profile Management</fullName>
+                <default>false</default>
+                <label>User Profile Management</label>
+            </value>
+            <value>
+                <fullName>Version Control</fullName>
+                <default>false</default>
+                <label>Version Control</label>
+            </value>
+            <value>
+                <fullName>View Case</fullName>
+                <default>false</default>
+                <label>View Case</label>
+            </value>
+            <value>
+                <fullName>View CR</fullName>
+                <default>false</default>
+                <label>View CR</label>
+            </value>
+            <value>
+                <fullName>View Downloads</fullName>
+                <default>false</default>
+                <label>View Downloads</label>
+            </value>
+            <value>
+                <fullName>View Results</fullName>
+                <default>false</default>
+                <label>View Results</label>
+            </value>
+            <value>
+                <fullName>Visual Role Hierarchy</fullName>
+                <default>false</default>
+                <label>Visual Role Hierarchy</label>
+            </value>
+            <value>
+                <fullName>Web Interface</fullName>
+                <default>false</default>
+                <label>Web Interface</label>
+            </value>
+            <value>
+                <fullName>Web Service</fullName>
+                <default>false</default>
+                <label>Web Service</label>
+            </value>
+            <value>
+                <fullName>Workflow</fullName>
+                <default>false</default>
+                <label>Workflow</label>
+            </value>
+            <value>
+                <fullName>Work Object configuration</fullName>
+                <default>false</default>
+                <label>Work Object configuration</label>
+            </value>
+            <value>
+                <fullName>Work Object Teams</fullName>
+                <default>false</default>
+                <label>Work Object Teams</label>
+            </value>
+            <value>
+                <fullName>Add user</fullName>
+                <default>false</default>
+                <label>Add user</label>
+            </value>
+            <value>
+                <fullName>Assign Privileges</fullName>
+                <default>false</default>
+                <label>Assign Privileges</label>
+            </value>
+            <value>
+                <fullName>Change Password</fullName>
+                <default>false</default>
+                <label>Change Password</label>
+            </value>
+            <value>
+                <fullName>Collateral Management</fullName>
+                <default>false</default>
+                <label>Collateral Management</label>
+            </value>
+            <value>
+                <fullName>Dialogue</fullName>
+                <default>false</default>
+                <label>Dialogue</label>
+            </value>
+            <value>
+                <fullName>Execution Requirements</fullName>
+                <default>false</default>
+                <label>Execution Requirements</label>
+            </value>
+            <value>
+                <fullName>External Systems</fullName>
+                <default>false</default>
+                <label>External Systems</label>
+            </value>
+            <value>
+                <fullName>File Properties</fullName>
+                <default>false</default>
+                <label>File Properties</label>
+            </value>
+            <value>
+                <fullName>File Removal</fullName>
+                <default>false</default>
+                <label>File Removal</label>
+            </value>
+            <value>
+                <fullName>Goals</fullName>
+                <default>false</default>
+                <label>Goals</label>
+            </value>
+            <value>
+                <fullName>Hisory</fullName>
+                <default>false</default>
+                <label>Hisory</label>
+            </value>
+            <value>
+                <fullName>Knowledgebase</fullName>
+                <default>false</default>
+                <label>Knowledgebase</label>
+            </value>
+            <value>
+                <fullName>Link to Case</fullName>
+                <default>false</default>
+                <label>Link to Case</label>
+            </value>
+            <value>
+                <fullName>List Management</fullName>
+                <default>false</default>
+                <label>List Management</label>
+            </value>
+            <value>
+                <fullName>Lists</fullName>
+                <default>false</default>
+                <label>Lists</label>
+            </value>
+            <value>
+                <fullName>Market Segmentation</fullName>
+                <default>false</default>
+                <label>Market Segmentation</label>
+            </value>
+            <value>
+                <fullName>Mass email</fullName>
+                <default>false</default>
+                <label>Mass email</label>
+            </value>
+            <value>
+                <fullName>Migration</fullName>
+                <default>false</default>
+                <label>Migration</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Previous Case</fullName>
+                <default>false</default>
+                <label>Previous Case</label>
+            </value>
+            <value>
+                <fullName>Priority</fullName>
+                <default>false</default>
+                <label>Priority</label>
+            </value>
+            <value>
+                <fullName>Product Family</fullName>
+                <default>false</default>
+                <label>Product Family</label>
+            </value>
+            <value>
+                <fullName>Product Hiearchy</fullName>
+                <default>false</default>
+                <label>Product Hiearchy</label>
+            </value>
+            <value>
+                <fullName>Reports</fullName>
+                <default>false</default>
+                <label>Reports</label>
+            </value>
+            <value>
+                <fullName>Session Log</fullName>
+                <default>false</default>
+                <label>Session Log</label>
+            </value>
+            <value>
+                <fullName>Update User</fullName>
+                <default>false</default>
+                <label>Update User</label>
+            </value>
+            <value>
+                <fullName>Upload</fullName>
+                <default>false</default>
+                <label>Upload</label>
+            </value>
+            <value>
+                <fullName>Versions</fullName>
+                <default>false</default>
+                <label>Versions</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

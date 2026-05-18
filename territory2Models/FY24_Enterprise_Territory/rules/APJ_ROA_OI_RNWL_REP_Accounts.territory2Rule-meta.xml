@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <booleanFilter>1 OR 2</booleanFilter>
+    <name>APJ-ROA-OI-RNWL-REP Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>Brunei Darussalam,Cambodia,China,Christmas Island,Cocos (Keeling) Islands,Hong Kong,Indonesia,Lao People&apos;s Democratic Republ,Macau,Malaysia,Mongolia,Myanmar,Palau,Philippines,Singapore,Taiwan,Thailand,Viet Nam</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>startsWith</operation>
+        <value>Korea</value>
+    </ruleItems>
+</Territory2Rule>

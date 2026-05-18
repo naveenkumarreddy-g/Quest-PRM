@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Timezone__c</fullName>
+    <description>Service Cloud Project:  User time zone that will be displayed on the support portal</description>
+    <label>Time Zone</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>(GMT+03:00) Riyadh, Saudi Arabia</fullName>
+                <default>false</default>
+                <label>(GMT+03:00) Riyadh, Saudi Arabia</label>
+            </value>
+            <value>
+                <fullName>(GMT+08:00) Singapore</fullName>
+                <default>false</default>
+                <label>(GMT+08:00) Singapore</label>
+            </value>
+            <value>
+                <fullName>(GMT-04:00) Rio Branco, Brazil</fullName>
+                <default>false</default>
+                <label>(GMT-04:00) Rio Branco, Brazil</label>
+            </value>
+            <value>
+                <fullName>(GMT-04:00) Asuncion, Paraguay</fullName>
+                <default>false</default>
+                <label>(GMT-04:00) Asuncion, Paraguay</label>
+            </value>
+            <value>
+                <fullName>(GMT+12:00) Petropavlovsk-Kamchatsky, Russia</fullName>
+                <default>false</default>
+                <label>(GMT+12:00) Petropavlovsk-Kamchatsky, Russia</label>
+            </value>
+            <value>
+                <fullName>(GMT) UTC - Coordinated Universal Time</fullName>
+                <default>false</default>
+                <label>(GMT) UTC - Coordinated Universal Time</label>
+            </value>
+            <value>
+                <fullName>(GMT-03:00) Montevideo, Uruguay</fullName>
+                <default>false</default>
+                <label>(GMT-03:00) Montevideo, Uruguay</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Tel Aviv, Israel</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Tel Aviv, Israel</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Gaza Strip</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Gaza Strip</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) West Bank, Bethlehem</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) West Bank, Bethlehem</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Damascus, Syria</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Damascus, Syria</label>
+            </value>
+            <value>
+                <fullName>(GMT+00:00) Casablanca, Morocco</fullName>
+                <default>false</default>
+                <label>(GMT+00:00) Casablanca, Morocco</label>
+            </value>
+            <value>
+                <fullName>(GMT-04:30) Caracas, Venezuela</fullName>
+                <default>false</default>
+                <label>(GMT-04:30) Caracas, Venezuela</label>
+            </value>
+            <value>
+                <fullName>(GMT+04:00) Port Louis, Mauritius</fullName>
+                <default>false</default>
+                <label>(GMT+04:00) Port Louis, Mauritius</label>
+            </value>
+            <value>
+                <fullName>(GMT-05:00) Havana, Cuba</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Havana, Cuba</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Istanbul, Ankara</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Istanbul, Ankara</label>
+            </value>
+            <value>
+                <fullName>(GMT-04:00) Stanley, Falklands</fullName>
+                <default>false</default>
+                <label>(GMT-04:00) Stanley, Falklands</label>
+            </value>
+            <value>
+                <fullName>(GMT+09:00) Irkutsk, Buryatia</fullName>
+                <default>false</default>
+                <label>(GMT+09:00) Irkutsk, Buryatia</label>
+            </value>
+            <value>
+                <fullName>(GMT+07:00) Omsk, Novosibirsk, Kermerovo</fullName>
+                <default>false</default>
+                <label>(GMT+07:00) Omsk, Novosibirsk, Kermerovo</label>
+            </value>
+            <value>
+                <fullName>(GMT+03:00) Kaliningrad</fullName>
+                <default>false</default>
+                <label>(GMT+03:00) Kaliningrad</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Amman, Jordan</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Amman, Jordan</label>
+            </value>
+            <value>
+                <fullName>(GMT+01:00) Windhoek, Namibia</fullName>
+                <default>false</default>
+                <label>(GMT+01:00) Windhoek, Namibia</label>
+            </value>
+            <value>
+                <fullName>(GMT+03:00) Kuwait, Riyadh</fullName>
+                <default>false</default>
+                <label>(GMT+03:00) Kuwait, Riyadh</label>
+            </value>
+            <value>
+                <fullName>(GMT-09:00) Alaska</fullName>
+                <default>false</default>
+                <label>(GMT-09:00) Alaska</label>
+            </value>
+            <value>
+                <fullName>(GMT+04:00) Abu Dhabi, Muscat</fullName>
+                <default>false</default>
+                <label>(GMT+04:00) Abu Dhabi, Muscat</label>
+            </value>
+            <value>
+                <fullName>(GMT+03:00) Baghdad</fullName>
+                <default>false</default>
+                <label>(GMT+03:00) Baghdad</label>
+            </value>
+            <value>
+                <fullName>(GMT+09:30) Darwin</fullName>
+                <default>false</default>
+                <label>(GMT+09:30) Darwin</label>
+            </value>
+            <value>
+                <fullName>(GMT-04:00) Atlantic Time (Canada)</fullName>
+                <default>false</default>
+                <label>(GMT-04:00) Atlantic Time (Canada)</label>
+            </value>
+            <value>
+                <fullName>(GMT+10:00) Canberra, Melbourne, Sydney</fullName>
+                <default>false</default>
+                <label>(GMT+10:00) Canberra, Melbourne, Sydney</label>
+            </value>
+            <value>
+                <fullName>(GMT-01:00) Azores</fullName>
+                <default>false</default>
+                <label>(GMT-01:00) Azores</label>
+            </value>
+            <value>
+                <fullName>(GMT-06:00) Saskatchewan</fullName>
+                <default>false</default>
+                <label>(GMT-06:00) Saskatchewan</label>
+            </value>
+            <value>
+                <fullName>(GMT-01:00) Cape Verde Is.</fullName>
+                <default>false</default>
+                <label>(GMT-01:00) Cape Verde Is.</label>
+            </value>
+            <value>
+                <fullName>(GMT+04:00) Baku, Tbilisi, Yerevan</fullName>
+                <default>false</default>
+                <label>(GMT+04:00) Baku, Tbilisi, Yerevan</label>
+            </value>
+            <value>
+                <fullName>(GMT+09:30) Adelaide</fullName>
+                <default>false</default>
+                <label>(GMT+09:30) Adelaide</label>
+            </value>
+            <value>
+                <fullName>(GMT-06:00) Central America</fullName>
+                <default>false</default>
+                <label>(GMT-06:00) Central America</label>
+            </value>
+            <value>
+                <fullName>(GMT+06:00) Astana, Dhaka</fullName>
+                <default>false</default>
+                <label>(GMT+06:00) Astana, Dhaka</label>
+            </value>
+            <value>
+                <fullName>(GMT+01:00) Belgrade, Bratislava, Budapest, Ljubljana, Prague</fullName>
+                <default>false</default>
+                <label>(GMT+01:00) Belgrade, Bratislava, Budapest, Ljubljana, Prague</label>
+            </value>
+            <value>
+                <fullName>(GMT+01:00) Sarajevo, Skopje, Warsaw, Zagreb</fullName>
+                <default>false</default>
+                <label>(GMT+01:00) Sarajevo, Skopje, Warsaw, Zagreb</label>
+            </value>
+            <value>
+                <fullName>(GMT+11:00) Magadan, Solomon Is., New Caledonia</fullName>
+                <default>false</default>
+                <label>(GMT+11:00) Magadan, Solomon Is., New Caledonia</label>
+            </value>
+            <value>
+                <fullName>(GMT+08:00) Beijing, Chongqing, Hong Kong, Urumqi</fullName>
+                <default>false</default>
+                <label>(GMT+08:00) Beijing, Chongqing, Hong Kong, Urumqi</label>
+            </value>
+            <value>
+                <fullName>(GMT-06:00) Central Time (US &amp; Canada)</fullName>
+                <default>false</default>
+                <label>(GMT-06:00) Central Time (US &amp; Canada)</label>
+            </value>
+            <value>
+                <fullName>(GMT-12:00) International Date Line West</fullName>
+                <default>false</default>
+                <label>(GMT-12:00) International Date Line West</label>
+            </value>
+            <value>
+                <fullName>(GMT+03:00) Nairobi</fullName>
+                <default>false</default>
+                <label>(GMT+03:00) Nairobi</label>
+            </value>
+            <value>
+                <fullName>(GMT+10:00) Brisbane</fullName>
+                <default>false</default>
+                <label>(GMT+10:00) Brisbane</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Bucharest</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Bucharest</label>
+            </value>
+            <value>
+                <fullName>(GMT-03:00) Brasilia</fullName>
+                <default>false</default>
+                <label>(GMT-03:00) Brasilia</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Cairo</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Cairo</label>
+            </value>
+            <value>
+                <fullName>(GMT-05:00) Eastern Time (US &amp; Canada)</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Eastern Time (US &amp; Canada)</label>
+            </value>
+            <value>
+                <fullName>(GMT+05:00) Ekaterinburg</fullName>
+                <default>false</default>
+                <label>(GMT+05:00) Ekaterinburg</label>
+            </value>
+            <value>
+                <fullName>(GMT+12:00) Fiji, Kamchatka, Marshall Is.</fullName>
+                <default>false</default>
+                <label>(GMT+12:00) Fiji, Kamchatka, Marshall Is.</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius</label>
+            </value>
+            <value>
+                <fullName>(GMT) Greenwich Mean Time : Dublin, Edinburgh, Lisbon, London</fullName>
+                <default>false</default>
+                <label>(GMT) Greenwich Mean Time : Dublin, Edinburgh, Lisbon, London</label>
+            </value>
+            <value>
+                <fullName>(GMT-03:00) Greenland</fullName>
+                <default>false</default>
+                <label>(GMT-03:00) Greenland</label>
+            </value>
+            <value>
+                <fullName>(GMT+04:30) Kabul</fullName>
+                <default>false</default>
+                <label>(GMT+04:30) Kabul</label>
+            </value>
+            <value>
+                <fullName>(GMT) Casablanca, Monrovia</fullName>
+                <default>false</default>
+                <label>(GMT) Casablanca, Monrovia</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Athens, Beirut, Istanbul, Minsk</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Athens, Beirut, Istanbul, Minsk</label>
+            </value>
+            <value>
+                <fullName>(GMT-10:00) Hawaii</fullName>
+                <default>false</default>
+                <label>(GMT-10:00) Hawaii</label>
+            </value>
+            <value>
+                <fullName>(GMT+05:30) Chennai, Kolkata, Mumbai, New Delhi</fullName>
+                <default>false</default>
+                <label>(GMT+05:30) Chennai, Kolkata, Mumbai, New Delhi</label>
+            </value>
+            <value>
+                <fullName>(GMT+03:30) Tehran</fullName>
+                <default>false</default>
+                <label>(GMT+03:30) Tehran</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Jerusalem</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Jerusalem</label>
+            </value>
+            <value>
+                <fullName>(GMT+09:00) Seoul</fullName>
+                <default>false</default>
+                <label>(GMT+09:00) Seoul</label>
+            </value>
+            <value>
+                <fullName>(GMT-06:00) Guadalajara, Mexico City, Monterrey</fullName>
+                <default>false</default>
+                <label>(GMT-06:00) Guadalajara, Mexico City, Monterrey</label>
+            </value>
+            <value>
+                <fullName>(GMT-02:00) Mid-Atlantic</fullName>
+                <default>false</default>
+                <label>(GMT-02:00) Mid-Atlantic</label>
+            </value>
+            <value>
+                <fullName>(GMT-07:00) Mountain Time (US &amp; Canada)</fullName>
+                <default>false</default>
+                <label>(GMT-07:00) Mountain Time (US &amp; Canada)</label>
+            </value>
+            <value>
+                <fullName>(GMT-03:30) Newfoundland</fullName>
+                <default>false</default>
+                <label>(GMT-03:30) Newfoundland</label>
+            </value>
+            <value>
+                <fullName>(GMT+06:30) Rangoon</fullName>
+                <default>false</default>
+                <label>(GMT+06:30) Rangoon</label>
+            </value>
+            <value>
+                <fullName>(GMT+06:00) Almaty, Novosibirsk</fullName>
+                <default>false</default>
+                <label>(GMT+06:00) Almaty, Novosibirsk</label>
+            </value>
+            <value>
+                <fullName>(GMT+05:45) Kathmandu</fullName>
+                <default>false</default>
+                <label>(GMT+05:45) Kathmandu</label>
+            </value>
+            <value>
+                <fullName>(GMT-08:00) Pacific Time (US &amp; Canada); Tijuana</fullName>
+                <default>false</default>
+                <label>(GMT-08:00) Pacific Time (US &amp; Canada); Tijuana</label>
+            </value>
+            <value>
+                <fullName>(GMT+12:00) Auckland, Wellington</fullName>
+                <default>false</default>
+                <label>(GMT+12:00) Auckland, Wellington</label>
+            </value>
+            <value>
+                <fullName>(GMT+08:00) Irkutsk, Ulaan Bataar</fullName>
+                <default>false</default>
+                <label>(GMT+08:00) Irkutsk, Ulaan Bataar</label>
+            </value>
+            <value>
+                <fullName>(GMT+07:00) Krasnoyarsk</fullName>
+                <default>false</default>
+                <label>(GMT+07:00) Krasnoyarsk</label>
+            </value>
+            <value>
+                <fullName>(GMT-04:00) Santiago</fullName>
+                <default>false</default>
+                <label>(GMT-04:00) Santiago</label>
+            </value>
+            <value>
+                <fullName>(GMT+01:00) Brussels, Copenhagen, Madrid, Paris</fullName>
+                <default>false</default>
+                <label>(GMT+01:00) Brussels, Copenhagen, Madrid, Paris</label>
+            </value>
+            <value>
+                <fullName>(GMT+03:00) Moscow, St. Petersburg, Volgograd</fullName>
+                <default>false</default>
+                <label>(GMT+03:00) Moscow, St. Petersburg, Volgograd</label>
+            </value>
+            <value>
+                <fullName>(GMT-03:00) Buenos Aires, Georgetown</fullName>
+                <default>false</default>
+                <label>(GMT-03:00) Buenos Aires, Georgetown</label>
+            </value>
+            <value>
+                <fullName>(GMT-05:00) Bogota, Lima, Quito</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Bogota, Lima, Quito</label>
+            </value>
+            <value>
+                <fullName>(GMT-04:00) Caracas, La Paz</fullName>
+                <default>false</default>
+                <label>(GMT-04:00) Caracas, La Paz</label>
+            </value>
+            <value>
+                <fullName>(GMT-11:00) Midway Island, Samoa</fullName>
+                <default>false</default>
+                <label>(GMT-11:00) Midway Island, Samoa</label>
+            </value>
+            <value>
+                <fullName>(GMT+07:00) Bangkok, Hanoi, Jakarta</fullName>
+                <default>false</default>
+                <label>(GMT+07:00) Bangkok, Hanoi, Jakarta</label>
+            </value>
+            <value>
+                <fullName>(GMT+08:00) Kuala Lumpur, Singapore</fullName>
+                <default>false</default>
+                <label>(GMT+08:00) Kuala Lumpur, Singapore</label>
+            </value>
+            <value>
+                <fullName>(GMT+02:00) Harare, Pretoria</fullName>
+                <default>false</default>
+                <label>(GMT+02:00) Harare, Pretoria</label>
+            </value>
+            <value>
+                <fullName>(GMT+06:00) Sri Jayawardenepura</fullName>
+                <default>false</default>
+                <label>(GMT+06:00) Sri Jayawardenepura</label>
+            </value>
+            <value>
+                <fullName>(GMT+08:00) Taipei</fullName>
+                <default>false</default>
+                <label>(GMT+08:00) Taipei</label>
+            </value>
+            <value>
+                <fullName>(GMT+10:00) Hobart</fullName>
+                <default>false</default>
+                <label>(GMT+10:00) Hobart</label>
+            </value>
+            <value>
+                <fullName>(GMT+09:00) Osaka, Sapporo, Tokyo</fullName>
+                <default>false</default>
+                <label>(GMT+09:00) Osaka, Sapporo, Tokyo</label>
+            </value>
+            <value>
+                <fullName>(GMT+13:00) Nuku&apos;alofa</fullName>
+                <default>false</default>
+                <label>(GMT+13:00) Nuku&apos;alofa</label>
+            </value>
+            <value>
+                <fullName>(GMT-05:00) Indiana (East)</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Indiana (East)</label>
+            </value>
+            <value>
+                <fullName>(GMT-07:00) Arizona</fullName>
+                <default>false</default>
+                <label>(GMT-07:00) Arizona</label>
+            </value>
+            <value>
+                <fullName>(GMT+10:00) Vladivostok</fullName>
+                <default>false</default>
+                <label>(GMT+10:00) Vladivostok</label>
+            </value>
+            <value>
+                <fullName>(GMT+08:00) Perth</fullName>
+                <default>false</default>
+                <label>(GMT+08:00) Perth</label>
+            </value>
+            <value>
+                <fullName>(GMT+01:00) West Central Africa</fullName>
+                <default>false</default>
+                <label>(GMT+01:00) West Central Africa</label>
+            </value>
+            <value>
+                <fullName>(GMT+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna</fullName>
+                <default>false</default>
+                <label>(GMT+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna</label>
+            </value>
+            <value>
+                <fullName>(GMT+05:00) Islamabad, Karachi, Tashkent</fullName>
+                <default>false</default>
+                <label>(GMT+05:00) Islamabad, Karachi, Tashkent</label>
+            </value>
+            <value>
+                <fullName>(GMT+10:00) Guam, Port Moresby</fullName>
+                <default>false</default>
+                <label>(GMT+10:00) Guam, Port Moresby</label>
+            </value>
+            <value>
+                <fullName>(GMT+09:00) Yakutsk</fullName>
+                <default>false</default>
+                <label>(GMT+09:00) Yakutsk</label>
+            </value>
+            <value>
+                <fullName>(GMT-07:00) Chihuahua, La Paz, Mazatlan</fullName>
+                <default>false</default>
+                <label>(GMT-07:00) Chihuahua, La Paz, Mazatlan</label>
+            </value>
+            <value>
+                <fullName>(GMT-08:00) Baja California Norte; Tijuana</fullName>
+                <default>false</default>
+                <label>(GMT-08:00) Baja California Norte; Tijuana</label>
+            </value>
+            <value>
+                <fullName>(GMT) Rabat</fullName>
+                <default>false</default>
+                <label>(GMT) Rabat</label>
+            </value>
+            <value>
+                <fullName>(GMT-05:00) Kingston, Port-au-Prince</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Kingston, Port-au-Prince</label>
+            </value>
+            <value>
+                <fullName>(GMT+04:00) Yerevan, Armenia</fullName>
+                <default>false</default>
+                <label>(GMT+04:00) Yerevan, Armenia</label>
+            </value>
+            <value>
+                <fullName>(GMT+05:00) Islamabad, Karachi, Pakistan</fullName>
+                <default>false</default>
+                <label>(GMT+05:00) Islamabad, Karachi, Pakistan</label>
+            </value>
+            <value>
+                <fullName>(GMT+06:00) Dhaka, Bangladesh</fullName>
+                <default>false</default>
+                <label>(GMT+06:00) Dhaka, Bangladesh</label>
+            </value>
+            <value>
+                <fullName>(GMT+04:00) Baku, Azerbaijan</fullName>
+                <default>false</default>
+                <label>(GMT+04:00) Baku, Azerbaijan</label>
+            </value>
+            <value>
+                <fullName>(GMT+07:00) Bangkok, Thailand</fullName>
+                <default>false</default>
+                <label>(GMT+07:00) Bangkok, Thailand</label>
+            </value>
+            <value>
+                <fullName>(GMT+04:00) Tbilisi, Georgia</fullName>
+                <default>false</default>
+                <label>(GMT+04:00) Tbilisi, Georgia</label>
+            </value>
+            <value>
+                <fullName>(GMT-03:00) Cayenne, French Guiana</fullName>
+                <default>false</default>
+                <label>(GMT-03:00) Cayenne, French Guiana</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

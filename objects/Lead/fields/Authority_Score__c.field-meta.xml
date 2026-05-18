@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Authority_Score__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL( Authority__c , &quot;Access to Buyer Confirmed&quot;) ,3,
+IF(ISPICKVAL( Authority__c , &quot;Access to Buyer Unconfirmed&quot;) ,1,
+IF(ISPICKVAL( Authority__c , &quot;No Access to Buyer&quot;) ,0,0)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Authority Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

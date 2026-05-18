@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Change_Primary_Campaign_Source</fullName>
+    <active>true</active>
+    <description>Sales Reps are not allowed to update the Primary Campaign Source field once it is set BKFX-7880</description>
+    <errorConditionFormula>AND(
+ISCHANGED(CampaignId),
+NOT(ISBLANK(PRIORVALUE(CampaignId))),
+NOT(OR(
+/*SFDAPI*/
+$Profile.Id = &apos;00ea0000001dlYs&apos;,
+/*Business Sys Admin*/
+$Profile.Id = &apos;00e6R000001JAEG&apos;,
+/*System Administrator*/
+$Profile.Id = &apos;00e30000001HX7V&apos;,
+/*Quest Integration Only*/
+$Profile.Id = &apos;00e30000001bAPj&apos;
+))
+
+)</errorConditionFormula>
+    <errorMessage>You cannot change the Primary Campaign Source field.</errorMessage>
+</ValidationRule>

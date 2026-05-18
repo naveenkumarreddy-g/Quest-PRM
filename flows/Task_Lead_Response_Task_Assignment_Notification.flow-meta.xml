@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Lead_Response_Task_Email</name>
+        <label>Send Lead Response Task Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Task.Lead_Response_Task_Assignment_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Task.Lead_Response_Task_Assignment_Alert</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>queue owners don&apos;t get email, only users with &quot;receive lead notification&quot; flag set on their user record.</description>
+        <name>Owner_can_receive_email</name>
+        <label>Owner can receive email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No Email Sent</defaultConnectorLabel>
+        <rules>
+            <name>New_Owner_is_Queue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>newOwnerIsQueue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>New Owner is Queue</label>
+        </rules>
+        <rules>
+            <name>New_Owner_is_User_with_Flag_Set</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Owner:User.Receive_Inbound_Lead_Notification__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Lead_Response_Task_Email</targetReference>
+            </connector>
+            <label>New Owner is User with Flag Set</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>newOwnerIsQueue</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( LEFT( {!$Record.OwnerId}, 3) = &quot;00G&quot;, TRUE, FALSE)</expression>
+    </formulas>
+    <interviewLabel>Task - Lead Response Task Assignment Notification {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Task - Lead Response Task Assignment Notification</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>{!$Record.RecordType.DeveloperName} = &apos;Quest_Lead_Response_Task&apos; &amp;&amp; 
+{!$Permission.Lead_Response_Task_Owner_Update_Triggers_Notification} &amp;&amp; 
+LEFT( {!$Record.WhoId}, 3) = &apos;00Q&apos; &amp;&amp;   /* Is Lead */
+( ISPICKVAL( {!$Record.Status}, &apos;New&apos;) || ISPICKVAL( {!$Record.Status}, &apos;Not Started&apos; ) ) &amp;&amp;
+{!$Record.OwnerId} != &apos;005a000000912FgAAI&apos; &amp;&amp;  /* SF DAPI */
+{!$Record.OwnerId} != &apos;00G30000001oe3QEAQ&apos;     /* Unassigned Queue */</filterFormula>
+        <object>Task</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <scheduledPaths>
+            <connector>
+                <targetReference>Owner_can_receive_email</targetReference>
+            </connector>
+            <pathType>AsyncAfterCommit</pathType>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

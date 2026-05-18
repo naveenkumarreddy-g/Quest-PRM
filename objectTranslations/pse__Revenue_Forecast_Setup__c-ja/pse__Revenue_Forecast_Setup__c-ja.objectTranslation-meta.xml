@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>収益予測の設定</value>
+    </caseValues>
+    <layouts>
+        <layout>Revenue Forecast Setup Layout</layout>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>予測バッチ設定</label>
+            <section>Forecast Batch Settings</section>
+        </sections>
+        <sections>
+            <label>予測バージョンのバッチ設定</label>
+            <section>Forecast Version Batch Settings</section>
+        </sections>
+        <sections>
+            <label>予測バージョン設定</label>
+            <section>Forecast Version Settings</section>
+        </sections>
+        <sections>
+            <label>商談の設定</label>
+            <section>Opportunity Settings</section>
+        </sections>
+        <sections>
+            <label>プロジェクト設定</label>
+            <section>Project Settings</section>
+        </sections>
+        <sections>
+            <label>収益管理の統合</label>
+            <section>Revenue Management Integration</section>
+        </sections>
+        <sections>
+            <label>セットアップの詳細</label>
+            <section>Setup Details</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>収益予測設定名</nameFieldLabel>
+    <quickActions>
+        <label><!-- Schedule Forecast --></label>
+        <name>pse__Schedule_Forecast</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Schedule Version --></label>
+        <name>pse__Schedule_Version</name>
+    </quickActions>
+</CustomObjectTranslation>

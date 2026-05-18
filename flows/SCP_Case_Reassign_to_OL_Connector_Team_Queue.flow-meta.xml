@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>SCP_Send_Email_New_Case_OL_Connector_Support_Queue</name>
+        <label>SCP Send Email New Case - OL Connector Support Queue</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <actionName>Case.SCP_Send_Email_New_Case_OL_Connector_Support_Queue</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.SCP_Send_Email_New_Case_OL_Connector_Support_Queue</nameSegment>
+    </actionCalls>
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_the_Support_Product_OneLogin_and_SubProduct_App_Integration_Requests_Now</name>
+        <label>Is the Support Product OneLogin and SubProduct App Integration Requests Now?</label>
+        <locationX>446</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>No - Do not Assign to OL Connector Team Queue</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Support_Product_and_SubProduct_now_meet_the_criteria</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SCP_Support_Product__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>OneLogin</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Support_Sub_Product__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>App Integration Requests</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_the_OL_Connector_Team_Queue_Id</targetReference>
+            </connector>
+            <label>Yes - Support Product and SubProduct now meet the criteria</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_this_Case_owned_by_TSE_Queue</name>
+        <label>Is this Case owned by TSE Queue?</label>
+        <locationX>776</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>No - End Flow</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Owned_by_TSE_Queue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Owner:Group.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SCP_TSE_Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_the_Support_Product_OneLogin_and_SubProduct_App_Integration_Requests_Now</targetReference>
+            </connector>
+            <label>Yes - Owned by TSE Queue</label>
+        </rules>
+    </decisions>
+    <description>SCP1-2966 - Tim I - This Flow is used to reassign existing Cases that may be owned by the TSE Queue over to the OL Connector Team Queue if the Case&apos;s Support Product and/or SubProduct are updated to be OneLogin &amp; App Integration Requests, respectively.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ErrorLogDescription</name>
+        <dataType>String</dataType>
+        <expression>&quot;FlowName: SCP - Case - Reassign to OL Connector Team Queue  &quot;+
+&quot;CaseId = &quot; + {!$Record.Id}</expression>
+    </formulas>
+    <interviewLabel>SCP - Case - Reassign to OL {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SCP - Case - Reassign to OL Connector Team Queue</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Error_Log_record</name>
+        <label>Create Error Log record</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <inputAssignments>
+            <field>Description__c</field>
+            <value>
+                <elementReference>ErrorLogDescription</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SCP_Additional_Info__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Severity__c</field>
+            <value>
+                <stringValue>Medium</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Errorlog__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_the_OL_Connector_Team_Queue_Id</name>
+        <label>Get the OL Connector Team Queue Id</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Owner_of_Record_to_OL_Connector_Team_Queue</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Create_Error_Log_record</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>OL Connector Team Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Owner_of_Record_to_OL_Connector_Team_Queue</name>
+        <label>Update Owner of Record to OL Connector Team Queue</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>SCP_Send_Email_New_Case_OL_Connector_Support_Queue</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Create_Error_Log_record</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_the_OL_Connector_Team_Queue_Id.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>650</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_this_Case_owned_by_TSE_Queue</targetReference>
+        </connector>
+        <filterFormula>AND(
+OR({!$Record.RecordType.Name}=&apos;Technical Support&apos;,{!$Record.RecordType.Name}=&apos;External Vulnerability&apos;),
+OR(ISCHANGED({!$Record.SCP_Support_Product__c}), ISCHANGED({!$Record.Support_Sub_Product__c}), ISCHANGED({!$Record.OwnerId}))
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

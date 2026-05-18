@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <name>EMEA-RNWL-DS-REP 2  Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>Afghanistan,Albania,Algeria,Andorra,Angola,Bahrain,Benin,Bosnia and Herzegovina,Botswana,Egypt,Equatorial Guinea,Eritrea,Estonia,Ethiopia,Gabon,Gambia,Ghana,Gibraltar,Guinea,Guinea-Bissau,Portugal,Spain</value>
+    </ruleItems>
+</Territory2Rule>

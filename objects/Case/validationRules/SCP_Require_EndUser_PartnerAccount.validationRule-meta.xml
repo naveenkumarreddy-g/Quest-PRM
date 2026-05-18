@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SCP_Require_EndUser_PartnerAccount</fullName>
+    <active>true</active>
+    <description>Require end user account to be populated if the Account selected is an account of Partner Account Record Type.</description>
+    <errorConditionFormula>AND(
+ $Permission.ByPass_SCP_Validation_Rules = FALSE,
+ RecordType.DeveloperName = &quot;SCP_Technical_Support&quot;,
+ Account.RecordType.DeveloperName = &quot;Partner_Account_Record_Type&quot;,
+ ISBLANK(SCP_End_User_Account__c)
+)</errorConditionFormula>
+    <errorDisplayField>SCP_End_User_Account__c</errorDisplayField>
+    <errorMessage>End User Account is required if the Account selected is a Partner Account.</errorMessage>
+</ValidationRule>

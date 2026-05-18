@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2 xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <accountAccessLevel>Edit</accountAccessLevel>
+    <caseAccessLevel>Read</caseAccessLevel>
+    <contactAccessLevel>Edit</contactAccessLevel>
+    <customFields>
+        <name>SF_18_Digit_Id__c</name>
+        <value xsi:type="xsd:string">0MI6R00000091MMWAY</value>
+    </customFields>
+    <name>APJ-India-RNWL-REP</name>
+    <objectAccessLevels>
+        <accessLevel>Transfer</accessLevel>
+        <objectType>Lead</objectType>
+    </objectAccessLevels>
+    <opportunityAccessLevel>Read</opportunityAccessLevel>
+    <parentTerritory>APJ_RENEWAL</parentTerritory>
+    <ruleAssociations>
+        <inherited>true</inherited>
+        <ruleName>APJ_India_RNWL_REP_Accounts</ruleName>
+    </ruleAssociations>
+    <territory2Type>QST</territory2Type>
+</Territory2>

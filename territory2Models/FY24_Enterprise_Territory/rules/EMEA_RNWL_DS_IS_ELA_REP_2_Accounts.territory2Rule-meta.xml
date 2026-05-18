@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Territory2Rule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <booleanFilter>1 OR 2 OR 3</booleanFilter>
+    <name>EMEA-RNWL-DS-IS-ELA-REP 2 Accounts</name>
+    <objectType>Account</objectType>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>Afghanistan,Albania,Algeria,Angola,Austria,Bahrain,Belgium,Benin,Bosnia and Herzegovina,Botswana,Bulgaria,Burkina Faso,Burundi,Cameroon,Cape Verde,Central African Republic,Chad,Comoros,Congo,Cote d&apos;Ivoire,Croatia,Cyprus,Czech Republic,Democratic Republic of Congo,Denmark,Djibouti,Egypt,Equatorial Guinea,Eritrea,Estonia,Ethiopia,Faroe Islands,Finland,Gabon,Gambia,Germany,Ghana,Greece,Greenland,Guinea,Guinea-Bissau,Hungary,Iceland,Iraq,Jordan,Kenya,Kuwait,Latvia,Lebanon,Lesotho,Liberia,Libyan Arab Jamahiriya,Liechtenstein,Lithuania,Luxembourg,Macedonia,Madagascar,Malawi,Mali,Malta,Mauritania,Mauritius,Mayotte,Montenegro,Morocco,Mozambique,Namibia,Netherlands,Niger,Nigeria,Norway,Oman,Pakistan,Poland,Qatar,Reunion,Romania,Rwanda,Sao Tome and Principe,Saudi Arabia,Senegal,Serbia,Seychelles,Sierra Leone,Slovakia,Slovenia,Somalia,South Africa,South Sudan,Sudan,Svalbard and Jan Mayen Islands,Swaziland,Sweden,Switzerland,Togo,Tunisia,Turkey,Uganda,United Arab Emirates,Western Sahara,Yemen</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>equals</operation>
+        <value>Zambia,Zimbabwe</value>
+    </ruleItems>
+    <ruleItems>
+        <field>Account.Territory_Planning_Country__c</field>
+        <operation>startsWith</operation>
+        <value>Palestinian Territory,Tanzania</value>
+    </ruleItems>
+</Territory2Rule>

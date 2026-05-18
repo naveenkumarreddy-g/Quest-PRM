@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Article_Record_Type_Validation</fullName>
+    <active>true</active>
+    <description>The recordtype must match the record type of the associated article to enforce correct values display in the picklist</description>
+    <errorConditionFormula>RecordType.DeveloperName &lt;&gt; Article__r.RecordType.DeveloperName</errorConditionFormula>
+    <errorMessage>The record type selected does not match the article record type.  Please hit cancel and choose the same record type as the article when creating the new topic/subtopic association.</errorMessage>
+</ValidationRule>

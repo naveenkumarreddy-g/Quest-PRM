@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Eval_Request__c</fullName>
+    <label>Eval Request</label>
+    <lookupFilter>
+        <active>false</active>
+        <booleanFilter>1</booleanFilter>
+        <errorMessage>You can not add Products to Submitted/Approved Eval Requests</errorMessage>
+        <filterItems>
+            <field>Eval_Request__c.Approval_Status__c</field>
+            <operation>equals</operation>
+            <value>Pending, Rejected</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Eval_Request__c</referenceTo>
+    <relationshipName>Eval_Products</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Checks if the org is a Production Org</description>
+        <name>Check_is_Org_is_Production</name>
+        <label>Check is Org is Production</label>
+        <locationX>457</locationX>
+        <locationY>323</locationY>
+        <actionName>vsa__OrgTypeHelper</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Get_Managed_Package_Details</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>vsa__OrgTypeHelper</nameSegment>
+        <outputParameters>
+            <assignToReference>IsProd</assignToReference>
+            <name>output</name>
+        </outputParameters>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Adds the list of IDs for the permission sets to a variable</description>
+        <name>Build_List_of_IDs</name>
+        <label>Build List of IDs</label>
+        <locationX>545</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>ListofPermissionSetIDs</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Through_Permission_Sets_and_Build_List_of_IDs.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Through_Permission_Sets_and_Build_List_of_IDs</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Builds a list of the Names (Ids) of the Permission Sets that related to the managed package</description>
+        <name>Build_List_of_Permission_Set_Names</name>
+        <label>Build List of Permission Set Names</label>
+        <locationX>457</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>ListOfPermissionSetNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>ValueSelling_Admin_User</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ListOfPermissionSetNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>ValueSelling_ValuePrompter_Standard_User</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ListOfPermissionSetNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>ValueSelling_ValuePrompter_Read_Only</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ListOfPermissionSetNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>ValueSelling_Account_Plan_Standard_User</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ListOfPermissionSetNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>ValueSelling_Account_Plan_Read_Only</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Permission_Sets_for_eValuePrompter</targetReference>
+        </connector>
+    </assignments>
+    <customErrors>
+        <description>Displays an error if it wasn&apos;t possible to add package access</description>
+        <name>Error_Granting_Package_Access</name>
+        <label>Error Granting Package Access</label>
+        <locationX>1282</locationX>
+        <locationY>1703</locationY>
+        <customErrorMessages>
+            <errorMessage>It was not possible to give the user access to the managed package, error message: 
+{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>Displays an error if it wasn&apos;t possible to assign the User access to the Permission Set.</description>
+        <name>Error_Granting_Permission_Set_Assignment</name>
+        <label>Error Granting Permission Set Assignment</label>
+        <locationX>1546</locationX>
+        <locationY>2627</locationY>
+        <customErrorMessages>
+            <errorMessage>It wasn&apos;t possible to assign the User access to the Permission Set, error message:
+{!$Flow.FaultMessage}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <description>Displays a message saying that no Package Licenses are available to allocate</description>
+        <name>No_Licenses_Available_To_Allocate</name>
+        <label>No Licenses Available To Allocate</label>
+        <locationX>754</locationX>
+        <locationY>1595</locationY>
+        <connector>
+            <targetReference>Update_the_User_to_Revert_eValuePrompter_Access</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>You&apos;ve reached the maximum number of licenses allowed. To assign a new license, please review and adjust your current allocations, or contact support if you need assistance.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <description>Checks if any licenses are available to assign</description>
+        <name>Are_there_any_Licenses_Available_to_Assign</name>
+        <label>Are there any Licenses Available to Assign?</label>
+        <locationX>886</locationX>
+        <locationY>1487</locationY>
+        <defaultConnector>
+            <targetReference>Grant_Package_Access</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Licenses Available</defaultConnectorLabel>
+        <rules>
+            <name>No_Licenses_Available_to_Assign</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Managed_Package_Details.UsedLicenses</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>Get_Managed_Package_Details.AllowedLicenses</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>No_Licenses_Available_To_Allocate</targetReference>
+            </connector>
+            <label>No Licenses Available to Assign</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Does the User have access to the Managed Package, if they do it is removed</description>
+        <name>Does_the_User_have_Package_Access</name>
+        <label>Does the User have Package Access?</label>
+        <locationX>182</locationX>
+        <locationY>1679</locationY>
+        <defaultConnectorLabel>No Package Access</defaultConnectorLabel>
+        <rules>
+            <name>Has_Package_Access</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_User_Package_License_Assignment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_Package_License_Assignment</targetReference>
+            </connector>
+            <label>Has Package Access</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Does the User have access to the Managed Package, if they don&apos;t it is added</description>
+        <name>Does_the_User_have_Package_Access_Update</name>
+        <label>Does the User have Package Access?</label>
+        <locationX>732</locationX>
+        <locationY>1379</locationY>
+        <defaultConnector>
+            <targetReference>Are_there_any_Licenses_Available_to_Assign</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Package Access</defaultConnectorLabel>
+        <rules>
+            <name>Has_Package_Access_Update</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_User_Package_License_Assignment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsProd</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Managed_Package_Details.AllowedLicenses</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>-1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Were_Existing_Permission_Set_Assignments_Found_Update</targetReference>
+            </connector>
+            <label>Has Package Access</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Is the user having access removed or is their level of access being modified?</description>
+        <name>Modifying_Licenses_or_Removing_Access</name>
+        <label>Modifying Licenses or Removing Access</label>
+        <locationX>457</locationX>
+        <locationY>1271</locationY>
+        <defaultConnector>
+            <targetReference>Does_the_User_have_Package_Access_Update</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Access Modified</defaultConnectorLabel>
+        <rules>
+            <name>Access_Removed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.vsa__eValuePrompter_Access__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Were_Permission_Set_Assignments_Found</targetReference>
+            </connector>
+            <label>Access Removed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Evaluate if any Permission Set Assignments were found and delete them.</description>
+        <name>Were_Existing_Permission_Set_Assignments_Found_Update</name>
+        <label>Were Existing Permission Set Assignments Found?</label>
+        <locationX>732</locationX>
+        <locationY>2111</locationY>
+        <defaultConnector>
+            <targetReference>Get_Permission_Set_to_be_Assigned</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Permission Sets Found</defaultConnectorLabel>
+        <rules>
+            <name>Permission_Sets_Found_Update</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Existing_Permission_Set_Assignment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Remove_Existing_Permission_Assignment</targetReference>
+            </connector>
+            <label>Permission Sets Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Evaluates if any Permission Set Assignments were found and deletes them.</description>
+        <name>Were_Permission_Set_Assignments_Found</name>
+        <label>Were Permission Set Assignments Found?</label>
+        <locationX>182</locationX>
+        <locationY>1379</locationY>
+        <defaultConnector>
+            <targetReference>Does_the_User_have_Package_Access</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Permission Sets Found</defaultConnectorLabel>
+        <rules>
+            <name>Permission_Sets_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Existing_Permission_Set_Assignment</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_Permission_Set_Access</targetReference>
+            </connector>
+            <label>Permission Sets Found</label>
+        </rules>
+    </decisions>
+    <description>Automates the assignment of Package Licenses and Permission Sets based on the eValuePrompter Access field on the User Profile</description>
+    <environments>Default</environments>
+    <interviewLabel>Manage eValuePrompter License and Permission Sets {!$Flow.CurrentDateTime}</interviewLabel>
+    <isOverridable>true</isOverridable>
+    <label>Manage eValuePrompter License and Permission Sets</label>
+    <loops>
+        <description>Loops through the returned permission sets and adds their IDs to a list</description>
+        <name>Loop_Through_Permission_Sets_and_Build_List_of_IDs</name>
+        <label>Loop Through Permission Sets and Build List of IDs</label>
+        <locationX>457</locationX>
+        <locationY>755</locationY>
+        <collectionReference>Get_Permission_Sets_for_eValuePrompter</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Build_List_of_IDs</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Existing_Permission_Set_Assignment</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Grants access to the new Permission Set, based on the level of access specified</description>
+        <name>Add_New_Permission_Set_Assignment</name>
+        <label>Add New Permission Set Assignment</label>
+        <locationX>732</locationX>
+        <locationY>2519</locationY>
+        <faultConnector>
+            <targetReference>Error_Granting_Permission_Set_Assignment</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>AssigneeId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PermissionSetId</field>
+            <value>
+                <elementReference>Get_Permission_Set_to_be_Assigned.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>PermissionSetAssignment</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <description>Grants the user access to the Managed Package</description>
+        <name>Grant_Package_Access</name>
+        <label>Grant Package Access</label>
+        <locationX>1018</locationX>
+        <locationY>1595</locationY>
+        <connector>
+            <targetReference>Were_Existing_Permission_Set_Assignments_Found_Update</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Granting_Package_Access</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>PackageLicenseId</field>
+            <value>
+                <elementReference>Get_Managed_Package_Details.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>UserId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>UserPackageLicense</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordDeletes>
+        <description>Removes access to the managed package for this user</description>
+        <name>Delete_Package_License_Assignment</name>
+        <label>Delete Package License Assignment</label>
+        <locationX>50</locationX>
+        <locationY>1787</locationY>
+        <inputReference>Get_User_Package_License_Assignment</inputReference>
+    </recordDeletes>
+    <recordDeletes>
+        <description>Deletes Permission Set Assignments for the User</description>
+        <name>Delete_Permission_Set_Access</name>
+        <label>Delete Permission Set Assignments</label>
+        <locationX>50</locationX>
+        <locationY>1487</locationY>
+        <connector>
+            <targetReference>Does_the_User_have_Package_Access</targetReference>
+        </connector>
+        <inputReference>Get_Existing_Permission_Set_Assignment</inputReference>
+    </recordDeletes>
+    <recordDeletes>
+        <description>Removes the existing Permission Set Assignment before adding the new Permission Set</description>
+        <name>Remove_Existing_Permission_Assignment</name>
+        <label>Remove Existing Permission Assignment</label>
+        <locationX>600</locationX>
+        <locationY>2219</locationY>
+        <connector>
+            <targetReference>Get_Permission_Set_to_be_Assigned</targetReference>
+        </connector>
+        <inputReference>Get_Existing_Permission_Set_Assignment</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <description>Gets eValuePrompter Permission Set Assignment</description>
+        <name>Get_Existing_Permission_Set_Assignment</name>
+        <label>Get Existing Permission Set Assignment</label>
+        <locationX>457</locationX>
+        <locationY>1055</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_User_Package_License_Assignment</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AssigneeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>PermissionSetId</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>ListofPermissionSetIDs</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>PermissionSetAssignment</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Gets the details of the eValuePrompter Managed Package</description>
+        <name>Get_Managed_Package_Details</name>
+        <label>Get Managed Package Details</label>
+        <locationX>457</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Build_List_of_Permission_Set_Names</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>NamespacePrefix</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>vsa</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PackageLicense</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Gets the details of the Permission Set that should be assigned</description>
+        <name>Get_Permission_Set_to_be_Assigned</name>
+        <label>Get Permission Set to be Assigned</label>
+        <locationX>732</locationX>
+        <locationY>2411</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Add_New_Permission_Set_Assignment</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.vsa__eValuePrompter_Access__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PermissionSet</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Gets the Permission sets that provide access to the eValuePrompter Managed Package components</description>
+        <name>Get_Permission_Sets_for_eValuePrompter</name>
+        <label>Get Permission Sets for eValuePrompter</label>
+        <locationX>457</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_Through_Permission_Sets_and_Build_List_of_IDs</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>ListOfPermissionSetNames</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>PermissionSet</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Checks if the user has been assigned a License for the Managed Package</description>
+        <name>Get_User_Package_License_Assignment</name>
+        <label>Get User Package License Assignment</label>
+        <locationX>457</locationX>
+        <locationY>1163</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Modifying_Licenses_or_Removing_Access</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PackageLicenseId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Managed_Package_Details.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>UserPackageLicense</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Resets the value of the picklist on the user profile so it doesn&apos;t show that they have access</description>
+        <name>Update_the_User_to_Revert_eValuePrompter_Access</name>
+        <label>Update the User to Revert eValuePrompter Access</label>
+        <locationX>754</locationX>
+        <locationY>1703</locationY>
+        <inputAssignments>
+            <field>vsa__eValuePrompter_Access__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>331</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_is_Org_is_Production</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>vsa__eValuePrompter_Access__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>User</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>IsProd</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Builds a list of IDs for the eValuePrompter Permission Sets</description>
+        <name>ListofPermissionSetIDs</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Stores the list of Permission Set names for the eValuePrompter</description>
+        <name>ListOfPermissionSetNames</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

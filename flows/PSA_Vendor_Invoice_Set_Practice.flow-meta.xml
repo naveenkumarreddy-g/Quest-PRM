@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This Flow fills the &quot;Practice&quot; field of &quot;Vendor Invoice&quot; object so the oject-related approval process can send different email alerts based on the Company.
+CRMEHMT-1566 One Identity Email Alerts and Flows Needed to Support OI Separation</description>
+    <environments>Default</environments>
+    <interviewLabel>PSA Vendor Invoice - Set Practice {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>PSA Vendor Invoice - Set Practice</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_the_Vendor_Invoice_record</name>
+        <label>Update the Vendor Invoice record</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Practice__c</field>
+            <value>
+                <elementReference>$Record.pse__Project__r.pse__Practice__r.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.pse__Vendor_Invoice__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_the_Vendor_Invoice_record</targetReference>
+        </connector>
+        <filterFormula>AND({!$Record.pse__Vendor_Invoice__r.Practice__c}=null,{!$Record.pse__Project__r.pse__Practice__r.Name}&lt;&gt;null)</filterFormula>
+        <object>pse__Vendor_Invoice_Item__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

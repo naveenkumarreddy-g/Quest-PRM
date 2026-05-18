@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Line_Number__c</fullName>
+    <description>GK: External Line number calculation. will be shared with interface.</description>
+    <externalId>false</externalId>
+    <formula>IF( AND(Not(ISBLANK( SBQQ__RequiredBy__c)), Not(ISNULL(SBQQ__RequiredBy__c)) ),External_Child_Line_Number__c, External_Parent_Line_Number__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>External Line Number</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

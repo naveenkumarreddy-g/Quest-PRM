@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Licensing_Requirements_development</fullName>
+    <columns>NAME</columns>
+    <columns>Excel_Req_ID__c</columns>
+    <columns>Title__c</columns>
+    <columns>Req_Review_Status__c</columns>
+    <columns>Process_Name__c</columns>
+    <columns>RT_Description__c</columns>
+    <columns>Open_Questions__c</columns>
+    <columns>Approach__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Requirement__c.Support_Requirement</value>
+    </filters>
+    <filters>
+        <field>Business_Unit__c</field>
+        <operation>equals</operation>
+        <value>Licensing Administration</value>
+    </filters>
+    <filters>
+        <field>Development_Category__c</field>
+        <operation>equals</operation>
+        <value>Code</value>
+    </filters>
+    <label>All Licensing Requirements_Development</label>
+    <sharedTo>
+        <group>SupportManagement</group>
+    </sharedTo>
+</ListView>
